@@ -32,39 +32,36 @@ export async function readJsonBody(
   if (contentLength && Number(contentLength) > maxBytes) {
     return {
       ok: false,
-      response: apiError(413, "payload_too_large", `Der Request-Body darf maximal ${Math.round(maxBytes / 1024)} KB gross sein.`),
+      response: apiError(413, "payload_too_large", `The request body may be at most ${Math.round(maxBytes / 1024)} KB.`),
     };
   }
   if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) {
-    return { ok: false, response: apiError(415, "unsupported_media_type", "Bitte Content-Type: application/json senden.") };
+    return { ok: false, response: apiError(415, "unsupported_media_type", "Send the request with Content-Type: application/json.") };
   }
   let raw: string;
   try {
     raw = await request.text();
   } catch {
-    return { ok: false, response: apiError(400, "invalid_body", "Der Request-Body konnte nicht gelesen werden.") };
+    return { ok: false, response: apiError(400, "invalid_body", "The request body could not be read.") };
   }
   if (Buffer.byteLength(raw, "utf8") > maxBytes) {
     return {
       ok: false,
-      response: apiError(413, "payload_too_large", `Der Request-Body darf maximal ${Math.round(maxBytes / 1024)} KB gross sein.`),
+      response: apiError(413, "payload_too_large", `The request body may be at most ${Math.round(maxBytes / 1024)} KB.`),
     };
   }
   if (!raw.trim()) {
-    return { ok: false, response: apiError(400, "invalid_json", "Der Request-Body ist leer.") };
+    return { ok: false, response: apiError(400, "invalid_json", "The request body is empty.") };
   }
   try {
     return { ok: true, value: JSON.parse(raw) as unknown };
   } catch {
-    return { ok: false, response: apiError(400, "invalid_json", "Der Request-Body ist kein gültiges JSON.") };
+    return { ok: false, response: apiError(400, "invalid_json", "The request body is not valid JSON.") };
   }
 }
 
 export function zodDetails(error: { issues: Array<{ path: PropertyKey[]; message: string }> }): Array<{ path: string; message: string }> {
-  return error.issues.slice(0, 8).map((issue) => ({
-    path: issue.path.map(String).join("."),
-    message: issue.message,
-  }));
+  return error.issues.slice(0, 8).map((issue) => ({ path: issue.path.map(String).join("."), message: issue.message }));
 }
 
 export function clientIp(request: Request): string {

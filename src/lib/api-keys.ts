@@ -4,9 +4,8 @@ import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { db } from "./db";
 import { apiError } from "./http";
 import { apiKeys, auditLogs, type ApiKey } from "./schema";
-import { sha256Hex } from "./text";
-
 import { DEFAULT_AGENT_SCOPES, isApiScope, type ApiScope } from "./scopes";
+import { sha256Hex } from "./text";
 
 export { API_SCOPES, DEFAULT_AGENT_SCOPES, SCOPE_LABELS, isApiScope, type ApiScope } from "./scopes";
 
@@ -18,6 +17,7 @@ export interface ApiKeyWithSecret {
 export async function createApiKey(input: {
   name: string;
   scopes: string[];
+  workspaceId: string;
   rateLimitPerMin?: number;
   createdBy?: string | null;
   audit?: boolean;
@@ -31,6 +31,7 @@ export async function createApiKey(input: {
     .insert(apiKeys)
     .values({
       name: input.name,
+      workspaceId: input.workspaceId,
       keyPrefix,
       keyHash: sha256Hex(secret),
       scopes: scopes.length > 0 ? scopes : DEFAULT_AGENT_SCOPES,
@@ -44,21 +45,26 @@ export async function createApiKey(input: {
       action: "api_key.create",
       entity: "api_key",
       entityId: key.id,
-      metadata: { name: key.name, scopes: key.scopes, prefix: key.keyPrefix },
+      metadata: { name: key.name, scopes: key.scopes, prefix: key.keyPrefix, workspaceId: input.workspaceId },
     });
   }
   return { key, secret };
 }
 
-export async function listApiKeys(): Promise<ApiKey[]> {
+export async function listApiKeys(workspaceId?: string): Promise<ApiKey[]> {
+  if (workspaceId) {
+    return db.select().from(apiKeys).where(eq(apiKeys.workspaceId, workspaceId)).orderBy(desc(apiKeys.createdAt));
+  }
   return db.select().from(apiKeys).orderBy(desc(apiKeys.createdAt));
 }
 
-export async function revokeApiKey(id: string, userId?: string | null): Promise<boolean> {
+export async function revokeApiKey(id: string, userId?: string | null, workspaceId?: string): Promise<boolean> {
+  const conditions = [eq(apiKeys.id, id), isNull(apiKeys.revokedAt)];
+  if (workspaceId) conditions.push(eq(apiKeys.workspaceId, workspaceId));
   const [updated] = await db
     .update(apiKeys)
     .set({ revokedAt: new Date() })
-    .where(and(eq(apiKeys.id, id), isNull(apiKeys.revokedAt)))
+    .where(and(...conditions))
     .returning();
   if (!updated) return false;
   await db.insert(auditLogs).values({
@@ -66,7 +72,7 @@ export async function revokeApiKey(id: string, userId?: string | null): Promise<
     action: "api_key.revoke",
     entity: "api_key",
     entityId: id,
-    metadata: { name: updated.name, prefix: updated.keyPrefix },
+    metadata: { name: updated.name, prefix: updated.keyPrefix, workspaceId: updated.workspaceId },
   });
   return true;
 }
@@ -88,17 +94,17 @@ export async function authenticateApiKey(request: Request, requiredScope?: ApiSc
   if (!raw) {
     return {
       ok: false,
-      response: apiError(401, "missing_api_key", "API-Key fehlt. Sende ihn als `Authorization: Bearer sd_live_…`."),
+      response: apiError(401, "missing_api_key", "Missing API key. Send it as `Authorization: Bearer sd_live_...`."),
     };
   }
   const key = await db.query.apiKeys.findFirst({ where: eq(apiKeys.keyHash, sha256Hex(raw)) });
   if (!key || key.revokedAt) {
-    return { ok: false, response: apiError(401, "invalid_api_key", "Der API-Key ist ungültig oder wurde widerrufen.") };
+    return { ok: false, response: apiError(401, "invalid_api_key", "The API key is invalid or has been revoked.") };
   }
   if (requiredScope && !key.scopes.includes(requiredScope)) {
     return {
       ok: false,
-      response: apiError(403, "insufficient_scope", `Dem API-Key fehlt der Scope «${requiredScope}».`),
+      response: apiError(403, "insufficient_scope", `This API key is missing the "${requiredScope}" scope.`),
     };
   }
   return { ok: true, key };
@@ -141,25 +147,13 @@ export function checkRateLimit(keyId: string, limitPerMin: number): RateLimitRes
   }
   const resetAt = entry.windowStart + windowMs;
   if (entry.count >= limitPerMin) {
-    return {
-      allowed: false,
-      limit: limitPerMin,
-      remaining: 0,
-      resetAt,
-      retryAfterSeconds: Math.max(1, Math.ceil((resetAt - now) / 1000)),
-    };
+    return { allowed: false, limit: limitPerMin, remaining: 0, resetAt, retryAfterSeconds: Math.max(1, Math.ceil((resetAt - now) / 1000)) };
   }
   entry.count += 1;
   if (rateLimits.size > 10_000) {
     for (const [k, v] of rateLimits) if (now - v.windowStart >= windowMs) rateLimits.delete(k);
   }
-  return {
-    allowed: true,
-    limit: limitPerMin,
-    remaining: Math.max(0, limitPerMin - entry.count),
-    resetAt,
-    retryAfterSeconds: 0,
-  };
+  return { allowed: true, limit: limitPerMin, remaining: Math.max(0, limitPerMin - entry.count), resetAt, retryAfterSeconds: 0 };
 }
 
 export function rateLimitHeaders(result: RateLimitResult): Record<string, string> {

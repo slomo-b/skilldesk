@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 const initialState: CatalogImportState = {};
 
 export function CatalogImportButton({
-  label = "Katalog aktualisieren",
+  label = "Refresh catalog",
   className,
   showResult = true,
 }: {
@@ -23,7 +23,7 @@ export function CatalogImportButton({
       <form action={action}>
         <button type="submit" disabled={pending} className="btn btn-secondary">
           {pending ? <LoaderCircle className="h-4 w-4 spin" /> : <RefreshCw className="h-4 w-4" />}
-          {pending ? "Lade Katalog …" : label}
+          {pending ? "Loading catalog…" : label}
         </button>
       </form>
       {showResult && state.message && (

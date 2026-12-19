@@ -21,9 +21,10 @@ import { cn } from "@/lib/cn";
 import { formatBytes, formatDateTime, formatNumber, formatPercent, formatRelative, truncateText } from "@/lib/format";
 import { getModelsPageData } from "@/lib/queries";
 import type { ModelMetrics } from "@/lib/model/types";
+import { requireWorkspace } from "@/lib/workspaces";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Decision-Modell" };
+export const metadata = { title: "Decision model" };
 
 function runBadge(status: string) {
   if (status === "succeeded") return "badge badge-mint";
@@ -34,14 +35,16 @@ function runBadge(status: string) {
 function triggerLabel(trigger: string): string {
   if (trigger === "seed") return "Seed";
   if (trigger === "cli") return "CLI";
-  if (trigger === "cron") return "Auto-Retrain";
+  if (trigger === "cron") return "Auto-retrain";
   if (trigger === "api") return "API";
   if (trigger === "feedback") return "Feedback";
-  return "Manuell";
+  return "Manual";
 }
 
 export default async function ModelsPage() {
-  const data = await getModelsPageData();
+  const { user, workspace } = await requireWorkspace();
+  const platformAdmin = user.role === "admin" && workspace.isPlatform;
+  const data = await getModelsPageData(workspace.id, platformAdmin);
   const { activeModel, models, runs, runningTraining, stale } = data;
   const metrics = activeModel?.metrics as Partial<ModelMetrics> | undefined;
   const autoRetrainEnabled = process.env.AUTO_RETRAIN !== "false";
@@ -53,62 +56,64 @@ export default async function ModelsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-600">Decision-Modell</p>
-          <h1 className="mt-1 text-3xl font-extrabold tracking-[-0.035em] sm:text-4xl">SkillRank</h1>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-600">Decision model</p>
+          <h1 className="mt-1 text-3xl font-bold tracking-[-0.035em] sm:text-4xl">SkillRank</h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-            Ein kleines, vollständig auf der VPS trainiertes Entscheidungsmodell: ein gehashter linearer Intent-Klassifikator
-            plus ein listwise-trainiertes MLP, das Kandidaten aus Hybridsuche und Klassifikator gemeinsam bewertet.
+            A small model trained on the server: a hashed linear intent classifier plus a listwise-trained reranker that scores
+            candidates from hybrid search, task type, domain and outcome quality signals. It is shared across workspaces; training
+            is managed by the platform admin.
           </p>
         </div>
         {activeModel && (
           <span className={cn("badge", stale ? "badge-amber" : "badge-mint")}>
-            <span className={cn("h-1.5 w-1.5 rounded-full", stale ? "bg-amber-500" : "bg-mint-500")} />
-            {stale ? "Modell veraltet – Bibliothek geändert" : "Modell aktuell"}
+            <span className={cn("h-1.5 w-1.5 rounded-full", stale ? "bg-[#81530f]" : "bg-mint-500")} />
+            {stale ? "Model stale — library changed" : "Model current"}
           </span>
         )}
       </div>
 
       {runningTraining && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3.5">
           <div className="flex flex-wrap items-center gap-3">
             <TrainingAutoRefresh stage={runningTraining.stage} />
             <span className="text-xs font-semibold text-brand-800/75">
-              {runningTraining.skillCount > 0 ? `${runningTraining.skillCount} Klassen · ` : ""}
-              gestartet {formatRelative(runningTraining.startedAt)}
+              {runningTraining.skillCount > 0 ? `${runningTraining.skillCount} classes · ` : ""}
+              started {formatRelative(runningTraining.startedAt)}
             </span>
           </div>
-          <span className="text-xs text-brand-800/65">Diese Seite aktualisiert sich automatisch, sobald der Lauf abgeschlossen ist.</span>
+          <span className="text-xs text-brand-800/65">This page refreshes automatically when the run completes.</span>
         </div>
       )}
 
       {!hasRunning && stale && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-soft px-4 py-3.5 text-sm font-bold text-amber-ink">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#ecd9b7] bg-amber-soft px-4 py-3.5 text-sm font-semibold text-amber-ink">
           <span className="flex items-center gap-2.5">
-            <AlertTriangle className="h-4 w-4 shrink-0" /> Bibliothek-Revision {activeModel?.libraryRevision} ≠ {data.libraryRevision}.
-            Neue oder geänderte Skills werden bis zum nächsten Training per Retrieval-Fallback behandelt.
+            <AlertTriangle className="h-4 w-4 shrink-0" /> Library revision {activeModel?.libraryRevision} ≠ {data.libraryRevision}.
+            New or edited skills use retrieval fallback until the next training run.
           </span>
-          <a href="#training" className="btn btn-secondary btn-sm">
-            Jetzt trainieren <ArrowRight className="h-3.5 w-3.5" />
-          </a>
+          {platformAdmin && (
+            <a href="#training" className="btn btn-secondary btn-sm">
+              Train now <ArrowRight className="h-3.5 w-3.5" />
+            </a>
+          )}
         </div>
       )}
 
       <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-        {/* Active model */}
         <div className="card overflow-hidden">
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line bg-gradient-to-br from-white via-white to-brand-50/50 px-5 py-5 sm:px-6">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line px-5 py-5 sm:px-6">
             <div>
-              <p className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-muted/75">Aktives Modell</p>
-              <h2 className="mt-1.5 text-2xl font-extrabold tracking-[-0.03em]">
-                {activeModel ? activeModel.version : "Retrieval-Fallback"}
+              <p className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-muted/75">Active model</p>
+              <h2 className="mt-1.5 text-2xl font-bold tracking-[-0.03em]">
+                {activeModel ? activeModel.version : "Retrieval fallback"}
               </h2>
               <p className="mt-1.5 text-xs text-muted">
                 {activeModel
-                  ? `Trainiert ${formatDateTime(activeModel.activatedAt ?? activeModel.createdAt)} · ${activeModel.kind}`
-                  : "Noch kein Modell trainiert – die Hybridsuche übernimmt das Routing."}
+                  ? `Activated ${formatDateTime(activeModel.activatedAt ?? activeModel.createdAt)} · ${activeModel.kind}`
+                  : "No model trained yet — hybrid search decides routes."}
               </p>
             </div>
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-violet-600 text-white shadow-[0_10px_24px_-12px_rgba(192,38,211,0.8)]">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-ink text-white">
               <BrainCircuit className="h-6 w-6" />
             </span>
           </div>
@@ -117,255 +122,238 @@ export default async function ModelsPage() {
             <div className="px-5 py-5 sm:px-6">
               <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {[
-                  { label: "Top-1 Genauigkeit", value: formatPercent(metrics?.validation?.top1 ?? 0, 1), hint: "Validierungsfälle" },
-                  { label: "Top-3 Genauigkeit", value: formatPercent(metrics?.validation?.top3 ?? 0, 1), hint: "Wahrer Skill unter Top 3" },
-                  { label: "MRR", value: (metrics?.validation?.mrr ?? 0).toFixed(3), hint: "Mean Reciprocal Rank" },
-                  { label: "LogLoss", value: (metrics?.validation?.logLoss ?? 0).toFixed(3), hint: "Kalibrierte Verluste" },
+                  { label: "Top-1 accuracy", value: formatPercent(metrics?.validation?.top1 ?? 0, 1), hint: "Holdout tasks" },
+                  { label: "Top-3 accuracy", value: formatPercent(metrics?.validation?.top3 ?? 0, 1), hint: "True skill in top 3" },
+                  { label: "MRR", value: (metrics?.validation?.mrr ?? 0).toFixed(3), hint: "Mean reciprocal rank" },
+                  { label: "LogLoss", value: (metrics?.validation?.logLoss ?? 0).toFixed(3), hint: "Calibration loss" },
                 ].map((item) => (
-                  <div key={item.label} className="rounded-2xl border border-line bg-paper/45 p-4">
+                  <div key={item.label} className="rounded-xl border border-line bg-paper/45 p-4">
                     <p className="text-[0.64rem] font-bold uppercase tracking-[0.12em] text-muted/75">{item.label}</p>
-                    <p className="mt-2 text-2xl font-extrabold tracking-[-0.03em]">{item.value}</p>
+                    <p className="mt-2 text-2xl font-bold tracking-[-0.03em]">{item.value}</p>
                     <p className="mt-1 text-[0.68rem] text-muted/80">{item.hint}</p>
                   </div>
                 ))}
               </div>
 
               <dl className="mt-5 grid gap-x-6 gap-y-3 border-t border-line pt-5 text-sm sm:grid-cols-2 lg:grid-cols-3">
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="flex items-center gap-1.5 text-xs text-muted"><Layers className="h-3.5 w-3.5" /> Klassen</dt>
-                  <dd className="font-mono text-xs font-bold">{formatNumber(activeModel.classCount)}</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="flex items-center gap-1.5 text-xs text-muted"><Database className="h-3.5 w-3.5" /> Trainingsbeispiele</dt>
-                  <dd className="font-mono text-xs font-bold">{formatNumber(metrics?.train?.examples ?? 0)}</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="flex items-center gap-1.5 text-xs text-muted"><ThumbsUp className="h-3.5 w-3.5" /> Feedback-Beispiele</dt>
-                  <dd className="font-mono text-xs font-bold">{formatNumber(activeModel.feedbackExamples)}</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="flex items-center gap-1.5 text-xs text-muted"><Scale className="h-3.5 w-3.5" /> Klassifikator Top-1</dt>
-                  <dd className="font-mono text-xs font-bold">{formatPercent(metrics?.classifierValidation?.top1 ?? 0, 1)}</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="flex items-center gap-1.5 text-xs text-muted"><Sparkles className="h-3.5 w-3.5" /> Temperatur</dt>
-                  <dd className="font-mono text-xs font-bold">{metrics?.temperature ?? 1}</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="flex items-center gap-1.5 text-xs text-muted"><Zap className="h-3.5 w-3.5" /> Ø Kandidaten</dt>
-                  <dd className="font-mono text-xs font-bold">{metrics?.averageCandidates ?? "—"}</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="flex items-center gap-1.5 text-xs text-muted"><Database className="h-3.5 w-3.5" /> Modellgrösse</dt>
-                  <dd className="font-mono text-xs font-bold">{formatBytes(activeModel.sizeBytes)}</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="flex items-center gap-1.5 text-xs text-muted"><GitBranch className="h-3.5 w-3.5" /> Bibliothek-Revision</dt>
-                  <dd className="font-mono text-xs font-bold">
-                    {activeModel.libraryRevision}
-                    {stale ? ` → ${data.libraryRevision}` : ""}
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="flex items-center gap-1.5 text-xs text-muted"><Clock3 className="h-3.5 w-3.5" /> Epochen</dt>
-                  <dd className="font-mono text-xs font-bold">{metrics?.train?.epochs ?? "—"}</dd>
-                </div>
+                {[
+                  { icon: Layers, label: "Classes", value: formatNumber(activeModel.classCount) },
+                  { icon: Database, label: "Training examples", value: formatNumber(metrics?.train?.examples ?? 0) },
+                  { icon: ThumbsUp, label: "Feedback examples", value: formatNumber(activeModel.feedbackExamples) },
+                  { icon: Scale, label: "Classifier Top-1", value: formatPercent(metrics?.classifierValidation?.top1 ?? 0, 1) },
+                  { icon: Sparkles, label: "Temperature", value: String(metrics?.temperature ?? 1) },
+                  { icon: Zap, label: "Avg candidates", value: String(metrics?.averageCandidates ?? "—") },
+                  { icon: Database, label: "Model size", value: formatBytes(activeModel.sizeBytes) },
+                  { icon: GitBranch, label: "Library revision", value: `${activeModel.libraryRevision}${stale ? ` → ${data.libraryRevision}` : ""}` },
+                  { icon: Clock3, label: "Epochs", value: String(metrics?.train?.epochs ?? "—") },
+                ].map((item) => (
+                  <div key={item.label} className="flex items-center justify-between gap-3">
+                    <dt className="flex items-center gap-1.5 text-xs text-muted">
+                      <item.icon className="h-3.5 w-3.5" /> {item.label}
+                    </dt>
+                    <dd className="font-mono text-xs font-bold">{item.value}</dd>
+                  </div>
+                ))}
               </dl>
 
-              <div className="mt-5 rounded-2xl border border-line bg-paper/45 p-4">
-                <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Entscheidungslogik</p>
+              <div className="mt-5 rounded-xl border border-line bg-paper/45 p-4">
+                <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">How a decision is made</p>
                 <p className="mt-1.5 text-[0.82rem] leading-relaxed text-muted">
-                  Kandidaten aus Postgres-FTS, Trigram-Suche und Konzept-Expansion werden mit den Top-Klassen des
-                  Intent-Klassifikators zusammengeführt. Pro Kandidat berechnet das MLP einen Score aus 12 Features
-                  (lexikalisch, Trigger, Konzept, Fuzzy, Tag/Tools, Name, Klassenwahrscheinlichkeit, Klassenrang,
-                  Retrieval-Rang, Feedback-Qualität, Popularität, Exact-Name). Die Softmax-Verteilung über Kandidaten
-                  liefert die Konfidenz; unterhalb der Schwellen antwortet die API mit <span className="code-inline">review</span> oder{" "}
-                  <span className="code-inline">no_match</span>.
+                  Candidates from Postgres full-text search, trigram matching and concept expansion are merged with the top classes
+                  of the intent classifier. For each candidate the reranker scores a 14-feature vector: lexical, trigger, concept,
+                  fuzzy, tag/tool, name, class probability, class rank, retrieval rank, Bayesian quality prior from outcome
+                  feedback, feedback volume, solved rate, popularity and exact name. Softmax over candidates gives the confidence;
+                  below the thresholds the API answers <span className="code-inline">review</span> or <span className="code-inline">no_match</span>.
                 </p>
               </div>
             </div>
           ) : (
             <div className="px-5 py-8 text-center sm:px-6">
               <p className="mx-auto max-w-md text-sm leading-relaxed text-muted">
-                Der Fallback kombiniert Postgres-Volltextsuche, Trigram-Ähnlichkeit und die Konzeptschicht. Sobald du das
-                Modell trainierst, werden Intent-Klassifikator und Reranker zusätzlich eingebunden.
+                The fallback combines Postgres full-text search, trigram similarity and concept expansion. Training adds the intent
+                classifier and reranker on top of it.
               </p>
             </div>
           )}
         </div>
 
-        {/* Training control */}
         <div id="training" className="card scroll-mt-6 p-5 sm:p-6">
-          <h2 className="flex items-center gap-2 text-base font-extrabold">
+          <h2 className="flex items-center gap-2 text-base font-bold">
             <RefreshCw className="h-4 w-4 text-brand-600" /> Training
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            Trainiert den Klassifikator und das Ranking-MLP neu aus allen aktiven Skills, angereicherten Metadaten,
-            Suchsignalen und positivem Feedback. Das neue Modell wird atomar aktiviert; das alte bleibt als Historie erhalten.
+            Retrains the classifier and ranking model from all active skills plus outcome feedback. The new model is activated
+            atomically; the previous version stays in history.
           </p>
 
           <div className="mt-4 grid grid-cols-2 gap-2.5">
-            <div className="rounded-xl border border-line bg-paper/45 px-3 py-2.5">
-              <p className="text-[0.64rem] font-bold uppercase tracking-wider text-muted/75">Aktive Skills</p>
-              <p className="mt-1 text-xl font-extrabold">{formatNumber(data.activeSkills)}</p>
+            <div className="rounded-lg border border-line bg-paper/45 px-3 py-2.5">
+              <p className="text-[0.64rem] font-bold uppercase tracking-wider text-muted/75">Active skills</p>
+              <p className="mt-1 text-xl font-bold">{formatNumber(data.activeSkills)}</p>
             </div>
-            <div className="rounded-xl border border-line bg-paper/45 px-3 py-2.5">
-              <p className="text-[0.64rem] font-bold uppercase tracking-wider text-muted/75">Neues Feedback</p>
-              <p className="mt-1 text-xl font-extrabold">{formatNumber(data.feedbackSinceActive)}</p>
+            <div className="rounded-lg border border-line bg-paper/45 px-3 py-2.5">
+              <p className="text-[0.64rem] font-bold uppercase tracking-wider text-muted/75">Your feedback</p>
+              <p className="mt-1 text-xl font-bold">{formatNumber(data.workspaceFeedbackTotal)}</p>
             </div>
           </div>
 
-          <div className="mt-4">
-            <TrainModelButton running={hasRunning} />
-          </div>
+          {platformAdmin ? (
+            <div className="mt-4">
+              <TrainModelButton running={hasRunning} />
+            </div>
+          ) : (
+            <p className="mt-4 rounded-lg border border-line bg-paper/45 px-3 py-2.5 text-xs leading-relaxed text-muted">
+              Training is run by the platform admin. Your workspace feedback is included automatically as it arrives.
+            </p>
+          )}
 
           <ul className="mt-4 space-y-2 text-[0.8rem] leading-relaxed text-muted">
             <li className="flex gap-2">
               <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mint-600" />
-              Dauer bei ~{formatNumber(data.activeSkills)} Skills: etwa 1–2 Minuten. Das Training läuft im Hintergrund weiter.
+              With ~{formatNumber(data.activeSkills)} skills a run takes about 1–2 minutes and continues in the background.
             </li>
             <li className="flex gap-2">
               <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mint-600" />
-              Auto-Retrain: {autoRetrainEnabled ? `ab ${autoRetrainThreshold} neuen Feedback-Events (Cron)` : "deaktiviert (AUTO_RETRAIN=false)"}.
+              Auto-retrain: {autoRetrainEnabled ? `after ${autoRetrainThreshold} new feedback events (cron)` : "disabled (AUTO_RETRAIN=false)"}.
             </li>
             {latestSucceeded && (
               <li className="flex gap-2">
                 <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mint-600" />
-                Letzter Lauf: {formatDateTime(latestSucceeded.finishedAt ?? latestSucceeded.startedAt)} · {formatRelative(latestSucceeded.finishedAt ?? latestSucceeded.startedAt)}.
+                Last run: {formatDateTime(latestSucceeded.finishedAt ?? latestSucceeded.startedAt)} · {formatRelative(latestSucceeded.finishedAt ?? latestSucceeded.startedAt)}.
               </li>
             )}
           </ul>
 
           <div className="mt-5 border-t border-line pt-4">
-            <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Feedback-Loop</p>
+            <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Feedback loop</p>
             <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[0.72rem] font-bold text-muted">
-              <span className="rounded-lg bg-paper-2 px-2.5 py-1.5">Agent routet</span>
+              <span className="rounded-md bg-paper-2 px-2.5 py-1.5">Agent routes</span>
               <ArrowRight className="h-3.5 w-3.5" />
-              <span className="rounded-lg bg-paper-2 px-2.5 py-1.5">Feedback</span>
+              <span className="rounded-md bg-paper-2 px-2.5 py-1.5">Outcome feedback</span>
               <ArrowRight className="h-3.5 w-3.5" />
-              <span className="rounded-lg bg-brand-50 px-2.5 py-1.5 text-brand-700">Retrain</span>
+              <span className="rounded-md bg-brand-50 px-2.5 py-1.5 text-brand-700">Retrain</span>
               <ArrowRight className="h-3.5 w-3.5" />
-              <span className="rounded-lg bg-mint-50 px-2.5 py-1.5 text-mint-600">bessere Routen</span>
+              <span className="rounded-md bg-mint-50 px-2.5 py-1.5 text-mint-600">Sharper routes</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Training runs */}
-      <div className="card overflow-hidden">
-        <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
-          <div>
-            <h2 className="text-base font-extrabold tracking-[-0.01em]">Trainingsläufe</h2>
-            <p className="mt-0.5 text-xs text-muted">Die letzten 12 Läufe mit Validierungswerten</p>
-          </div>
-        </div>
-        {runs.length === 0 ? (
-          <div className="px-5 py-9 text-center text-sm text-muted sm:px-6">Noch keine Trainingsläufe vorhanden.</div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b border-line text-[0.68rem] font-bold uppercase tracking-[0.1em] text-muted/75">
-                  <th className="px-5 py-2.5 font-bold sm:px-6">Status</th>
-                  <th className="px-3 py-2.5 font-bold">Auslöser</th>
-                  <th className="px-3 py-2.5 font-bold">Phase</th>
-                  <th className="px-3 py-2.5 text-right font-bold">Klassen</th>
-                  <th className="px-3 py-2.5 text-right font-bold">Beispiele</th>
-                  <th className="px-3 py-2.5 text-right font-bold">Feedback</th>
-                  <th className="px-3 py-2.5 text-right font-bold">Top-1</th>
-                  <th className="px-3 py-2.5 text-right font-bold">Dauer</th>
-                  <th className="px-5 py-2.5 font-bold sm:px-6">Gestartet</th>
-                </tr>
-              </thead>
-              <tbody>
-                {runs.map((run) => {
-                  const runMetrics = run.metrics as Partial<ModelMetrics> | null;
-                  const duration =
-                    run.finishedAt && run.startedAt
-                      ? Math.max(0, Math.round((new Date(run.finishedAt).getTime() - new Date(run.startedAt).getTime()) / 1000))
-                      : null;
-                  return (
-                    <tr key={run.id} className="border-b border-line/70 last:border-0 hover:bg-paper/60">
-                      <td className="px-5 py-3 sm:px-6">
-                        <span className={runBadge(run.status)}>{run.status === "succeeded" ? "Erfolgreich" : run.status === "running" ? "Läuft" : "Fehlgeschlagen"}</span>
-                        {run.error && <p className="mt-1 max-w-[220px] text-[0.68rem] leading-snug text-rose-ink" title={run.error}>{truncateText(run.error, 70)}</p>}
-                      </td>
-                      <td className="whitespace-nowrap px-3 py-3 text-xs font-semibold text-muted">{triggerLabel(run.trigger)}</td>
-                      <td className="whitespace-nowrap px-3 py-3 font-mono text-[0.72rem] text-muted">{run.stage}</td>
-                      <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{formatNumber(run.skillCount)}</td>
-                      <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{formatNumber(run.exampleCount)}</td>
-                      <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{formatNumber(run.feedbackExamples)}</td>
-                      <td className="px-3 py-3 text-right font-mono text-xs font-bold tabular-nums">
-                        {runMetrics?.validation?.top1 !== undefined ? formatPercent(runMetrics.validation.top1, 1) : "—"}
-                      </td>
-                      <td className="px-3 py-3 text-right font-mono text-xs tabular-nums text-muted">{duration !== null ? `${duration} s` : "—"}</td>
-                      <td className="whitespace-nowrap px-5 py-3 text-xs text-muted sm:px-6" title={formatDateTime(run.startedAt)}>
-                        {formatDateTime(run.startedAt)}
-                      </td>
+      {platformAdmin && (
+        <>
+          <div className="card overflow-hidden">
+            <div className="border-b border-line px-5 py-4 sm:px-6">
+              <h2 className="text-base font-bold tracking-[-0.01em]">Training runs</h2>
+              <p className="mt-0.5 text-xs text-muted">The last 12 runs with validation metrics</p>
+            </div>
+            {runs.length === 0 ? (
+              <div className="px-5 py-9 text-center text-sm text-muted sm:px-6">No training runs yet.</div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-line text-[0.68rem] font-bold uppercase tracking-[0.1em] text-muted/75">
+                      <th className="px-5 py-2.5 font-bold sm:px-6">Status</th>
+                      <th className="px-3 py-2.5 font-bold">Trigger</th>
+                      <th className="px-3 py-2.5 font-bold">Stage</th>
+                      <th className="px-3 py-2.5 text-right font-bold">Classes</th>
+                      <th className="px-3 py-2.5 text-right font-bold">Examples</th>
+                      <th className="px-3 py-2.5 text-right font-bold">Feedback</th>
+                      <th className="px-3 py-2.5 text-right font-bold">Top-1</th>
+                      <th className="px-3 py-2.5 text-right font-bold">Duration</th>
+                      <th className="px-5 py-2.5 font-bold sm:px-6">Started</th>
                     </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                  </thead>
+                  <tbody>
+                    {runs.map((run) => {
+                      const runMetrics = run.metrics as Partial<ModelMetrics> | null;
+                      const duration =
+                        run.finishedAt && run.startedAt
+                          ? Math.max(0, Math.round((new Date(run.finishedAt).getTime() - new Date(run.startedAt).getTime()) / 1000))
+                          : null;
+                      return (
+                        <tr key={run.id} className="border-b border-line/70 last:border-0 hover:bg-paper/60">
+                          <td className="px-5 py-3 sm:px-6">
+                            <span className={runBadge(run.status)}>{run.status === "succeeded" ? "Succeeded" : run.status === "running" ? "Running" : "Failed"}</span>
+                            {run.error && <p className="mt-1 max-w-[220px] text-[0.68rem] leading-snug text-rose-ink" title={run.error}>{truncateText(run.error, 70)}</p>}
+                          </td>
+                          <td className="whitespace-nowrap px-3 py-3 text-xs font-semibold text-muted">{triggerLabel(run.trigger)}</td>
+                          <td className="whitespace-nowrap px-3 py-3 font-mono text-[0.72rem] text-muted">{run.stage}</td>
+                          <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{formatNumber(run.skillCount)}</td>
+                          <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{formatNumber(run.exampleCount)}</td>
+                          <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{formatNumber(run.feedbackExamples)}</td>
+                          <td className="px-3 py-3 text-right font-mono text-xs font-bold tabular-nums">
+                            {runMetrics?.validation?.top1 !== undefined ? formatPercent(runMetrics.validation.top1, 1) : "—"}
+                          </td>
+                          <td className="px-3 py-3 text-right font-mono text-xs tabular-nums text-muted">{duration !== null ? `${duration} s` : "—"}</td>
+                          <td className="whitespace-nowrap px-5 py-3 text-xs text-muted sm:px-6" title={formatDateTime(run.startedAt)}>
+                            {formatDateTime(run.startedAt)}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
-        )}
-      </div>
 
-      {/* Model history */}
-      <div className="card overflow-hidden">
-        <div className="border-b border-line px-5 py-4 sm:px-6">
-          <h2 className="text-base font-extrabold tracking-[-0.01em]">Modellversionen</h2>
-          <p className="mt-0.5 text-xs text-muted">Aktivierte und archivierte Artefakte</p>
-        </div>
-        {models.length === 0 ? (
-          <div className="px-5 py-9 text-center text-sm text-muted sm:px-6">Noch keine Modellversionen vorhanden.</div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b border-line text-[0.68rem] font-bold uppercase tracking-[0.1em] text-muted/75">
-                  <th className="px-5 py-2.5 font-bold sm:px-6">Version</th>
-                  <th className="px-3 py-2.5 font-bold">Status</th>
-                  <th className="px-3 py-2.5 text-right font-bold">Klassen</th>
-                  <th className="px-3 py-2.5 text-right font-bold">Feedback</th>
-                  <th className="px-3 py-2.5 text-right font-bold">Grösse</th>
-                  <th className="px-3 py-2.5 text-right font-bold">Top-1</th>
-                  <th className="px-3 py-2.5 text-right font-bold">MRR</th>
-                  <th className="px-5 py-2.5 font-bold sm:px-6">Aktiviert</th>
-                </tr>
-              </thead>
-              <tbody>
-                {models.map((model) => {
-                  const m = model.metrics as Partial<ModelMetrics> | undefined;
-                  return (
-                    <tr key={model.id} className="border-b border-line/70 last:border-0 hover:bg-paper/60">
-                      <td className="whitespace-nowrap px-5 py-3 font-mono text-xs font-bold sm:px-6">{model.version}</td>
-                      <td className="px-3 py-3">
-                        <span className={model.status === "active" ? "badge badge-mint" : "badge badge-neutral"}>
-                          {model.status === "active" ? "Aktiv" : "Archiviert"}
-                        </span>
-                      </td>
-                      <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{formatNumber(model.classCount)}</td>
-                      <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{formatNumber(model.feedbackExamples)}</td>
-                      <td className="px-3 py-3 text-right font-mono text-xs tabular-nums text-muted">{formatBytes(model.sizeBytes)}</td>
-                      <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{m?.validation ? formatPercent(m.validation.top1, 1) : "—"}</td>
-                      <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{m?.validation ? m.validation.mrr.toFixed(3) : "—"}</td>
-                      <td className="whitespace-nowrap px-5 py-3 text-xs text-muted sm:px-6">{formatDateTime(model.activatedAt ?? model.createdAt)}</td>
+          <div className="card overflow-hidden">
+            <div className="border-b border-line px-5 py-4 sm:px-6">
+              <h2 className="text-base font-bold tracking-[-0.01em]">Model versions</h2>
+              <p className="mt-0.5 text-xs text-muted">Activated and archived artifacts</p>
+            </div>
+            {models.length === 0 ? (
+              <div className="px-5 py-9 text-center text-sm text-muted sm:px-6">No model versions yet.</div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-line text-[0.68rem] font-bold uppercase tracking-[0.1em] text-muted/75">
+                      <th className="px-5 py-2.5 font-bold sm:px-6">Version</th>
+                      <th className="px-3 py-2.5 font-bold">Status</th>
+                      <th className="px-3 py-2.5 text-right font-bold">Classes</th>
+                      <th className="px-3 py-2.5 text-right font-bold">Feedback</th>
+                      <th className="px-3 py-2.5 text-right font-bold">Size</th>
+                      <th className="px-3 py-2.5 text-right font-bold">Top-1</th>
+                      <th className="px-3 py-2.5 text-right font-bold">MRR</th>
+                      <th className="px-5 py-2.5 font-bold sm:px-6">Activated</th>
                     </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                  </thead>
+                  <tbody>
+                    {models.map((model) => {
+                      const m = model.metrics as Partial<ModelMetrics> | undefined;
+                      return (
+                        <tr key={model.id} className="border-b border-line/70 last:border-0 hover:bg-paper/60">
+                          <td className="whitespace-nowrap px-5 py-3 font-mono text-xs font-bold sm:px-6">{model.version}</td>
+                          <td className="px-3 py-3">
+                            <span className={model.status === "active" ? "badge badge-mint" : "badge badge-neutral"}>
+                              {model.status === "active" ? "Active" : "Archived"}
+                            </span>
+                          </td>
+                          <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{formatNumber(model.classCount)}</td>
+                          <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{formatNumber(model.feedbackExamples)}</td>
+                          <td className="px-3 py-3 text-right font-mono text-xs tabular-nums text-muted">{formatBytes(model.sizeBytes)}</td>
+                          <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{m?.validation ? formatPercent(m.validation.top1, 1) : "—"}</td>
+                          <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{m?.validation ? m.validation.mrr.toFixed(3) : "—"}</td>
+                          <td className="whitespace-nowrap px-5 py-3 text-xs text-muted sm:px-6">{formatDateTime(model.activatedAt ?? model.createdAt)}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
-        )}
-      </div>
+        </>
+      )}
 
       <p className="text-xs leading-relaxed text-muted/80">
-        Tipp: Das Training kann auch per CLI (<span className="code-inline">npm run train</span>), über{" "}
-        <span className="code-inline">POST /api/v1/models/train</span> (Scope <span className="code-inline">manage</span>) oder
-        nächtlich per Cron (<span className="code-inline">/api/cron/maintenance</span>) angestossen werden.{" "}
-        <Link href="/console/keys" className="font-bold text-brand-700 hover:underline">
-          API-Keys verwalten
+        Tip: training can also run via CLI (<span className="code-inline">npm run train</span>), through{" "}
+        <span className="code-inline">POST /api/v1/models/train</span> (scope <span className="code-inline">manage</span>) or the nightly
+        maintenance cron (<span className="code-inline">/api/cron/maintenance</span>).{" "}
+        <Link href="/console/keys" className="font-semibold text-brand-700 hover:underline">
+          Manage API keys
         </Link>
       </p>
     </div>

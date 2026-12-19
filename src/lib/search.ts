@@ -39,6 +39,7 @@ interface RawSkillRow {
   when_to_use: string;
   when_not_to_use: string;
   category: string;
+  domain: string;
   tags: string[] | null;
   tools: string[] | null;
   triggers: string[] | null;
@@ -58,6 +59,13 @@ interface RawSkillRow {
   route_count: number;
   positive_feedback: number;
   negative_feedback: number;
+  feedback_count: number;
+  outcome_solved: number;
+  outcome_partial: number;
+  outcome_failed: number;
+  wrong_skill_count: number;
+  avg_helpfulness: number;
+  quality_score: number;
   last_routed_at: Date | string | null;
   created_at: Date | string;
   updated_at: Date | string;
@@ -84,6 +92,7 @@ export function rawRowToSkillDoc(row: RawSkillRow): SkillDoc {
     whenToUse: row.when_to_use ?? "",
     whenNotToUse: row.when_not_to_use ?? "",
     category: row.category,
+    domain: row.domain ?? "General",
     tags: row.tags ?? [],
     tools: row.tools ?? [],
     triggers: row.triggers ?? [],
@@ -103,6 +112,13 @@ export function rawRowToSkillDoc(row: RawSkillRow): SkillDoc {
     routeCount: Number(row.route_count ?? 0),
     positiveFeedback: Number(row.positive_feedback ?? 0),
     negativeFeedback: Number(row.negative_feedback ?? 0),
+    feedbackCount: Number(row.feedback_count ?? 0),
+    outcomeSolved: Number(row.outcome_solved ?? 0),
+    outcomePartial: Number(row.outcome_partial ?? 0),
+    outcomeFailed: Number(row.outcome_failed ?? 0),
+    wrongSkillCount: Number(row.wrong_skill_count ?? 0),
+    avgHelpfulness: Number(row.avg_helpfulness ?? 0),
+    qualityScore: Number(row.quality_score ?? 0.55),
     lastRoutedAt: toDate(row.last_routed_at),
     createdAt: toDate(row.created_at) ?? new Date(),
     updatedAt: toDate(row.updated_at) ?? new Date(),
@@ -113,6 +129,7 @@ function normalizeFilters(filters?: SearchFilters): SearchFilters | undefined {
   if (!filters) return undefined;
   const normalized: SearchFilters = {};
   if (filters.category?.trim()) normalized.category = filters.category.trim();
+  if (filters.domain?.trim()) normalized.domain = filters.domain.trim();
   if (filters.risks?.length) normalized.risks = filters.risks;
   if (filters.tags?.length) normalized.tags = filters.tags.map((t) => t.trim()).filter(Boolean);
   if (filters.tools?.length) normalized.tools = filters.tools.map((t) => t.trim()).filter(Boolean);
@@ -124,6 +141,7 @@ type SqlFragment = ReturnType<typeof client>;
 function buildWhere(filters?: SearchFilters): SqlFragment {
   const conditions: SqlFragment[] = [client`s.status = 'active'`];
   if (filters?.category) conditions.push(client`s.category = ${filters.category}`);
+  if (filters?.domain) conditions.push(client`s.domain = ${filters.domain}`);
   if (filters?.risks?.length) conditions.push(client`s.risk_level::text = ANY(${filters.risks}::text[])`);
   if (filters?.tags?.length) conditions.push(client`s.tags && ${filters.tags}::text[]`);
   if (filters?.tools?.length) conditions.push(client`s.tools && ${filters.tools}::text[]`);
@@ -304,21 +322,24 @@ export interface FacetBucket {
 }
 
 export interface LibraryFacets {
-  categories: FacetBucket[];
+  taskTypes: FacetBucket[];
+  domains: FacetBucket[];
   tags: FacetBucket[];
   tools: FacetBucket[];
   risks: FacetBucket[];
 }
 
 export async function getLibraryFacets(): Promise<LibraryFacets> {
-  const [categories, tags, tools, risks] = await Promise.all([
+  const [taskTypes, domains, tags, tools, risks] = await Promise.all([
     client<FacetBucket[]>`SELECT category AS value, count(*)::int AS count FROM skills WHERE status = 'active' GROUP BY category ORDER BY count DESC, value ASC`,
+    client<FacetBucket[]>`SELECT domain AS value, count(*)::int AS count FROM skills WHERE status = 'active' GROUP BY domain ORDER BY count DESC, value ASC`,
     client<FacetBucket[]>`SELECT tag AS value, count(*)::int AS count FROM skills, unnest(tags) AS tag WHERE status = 'active' GROUP BY tag ORDER BY count DESC, value ASC LIMIT 40`,
     client<FacetBucket[]>`SELECT tool AS value, count(*)::int AS count FROM skills, unnest(tools) AS tool WHERE status = 'active' GROUP BY tool ORDER BY count DESC, value ASC LIMIT 30`,
     client<FacetBucket[]>`SELECT risk_level::text AS value, count(*)::int AS count FROM skills WHERE status = 'active' GROUP BY risk_level ORDER BY value ASC`,
   ]);
   return {
-    categories: categories.map((r) => ({ value: r.value, count: Number(r.count) })),
+    taskTypes: taskTypes.map((r) => ({ value: r.value, count: Number(r.count) })),
+    domains: domains.map((r) => ({ value: r.value, count: Number(r.count) })),
     tags: tags.map((r) => ({ value: r.value, count: Number(r.count) })),
     tools: tools.map((r) => ({ value: r.value, count: Number(r.count) })),
     risks: risks.map((r) => ({ value: r.value, count: Number(r.count) })),

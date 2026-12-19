@@ -1,6 +1,8 @@
 import { sql } from "drizzle-orm";
 import {
+  bigint,
   bigserial,
+  boolean,
   customType,
   index,
   integer,
@@ -10,6 +12,7 @@ import {
   real,
   text,
   timestamp,
+  uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
 
@@ -29,6 +32,8 @@ export const routeFeedbackEnum = pgEnum("route_feedback", ["helpful", "not_helpf
 export const routeSourceEnum = pgEnum("route_source", ["api", "cli", "playground"]);
 export const trainingStatusEnum = pgEnum("training_status", ["running", "succeeded", "failed"]);
 export const modelStatusEnum = pgEnum("model_status", ["active", "archived"]);
+export const workspaceRoleEnum = pgEnum("workspace_role", ["owner", "admin", "member"]);
+export const feedbackOutcomeEnum = pgEnum("feedback_outcome", ["solved", "partially_solved", "not_solved", "abandoned"]);
 
 export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -40,10 +45,40 @@ export const users = pgTable("users", {
   lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
 });
 
+export const workspaces = pgTable("workspaces", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  name: text("name").notNull(),
+  slug: text("slug").notNull().unique(),
+  plan: text("plan").notNull().default("free"),
+  isPlatform: boolean("is_platform").notNull().default(false),
+  ownerId: uuid("owner_id").references(() => users.id, { onDelete: "set null" }),
+  monthlyRouteLimit: integer("monthly_route_limit").notNull().default(1000),
+  maxApiKeys: integer("max_api_keys").notNull().default(3),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const workspaceMembers = pgTable(
+  "workspace_members",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    workspaceId: uuid("workspace_id")
+      .notNull()
+      .references(() => workspaces.id, { onDelete: "cascade" }),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    role: workspaceRoleEnum("role").notNull().default("member"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("workspace_members_workspace_user_idx").on(t.workspaceId, t.userId), index("workspace_members_user_idx").on(t.userId)],
+);
+
 export const apiKeys = pgTable(
   "api_keys",
   {
     id: uuid("id").primaryKey().defaultRandom(),
+    workspaceId: uuid("workspace_id").references(() => workspaces.id, { onDelete: "cascade" }),
     name: text("name").notNull(),
     keyPrefix: text("key_prefix").notNull(),
     keyHash: text("key_hash").notNull().unique(),
@@ -67,7 +102,10 @@ export const skills = pgTable(
     description: text("description").notNull().default(""),
     whenToUse: text("when_to_use").notNull().default(""),
     whenNotToUse: text("when_not_to_use").notNull().default(""),
-    category: text("category").notNull().default("General"),
+    /** Task type: what kind of work the skill helps with (see taxonomy.ts). */
+    category: text("category").notNull().default("Build & Implement"),
+    /** Field/industry in which the work happens. */
+    domain: text("domain").notNull().default("General"),
     tags: text("tags").array().notNull().default(sql`'{}'::text[]`),
     tools: text("tools").array().notNull().default(sql`'{}'::text[]`),
     triggers: text("triggers").array().notNull().default(sql`'{}'::text[]`),
@@ -91,6 +129,15 @@ export const skills = pgTable(
     routeCount: integer("route_count").notNull().default(0),
     positiveFeedback: integer("positive_feedback").notNull().default(0),
     negativeFeedback: integer("negative_feedback").notNull().default(0),
+    feedbackCount: integer("feedback_count").notNull().default(0),
+    outcomeSolved: integer("outcome_solved").notNull().default(0),
+    outcomePartial: integer("outcome_partial").notNull().default(0),
+    outcomeFailed: integer("outcome_failed").notNull().default(0),
+    wrongSkillCount: integer("wrong_skill_count").notNull().default(0),
+    helpfulnessSum: real("helpfulness_sum").notNull().default(0),
+    avgHelpfulness: real("avg_helpfulness").notNull().default(0),
+    /** Bayesian-smoothed outcome quality in [0, 1], updated from rich feedback. */
+    qualityScore: real("quality_score").notNull().default(0.55),
     lastRoutedAt: timestamp("last_routed_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
@@ -144,6 +191,7 @@ export const routeEvents = pgTable(
   {
     id: bigserial("id", { mode: "number" }).primaryKey(),
     requestId: uuid("request_id").notNull().unique().defaultRandom(),
+    workspaceId: uuid("workspace_id").references(() => workspaces.id, { onDelete: "set null" }),
     apiKeyId: uuid("api_key_id").references(() => apiKeys.id, { onDelete: "set null" }),
     source: routeSourceEnum("source").notNull().default("api"),
     task: text("task").notNull(),
@@ -172,6 +220,49 @@ export const routeEvents = pgTable(
     index("route_events_created_idx").on(t.createdAt),
     index("route_events_skill_idx").on(t.skillId),
     index("route_events_feedback_idx").on(t.feedback),
+    index("route_events_workspace_created_idx").on(t.workspaceId, t.createdAt),
+  ],
+);
+
+export const skillFeedback = pgTable(
+  "skill_feedback",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    workspaceId: uuid("workspace_id").references(() => workspaces.id, { onDelete: "cascade" }),
+    routeEventId: bigint("route_event_id", { mode: "number" })
+      .notNull()
+      .unique()
+      .references(() => routeEvents.id, { onDelete: "cascade" }),
+    skillId: uuid("skill_id").references(() => skills.id, { onDelete: "set null" }),
+    /** Skill the agent says would have been correct (corrections are high-value training data). */
+    correctSkillId: uuid("correct_skill_id").references(() => skills.id, { onDelete: "set null" }),
+    apiKeyId: uuid("api_key_id").references(() => apiKeys.id, { onDelete: "set null" }),
+    schemaVersion: integer("schema_version").notNull().default(2),
+    outcome: feedbackOutcomeEnum("outcome").notNull(),
+    helpfulness: integer("helpfulness").notNull(),
+    accuracy: integer("accuracy"),
+    actionability: integer("actionability"),
+    completeness: integer("completeness"),
+    clarity: integer("clarity"),
+    wouldReuse: boolean("would_reuse"),
+    failureMode: text("failure_mode"),
+    note: text("note"),
+    improvement: text("improvement"),
+    agentName: text("agent_name"),
+    agentModel: text("agent_model"),
+    agentVersion: text("agent_version"),
+    executionDurationMs: integer("execution_duration_ms"),
+    executionSteps: integer("execution_steps"),
+    executionToolCalls: integer("execution_tool_calls"),
+    executionTokens: integer("execution_tokens"),
+    execution: jsonb("execution").$type<Record<string, unknown>>().notNull().default(sql`'{}'::jsonb`),
+    raw: jsonb("raw").$type<Record<string, unknown>>().notNull().default(sql`'{}'::jsonb`),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("skill_feedback_workspace_created_idx").on(t.workspaceId, t.createdAt),
+    index("skill_feedback_skill_idx").on(t.skillId),
+    index("skill_feedback_outcome_idx").on(t.outcome),
   ],
 );
 
@@ -201,6 +292,10 @@ export type SkillRow = typeof skills.$inferSelect;
 export type ModelRow = typeof models.$inferSelect;
 export type TrainingRun = typeof trainingRuns.$inferSelect;
 export type RouteEvent = typeof routeEvents.$inferSelect;
+export type Workspace = typeof workspaces.$inferSelect;
+export type WorkspaceMember = typeof workspaceMembers.$inferSelect;
+export type SkillFeedback = typeof skillFeedback.$inferSelect;
+export type FeedbackOutcome = (typeof feedbackOutcomeEnum.enumValues)[number];
 export type RouteDecision = (typeof routeDecisionEnum.enumValues)[number];
 export type RiskLevel = (typeof riskLevelEnum.enumValues)[number];
 export type SkillStatus = (typeof skillStatusEnum.enumValues)[number];

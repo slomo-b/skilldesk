@@ -14,7 +14,7 @@ export function TrainingAutoRefresh({ stage }: { stage?: string }) {
   return (
     <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700">
       <LoaderCircle className="h-3.5 w-3.5 spin" />
-      {stage ? `Training läuft · ${stage}` : "Training läuft …"}
+      {stage ? `Training in progress · ${stage}` : "Training in progress…"}
     </span>
   );
 }

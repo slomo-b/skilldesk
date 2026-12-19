@@ -23,7 +23,7 @@ export function TrainModelButton({ running, disabled = false }: { running: boole
       <form action={action}>
         <button type="submit" disabled={pending || running || disabled} className="btn btn-primary w-full py-3">
           {pending || running ? <LoaderCircle className="h-4 w-4 spin" /> : <BrainCircuit className="h-4 w-4" />}
-          {running ? "Training läuft …" : pending ? "Starte Training …" : "Decision-Modell trainieren"}
+          {running ? "Training in progress…" : pending ? "Starting training…" : "Train decision model"}
         </button>
       </form>
       {state.message && !state.error && <p className="text-xs font-semibold leading-relaxed text-mint-600">{state.message}</p>}

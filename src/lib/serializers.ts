@@ -5,7 +5,9 @@ export function serializeSkillSummary(doc: SkillDoc) {
     slug: doc.slug,
     name: doc.name,
     summary: doc.summary,
+    taskType: doc.category,
     category: doc.category,
+    domain: doc.domain,
     tags: doc.tags,
     tools: doc.tools,
     riskLevel: doc.riskLevel,
@@ -18,6 +20,10 @@ export function serializeSkillSummary(doc: SkillDoc) {
     sourcePath: doc.sourcePath,
     sourceCommit: doc.sourceCommit,
     sourceUrl: doc.sourceUrl,
+    routeCount: doc.routeCount,
+    feedbackCount: doc.feedbackCount,
+    qualityScore: Math.round(doc.qualityScore * 1000) / 1000,
+    avgHelpfulness: Math.round(doc.avgHelpfulness * 100) / 100,
     updatedAt: doc.updatedAt.toISOString(),
   };
 }

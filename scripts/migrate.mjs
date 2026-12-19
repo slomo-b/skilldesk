@@ -37,7 +37,7 @@ export async function runMigrations(options = {}) {
   }
   const databaseUrl = options.databaseUrl ?? process.env.DATABASE_URL;
   if (!databaseUrl) {
-    throw new Error("DATABASE_URL ist nicht gesetzt.");
+    throw new Error("DATABASE_URL is not set.");
   }
   const migrationsDir = options.migrationsDir ?? path.join(root, "drizzle");
   const files = readdirSync(migrationsDir)
@@ -86,13 +86,13 @@ if (invokedDirectly) {
   runMigrations()
     .then((result) => {
       if (result.applied.length === 0) {
-        console.log(`Datenbank ist aktuell (${result.total} Migrationen).`);
+        console.log(`Database is up to date (${result.total} migrations).`);
       } else {
-        console.log(`Migrationen angewandt: ${result.applied.join(", ")}`);
+        console.log(`Migrations applied: ${result.applied.join(", ")}`);
       }
     })
     .catch((error) => {
-      console.error("Migration fehlgeschlagen:", error?.message ?? error);
+      console.error("Migration failed:", error?.message ?? error);
       process.exit(1);
     });
 }

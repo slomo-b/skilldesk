@@ -25,6 +25,7 @@
     "test:smoke": "tsx scripts/smoke-test.ts"
   },
   "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
     "@fontsource-variable/manrope": "^5.2.8",
     "clsx": "^2.1.1",

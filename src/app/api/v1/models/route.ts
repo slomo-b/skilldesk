@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { desc } from "drizzle-orm";
 
 import { authenticateApiKey, checkRateLimit, rateLimitHeaders } from "@/lib/api-keys";
 import { db } from "@/lib/db";
@@ -12,7 +12,7 @@ export async function GET(request: Request) {
   if (!auth.ok) return auth.response;
   const limitResult = checkRateLimit(`models:${auth.key.id}`, auth.key.rateLimitPerMin);
   if (!limitResult.allowed) {
-    return apiError(429, "rate_limited", "Rate-Limit erreicht.", { retryAfterSeconds: limitResult.retryAfterSeconds });
+    return apiError(429, "rate_limited", "Rate limit reached.", { retryAfterSeconds: limitResult.retryAfterSeconds });
   }
   const rows = await db
     .select({
@@ -33,23 +33,14 @@ export async function GET(request: Request) {
     .orderBy(desc(models.createdAt))
     .limit(10);
   const active = rows.find((row) => row.status === "active") ?? null;
-  const current = await db.query.appState.findFirst({ where: (t, { eq: eqFn }) => eqFn(t.key, "library_revision") });
+  const current = await db.query.appState.findFirst({ where: (t, { eq }) => eq(t.key, "library_revision") });
   const libraryRevision = typeof current?.value === "number" ? current.value : 0;
   return apiJson(
     {
-      active: active
-        ? {
-            ...active,
-            stale: active.libraryRevision !== libraryRevision,
-            thresholdsNote: "Konfidenzschwellen sind im Modell-Artefakt gespeichert.",
-          }
-        : null,
+      active: active ? { ...active, stale: active.libraryRevision !== libraryRevision } : null,
       libraryRevision,
       recent: rows,
     },
     { headers: rateLimitHeaders(limitResult) },
   );
 }
-
-export const runtime = "nodejs";
-void eq;

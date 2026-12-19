@@ -1,4 +1,4 @@
-const DATE_TIME = new Intl.DateTimeFormat("de-CH", {
+const DATE_TIME = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
   month: "short",
   year: "numeric",
@@ -7,14 +7,14 @@ const DATE_TIME = new Intl.DateTimeFormat("de-CH", {
   timeZone: "Europe/Zurich",
 });
 
-const DATE_ONLY = new Intl.DateTimeFormat("de-CH", {
+const DATE_ONLY = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
   month: "short",
   year: "numeric",
   timeZone: "Europe/Zurich",
 });
 
-const TIME_ONLY = new Intl.DateTimeFormat("de-CH", {
+const TIME_ONLY = new Intl.DateTimeFormat("en-GB", {
   hour: "2-digit",
   minute: "2-digit",
   second: "2-digit",
@@ -48,13 +48,13 @@ export function formatRelative(value: Date | string | null | undefined): string 
   if (Number.isNaN(date.getTime())) return "—";
   const diffMs = Date.now() - date.getTime();
   const diffSec = Math.max(0, Math.round(diffMs / 1000));
-  if (diffSec < 45) return "gerade eben";
+  if (diffSec < 45) return "just now";
   const diffMin = Math.round(diffSec / 60);
-  if (diffMin < 60) return `vor ${diffMin} Min.`;
+  if (diffMin < 60) return `${diffMin} min ago`;
   const diffHours = Math.round(diffMin / 60);
-  if (diffHours < 24) return `vor ${diffHours} Std.`;
+  if (diffHours < 24) return `${diffHours} h ago`;
   const diffDays = Math.round(diffHours / 24);
-  if (diffDays < 7) return `vor ${diffDays} Tg.`;
+  if (diffDays < 7) return `${diffDays} d ago`;
   return formatDate(date);
 }
 
@@ -77,7 +77,7 @@ export function formatBytes(value: number): string {
 }
 
 export function formatNumber(value: number): string {
-  return new Intl.NumberFormat("de-CH").format(value);
+  return new Intl.NumberFormat("en-US").format(value);
 }
 
 export function shortSha(sha: string | null | undefined, length = 10): string {
@@ -90,28 +90,28 @@ export function domainSlug(value: string): string {
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/&/g, "und")
+    .replace(/&/g, "and")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
 
 export function riskLabel(risk: string): string {
-  if (risk === "high") return "Hohes Risiko";
-  if (risk === "medium") return "Mittleres Risiko";
-  return "Niedriges Risiko";
+  if (risk === "high") return "High risk";
+  if (risk === "medium") return "Medium risk";
+  return "Low risk";
 }
 
 export function decisionLabel(decision: string): string {
-  if (decision === "routed") return "Geroutet";
-  if (decision === "review") return "Prüfen";
-  return "Kein Treffer";
+  if (decision === "routed") return "Routed";
+  if (decision === "review") return "Review";
+  return "No match";
 }
 
 export function feedbackLabel(feedback: string | null): string {
-  if (feedback === "helpful") return "Hilfreich";
-  if (feedback === "not_helpful") return "Nicht hilfreich";
-  if (feedback === "wrong_skill") return "Falscher Skill";
-  return "Offen";
+  if (feedback === "helpful") return "Helpful";
+  if (feedback === "not_helpful") return "Not helpful";
+  if (feedback === "wrong_skill") return "Wrong skill";
+  return "Pending";
 }
 
 export function truncateText(value: string, max: number): string {

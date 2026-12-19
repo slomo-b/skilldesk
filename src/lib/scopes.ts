@@ -3,10 +3,10 @@ export type ApiScope = (typeof API_SCOPES)[number];
 
 export const SCOPE_LABELS: Record<ApiScope, string> = {
   route: "Routing & Feedback",
-  search: "Suche",
-  read: "Skills lesen",
-  ingest: "Skills importieren",
-  manage: "Modelle & Verwaltung",
+  search: "Search",
+  read: "Read skills",
+  ingest: "Import skills",
+  manage: "Models & admin",
 };
 
 export const DEFAULT_AGENT_SCOPES: ApiScope[] = ["route", "search", "read"];

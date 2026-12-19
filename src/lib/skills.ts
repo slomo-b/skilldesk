@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { eq } from "drizzle-orm";
+import { and, eq, inArray, notInArray } from "drizzle-orm";
 import YAML from "yaml";
 import { z } from "zod";
 
@@ -23,7 +23,7 @@ export class SkillFormatError extends Error {
 }
 
 const skillExampleSchema = z.object({
-  task: z.string().trim().min(4, "Beispiel-Task muss mindestens 4 Zeichen haben.").max(600),
+  task: z.string().trim().min(4, "Example task must be at least 4 characters.").max(600),
   context: z.string().trim().max(1500).optional(),
 });
 
@@ -31,19 +31,20 @@ const skillInputSchema = z.object({
   slug: z
     .string()
     .trim()
-    .regex(/^[a-z0-9][a-z0-9-]{1,79}$/, "Slug darf nur Kleinbuchstaben, Zahlen und Bindestriche enthalten.")
+    .regex(/^[a-z0-9][a-z0-9-]{1,79}$/, "Slug may only contain lowercase letters, numbers and hyphens.")
     .optional(),
-  name: z.string().trim().min(2, "Name muss mindestens 2 Zeichen haben.").max(120),
-  summary: z.string().trim().min(10, "Summary muss mindestens 10 Zeichen haben.").max(500),
+  name: z.string().trim().min(2, "Name must be at least 2 characters.").max(120),
+  summary: z.string().trim().min(10, "Summary must be at least 10 characters.").max(500),
   description: z.string().trim().max(6000).default(""),
   whenToUse: z.string().trim().max(3000).default(""),
   whenNotToUse: z.string().trim().max(3000).default(""),
-  category: z.string().trim().min(2).max(60).default("General"),
+  category: z.string().trim().min(2).max(60).default("Build & Implement"),
+  domain: z.string().trim().min(2).max(60).default("Software Engineering"),
   tags: z.array(z.string().trim().min(1).max(40)).max(30).default([]),
   tools: z.array(z.string().trim().min(1).max(40)).max(30).default([]),
   triggers: z.array(z.string().trim().min(2).max(240)).max(30).default([]),
   examples: z.array(skillExampleSchema).max(20).default([]),
-  content: z.string().trim().min(20, "Der Skill-Inhalt muss mindestens 20 Zeichen haben.").max(SKILL_LIMITS.maxContentChars),
+  content: z.string().trim().min(20, "Skill content must be at least 20 characters.").max(SKILL_LIMITS.maxContentChars),
   riskLevel: z.enum(["low", "medium", "high"]).default("low"),
   status: z.enum(["active", "draft", "archived"]).default("active"),
   version: z.string().trim().min(1).max(30).default("1.0.0"),
@@ -135,7 +136,8 @@ export function normalizeSkillObject(raw: Record<string, unknown>, defaults: Par
     whenNotToUse: String(
       raw.whenNotToUse ?? raw.when_not_to_use ?? raw["when-not-to-use"] ?? defaults.whenNotToUse ?? "",
     ).trim(),
-    category: String(raw.category ?? defaults.category ?? "General").trim() || "General",
+    category: String(raw.category ?? raw.taskType ?? raw.task_type ?? defaults.category ?? "Build & Implement").trim() || "Build & Implement",
+    domain: String(raw.domain ?? raw.field ?? defaults.domain ?? "Software Engineering").trim() || "Software Engineering",
     tags: stringList(raw.tags ?? raw.keywords ?? defaults.tags),
     tools: stringList(raw.tools ?? raw.technologies ?? raw.tech ?? defaults.tools),
     triggers: stringList(raw.triggers ?? raw.trigger ?? raw.activate_when ?? raw.when ?? defaults.triggers),
@@ -162,14 +164,14 @@ export function validateSkillObject(normalized: Record<string, unknown>): SkillI
       path: issue.path.map(String).join(".") || "skill",
       message: issue.message,
     }));
-    throw new SkillFormatError(`Skill ist ungültig: ${issues[0]?.path ?? "skill"} – ${issues[0]?.message ?? "unbekannter Fehler"}`, issues);
+    throw new SkillFormatError(`Invalid skill: ${issues[0]?.path ?? "skill"} - ${issues[0]?.message ?? "unknown error"}`, issues);
   }
   const value = result.data;
   const slug = value.slug ?? slugify(value.name);
   // Re-validate an auto-generated slug (e.g. name with only emojis).
   if (!/^[a-z0-9][a-z0-9-]{1,79}$/.test(slug)) {
-    throw new SkillFormatError("Slug konnte nicht gebildet werden. Bitte einen expliziten Slug angeben.", [
-      { path: "slug", message: "Ungültiger Slug." },
+    throw new SkillFormatError("A slug could not be generated. Please provide an explicit slug.", [
+      { path: "slug", message: "Invalid slug." },
     ]);
   }
   return { ...value, slug };
@@ -179,30 +181,30 @@ export function validateSkillObject(normalized: Record<string, unknown>): SkillI
 export function parseSkillMarkdown(markdown: string): SkillInput {
   const input = markdown.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").trim();
   if (Buffer.byteLength(input, "utf8") > SKILL_LIMITS.maxMarkdownBytes) {
-    throw new SkillFormatError("SKILL.md ist zu gross (maximal 512 KB).");
+    throw new SkillFormatError("SKILL.md is too large (maximum 512 KB).");
   }
   const match = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(input);
   if (!match) {
-    throw new SkillFormatError("Frontmatter fehlt. Erwartet wird ein YAML-Block zwischen zwei `---`-Zeilen.");
+    throw new SkillFormatError("Frontmatter is missing. Expected a YAML block between two `---` lines.");
   }
   let frontmatter: unknown;
   try {
     frontmatter = YAML.parse(match[1]);
   } catch (error) {
-    throw new SkillFormatError(`YAML-Frontmatter konnte nicht gelesen werden: ${(error as Error).message}`);
+    throw new SkillFormatError(`YAML frontmatter could not be parsed: ${(error as Error).message}`);
   }
   if (!frontmatter || typeof frontmatter !== "object" || Array.isArray(frontmatter)) {
-    throw new SkillFormatError("YAML-Frontmatter muss ein Objekt sein.");
+    throw new SkillFormatError("YAML frontmatter must be an object.");
   }
   const body = match[2].trim();
-  if (!body) throw new SkillFormatError("Der Markdown-Inhalt nach dem Frontmatter ist leer.");
+  if (!body) throw new SkillFormatError("The Markdown body after the frontmatter is empty.");
   const normalized = normalizeSkillObject({ ...(frontmatter as Record<string, unknown>), content: body });
   return validateSkillObject(normalized);
 }
 
 export function parseSkillJson(value: unknown): SkillInput {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
-    throw new SkillFormatError("JSON-Import erwartet ein einzelnes Skill-Objekt.");
+    throw new SkillFormatError("JSON import expects a single skill object.");
   }
   const record = value as Record<string, unknown>;
   if (typeof record.markdown === "string") return parseSkillMarkdown(record.markdown);
@@ -216,7 +218,7 @@ export function parseSkillText(text: string): SkillInput {
     try {
       parsed = JSON.parse(trimmed);
     } catch {
-      throw new SkillFormatError("Der Inhalt beginnt mit `{`, ist aber kein gültiges JSON.");
+      throw new SkillFormatError("The content starts with `{` but is not valid JSON.");
     }
     return parseSkillJson(parsed);
   }
@@ -237,6 +239,7 @@ export function computeSkillContentHash(input: SkillInput): string {
       whenToUse: input.whenToUse,
       whenNotToUse: input.whenNotToUse,
       category: input.category,
+      domain: input.domain,
       tags: input.tags,
       tools: input.tools,
       triggers: input.triggers,
@@ -256,6 +259,7 @@ export async function upsertSkill(
     summary: input.summary,
     whenToUse: input.whenToUse,
     category: input.category,
+    domain: input.domain,
     tags: input.tags,
     tools: input.tools,
     triggers: input.triggers,
@@ -270,6 +274,7 @@ export async function upsertSkill(
     whenToUse: input.whenToUse,
     whenNotToUse: input.whenNotToUse,
     category: input.category,
+    domain: input.domain,
     tags: input.tags,
     tools: input.tools,
     triggers: input.triggers,
@@ -349,6 +354,7 @@ export interface CatalogImportResult {
   unchanged: number;
   created: number;
   updated: number;
+  archivedMissing: number;
   slugs: string[];
   errors: Array<{ file: string; message: string }>;
 }
@@ -358,7 +364,7 @@ export async function importCuratedCatalog(options: { userId?: string | null; au
   const files = walkMarkdownFiles(catalogDirectory());
   const existingRows = await db.select({ slug: skills.slug, contentHash: skills.contentHash, status: skills.status, source: skills.source }).from(skills);
   const existingBySlug = new Map(existingRows.map((row) => [row.slug, row]));
-  const result: CatalogImportResult = { total: 0, imported: 0, unchanged: 0, created: 0, updated: 0, slugs: [], errors: [] };
+  const result: CatalogImportResult = { total: 0, imported: 0, unchanged: 0, created: 0, updated: 0, archivedMissing: 0, slugs: [], errors: [] };
   for (const file of files) {
     try {
       const markdown = readFileSync(file, "utf8");
@@ -378,11 +384,24 @@ export async function importCuratedCatalog(options: { userId?: string | null; au
     } catch (error) {
       result.errors.push({
         file: path.relative(catalogDirectory(), file),
-        message: error instanceof Error ? error.message : "Unbekannter Fehler",
+        message: error instanceof Error ? error.message : "Unknown error",
       });
     }
   }
-  if (result.imported > 0) await bumpLibraryRevision();
+  // Archive GitHub-sourced skills that are no longer part of the synced catalog
+  // (for example after a slug rename). User imports and API skills stay untouched.
+  let archivedMissing = 0;
+  if (result.errors.length === 0 && result.slugs.length > 0) {
+    const stale = await db
+      .select({ id: skills.id })
+      .from(skills)
+      .where(and(eq(skills.source, "github"), eq(skills.status, "active"), notInArray(skills.slug, result.slugs)));
+    if (stale.length > 0) {
+      await db.update(skills).set({ status: "archived", updatedAt: new Date() }).where(inArray(skills.id, stale.map((row) => row.id)));
+      archivedMissing = stale.length;
+    }
+  }
+  if (result.imported > 0 || archivedMissing > 0) await bumpLibraryRevision();
   if (options.audit !== false) {
     await db.insert(auditLogs).values({
       userId: options.userId ?? null,
@@ -395,9 +414,10 @@ export async function importCuratedCatalog(options: { userId?: string | null; au
         unchanged: result.unchanged,
         created: result.created,
         updated: result.updated,
+        archivedMissing,
         errors: result.errors.length,
       },
     });
   }
-  return result;
+  return { ...result, archivedMissing };
 }

@@ -9,19 +9,20 @@ import { importSkillAction, type ImportSkillState } from "../actions";
 const initialState: ImportSkillState = {};
 
 const PLACEHOLDER = `---
-name: Mein Skill
-description: Kurze Beschreibung, wann der Skill eingesetzt wird.
-category: Web Development
+name: My Skill
+description: Short description of when this skill should be used.
+category: Build & Implement
+domain: Web Development
 tags: [react, forms]
 tools: [React, TypeScript]
 triggers:
-  - "Barrierefreies Formular in React bauen"
+  - "Build an accessible form in React"
 riskLevel: low
 ---
 
-# Mein Skill
+# My Skill
 
-## Vorgehen
+## Approach
 1. ...
 `;
 
@@ -30,7 +31,7 @@ export function ImportSkillForm() {
   return (
     <form action={action} className="space-y-4">
       {state.error && (
-        <div className="rounded-xl border border-rose-200 bg-rose-soft px-4 py-3 text-sm font-semibold text-rose-ink">
+        <div className="rounded-xl border border-[#f0cdd2] bg-rose-soft px-4 py-3 text-sm font-semibold text-rose-ink">
           <p>{state.error}</p>
           {state.issues && state.issues.length > 0 && (
             <ul className="mt-2 list-disc space-y-0.5 pl-5 text-xs font-medium">
@@ -50,17 +51,17 @@ export function ImportSkillForm() {
           </span>
           <span className="flex shrink-0 gap-2">
             <Link href={`/console/skills/${state.slug}`} className="btn btn-secondary btn-sm">
-              Skill öffnen <ArrowUpRight className="h-3.5 w-3.5" />
+              Open skill <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
             <Link href="/console/models" className="btn btn-primary btn-sm">
-              Modell trainieren
+              Train model
             </Link>
           </span>
         </div>
       )}
       <div>
         <label htmlFor="markdown" className="label">
-          SKILL.md oder Skill-JSON
+          SKILL.md or skill JSON
         </label>
         <textarea
           id="markdown"
@@ -74,12 +75,12 @@ export function ImportSkillForm() {
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs leading-relaxed text-muted">
-          Ein Skill mit gleichem Slug wird aktualisiert. Nach dem Import ist die Bibliothek-Revision erhöht und das
-          Decision-Modell sollte neu trainiert werden.
+          A skill with the same slug is updated. After import, the library revision increases and the decision model should be
+          retrained.
         </p>
         <button type="submit" disabled={pending} className="btn btn-primary">
           {pending ? <LoaderCircle className="h-4 w-4 spin" /> : <Upload className="h-4 w-4" />}
-          {pending ? "Importiere …" : "Skill speichern"}
+          {pending ? "Importing…" : "Save skill"}
         </button>
       </div>
     </form>

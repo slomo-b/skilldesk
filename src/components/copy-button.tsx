@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 
 export function CopyButton({
   text,
-  label = "Kopieren",
+  label = "Copy",
   className,
   compact = false,
 }: {

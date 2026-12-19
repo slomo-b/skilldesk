@@ -13,7 +13,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const standalone = path.join(root, ".next", "standalone");
 
 if (!existsSync(path.join(standalone, "server.js"))) {
-  console.error("Kein Standalone-Build gefunden. Bitte zuerst `npm run build` ausführen.");
+  console.error("No standalone build found. Run `npm run build` first.");
   process.exit(1);
 }
 

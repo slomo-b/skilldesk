@@ -4,10 +4,11 @@ import { authenticateApiKey, checkRateLimit, rateLimitHeaders, touchApiKey } fro
 import { apiError, apiJson, readJsonBody, zodDetails } from "@/lib/http";
 import type { RiskLevel } from "@/lib/schema";
 import { serializeSkillSummary } from "@/lib/serializers";
-import { SkillFormatError, SKILL_LIMITS, parseSkillJson, parseSkillMarkdown, upsertSkill } from "@/lib/skills";
+import { SKILL_LIMITS, SkillFormatError, parseSkillJson, parseSkillMarkdown, upsertSkill } from "@/lib/skills";
 import type { SearchFilters } from "@/lib/search-core";
 import { browseSkills, searchLibrary } from "@/lib/search";
 import { skillRowToDoc } from "@/lib/search-core";
+import { isPlatformWorkspace } from "@/lib/workspaces";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +18,8 @@ function parseFilters(url: URL): SearchFilters {
   const filters: SearchFilters = {};
   const category = url.searchParams.get("category")?.trim();
   if (category) filters.category = category;
+  const domain = url.searchParams.get("domain")?.trim();
+  if (domain) filters.domain = domain;
   const tag = url.searchParams.get("tag")?.trim();
   if (tag) filters.tags = [tag];
   const tool = url.searchParams.get("tool")?.trim();
@@ -31,7 +34,7 @@ export async function GET(request: Request) {
   if (!auth.ok) return auth.response;
   const limitResult = checkRateLimit(`skills:${auth.key.id}`, auth.key.rateLimitPerMin);
   if (!limitResult.allowed) {
-    return apiError(429, "rate_limited", "Rate-Limit erreicht.", { retryAfterSeconds: limitResult.retryAfterSeconds });
+    return apiError(429, "rate_limited", "Rate limit reached.", { retryAfterSeconds: limitResult.retryAfterSeconds });
   }
   const url = new URL(request.url);
   const q = (url.searchParams.get("q") ?? "").trim();
@@ -62,13 +65,10 @@ export async function GET(request: Request) {
     const sortRaw = url.searchParams.get("sort");
     const sort = sortRaw === "name" || sortRaw === "recent" ? sortRaw : "popular";
     const { docs, total } = await browseSkills({ filters, limit, offset, sort });
-    return apiJson(
-      { total, limit, offset, results: docs.map(serializeSkillSummary) },
-      { headers: rateLimitHeaders(limitResult) },
-    );
+    return apiJson({ total, limit, offset, results: docs.map(serializeSkillSummary) }, { headers: rateLimitHeaders(limitResult) });
   } catch (error) {
     console.error("skill list failed", error instanceof Error ? error.message : error);
-    return apiError(500, "list_failed", "Skills konnten nicht geladen werden.");
+    return apiError(500, "list_failed", "Skills could not be loaded.");
   }
 }
 
@@ -77,9 +77,12 @@ const markdownEnvelopeSchema = z.object({ markdown: z.string().min(20).max(SKILL
 export async function POST(request: Request) {
   const auth = await authenticateApiKey(request, "ingest");
   if (!auth.ok) return auth.response;
+  if (!(await isPlatformWorkspace(auth.key.workspaceId))) {
+    return apiError(403, "platform_scope_required", "Skill ingestion is reserved for the platform admin workspace.");
+  }
   const limitResult = checkRateLimit(`ingest:${auth.key.id}`, auth.key.rateLimitPerMin);
   if (!limitResult.allowed) {
-    return apiError(429, "rate_limited", "Rate-Limit erreicht.", { retryAfterSeconds: limitResult.retryAfterSeconds });
+    return apiError(429, "rate_limited", "Rate limit reached.", { retryAfterSeconds: limitResult.retryAfterSeconds });
   }
   const body = await readJsonBody(request, SKILL_LIMITS.maxMarkdownBytes + 16 * 1024);
   if (!body.ok) return body.response;
@@ -90,7 +93,7 @@ export async function POST(request: Request) {
     if (envelope.success) {
       input = parseSkillMarkdown(envelope.data.markdown);
     } else if (body.value && typeof body.value === "object" && typeof (body.value as Record<string, unknown>).markdown === "string") {
-      return apiError(422, "validation_error", "markdown ist ungültig.", zodDetails(envelope.error));
+      return apiError(422, "validation_error", "markdown is invalid.", zodDetails(envelope.error));
     } else {
       input = parseSkillJson(body.value);
     }
@@ -100,10 +103,8 @@ export async function POST(request: Request) {
       { status: created ? 201 : 200, headers: rateLimitHeaders(limitResult) },
     );
   } catch (error) {
-    if (error instanceof SkillFormatError) {
-      return apiError(422, "invalid_skill", error.message, error.issues);
-    }
+    if (error instanceof SkillFormatError) return apiError(422, "invalid_skill", error.message, error.issues);
     console.error("skill upsert failed", error instanceof Error ? error.message : error);
-    return apiError(500, "upsert_failed", "Skill konnte nicht gespeichert werden.");
+    return apiError(500, "upsert_failed", "Skill could not be saved.");
   }
 }

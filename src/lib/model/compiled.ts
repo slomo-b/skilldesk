@@ -111,10 +111,11 @@ export interface RankedCandidate {
 }
 
 /**
- * Candidate feature vector (12 features):
- * 0 lexical, 1 trigger, 2 concept, 3 fuzzy, 4 tag/tool, 5 name (+exact),
+ * Candidate feature vector (14 features):
+ * 0 lexical, 1 trigger, 2 concept, 3 fuzzy, 4 task/tags/tools, 5 name (+exact),
  * 6 classifier probability, 7 classifier rank score, 8 retrieval rank score,
- * 9 feedback quality prior, 10 popularity, 11 exact-name flag.
+ * 9 outcome quality prior (Bayesian-smoothed from rich feedback),
+ * 10 popularity, 11 exact-name flag, 12 feedback volume, 13 solved rate.
  */
 export function buildCandidateFeatures(
   candidate: RankerCandidateInput,
@@ -128,10 +129,12 @@ export function buildCandidateFeatures(
   const classifierRankScore = prediction.rankScoreByClass[classIndex] ?? 0;
   const { doc, score } = candidate;
   void maxRouteCount;
-  const priorQuality = (doc.positiveFeedback + 2) / (doc.positiveFeedback + doc.negativeFeedback + 4);
+  const priorQuality = Math.min(1, Math.max(0, doc.qualityScore));
   // Fixed saturation scale instead of "max in candidate set": prevents a single
   // route from making a skill look 100% popular when counts are still tiny.
   const popularity = Math.min(1, Math.log1p(Math.max(0, doc.routeCount)) / Math.log1p(50));
+  const feedbackVolume = Math.min(1, doc.feedbackCount / (doc.feedbackCount + 10));
+  const solvedRate = Math.min(1, Math.max(0, (doc.outcomeSolved + 0.5 * doc.outcomePartial + 1) / (doc.feedbackCount + 2)));
   return [
     score.lexicalScore,
     score.triggerScore,
@@ -142,9 +145,11 @@ export function buildCandidateFeatures(
     classifierProbability,
     classifierRankScore,
     1 / (1 + Math.max(0, candidate.retrievalRank - 1)),
-    Math.min(1, Math.max(0, priorQuality)),
-    Math.min(1, Math.max(0, popularity)),
+    priorQuality,
+    popularity,
     score.exactName,
+    feedbackVolume,
+    solvedRate,
   ];
 }
 

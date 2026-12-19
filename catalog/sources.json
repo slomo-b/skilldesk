@@ -1,23 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-19",
-  "note": "Curated GitHub sources for the SkillDesk catalog. Each source is pinned by commit SHA in catalog/manifest.json after syncing. Only SKILL.md files are mirrored; scripts/assets stay in the upstream repository. Licenses and attribution are stored per skill and in catalog/ATTRIBUTION.md.",
-  "domains": [
-    { "slug": "web-development", "name": "Web Development", "description": "Frontend, fullstack, browser testing, accessibility and web performance." },
-    { "slug": "game-development", "name": "Game Development", "description": "Game design, engines (Godot, Unity, Unreal, Three.js, Roblox, …), gameplay systems, art, audio and production." },
-    { "slug": "software-engineering", "name": "Software Engineering", "description": "Architecture, code review, debugging, testing, refactoring, APIs and engineering workflows." },
-    { "slug": "backend-data", "name": "Backend & Data", "description": "Databases, SQL, caching, queues, data pipelines and analytics engineering." },
-    { "slug": "devops-cloud", "name": "DevOps & Cloud", "description": "Containers, CI/CD, cloud platforms, monitoring, deployment and operations." },
-    { "slug": "ai-agents", "name": "AI & Agents", "description": "LLM prompting, RAG, agent orchestration, MCP, evaluation and AI application tooling." },
-    { "slug": "security-compliance", "name": "Security & Compliance", "description": "AppSec, cloud security, hardening, forensics, incident response, privacy and compliance." },
-    { "slug": "design-ux", "name": "Design & UX", "description": "UI/UX design, design systems, brand, visual design, typography and creative direction." },
-    { "slug": "mobile-apps", "name": "Mobile & App Development", "description": "Flutter, Dart, Expo, React Native, mobile builds and app store workflows." },
-    { "slug": "product-business", "name": "Product & Business", "description": "Product management, project management, finance, commercial strategy and business operations." },
-    { "slug": "marketing-growth", "name": "Marketing & Growth", "description": "SEO, copywriting, CRO, ads, analytics, email and growth experiments." },
-    { "slug": "content-communication", "name": "Content & Communication", "description": "Technical writing, documentation, editing, natural prose and communications." },
-    { "slug": "office-productivity", "name": "Office & Productivity", "description": "Documents, slides, spreadsheets, PDFs, knowledge bases and personal productivity." },
-    { "slug": "science-research", "name": "Science & Research", "description": "Scientific computing, bioinformatics, chemistry, data science, statistics and research workflows." }
-  ],
+  "note": "Curated GitHub sources for the SkillDesk catalog. Each source is pinned by commit SHA in catalog/manifest.json. Only SKILL.md files are mirrored; scripts and assets stay upstream. Task type (category) and field (domain) are derived from each skill’s work, never from its source repository.",
   "sources": [
     {
       "key": "anthropics",
@@ -30,12 +14,26 @@
       "licensePerSkill": true,
       "licenseFallback": "Apache-2.0",
       "defaultDomain": "AI & Agents",
-      "include": ["^skills/[^/]+/SKILL\\.md$"],
+      "include": [
+        "^skills/[^/]+/SKILL\\.md$"
+      ],
       "domainRules": [
-        { "pattern": "^skills/(frontend-design|brand-guidelines|canvas-design|algorithmic-art|theme-factory|slack-gif-creator)/", "domain": "Design & UX" },
-        { "pattern": "^skills/(docx|pdf|pptx|xlsx|doc-coauthoring)/", "domain": "Office & Productivity" },
-        { "pattern": "^skills/internal-comms/", "domain": "Content & Communication" },
-        { "pattern": "^skills/(web-artifacts-builder|webapp-testing)/", "domain": "Web Development" }
+        {
+          "pattern": "^skills/(frontend-design|brand-guidelines|canvas-design|algorithmic-art|theme-factory|slack-gif-creator)/",
+          "domain": "Design & UX"
+        },
+        {
+          "pattern": "^skills/(docx|pdf|pptx|xlsx|doc-coauthoring)/",
+          "domain": "Office & Productivity"
+        },
+        {
+          "pattern": "^skills/internal-comms/",
+          "domain": "Content & Communication"
+        },
+        {
+          "pattern": "^skills/(web-artifacts-builder|webapp-testing)/",
+          "domain": "Web Development"
+        }
       ]
     },
     {
@@ -49,15 +47,39 @@
       "licensePerSkill": true,
       "skipMissingLicense": true,
       "defaultDomain": "AI & Agents",
-      "include": ["^skills/\\.curated/[^/]+/SKILL\\.md$", "^skills/\\.system/[^/]+/SKILL\\.md$"],
+      "include": [
+        "^skills/\\.curated/[^/]+/SKILL\\.md$",
+        "^skills/\\.system/[^/]+/SKILL\\.md$"
+      ],
       "domainRules": [
-        { "pattern": "^skills/\\.curated/figma", "domain": "Design & UX" },
-        { "pattern": "^skills/\\.curated/(netlify-deploy|render-deploy|vercel-deploy|cloudflare-deploy)/", "domain": "DevOps & Cloud" },
-        { "pattern": "^skills/\\.curated/(playwright|playwright-interactive|screenshot)/", "domain": "Web Development" },
-        { "pattern": "^skills/\\.curated/(aspnet-core|winui-app|cli-creator|gh-address-comments|gh-fix-ci|migrate-to-codex|yeet|sentry)/", "domain": "Software Engineering" },
-        { "pattern": "^skills/\\.curated/security-", "domain": "Security & Compliance" },
-        { "pattern": "^skills/\\.curated/pdf/", "domain": "Office & Productivity" },
-        { "pattern": "^skills/\\.curated/(linear|notion-|define-goal)", "domain": "Product & Business" }
+        {
+          "pattern": "^skills/\\.curated/figma",
+          "domain": "Design & UX"
+        },
+        {
+          "pattern": "^skills/\\.curated/(netlify-deploy|render-deploy|vercel-deploy|cloudflare-deploy)/",
+          "domain": "DevOps & Cloud"
+        },
+        {
+          "pattern": "^skills/\\.curated/(playwright|playwright-interactive|screenshot)/",
+          "domain": "Web Development"
+        },
+        {
+          "pattern": "^skills/\\.curated/(aspnet-core|winui-app|cli-creator|gh-address-comments|gh-fix-ci|migrate-to-codex|yeet|sentry)/",
+          "domain": "Software Engineering"
+        },
+        {
+          "pattern": "^skills/\\.curated/security-",
+          "domain": "Security & Compliance"
+        },
+        {
+          "pattern": "^skills/\\.curated/pdf/",
+          "domain": "Office & Productivity"
+        },
+        {
+          "pattern": "^skills/\\.curated/(linear|notion-|define-goal)",
+          "domain": "Product & Business"
+        }
       ]
     },
     {
@@ -69,15 +91,38 @@
       "attribution": "Microsoft",
       "license": "MIT",
       "defaultDomain": "DevOps & Cloud",
-      "include": ["^\\.github/plugins/(?!azure-sdk-)[^/]+/skills/[^/]+/SKILL\\.md$", "^\\.github/skills/[^/]+/SKILL\\.md$"],
-      "priority": ["^\\.github/skills/"],
+      "include": [
+        "^\\.github/plugins/(?!azure-sdk-)[^/]+/skills/[^/]+/SKILL\\.md$",
+        "^\\.github/skills/[^/]+/SKILL\\.md$"
+      ],
+      "priority": [
+        "^\\.github/skills/"
+      ],
       "domainRules": [
-        { "pattern": "^\\.github/skills/frontend-design-review/", "domain": "Design & UX" },
-        { "pattern": "^\\.github/skills/(mcp-builder|copilot-sdk|entra-agent-id)/", "domain": "AI & Agents" },
-        { "pattern": "^\\.github/skills/", "domain": "Software Engineering" },
-        { "pattern": "plugins/(microsoft-365-agents-toolkit|foundry-iq-skills)/", "domain": "AI & Agents" },
-        { "pattern": "plugins/azure-skills/skills/(azure-ai|azure-aigateway|microsoft-foundry)/", "domain": "AI & Agents" },
-        { "pattern": "plugins/deep-wiki/", "domain": "Software Engineering" }
+        {
+          "pattern": "^\\.github/skills/frontend-design-review/",
+          "domain": "Design & UX"
+        },
+        {
+          "pattern": "^\\.github/skills/(mcp-builder|copilot-sdk|entra-agent-id)/",
+          "domain": "AI & Agents"
+        },
+        {
+          "pattern": "^\\.github/skills/",
+          "domain": "Software Engineering"
+        },
+        {
+          "pattern": "plugins/(microsoft-365-agents-toolkit|foundry-iq-skills)/",
+          "domain": "AI & Agents"
+        },
+        {
+          "pattern": "plugins/azure-skills/skills/(azure-ai|azure-aigateway|microsoft-foundry)/",
+          "domain": "AI & Agents"
+        },
+        {
+          "pattern": "plugins/deep-wiki/",
+          "domain": "Software Engineering"
+        }
       ]
     },
     {
@@ -89,7 +134,9 @@
       "attribution": "Supabase",
       "license": "MIT",
       "defaultDomain": "Backend & Data",
-      "include": ["^skills/[^/]+/SKILL\\.md$"]
+      "include": [
+        "^skills/[^/]+/SKILL\\.md$"
+      ]
     },
     {
       "key": "cloudflare",
@@ -100,9 +147,14 @@
       "attribution": "Cloudflare",
       "license": "Apache-2.0",
       "defaultDomain": "DevOps & Cloud",
-      "include": ["^skills/[^/]+/SKILL\\.md$"],
+      "include": [
+        "^skills/[^/]+/SKILL\\.md$"
+      ],
       "domainRules": [
-        { "pattern": "^skills/(nextjs-on-cloudflare|cloudflare-app-bootstrap|frameworks-on-cloudflare)/", "domain": "Web Development" }
+        {
+          "pattern": "^skills/(nextjs-on-cloudflare|cloudflare-app-bootstrap|frameworks-on-cloudflare)/",
+          "domain": "Web Development"
+        }
       ]
     },
     {
@@ -114,7 +166,9 @@
       "attribution": "Cloudflare",
       "license": "MIT",
       "defaultDomain": "Security & Compliance",
-      "include": ["^skills/security-audit/SKILL\\.md$"]
+      "include": [
+        "^skills/security-audit/SKILL\\.md$"
+      ]
     },
     {
       "key": "gamedev-skills",
@@ -125,7 +179,9 @@
       "attribution": "gamedev-skills",
       "license": "Apache-2.0",
       "defaultDomain": "Game Development",
-      "include": ["^skills/[^/]+/[^/]+/SKILL\\.md$"]
+      "include": [
+        "^skills/[^/]+/[^/]+/SKILL\\.md$"
+      ]
     },
     {
       "key": "game-studios",
@@ -136,7 +192,9 @@
       "attribution": "Donchitos",
       "license": "MIT",
       "defaultDomain": "Game Development",
-      "include": ["^\\.claude/skills/[^/]+/SKILL\\.md$"]
+      "include": [
+        "^\\.claude/skills/[^/]+/SKILL\\.md$"
+      ]
     },
     {
       "key": "epic-unreal",
@@ -147,7 +205,9 @@
       "attribution": "Epic Games",
       "license": "MIT",
       "defaultDomain": "Game Development",
-      "include": ["^skills/[^/]+/SKILL\\.md$"]
+      "include": [
+        "^skills/[^/]+/SKILL\\.md$"
+      ]
     },
     {
       "key": "mattpocock",
@@ -158,9 +218,14 @@
       "attribution": "Matt Pocock",
       "license": "MIT",
       "defaultDomain": "Software Engineering",
-      "include": ["^skills/[^/]+/[^/]+/SKILL\\.md$"],
+      "include": [
+        "^skills/[^/]+/[^/]+/SKILL\\.md$"
+      ],
       "domainRules": [
-        { "pattern": "^skills/[^/]+/(writing-beats|writing-for-agents|writing-fragments|writing-shape|perfect-docs)/", "domain": "Content & Communication" }
+        {
+          "pattern": "^skills/[^/]+/(writing-beats|writing-for-agents|writing-fragments|writing-shape|perfect-docs)/",
+          "domain": "Content & Communication"
+        }
       ]
     },
     {
@@ -172,10 +237,18 @@
       "attribution": "Addy Osmani",
       "license": "MIT",
       "defaultDomain": "Software Engineering",
-      "include": ["^skills/[^/]+/SKILL\\.md$"],
+      "include": [
+        "^skills/[^/]+/SKILL\\.md$"
+      ],
       "domainRules": [
-        { "pattern": "^skills/(frontend-ui-engineering|accessibility-engineering|browser-testing-with-devtools)/", "domain": "Web Development" },
-        { "pattern": "^skills/documentation-and-adrs/", "domain": "Content & Communication" }
+        {
+          "pattern": "^skills/(frontend-ui-engineering|accessibility-engineering|browser-testing-with-devtools)/",
+          "domain": "Web Development"
+        },
+        {
+          "pattern": "^skills/documentation-and-adrs/",
+          "domain": "Content & Communication"
+        }
       ]
     },
     {
@@ -187,7 +260,9 @@
       "attribution": "obra",
       "license": "MIT",
       "defaultDomain": "Software Engineering",
-      "include": ["^skills/[^/]+/SKILL\\.md$"]
+      "include": [
+        "^skills/[^/]+/SKILL\\.md$"
+      ]
     },
     {
       "key": "gohypergiant",
@@ -198,12 +273,26 @@
       "attribution": "GoHypergiant",
       "license": "Apache-2.0",
       "defaultDomain": "Software Engineering",
-      "include": ["^skills/accelint-[^/]+/SKILL\\.md$"],
+      "include": [
+        "^skills/accelint-[^/]+/SKILL\\.md$"
+      ],
       "domainRules": [
-        { "pattern": "^skills/accelint-(design-foundation|persona-review|react-best-practices|nextjs-best-practices|react-testing|tanstack-query-best-practices|ts-performance)/", "domain": "Web Development" },
-        { "pattern": "^skills/accelint-security-best-practices/", "domain": "Security & Compliance" },
-        { "pattern": "^skills/accelint-(prompt-manager|eval-architect|onboard-openspec)/", "domain": "AI & Agents" },
-        { "pattern": "^skills/accelint-(readme-writer|english-manager|skill-prose|archive-synthesis|jargon-extractor)/", "domain": "Content & Communication" }
+        {
+          "pattern": "^skills/accelint-(design-foundation|persona-review|react-best-practices|nextjs-best-practices|react-testing|tanstack-query-best-practices|ts-performance)/",
+          "domain": "Web Development"
+        },
+        {
+          "pattern": "^skills/accelint-security-best-practices/",
+          "domain": "Security & Compliance"
+        },
+        {
+          "pattern": "^skills/accelint-(prompt-manager|eval-architect|onboard-openspec)/",
+          "domain": "AI & Agents"
+        },
+        {
+          "pattern": "^skills/accelint-(readme-writer|english-manager|skill-prose|archive-synthesis|jargon-extractor)/",
+          "domain": "Content & Communication"
+        }
       ]
     },
     {
@@ -215,7 +304,9 @@
       "attribution": "nextlevelbuilder",
       "license": "MIT",
       "defaultDomain": "Design & UX",
-      "include": ["^\\.claude/skills/[^/]+/SKILL\\.md$"]
+      "include": [
+        "^\\.claude/skills/[^/]+/SKILL\\.md$"
+      ]
     },
     {
       "key": "marketingskills",
@@ -226,7 +317,9 @@
       "attribution": "Corey Haines",
       "license": "MIT",
       "defaultDomain": "Marketing & Growth",
-      "include": ["^skills/[^/]+/SKILL\\.md$"]
+      "include": [
+        "^skills/[^/]+/SKILL\\.md$"
+      ]
     },
     {
       "key": "flutter",
@@ -237,7 +330,9 @@
       "attribution": "Flutter / Google",
       "license": "BSD-3-Clause",
       "defaultDomain": "Mobile & App Development",
-      "include": ["^skills/[^/]+/SKILL\\.md$"]
+      "include": [
+        "^skills/[^/]+/SKILL\\.md$"
+      ]
     },
     {
       "key": "expo",
@@ -248,7 +343,9 @@
       "attribution": "Expo",
       "license": "MIT",
       "defaultDomain": "Mobile & App Development",
-      "include": ["^plugins/expo/skills/[^/]+/SKILL\\.md$"]
+      "include": [
+        "^plugins/expo/skills/[^/]+/SKILL\\.md$"
+      ]
     },
     {
       "key": "scientific-skills",
@@ -259,7 +356,9 @@
       "attribution": "K-Dense AI",
       "license": "MIT",
       "defaultDomain": "Science & Research",
-      "include": ["^skills/[^/]+/SKILL\\.md$"]
+      "include": [
+        "^skills/[^/]+/SKILL\\.md$"
+      ]
     },
     {
       "key": "alterlab-data",
@@ -270,7 +369,9 @@
       "attribution": "AlterLab (IEU)",
       "license": "MIT",
       "defaultDomain": "Backend & Data",
-      "include": ["^skills/(data-science|databases|visualization)/[^/]+/SKILL\\.md$"]
+      "include": [
+        "^skills/(data-science|databases|visualization)/[^/]+/SKILL\\.md$"
+      ]
     },
     {
       "key": "cybersecurity",
@@ -294,7 +395,9 @@
       "attribution": "Alireza Rezvani",
       "license": "MIT",
       "defaultDomain": "Product & Business",
-      "include": ["^(product-team|project-management|business-operations|finance|commercial)/(?:[^/]+/skills/|skills/)?[^/]+/SKILL\\.md$"]
+      "include": [
+        "^(product-team|project-management|business-operations|finance|commercial)/(?:[^/]+/skills/|skills/)?[^/]+/SKILL\\.md$"
+      ]
     },
     {
       "key": "humanizer",
@@ -305,7 +408,9 @@
       "attribution": "blader",
       "license": "MIT",
       "defaultDomain": "Content & Communication",
-      "include": ["^skills/humanizer/SKILL\\.md$"]
+      "include": [
+        "^skills/humanizer/SKILL\\.md$"
+      ]
     },
     {
       "key": "obsidian",
@@ -316,7 +421,9 @@
       "attribution": "Obsidian",
       "license": "MIT",
       "defaultDomain": "Office & Productivity",
-      "include": ["^plugins/obsidian/skills/[^/]+/SKILL\\.md$"]
+      "include": [
+        "^plugins/obsidian/skills/[^/]+/SKILL\\.md$"
+      ]
     },
     {
       "key": "golive",
@@ -327,7 +434,22 @@
       "attribution": "Mike Hasa",
       "license": "MIT",
       "defaultDomain": "DevOps & Cloud",
-      "include": ["^skills/golive/SKILL\\.md$"]
+      "include": [
+        "^skills/golive/SKILL\\.md$"
+      ]
+    },
+    {
+      "key": "taste-skill",
+      "name": "Taste Skill",
+      "repo": "Leonxlnx/taste-skill",
+      "branch": "main",
+      "stars": 131292,
+      "attribution": "Leonxlnx",
+      "license": "MIT",
+      "defaultDomain": "Design & UX",
+      "include": [
+        "^skills/(taste-skill|taste-copywriting)/SKILL\\.md$"
+      ]
     }
   ]
 }

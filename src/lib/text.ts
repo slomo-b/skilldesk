@@ -27,7 +27,7 @@ export const CONCEPTS: ConceptDef[] = [
   },
   {
     id: "security",
-    label: "Sicherheit",
+    label: "Security",
     terms: ["security", "sicherheit", "sicher", "unsicher", "vulnerability", "vulnerabilities", "schwachstelle", "schwachstellen", "cve", "owasp", "exploit", "angriff", "hack", "unsafe", "injection", "xss", "csrf", "penetration", "pentest"],
     expand: ["security", "vulnerability", "audit", "owasp", "threat", "hardening", "secure", "exploit", "injection", "xss", "csrf", "secrets", "dependency"],
   },
@@ -39,13 +39,13 @@ export const CONCEPTS: ConceptDef[] = [
   },
   {
     id: "deploy",
-    label: "Deployment & Container",
+    label: "Deployment & containers",
     terms: ["deploy", "deployment", "deployen", "release", "ausliefern", "veroffentlichen", "docker", "container", "containerisierung", "coolify", "vps", "server", "hosting", "production", "produktiv", "rollout", "traefik", "kubernetes", "k8s", "compose", "image"],
     expand: ["deploy", "deployment", "docker", "container", "coolify", "hosting", "server", "release", "rollout", "compose", "traefik", "vps", "pipeline", "image"],
   },
   {
     id: "database",
-    label: "Datenbank & SQL",
+    label: "Databases & SQL",
     terms: ["database", "datenbank", "db", "sql", "postgres", "postgresql", "mysql", "sqlite", "query", "queries", "tabelle", "tabellen", "table", "schema", "migration", "migrationen", "index", "indizes", "joins", "join"],
     expand: ["database", "sql", "postgres", "postgresql", "schema", "query", "migration", "index", "table", "constraint", "transaction", "orm"],
   },
@@ -57,7 +57,7 @@ export const CONCEPTS: ConceptDef[] = [
   },
   {
     id: "code-quality",
-    label: "Code-Qualität & Review",
+    label: "Code quality & review",
     terms: ["refactor", "refactoring", "refaktorieren", "legacy", "clean", "wartbar", "wartbarkeit", "maintainable", "maintainability", "technische", "schulden", "debt", "review", "codereview", "pull", "request", "pr", "diff", "aufraumen", "struktur", "architektur", "design-pattern"],
     expand: ["refactor", "refactoring", "legacy", "code", "review", "maintainability", "quality", "architecture", "pattern", "complexity", "clean", "smell"],
   },
@@ -69,43 +69,43 @@ export const CONCEPTS: ConceptDef[] = [
   },
   {
     id: "api",
-    label: "APIs & Integrationen",
+    label: "APIs & integrations",
     terms: ["api", "apis", "rest", "restful", "graphql", "endpoint", "endpoints", "route", "routes", "schnittstelle", "schnittstellen", "webhook", "webhooks", "sdk", "cli", "integration", "integrieren", "schnittstelle", "openapi"],
     expand: ["api", "rest", "endpoint", "route", "integration", "cli", "sdk", "graphql", "webhook", "openapi", "json", "http"],
   },
   {
     id: "docs",
-    label: "Dokumentation",
+    label: "Documentation",
     terms: ["documentation", "doku", "dokumentation", "dokumentieren", "docs", "readme", "guide", "anleitung", "handbuch", "changelog", "release", "releases", "notes", "release-notes", "releasenotes", "patch-notes", "version", "beschreiben", "beschreibung"],
     expand: ["documentation", "docs", "readme", "guide", "release", "notes", "changelog", "patch", "version", "manual", "reference", "write", "summary"],
   },
   {
     id: "writing",
-    label: "Texte & Content",
+    label: "Writing & content",
     terms: ["text", "texte", "copy", "copywriting", "artikel", "article", "blog", "blogartikel", "newsletter", "email", "mail", "mails", "betreff", "subject", "anschreiben", "ubersetzung", "ubersetzen", "translation", "translate", "locale", "i18n", "lokalisierung", "content", "inhalt", "werbetext"],
     expand: ["copywriting", "email", "content", "seo", "translation", "localization", "brief", "article", "newsletter", "tone", "headline", "message"],
   },
   {
     id: "data",
-    label: "Daten & Analytics",
+    label: "Data & analytics",
     terms: ["data", "daten", "datenanalyse", "analyse", "analyze", "analysis", "analytics", "report", "reports", "auswertung", "auswerten", "chart", "diagramm", "visualisierung", "visualization", "kpi", "kpis", "metric", "metrics", "metriken", "statistik", "dashboard", "trend", "prognose"],
     expand: ["data", "analytics", "analysis", "visualization", "report", "metrics", "dashboard", "sql", "chart", "kpi", "insight", "dataset"],
   },
   {
     id: "ai",
-    label: "KI & Agenten",
+    label: "AI & agents",
     terms: ["ai", "ki", "llm", "llms", "prompt", "prompts", "prompting", "agent", "agents", "agenten", "rag", "embedding", "embeddings", "model", "modelle", "modell", "fine-tuning", "finetuning", "mcp", "openai", "claude", "chatbot", "evaluation", "eval", "halluzination", "hallucination", "context", "kontext"],
     expand: ["llm", "ai", "prompt", "agent", "rag", "embedding", "evaluation", "mcp", "fine", "tuning", "model", "retrieval", "context", "chatbot"],
   },
   {
     id: "ops",
-    label: "Betrieb & Automatisierung",
+    label: "Operations & automation",
     terms: ["ci", "cd", "pipeline", "pipelines", "github", "actions", "gitlab", "workflow", "workflows", "automation", "automatisierung", "automatisieren", "cron", "monitoring", "alert", "alerts", "alerting", "uberwachung", "incident", "incidents", "storung", "ausfall", "outage", "backup", "backups", "restore", "wiederherstellen", "datensicherung", "wartung", "deployment-pipeline"],
     expand: ["ci", "cd", "pipeline", "monitoring", "alerting", "backup", "restore", "incident", "automation", "cron", "workflow", "github", "actions", "runbook", "uptime"],
   },
   {
     id: "product",
-    label: "Produkt & Anforderungen",
+    label: "Product & requirements",
     terms: ["product", "produkt", "anforderung", "anforderungen", "requirements", "prd", "feature", "features", "roadmap", "user-story", "user-stories", "spezifikation", "spec", "scope", "stakeholder", "stakeholdern", "mvp", "priorisierung", "backlog"],
     expand: ["product", "requirements", "prd", "feature", "roadmap", "user", "story", "spec", "scope", "backlog", "acceptance", "stakeholder"],
   },
@@ -117,37 +117,37 @@ export const CONCEPTS: ConceptDef[] = [
   },
   {
     id: "business",
-    label: "Business & Operations",
+    label: "Business & operations",
     terms: ["rechnung", "rechnungen", "invoice", "invoices", "vertrag", "vertrage", "contract", "contracts", "legal", "recht", "kunde", "kunden", "customer", "customers", "support", "ticket", "tickets", "beschwerde", "complaint", "hiring", "recruiting", "bewerbung", "bewerber", "candidate", "lead", "leads", "sales", "vertrieb", "angebot", "quote", "projekt", "project", "status", "statusbericht", "abstimmung", "meeting", "protokoll", "rechnungswesen", "buchhaltung"],
     expand: ["invoice", "contract", "customer", "support", "hiring", "recruiting", "lead", "sales", "project", "status", "meeting", "action", "stakeholder", "vendor", "scorecard"],
   },
   {
     id: "game-ai",
-    label: "Game AI & NPC-Verhalten",
+    label: "Game AI & NPC behavior",
     terms: ["gegner", "gegnerische", "gegnerischen", "gegnerisches", "npc", "npcs", "enemy", "enemies", "boss", "sichtkontakt", "sichtweite", "sicht", "sight", "perception", "wahrnehmung", "verhalten", "behavior", "behaviour", "verhaltensbaum", "behavior-tree", "behavior-trees", "state-machine", "zustandsautomat", "fsm", "goap", "pathfinding", "pfadfindung", "navmesh", "patrol", "chase", "verfolgung", "aggro"],
     expand: ["enemy", "npc", "ai", "behavior", "behaviour", "tree", "utility", "fsm", "state", "machine", "goap", "perception", "sight", "vision", "hearing", "steering", "pathfinding", "navmesh", "patrol", "chase", "target", "attack", "combat", "blackboard", "agent", "quirk", "decision"],
   },
   {
     id: "gameplay",
-    label: "Gameplay, Input & Physik",
+    label: "Gameplay, input & physics",
     terms: ["gameplay", "spielmechanik", "game-feel", "gamefeel", "input", "eingabe", "steuerung", "gamepad", "controller", "movement", "bewegung", "jump", "springen", "gravity", "schwerkraft", "physics", "physik", "kollision", "collision", "hitbox", "kamera", "camera", "platformer", "shooter", "puzzle", "combat", "kampf", "rpg", "roguelike", "level-design", "leveldesign", "spieler", "player", "game-loop", "spielgefühl", "spielgefuhl"],
     expand: ["gameplay", "mechanics", "input", "controller", "movement", "physics", "collision", "platformer", "camera", "feel", "loop", "combat", "player", "level", "design", "jump", "gravity", "steering", "character", "control", "animation"],
   },
   {
     id: "game-art",
-    label: "Game Art, Audio & Shader",
+    label: "Game art, audio & shaders",
     terms: ["shader", "shaders", "tilemap", "sprite", "sprites", "animation", "animationen", "particle", "particles", "partikel", "lighting", "beleuchtung", "game-art", "spielgrafik", "grafik", "sound", "audio", "musik", "music", "sfx", "sounddesign"],
     expand: ["shader", "tilemap", "sprite", "animation", "particle", "lighting", "audio", "sound", "asset", "visual", "texture", "art", "mesh", "material", "gltf", "scene", "canvas", "effect"],
   },
   {
     id: "game-prod",
-    label: "Game Production & Publishing",
+    label: "Game production & publishing",
     terms: ["game-jam", "gamejam", "vertical-slice", "steam", "itch", "publish", "veroffentlichen", "savegame", "spielstand", "multiplayer", "netzwerk", "networking", "game-economy", "wirtschaft", "economy", "balancing", "playtest", "spieltest", "spielkonzept", "gdd", "game-design-document"],
     expand: ["prototype", "vertical", "slice", "publish", "steam", "itch", "release", "save", "multiplayer", "network", "economy", "balance", "playtest", "build", "packaging", "scope", "milestone", "launch"],
   },
   {
     id: "design",
-    label: "Visuelles Design",
+    label: "Visual design",
     terms: ["branding", "logo", "farbe", "farben", "color", "colors", "typografie", "typography", "styleguide", "style", "visuell", "visual", "moodboard", "illustration", "icon", "icons", "palette"],
     expand: ["design", "branding", "typography", "color", "visual", "ux", "ui", "style", "palette", "layout"],
   },
@@ -381,13 +381,14 @@ export function buildSearchText(fields: {
   name: string;
   summary: string;
   category: string;
+  domain?: string;
   tags: string[];
   tools: string[];
   triggers: string[];
   whenToUse?: string;
 }): string {
   return normalizeText(
-    [fields.name, fields.summary, fields.whenToUse ?? "", fields.category, ...fields.tags, ...fields.tools, ...fields.triggers].join(" "),
+    [fields.name, fields.summary, fields.whenToUse ?? "", fields.category, fields.domain ?? "", ...fields.tags, ...fields.tools, ...fields.triggers].join(" "),
   );
 }
 

@@ -12,7 +12,7 @@ export function SetupForm() {
   return (
     <form action={action} className="space-y-4">
       {state.error && (
-        <div className="rounded-xl border border-rose-200 bg-rose-soft px-4 py-3 text-sm font-semibold text-rose-ink">
+        <div className="rounded-xl border border-[#f0cdd2] bg-rose-soft px-4 py-3 text-sm font-semibold text-rose-ink">
           {state.error}
         </div>
       )}
@@ -20,31 +20,31 @@ export function SetupForm() {
         <label htmlFor="name" className="label">
           Name
         </label>
-        <input id="name" name="name" type="text" autoComplete="name" required minLength={2} className="input" placeholder="Dein Name" />
+        <input id="name" name="name" type="text" autoComplete="name" required minLength={2} className="input" placeholder="Your name" />
       </div>
       <div>
         <label htmlFor="email" className="label">
-          E-Mail
+          Email
         </label>
-        <input id="email" name="email" type="email" autoComplete="email" required className="input" placeholder="du@example.ch" />
+        <input id="email" name="email" type="email" autoComplete="email" required className="input" placeholder="you@example.com" />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="password" className="label">
-            Passwort (min. 10 Zeichen)
+            Password (min. 10 chars)
           </label>
           <input id="password" name="password" type="password" autoComplete="new-password" required minLength={10} className="input" />
         </div>
         <div>
           <label htmlFor="confirm" className="label">
-            Passwort wiederholen
+            Repeat password
           </label>
           <input id="confirm" name="confirm" type="password" autoComplete="new-password" required minLength={10} className="input" />
         </div>
       </div>
       <button type="submit" disabled={pending} className="btn btn-primary w-full py-3">
         {pending ? <LoaderCircle className="h-4 w-4 spin" /> : <Sparkles className="h-4 w-4" />}
-        {pending ? "Einrichtung läuft …" : "Admin-Konto erstellen"}
+        {pending ? "Setting up…" : "Create admin account"}
         {!pending && <ArrowRight className="h-4 w-4" />}
       </button>
     </form>

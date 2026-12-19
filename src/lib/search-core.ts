@@ -23,7 +23,10 @@ export interface SkillDoc {
   description: string;
   whenToUse: string;
   whenNotToUse: string;
+  /** Task type (what kind of work the skill helps with). */
   category: string;
+  /** Field/industry in which the work happens. */
+  domain: string;
   tags: string[];
   tools: string[];
   triggers: string[];
@@ -43,13 +46,23 @@ export interface SkillDoc {
   routeCount: number;
   positiveFeedback: number;
   negativeFeedback: number;
+  feedbackCount: number;
+  outcomeSolved: number;
+  outcomePartial: number;
+  outcomeFailed: number;
+  wrongSkillCount: number;
+  avgHelpfulness: number;
+  qualityScore: number;
   lastRoutedAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
 }
 
 export interface SearchFilters {
+  /** Task type name, e.g. "Debug & Fix". */
   category?: string;
+  /** Field/domain name, e.g. "Game Development". */
+  domain?: string;
   tags?: string[];
   tools?: string[];
   risks?: RiskLevel[];
@@ -65,6 +78,7 @@ export function skillRowToDoc(row: SkillRow): SkillDoc {
     whenToUse: row.whenToUse,
     whenNotToUse: row.whenNotToUse,
     category: row.category,
+    domain: row.domain,
     tags: row.tags ?? [],
     tools: row.tools ?? [],
     triggers: row.triggers ?? [],
@@ -84,6 +98,13 @@ export function skillRowToDoc(row: SkillRow): SkillDoc {
     routeCount: row.routeCount,
     positiveFeedback: row.positiveFeedback,
     negativeFeedback: row.negativeFeedback,
+    feedbackCount: row.feedbackCount,
+    outcomeSolved: row.outcomeSolved,
+    outcomePartial: row.outcomePartial,
+    outcomeFailed: row.outcomeFailed,
+    wrongSkillCount: row.wrongSkillCount,
+    avgHelpfulness: row.avgHelpfulness,
+    qualityScore: row.qualityScore,
     lastRoutedAt: row.lastRoutedAt,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
@@ -155,7 +176,7 @@ export function prepareSkill(doc: SkillDoc): PreparedSkill {
     ...doc.triggers,
     ...doc.examples.map((ex) => `${ex.task} ${ex.context ?? ""}`),
   ].join(" ");
-  const tagToolText = [...doc.tags, ...doc.tools, doc.category].join(" ");
+  const tagToolText = [...doc.tags, ...doc.tools, doc.category, doc.domain].join(" ");
   const name = buildSets(doc.name);
   const summary = buildSets(`${doc.summary} ${doc.whenToUse}`);
   const trigger = buildSets(triggerText);
@@ -231,9 +252,9 @@ function matchTerm(prepared: PreparedSkill, term: string, stem: string): FieldNa
 
 const FIELD_LABELS: Record<FieldName, string> = {
   name: "Name",
-  summary: "Beschreibung",
-  trigger: "Auslöser & Beispiele",
-  tagTool: "Tags & Tools",
+  summary: "Description",
+  trigger: "Triggers & examples",
+  tagTool: "Task type, tags & tools",
   content: "Anleitung",
 };
 
@@ -455,6 +476,7 @@ export function searchPreparedSkills(
 export function passesFilters(doc: SkillDoc, filters?: SearchFilters): boolean {
   if (!filters) return true;
   if (filters.category && doc.category !== filters.category) return false;
+  if (filters.domain && doc.domain !== filters.domain) return false;
   if (filters.risks?.length && !filters.risks.includes(doc.riskLevel)) return false;
   if (filters.tags?.length && !filters.tags.some((tag) => doc.tags.includes(tag))) return false;
   if (filters.tools?.length && !filters.tools.some((tool) => doc.tools.includes(tool))) return false;

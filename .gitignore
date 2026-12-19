@@ -28,3 +28,6 @@ tsconfig.tsbuildinfo
 /scripts/*.mjs.bak
 test-results/
 playwright-report/
+
+# next.js generated agent instructions
+/AGENTS.md

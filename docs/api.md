@@ -1,431 +1,331 @@
-# SkillDesk API & CLI
+# SkillDesk API & CLI Reference
 
-Stand: Dezember 2026 · Basis-URL: `$APP_URL` (z. B. `https://skilldesk.example.ch`)
+Base URL: `https://skilldesk.dev` (current deployment host: `https://skilldesk.169.58.168.180.sslip.io`).
+All requests and responses are JSON. API keys use the prefix `sd_live_...` and are sent as
+`Authorization: Bearer sd_live_...` (or `X-API-Key`).
 
-Alle API-Antworten sind JSON mit `Cache-Control: no-store`. Fehler haben die Form:
+## Authentication, scopes and quotas
+
+| Scope | Grants |
+| --- | --- |
+| `route` | `POST /api/v1/route` and `POST /api/v1/feedback` |
+| `search` | `GET /api/v1/search` |
+| `read` | `GET /api/v1/skills`, `GET /api/v1/skills/:slug`, `GET /api/v1/models` |
+| `ingest` | `POST /api/v1/skills`, `PATCH /api/v1/skills/:slug` (platform admin keys only) |
+| `manage` | `POST /api/v1/models/train` (platform admin keys only) |
+
+Keys belong to a workspace. Every key has its own rate limit (10–6,000 requests/minute, default 240). Responses carry
+`X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`. Each successful `POST /api/v1/route` counts once against the
+workspace's monthly route quota (Free 1,000, Pro 25,000, Team 100,000; resets at 00:00 UTC on the first of each month). Search,
+reads, feedback and model status do not consume route quota.
+
+Error shape:
 
 ```json
 {
   "error": {
     "code": "validation_error",
-    "message": "Ungültige Eingabe für /api/v1/route.",
-    "details": [{ "path": "task", "message": "task muss mindestens 3 Zeichen haben." }]
+    "message": "Invalid request body.",
+    "details": [{ "path": "task", "message": "Too small: expected string to have >=4 characters" }]
   }
 }
 ```
 
-## Authentifizierung & Scopes
-
-- Header: `Authorization: Bearer sd_live_…` oder `X-API-Key: sd_live_…`.
-- Keys werden in der Konsole (Admin) oder per `npm run key:create` erzeugt und **nur einmal** im Klartext angezeigt. Gespeichert wird ausschliesslich der SHA-256-Hash.
-- Scopes:
-
-| Scope | Erlaubt |
-| --- | --- |
-| `route` | `POST /api/v1/route`, `POST /api/v1/feedback` |
-| `search` | `GET /api/v1/search` |
-| `read` | `GET /api/v1/skills`, `GET /api/v1/skills/:slug`, `GET /api/v1/models` |
-| `ingest` | `POST /api/v1/skills`, `PUT/DELETE /api/v1/skills/:slug` |
-| `manage` | `POST /api/v1/models/train` |
-
-- Jeder Key hat ein Rate-Limit pro Minute (`X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`). Bei Überschreitung: `429` mit `retryAfterSeconds`.
-- Empfehlung: Agenten-Keys nur mit `route,search,read`; Ingest/Manage nur für Admin-Tools.
-- Request-Body-Limit: 64 KB (Skills-Ingest bis 512 KB). `Content-Type: application/json` ist Pflicht.
-
-Fehlercodes: `400 invalid_json`, `401 missing_api_key|invalid_api_key`, `403 insufficient_scope`, `404 …_not_found`, `409 duplicate|training_in_progress`, `413 payload_too_large`, `415 unsupported_media_type`, `422 validation_error|invalid_skill`, `429 rate_limited`, `500 …_failed`, `503` (Health).
+Common codes: `400 invalid_request` / `invalid_json`, `401 missing_api_key` / `invalid_api_key`,
+`403 insufficient_scope`, `404 not_found`, `409 duplicate_feedback`, `413 payload_too_large`,
+`422 validation_error`, `429 rate_limited`, `429 quota_exceeded`, `500 internal_error`.
 
 ---
 
-## `POST /api/v1/route`
+## POST /api/v1/route
 
-Findet den besten Skill für eine Aufgabe.
+Scope: `route`. Routes a natural-language task to the best reviewed skill.
 
-**Body**
+Request body:
 
-| Feld | Typ | Pflicht | Beschreibung |
-| --- | --- | --- | --- |
-| `task` | string (3–2000) | ja | Aufgabenbeschreibung, Deutsch oder Englisch |
-| `context` | string (≤ 4000) | nein | Zusatzinfos (Stack, Rahmenbedingungen); werden für Klassifikator und Suche angehängt |
-| `topK` | int 1–10 | nein | Anzahl Kandidaten inkl. Top-Skill (Default 3 → 2 Alternativen) |
-| `includeContent` | boolean | nein | `true` (Default) liefert die vollständige Skill-Anleitung mit; `false` für schnellere/schlankere Antworten |
-| `filters` | object | nein | `{ category?: string, tags?: string[], tools?: string[], risks?: ("low"\|"medium"\|"high")[] }` |
+| Field | Type | Description |
+| --- | --- | --- |
+| `task` | string, 4–2000 chars | **Required.** What the agent should do, with technology and goal. |
+| `context` | string, ≤4000 chars | Optional extra constraints, stack or prior attempts. |
+| `topK` | integer 1–8 | Number of alternatives to include (default 3). |
+| `includeContent` | boolean | Include full `skill.content` (default `true`). |
+| `filters` | object | Optional `category` (task type name), `domain` (field name), `tags` (string[]), `tools` (string[]), `risks` (`low`/`medium`/`high`[]). |
 
-**Antwortfelder**
+Example:
 
-| Feld | Beschreibung |
-| --- | --- |
-| `requestId` | UUID des Requests |
-| `decision` | `routed` (Konfidenz ≥ Route-Schwelle), `review` (zwischen Review- und Route-Schwelle), `no_match` (< Review-Schwelle) |
-| `routed` | `true` nur bei `decision = "routed"` |
-| `confidence` | 0..1; im Modellmodus die kalibrierte Wahrscheinlichkeit, im Retrieval-Modus die transparente Heuristik `min(0.97, 0.12 + 0.86 × retrievalScore)` |
-| `margin` | Abstand zum nächsten Kandidaten |
-| `skill` | Vollständiger Skill (`slug`, `name`, `summary`, `description`, `whenToUse`, `whenNotToUse`, `category`, `tags`, `tools`, `triggers`, `examples`, `riskLevel`, `version`, `author`, `license`, `sourceUrl`, `content`). Bei `no_match` ist `skill = null`. |
-| `alternatives` | Bis zu `topK − 1` weitere Kandidaten mit `slug`, `name`, `category`, `confidence`, `classifierProbability`, `retrievalScore`, `source` (`decision_model` oder `retrieval`) |
-| `reason` | Deutsche Begründung inkl. Modus, Konfidenz und Trefferfeldern |
-| `signals` | `mode` (`decision_model` oder `retrieval`), `modelClassProbability`, `retrievalScore`, `matchedTerms`, `matchedConcepts`, `matchedFields`, `candidatesEvaluated` |
-| `model` | `id`, `version`, `kind`, `trainedAt`, `feedbackExamples`, `validationTop1`, `validationMrr`, `stale` – oder `null`, wenn kein Modell aktiv ist |
-| `timings` | `retrievalMs`, `decisionMs`, `totalMs` (Modell-Cache verfälscht die Werte nicht) |
-| `feedbackToken` | Gleich `requestId`; für `/api/v1/feedback` |
-| `warnings` | z. B. veraltetes Modell (Bibliothek seit Training geändert) oder aktiver Retrieval-Fallback |
-
-**Entscheidungslogik (Kurzfassung)**
-
-1. Hybridsuche liefert Kandidaten (Postgres-FTS `ts_rank`, Trigramm-Namen, Popularitäts-Fallback), optional gefiltert.
-2. Bei aktivem Modell kommen die Top-8-Klassen des Intent-Klassifikators hinzu.
-3. Das MLP bewertet Kandidaten mit 12 Features; die Softmax-Verteilung ist die Modellkonfidenz.
-4. **Gated Ensemble:** `α = clamp((maxKlassenwahrscheinlichkeit − 0.03) / 0.15, 0, 1)`. Endwahrscheinlichkeit = `α × Modell + (1 − α) × Retrieval-Verteilung` (Temperatur 0.07). Bei `α < 0.25` gilt der Modus als `retrieval`; die Konfidenz des Top-Kandidaten kommt dann aus der Retrieval-Heuristik.
-5. Schwellen aus dem Modell-Artefakt: `route = 0.45`, `review = 0.22` (Fallback ohne Modell identisch).
-
-**Beispiel**
-
-```sh
-curl -sS "$SKILLDESK_URL/api/v1/route" \
+```bash
+curl -sS https://skilldesk.dev/api/v1/route \
   -H "Authorization: Bearer $SKILLDESK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "task": "Zero downtime Postgres migration for a 5 million row table",
-    "topK": 3,
-    "includeContent": false
+    "task": "Our Godot 4 enemy stops chasing after losing sight of the player",
+    "context": "Godot 4.3, CharacterBody2D, no navigation mesh yet",
+    "topK": 3
   }'
 ```
 
-Beispielantwort (illustrativ – Konfidenz und Modellversion hängen vom Trainingsstand ab):
+Response (shortened):
 
 ```json
 {
-  "requestId": "0b6e5d2e-6b8e-4f0e-9d7a-2f6f2a2f1c11",
+  "requestId": "4e6d2f1c-…",
   "decision": "routed",
   "routed": true,
-  "confidence": 0.9776,
-  "margin": 0.9726,
-  "skill": { "slug": "postgres-migration-plan", "name": "Postgres Migration Plan", "category": "Backend & Data" },
+  "confidence": 0.94,
+  "margin": 0.12,
+  "reason": "…",
+  "skill": {
+    "slug": "game-ai",
+    "name": "Game AI",
+    "taskType": "Build & Implement",
+    "category": "Build & Implement",
+    "domain": "Game Development",
+    "summary": "…",
+    "tags": ["game-ai", "godot", "…"],
+    "tools": ["Godot", "GDScript"],
+    "riskLevel": "low",
+    "qualityScore": 0.62,
+    "feedbackCount": 4,
+    "sourceUrl": "https://github.com/…",
+    "license": "MIT",
+    "content": "# Game AI\n…"
+  },
   "alternatives": [
-    { "slug": "addyosmani-deprecation-and-migration", "confidence": 0.005, "source": "decision_model" }
+    { "slug": "godot-gdscript", "name": "Godot GDScript", "taskType": "Build & Implement", "domain": "Game Development", "confidence": 0.03 }
   ],
-  "reason": "SkillRank hat «Postgres Migration Plan» mit 98% Konfidenz gewählt (Intent-Klasse 18%, Treffer: …).",
-  "signals": { "mode": "decision_model", "modelClassProbability": 0.1837, "retrievalScore": 0.4987 },
-  "model": { "version": "v20261219184344-42d6", "stale": false },
-  "timings": { "retrievalMs": 87.2, "decisionMs": 11.4, "totalMs": 104.8 },
-  "feedbackToken": "0b6e5d2e-6b8e-4f0e-9d7a-2f6f2a2f1c11",
+  "signals": {
+    "mode": "decision_model",
+    "modelClassProbability": 0.91,
+    "retrievalScore": 0.78,
+    "matchedTerms": ["godot", "enemy", "chasing", "…"],
+    "matchedConcepts": ["game-ai"],
+    "matchedFields": ["name", "summary", "content"],
+    "candidatesEvaluated": 24
+  },
+  "model": { "id": "…", "version": "v20261219…", "kind": "skillrank-linear-mlp", "feedbackExamples": 0, "validationTop1": 0.97, "validationMrr": 0.98, "stale": false },
+  "timings": { "retrievalMs": 12.4, "decisionMs": 3.1, "totalMs": 15.5 },
+  "feedbackToken": "4e6d2f1c-…",
+  "usage": {
+    "version": "1.0",
+    "next": "apply_skill",
+    "instructions": [
+      "Read skill.content and apply it to the task with your own tools.",
+      "After the task finishes or is abandoned, submit outcome feedback using the routeId so the router can learn from it."
+    ],
+    "feedback": {
+      "required": true,
+      "when": "After the task is finished or abandoned, within 24 hours of the route.",
+      "endpoint": "POST /api/v1/feedback",
+      "url": "https://skilldesk.dev/api/v1/feedback",
+      "routeId": "4e6d2f1c-…",
+      "schemaVersion": 2,
+      "fields": {
+        "outcome": "solved | partially_solved | not_solved | abandoned",
+        "helpfulness": "1-5",
+        "accuracy": "1-5 (optional)",
+        "actionability": "1-5 (optional)",
+        "completeness": "1-5 (optional)",
+        "clarity": "1-5 (optional)",
+        "wouldReuse": "boolean (optional)",
+        "failureMode": "short label (optional)",
+        "correctSkillSlug": "slug of the skill that would have been right (optional)",
+        "note": "evidence or what happened (optional)",
+        "improvement": "what would make the skill better (optional)",
+        "agent": "{ name, model, version } (optional)",
+        "execution": "{ durationMs, steps, toolCalls, tokens, retries } (optional)"
+      },
+      "example": {
+        "routeId": "4e6d2f1c-…",
+        "outcome": "solved",
+        "helpfulness": 5,
+        "accuracy": 5,
+        "actionability": 4,
+        "completeness": 4,
+        "wouldReuse": true,
+        "note": "Perception layer fixed the chase bug in 20 minutes.",
+        "improvement": "Add a navmesh example.",
+        "agent": { "name": "opencode", "model": "gpt-5-codex" },
+        "execution": { "durationMs": 1420000, "steps": 9, "toolCalls": 14 }
+      }
+    }
+  },
   "warnings": []
 }
 ```
 
-**Filterbeispiel**
+Decisions:
 
-```json
-{
-  "task": "Bereite einen Spielstand für einen Bosskampf vor",
-  "filters": { "category": "Game Development", "tags": ["godot"], "risks": ["low", "medium"] },
-  "topK": 5
-}
-```
+- `routed` — confidence clears the route threshold; apply `skill.content`.
+- `review` — a candidate exists but confidence is medium; inspect `alternatives` and `reason` before applying, or refine the task.
+- `no_match` — confidence below threshold; no skill content is returned. Add technology, goal or constraints and route again.
 
-**Antwort-Header:** `X-SkillDesk-Model` (Modellversion oder `retrieval`), `X-SkillDesk-Skill` (gewählter Slug oder leer), Rate-Limit-Header.
+The `usage.next` value mirrors this: `apply_skill`, `review_then_apply` or `refine_task`.
 
 ---
 
-## `GET /api/v1/search`
+## POST /api/v1/feedback
 
-Query-Parameter:
+Scope: `route`. Stores an immutable outcome report for a route ID (one report per route; duplicates return `409`). The route must
+belong to the same workspace as the key.
 
-| Parameter | Beschreibung |
-| --- | --- |
-| `q` | Suchtext (2–600 Zeichen), Pflicht |
-| `mode` | `hybrid` (Default), `keyword`, `semantic` (konzept-/fuzzy-lastig) |
-| `limit` | 1–30 (Default 8) |
-| `offset` | ≥ 0 (Default 0) |
-| `category` | exakter Domänenname |
-| `tag`, `tool` | einzelner Tag/Tool-Filter |
-| `risk` | `low`, `medium`, `high` (kommagetrennt) |
+### v2 fields
 
-Antwort:
+| Field | Type | Notes |
+| --- | --- | --- |
+| `routeId` | string (UUID) | Required. The `feedbackToken` / `requestId` returned by route. |
+| `outcome` | `solved` \| `partially_solved` \| `not_solved` \| `abandoned` | Required (or use legacy fields). |
+| `helpfulness` | integer 1–5 | Overall usefulness. Defaults by outcome (solved 4, partial 3, not solved 2, abandoned 2). |
+| `accuracy` | integer 1–5 | Optional. Was the guidance technically correct? |
+| `actionability` | integer 1–5 | Optional. Could the agent execute it? |
+| `completeness` | integer 1–5 | Optional. Did it cover the task end to end? |
+| `clarity` | integer 1–5 | Optional. Was it easy to follow? |
+| `wouldReuse` | boolean | Optional. Would the agent use this skill again? |
+| `failureMode` | string ≤40 | Optional label, e.g. `none`, `wrong_skill`, `outdated`, `incomplete`, `unsafe`, `out_of_scope`. `wrong_skill` requires `correctSkillSlug`. |
+| `correctSkillSlug` | string | Optional. The skill that would have been right; recorded as a correction. |
+| `note` | string ≤2000 | Optional evidence of what happened. |
+| `improvement` | string ≤2000 | Optional suggestion for improving the skill. |
+| `agent` | `{ name?, model?, version? }` | Optional agent metadata. |
+| `execution` | `{ durationMs?, steps?, toolCalls?, tokens?, retries? }` | Optional execution effort metadata. |
 
-```json
-{
-  "query": "docker hardening",
-  "mode": "hybrid",
-  "tookMs": 143.2,
-  "total": 41,
-  "candidatesScored": 84,
-  "interpreted": { "language": "unknown", "tokens": ["docker", "hardening"], "concepts": ["security", "deploy"] },
-  "results": [
-    {
-      "rank": 1,
-      "slug": "container-hardening",
-      "name": "Container Hardening",
-      "summary": "…",
-      "category": "DevOps & Cloud",
-      "tags": ["docker", "container", "hardening", "security", "compose"],
-      "tools": ["Docker"],
-      "riskLevel": "medium",
-      "source": "curated",
-      "sourceRepo": null,
-      "sourceUrl": null,
-      "license": "MIT",
-      "score": 0.6123,
-      "scores": { "retrieval": 0.6123, "lexical": 0.71, "trigger": 0.42, "concept": 0.55, "fuzzy": 0.8, "name": 0.5, "tagTool": 0.3 },
-      "matchedFields": ["Name", "Auslöser & Beispiele", "Beschreibung"],
-      "matchedTerms": ["docker", "hardening"]
-    }
-  ]
-}
-```
+### Legacy v1 compatibility
 
-**Suchmechanismen**
+Accepted and mapped to v2:
 
-- **Query-Analyse:** Unicode-Normalisierung (Umlaute), Stopwörter DE/EN, konservatives Stemming, Spracherkennung, 23 Konzeptgruppen (u. a. Debugging, Security, Auth, Deploy, Database, Performance, Code-Qualität, Frontend, API, Doku, AI, Ops, Product, Research, Game AI, Gameplay, Game Art, Game Production, Business, Design).
-- **Postgres-FTS:** gewichtetes `tsvector` (Name A, Summary/When-to-Use/Description B, Tags/Trigger/Tools/Category C, Content D), `ts_rank`, GIN-Index; Trigger `skills_search_vector` hält den Vektor aktuell.
-- **Trigramme:** `pg_trgm`-GIN-Indizes; `word_similarity` gegen den Namen für Tippfehler-Kandidaten; Zeichen-Trigramm-Dice im Reranking.
-- **Konzept-Expansion:** erkannte Konzepte liefern verwandte Terme (z. B. „Gegner/Sichtkontakt“ → `enemy`, `npc`, `behavior`, `tree`, `sight`, `perception`, `steering`), die auch Trigger-/Namensabdeckung teilweise anrechnen.
-- **Feld-Boosts:** Name 3.4, Summary 2.3, Trigger/Beispiele 2.15, Tags/Tools 1.35, Content 0.45; Phrasen- und Exact-Name-Boni.
-- **Hybrid-Gewichte:** `0.34·lexical + 0.16·trigger + 0.08·tagTool + 0.10·name + 0.22·concept + 0.10·fuzzy` plus Boni. `keyword`: 60 % lexical, 18 % name, 12 % trigger, 6 % tag/tool, 4 % fuzzy. `semantic`: 38 % concept, 22 % lexical, 15 % trigger, 13 % fuzzy, 8 % name, 4 % tag/tool.
-- **Performance:** Kandidaten werden per SQL eingegrenzt (max. ~110 Docs), Prepared-Strukturen pro Skill-Content-Hash im Prozess gecacht; Kaltstart des Caches kostet einmalig ~0,5–1 s, danach typisch 100–300 ms End-to-End inkl. Datenbankprotokoll.
+- `helpful: true` → `outcome: solved`, `helpfulness: 5`
+- `helpful: false` / `label: "not_helpful"` → `outcome: not_solved`, `helpfulness: 2`
+- `label: "wrong_skill"` or `correctSkillSlug` → `outcome: not_solved`, `helpfulness: 1`, `failureMode: wrong_skill`
 
----
-
-## Skills
-
-### `GET /api/v1/skills`
-
-Query: `q` (falls ≥ 2 Zeichen → Hybridsuche), `category`, `tag`, `tool`, `risk`, `sort` (`popular` | `name` | `recent`), `limit` (1–50, Default 20), `offset`.
+### Response
 
 ```json
 {
-  "total": 952,
-  "limit": 20,
-  "offset": 0,
-  "results": [
-    {
-      "slug": "gamedev-skills-godot-gdscript",
-      "name": "Godot GDScript",
-      "summary": "GDScript 2.0 für Godot 4 …",
-      "category": "Game Development",
-      "tags": ["game-development", "gamedev-skills", "godot", "gdscript"],
-      "tools": ["C#", "Godot"],
-      "riskLevel": "low",
-      "status": "active",
-      "version": "1.0.0",
-      "author": "gamedev-skills",
-      "license": "Apache-2.0",
-      "source": "github",
-      "sourceRepo": "gamedev-skills/awesome-gamedev-agent-skills",
-      "sourcePath": "skills/godot/godot-gdscript/SKILL.md",
-      "sourceCommit": "47ad6542…",
-      "sourceUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/47ad6542…/skills/godot/godot-gdscript/SKILL.md",
-      "updatedAt": "2026-12-19T18:20:00.000Z"
-    }
-  ]
-}
-```
-
-Bei `q` enthält jeder Eintrag zusätzlich `score` und `matchedFields`.
-
-### `GET /api/v1/skills/:slug`
-
-Liefert das vollständige Skill-Objekt inklusive `description`, `whenToUse`, `whenNotToUse`, `triggers`, `examples` und `content`. Mit `?includeArchived=true` werden auch archivierte Skills gefunden.
-
-### `POST /api/v1/skills` (Scope `ingest`)
-
-Body entweder als Markdown-Envelope:
-
-```json
-{ "markdown": "---\nname: Mein Skill\ndescription: …\n---\n\n# Anleitung\n…" }
-```
-
-oder direkt als JSON-Skill-Objekt:
-
-```json
-{
-  "slug": "accessible-react-form",
-  "name": "Barrierefreies React-Formular",
-  "summary": "Formulare mit Labels, Fehlermeldungen und Fokusmanagement barrierefrei umsetzen.",
-  "description": "Ausführlichere Beschreibung …",
-  "whenToUse": "Wenn ein React-Formular WCAG 2.2 AA erfüllen soll.",
-  "category": "Web Development",
-  "tags": ["react", "accessibility", "forms"],
-  "tools": ["React", "TypeScript"],
-  "triggers": ["Barrierefreies Formular in React bauen"],
-  "examples": [{ "task": "Baue ein zugängliches Kontaktformular", "context": "Next.js, Server Action" }],
-  "content": "# Barrierefreies Formular\n\n## Vorgehen\n1. …",
-  "riskLevel": "low",
-  "version": "1.0.0"
-}
-```
-
-- **Pflicht:** `name` (2–120), `summary` bzw. `description` (≥ 10 Zeichen; `summary` wird sonst aus `description` abgeleitet und auf 500 Zeichen gekürzt), `content` (20–150 000 Zeichen).
-- **Slug:** `^[a-z0-9][a-z0-9-]{1,79}$`; ohne Slug aus dem Namen; bestehende Slugs werden aktualisiert (Upsert).
-- **Antwort:** `201` bei neu, `200` bei Update: `{ created, skill, indexed: true }`. `source` wird auf `api` gesetzt; die Bibliothek-Revision steigt, das Modell wird als „veraltet“ markiert.
-- **Formatfehler:** `422 invalid_skill` mit `details` (Feld + Meldung).
-
-### `PUT /api/v1/skills/:slug` (Scope `ingest`)
-
-Wie `POST`, aber der Slug kommt aus der URL und überschreibt einen abweichenden Slug im Body. Antwort `201`/`200` mit `{ created, replaced: true, skill, indexed: true }`.
-
-### `DELETE /api/v1/skills/:slug` (Scope `ingest`)
-
-Archiviert den Skill (Soft-Delete): `{ "archived": true, "slug": "…" }`.
-
----
-
-## `POST /api/v1/feedback` (Scope `route`)
-
-Bewertet eine Routing-Entscheidung. Feedback ist unveränderlich (einmal pro `routeId`).
-
-```json
-{ "routeId": "0b6e5d2e-6b8e-4f0e-9d7a-2f6f2a2f1c11", "helpful": true }
-```
-
-```json
-{
-  "routeId": "0b6e5d2e-6b8e-4f0e-9d7a-2f6f2a2f1c11",
-  "helpful": false,
-  "correctSkillSlug": "gamedev-skills-ai-behavior-trees-utility-ai",
-  "note": "Gesucht war Behavior Tree, nicht Game AI"
-}
-```
-
-- `helpful: true` → `feedback = helpful`, positiver Zähler für den gewählten Skill.
-- `helpful: false` ohne Korrektur → `not_helpful`, negativer Zähler.
-- `helpful: false` + `correctSkillSlug` (oder `label: "wrong_skill"`) → `wrong_skill`, negativer Zähler für den falschen, positiver Zähler für den korrekten Skill.
-- Alternativ `label: "helpful" | "not_helpful" | "wrong_skill"` statt `helpful`.
-- Antwort: `{ "ok": true, "feedback": "helpful", "routeId": "…" }`.
-- Fehler: `404 not_found`, `409 duplicate`, `422 invalid` (z. B. `wrong_skill` ohne `correctSkillSlug`).
-- Positives Feedback (`helpful` oder `wrong_skill` mit Korrektur) wird beim nächsten Training als gewichtetes Beispiel (Gewicht 2) für den Ziel-Skill verwendet.
-
----
-
-## Modelle
-
-### `GET /api/v1/models` (Scope `read`)
-
-```json
-{
-  "active": {
-    "id": "…",
-    "version": "v20261219184344-42d6",
-    "kind": "skillrank-hash-mlp-v1",
-    "status": "active",
-    "skillCount": 952,
-    "classCount": 952,
-    "feedbackExamples": 0,
-    "sizeBytes": 13670000,
-    "libraryRevision": 5,
-    "stale": false,
-    "metrics": {
-      "validation": { "examples": 892, "top1": 0.965, "top3": 0.992, "mrr": 0.979, "logLoss": 0.128 },
-      "classifierValidation": { "examples": 892, "top1": 0.569, "top3": 0.865, "mrr": 0.637, "logLoss": 0.41 },
-      "train": { "examples": 2600, "loss": 0.12, "epochs": 5 },
-      "averageCandidates": 8.0,
-      "temperature": 0.9
-    },
-    "activatedAt": "…",
-    "createdAt": "…"
+  "ok": true,
+  "routeId": "4e6d2f1c-…",
+  "feedback": {
+    "id": "c0a1…",
+    "outcome": "solved",
+    "helpfulness": 5,
+    "legacy": "helpful",
+    "failureMode": null,
+    "correctSkillSlug": null
   },
-  "libraryRevision": 5,
-  "recent": []
+  "learning": {
+    "corrected": false,
+    "skillQuality": 0.71,
+    "trainExamples": 5
+  }
 }
 ```
 
-`recent` enthält die letzten 10 Modellversionen ohne Artefakt.
+What happens on submission:
 
-### `POST /api/v1/models/train` (Scope `manage`)
-
-Trainiert synchron und aktiviert das neue Modell atomar. Antwort:
-
-```json
-{
-  "ok": true,
-  "runId": "…",
-  "modelId": "…",
-  "version": "v20261219184344-42d6",
-  "metrics": { "validation": { "top1": 0.965, "…": "…" } },
-  "durationMs": 61700,
-  "feedbackExamples": 0,
-  "skillCount": 952,
-  "active": true
-}
-```
-
-- Läuft bereits ein Training: `409 training_in_progress`.
-- Training dauert bei ~950 Skills etwa 1–2 Minuten. In der Konsole/UI läuft es im Hintergrund mit Live-Fortschritt; für HTTP-Clients empfiehlt sich ein grosszügiges Timeout (≥ 180 s).
-- Pro Key gilt ein separates Trainingslimit (10 Anfragen/Minute).
+1. A `skill_feedback` row is stored with raw payload and derived fields; legacy `route_events.feedback` is kept in sync for
+   backward compatibility.
+2. The routed skill's aggregates and Bayesian quality prior are recomputed immediately:
+   `quality = (sum(sampleScore) + 0.55 * 4) / (feedbackCount + 4)`, where `sampleScore` is 0.75–1.0 for solved, 0.45–0.65 for
+   partial, 0.08–0.18 for not solved and 0.05 for abandoned. A correction gives the correct skill a 0.95 sample.
+3. The next training run uses feedback as weighted examples: corrections ×4, solved ×2.6, partially solved ×1.3, not solved and
+   abandoned as negative examples.
 
 ---
 
-## Betriebsendpunkte
+## GET /api/v1/search
 
-### `GET /api/health`
+Scope: `search`. Query parameters: `q` (required, 2–600 chars), `mode` (`hybrid` default, `keyword`, `semantic`), `limit` (1–30,
+default 8), `offset`, `category` (task type), `domain` (field), `tag`, `tool`, `risk` (comma-separated `low,medium,high`).
 
-Öffentlich, ohne Auth, `Cache-Control: no-store`.
+Response includes `query`, `mode`, `tookMs`, `total`, `candidatesScored`, `interpreted` (`language`, `tokens`, `concepts`) and
+`results[]` with `rank`, `slug`, `name`, `summary`, `taskType`, `category`, `domain`, `tags`, `tools`, `riskLevel`, `qualityScore`,
+`feedbackCount`, `source*`, `license`, `score`, `scores` breakdown, `matchedFields`, `matchedTerms`.
 
-```json
-{ "status": "ok", "service": "skilldesk", "database": "ok", "skills": 952, "model": { "version": "v…", "active": true, "skillCount": 952 }, "uptimeSeconds": 1234, "tookMs": 12 }
-```
-
-Bei DB-Fehler `503` mit `status: "degraded"`. Für Coolify/Traefik/Uptime-Checks geeignet.
-
-### `GET|POST /api/cron/maintenance`
-
-Auth: `Authorization: Bearer $CRON_SECRET` (nicht der API-Key).
-
-1. Löscht `route_events` älter als `ACTIVITY_RETENTION_DAYS` (Default 90).
-2. Zählt Feedback-Events seit Aktivierung des aktiven Modells.
-3. Trainiert automatisch, wenn `AUTO_RETRAIN !== "false"` und die Schwelle `AUTO_RETRAIN_FEEDBACK_THRESHOLD` (Default 25) erreicht ist. Läuft bereits ein Training, wird dies vermerkt.
-4. Speichert das Ergebnis unter `app_state.last_maintenance`.
-
-```json
-{
-  "ok": true,
-  "prunedEvents": 0,
-  "retentionDays": 90,
-  "activeModel": { "version": "v20261219184344-42d6", "skillCount": 952 },
-  "feedbackSinceActive": 3,
-  "autoRetrainThreshold": 25,
-  "autoRetrain": { "ran": false, "reason": "only 3/25 new feedback events since last training" },
-  "tookMs": 54
-}
+```bash
+curl -sS "https://skilldesk.dev/api/v1/search?q=docker%20hardening&domain=DevOps%20%26%20Cloud" \
+  -H "Authorization: Bearer $SKILLDESK_API_KEY"
 ```
 
 ---
 
-## CLI-Referenz
+## Skills API
 
-`skilldesk` ist ein dependency-freies Node-Skript ([cli/skilldesk.mjs](../cli/skilldesk.mjs)). Konfiguration: Flags > `SKILLDESK_URL` / `SKILLDESK_API_KEY` > `~/.config/skilldesk/config.json`.
+### GET /api/v1/skills
 
-| Befehl | Beschreibung |
-| --- | --- |
-| `skilldesk route "<task>" [--top N] [--context "…"] [--category X] [--tag X] [--tool X] [--risk low,medium] [--print human\|json\|slug\|skill] [--no-content] [--install [dir]]` | Route eine Aufgabe. `--slug` ist Kurzform für `--print slug`, `--skill` für `--print skill`. `--json` liefert die vollständige API-Antwort. |
-| `skilldesk search "<query>" [--limit 8] [--mode hybrid\|keyword\|semantic] [--category X] [--tag X] [--tool X] [--risk X] [--json]` | Hybride Suche. |
-| `skilldesk get <slug> [--json\|--meta] [--include-archived]` | Skill-Inhalt (Default), `--json` komplett, `--meta` ohne Inhalt. |
-| `skilldesk install <slug> [--dir .skills]` | Lädt den Skill und schreibt `.skills/<slug>/SKILL.md` (Frontmatter + Inhalt). |
-| `skilldesk route "<task>" --install .skills` | Route + Installation in einem Schritt. |
-| `skilldesk feedback <routeId> --helpful \| --not-helpful \| --wrong <slug> [--note "…"]` | Feedback senden. |
-| `skilldesk ingest <datei-oder-ordner> [--json]` | Alle `SKILL.md`-Dateien rekursiv per `POST /api/v1/skills` importieren (benötigt `ingest`). |
-| `skilldesk models [--json]` | Aktives Modell und Metriken. |
-| `skilldesk train [--json]` | Training synchron anstossen (benötigt `manage`). |
-| `skilldesk config [--url <url>] [--key <key>]` | Konfiguration anzeigen/speichern (`0600`). |
+Scope: `read`. Parameters: `category` (task type), `domain` (field), `tag`, `tool`, `risk`, `limit` (1–60), `offset`, `archived`
+(`include` to list archived/draft too). Returns `{ total, limit, offset, results: [...] }`.
 
-**Exit-Codes:** `0` Erfolg; `1` Fehler (API, Netzwerk, Konfiguration); `2` bei `--slug`/`--skill`, wenn kein Skill geroutet wurde (`review`/`no_match` ohne Skill).
+### GET /api/v1/skills/:slug
 
-**Agenten-Muster**
+Scope: `read`. Query `includeArchived=true` to fetch non-active skills. Returns full skill metadata and `content`.
 
-```sh
-# 1. Skill-Slug für eine Aufgabe holen und nur bei sicherem Routing ausführen
-slug=$(skilldesk route "$TASK" --slug) || { echo "Kein sicherer Skill"; exit 2; }
-skilldesk get "$slug" > /tmp/skill.md
+### POST /api/v1/skills
 
-# 2. Skill ins Projekt installieren und danach Feedback geben
-skilldesk route "$TASK" --install .skills
-# Feedback-Token aus der menschenlesbaren Ausgabe („Feedback-ID: …“) oder aus --json übernehmen
-```
+Scope: `ingest` (platform admin). Body is either `{ markdown: "---\nname: …\n---\n…" }` or a skill JSON object. Standard
+agent skills with only `name` and `description` are normalised and enriched. Creates or updates by slug and bumps the library
+revision. Returns `{ created, updated?, skill }` (201 on create, 200 on update).
+
+### PATCH /api/v1/skills/:slug
+
+Scope: `ingest` (platform admin). Body `{ status: "active" | "draft" | "archived" }`.
 
 ---
 
-## Fehlerbehandlung & Best Practices
+## Models API
 
-- Bei `review`: Skill wird mitgeliefert, aber die Konfidenz ist begrenzt. Agenten sollten einen Hinweis an den Nutzer geben oder mit `alternatives` nachfragen.
-- Bei `no_match`: `task` präzisieren (Technologie, Ziel, Rahmenbedingungen) oder Filter entfernen. `alternatives` zeigt, was am nächsten lag.
-- `warnings` beachten: Ein veraltetes Modell (`model.stale = true`) ist kein Fehler; neue Skills werden per Retrieval behandelt, bis das Modell neu trainiert ist.
-- Tasks nicht mit Secrets oder personenbezogenen Daten füllen: `task` und `context` werden im Aktivitätsprotokoll gespeichert (Retention `ACTIVITY_RETENTION_DAYS`).
-- Häufig genutzte Skills lokal cachen (`skilldesk install <slug>`), um nicht bei jedem Lauf denselben Inhalt zu übertragen.
+### GET /api/v1/models
+
+Scope: `read`. Returns `{ active, models }` summaries with version, status, class count, feedback examples, library revision,
+size, metrics and activation timestamps.
+
+### POST /api/v1/models/train
+
+Scope: `manage` (platform admin). Starts a training run if none is active; returns `202` with the run ID. Use the console or
+`GET /api/v1/models` to observe activation.
+
+---
+
+## Public and operational endpoints
+
+- `POST /api/demo/route` — public, rate-limited live routing preview for the landing page. Body `{ task }` (6–500 chars).
+  Returns decision, confidence, reason, top skill metadata (without full content), alternatives, signals, timings and warnings.
+  Never writes route events or counts against a workspace.
+- `GET /api/health` — database, library, model and migration health.
+- `POST /api/cron/maintenance` — requires `Authorization: Bearer $CRON_SECRET`. Prunes route events older than
+  `ACTIVITY_RETENTION_DAYS`, recomputes quality stats if needed, and triggers auto-retraining when feedback events since the
+  active model exceed `AUTO_RETRAIN_FEEDBACK_THRESHOLD` (unless `AUTO_RETRAIN=false`).
+
+---
+
+## CLI reference
+
+Install/link with `npm link` or invoke `node cli/skilldesk.mjs`. Config resolution: flags > environment (`SKILLDESK_URL`,
+`SKILLDESK_API_KEY`) > `~/.config/skilldesk/config.json`.
+
+```bash
+skilldesk config --url https://skilldesk.dev --key sd_live_...
+
+# Route
+skilldesk route "<task>" [--top 3] [--context "…"] [--category "<Task type>"] [--domain "<Field>"]
+                  [--tag X] [--tool X] [--risk low,medium] [--print human|json|slug|skill]
+                  [--no-content] [--install [dir]]
+
+# Search / read / install
+skilldesk search "<query>" [--limit 8] [--mode hybrid|keyword|semantic] [--category X] [--domain X] [--json]
+skilldesk get <slug> [--json|--meta]
+skilldesk install <slug> [--dir .skills]
+
+# Feedback v2
+skilldesk feedback <routeId> --outcome <solved|partially_solved|not_solved|abandoned> --rating <1-5>
+                  [--accuracy 1-5] [--actionability 1-5] [--completeness 1-5] [--clarity 1-5]
+                  [--would-reuse | --no-reuse] [--correct <slug>] [--failure-mode <mode>]
+                  [--note "evidence"] [--improvement "what would help"]
+                  [--agent opencode] [--model "…"] [--agent-version "…"]
+                  [--duration-ms N] [--steps N] [--tool-calls N] [--tokens N] [--retries N]
+                  # legacy: --helpful | --not-helpful | --wrong <correct-slug>
+
+# Platform admin only
+skilldesk ingest <file-or-folder> [--json]
+skilldesk train [--json]
+skilldesk models [--json]
+```
+
+Human-readable `route` output includes the skill metadata, route ID and the exact next-step instructions plus a ready feedback
+command. `--print slug` writes only the slug (exit code 2 when there is no match), which is convenient in agent shell loops.

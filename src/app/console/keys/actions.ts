@@ -2,8 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 
-import { createApiKey, isApiScope, revokeApiKey } from "@/lib/api-keys";
-import { requireAdmin } from "@/lib/auth";
+import { createApiKey, isApiScope, listApiKeys, revokeApiKey } from "@/lib/api-keys";
+import { requireWorkspace, getWorkspaceUsage } from "@/lib/workspaces";
 
 export interface CreateKeyState {
   ok?: boolean;
@@ -15,18 +15,38 @@ export interface CreateKeyState {
   rateLimit?: number;
 }
 
+const PLATFORM_SCOPES = new Set(["ingest", "manage"]);
+
 export async function createKeyAction(_prev: CreateKeyState, formData: FormData): Promise<CreateKeyState> {
-  const user = await requireAdmin();
+  const { user, workspace } = await requireWorkspace();
   const name = String(formData.get("name") ?? "").trim();
-  if (name.length < 2) return { error: "Bitte einen Namen mit mindestens 2 Zeichen angeben." };
-  if (name.length > 60) return { error: "Der Name darf maximal 60 Zeichen lang sein." };
+  if (name.length < 2) return { error: "Enter a name with at least 2 characters." };
+  if (name.length > 60) return { error: "The name must be 60 characters or fewer." };
   const rawScopes = formData.getAll("scopes").map(String);
-  const scopes = rawScopes.filter(isApiScope);
-  if (scopes.length === 0) return { error: "Bitte mindestens einen Scope auswählen." };
+  const requested = rawScopes.filter(isApiScope);
+  const scopes = requested.filter((scope) => user.role === "admin" || !PLATFORM_SCOPES.has(scope));
+  if (scopes.length === 0) return { error: "Select at least one scope." };
+  if (requested.length !== scopes.length) {
+    return { error: "The ingest and manage scopes are reserved for platform admin keys." };
+  }
   const rateRaw = Number(formData.get("rateLimitPerMin") ?? 240);
   const rateLimitPerMin = Number.isFinite(rateRaw) ? Math.min(2000, Math.max(10, Math.trunc(rateRaw))) : 240;
+
+  const [usage, existing] = await Promise.all([getWorkspaceUsage(workspace.id), listApiKeys(workspace.id)]);
+  const activeCount = existing.filter((key) => !key.revokedAt).length;
+  if (activeCount >= usage.apiKeysLimit) {
+    return { error: `This workspace already has ${usage.apiKeysLimit} active API keys (${usage.planName} plan limit). Revoke one first.` };
+  }
+
   try {
-    const created = await createApiKey({ name, scopes, rateLimitPerMin, createdBy: user.id, audit: true });
+    const created = await createApiKey({
+      name,
+      scopes,
+      workspaceId: workspace.id,
+      rateLimitPerMin,
+      createdBy: user.id,
+      audit: true,
+    });
     revalidatePath("/console/keys");
     revalidatePath("/console");
     return {
@@ -39,14 +59,15 @@ export async function createKeyAction(_prev: CreateKeyState, formData: FormData)
     };
   } catch (error) {
     console.error("create api key failed", error instanceof Error ? error.message : error);
-    return { error: "Der API-Key konnte nicht erstellt werden." };
+    return { error: "The API key could not be created." };
   }
 }
 
 export async function revokeKeyAction(formData: FormData): Promise<void> {
-  const user = await requireAdmin();
+  const { user, workspace } = await requireWorkspace();
   const id = String(formData.get("id") ?? "").trim();
   if (!id) return;
-  await revokeApiKey(id, user.id);
+  await revokeApiKey(id, user.id, workspace.id);
   revalidatePath("/console/keys");
+  revalidatePath("/console");
 }

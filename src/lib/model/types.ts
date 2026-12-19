@@ -1,7 +1,7 @@
 export const MODEL_KIND = "skillrank-hash-mlp-v1";
 export const MODEL_LABEL = "SkillRank";
 export const TEXT_DIM = 2048;
-export const RANKER_INPUTS = 12;
+export const RANKER_INPUTS = 14;
 export const RANKER_HIDDEN = 16;
 
 export interface SkillExample {

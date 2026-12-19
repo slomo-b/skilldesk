@@ -4,7 +4,8 @@ import { LogOut, ShieldCheck } from "lucide-react";
 import { logoutAction } from "@/app/auth-actions";
 import { ConsoleNav } from "@/components/console-nav";
 import { Logo } from "@/components/logo";
-import { requireUser } from "@/lib/auth";
+import { formatLimit } from "@/lib/plans";
+import { requireWorkspace, getWorkspaceUsage } from "@/lib/workspaces";
 
 export const dynamic = "force-dynamic";
 
@@ -18,55 +19,66 @@ function initials(name: string): string {
 }
 
 export default async function ConsoleLayout({ children }: { children: React.ReactNode }) {
-  const user = await requireUser();
+  const { user, workspace } = await requireWorkspace();
+  const usage = await getWorkspaceUsage(workspace.id);
 
   return (
     <div className="min-h-screen bg-paper lg:grid lg:grid-cols-[264px_minmax(0,1fr)]">
-      <aside className="relative sticky top-0 hidden h-screen flex-col overflow-hidden bg-ink-950 px-5 py-6 text-white lg:flex">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="orb -right-24 -top-24 h-72 w-72 bg-brand-600/30" />
-          <div className="orb -bottom-28 -left-24 h-72 w-72 bg-violet-600/25" />
+      <aside className="sticky top-0 hidden h-screen flex-col overflow-y-auto border-r border-line bg-white px-5 py-6 lg:flex">
+        <Logo href="/console" />
+        <div className="mt-5 rounded-xl border border-line bg-paper/60 px-3.5 py-3">
+          <p className="truncate text-sm font-bold text-ink" title={workspace.name}>
+            {workspace.name}
+          </p>
+          <div className="mt-1 flex items-center justify-between gap-2 text-[0.7rem] text-muted">
+            <span>{usage.planName} plan</span>
+            <span className="tabular-nums">
+              {formatLimit(usage.routesUsed)} / {formatLimit(usage.routeLimit)}
+            </span>
+          </div>
+          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-paper-2">
+            <div className="h-full rounded-full bg-brand-500" style={{ width: `${Math.max(2, usage.usagePercent)}%` }} />
+          </div>
+          <p className="mt-1.5 text-[0.66rem] text-muted">Routes this month · resets {usage.resetsAt.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</p>
         </div>
-        <div className="relative z-10 flex flex-1 flex-col">
-          <Logo href="/console" variant="light" />
-          <ConsoleNav />
-          <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-3.5">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400 to-violet-500 text-xs font-extrabold text-white">
-                {initials(user.name)}
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-white">{user.name}</p>
-                <p className="truncate text-[0.7rem] text-white/45">{user.email}</p>
-              </div>
-            </div>
-            <div className="mt-3 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/8 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-white/55">
-                <ShieldCheck className="h-3 w-3" /> {user.role === "admin" ? "Admin" : "Member"}
-              </span>
-              <form action={logoutAction}>
-                <button type="submit" className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-bold text-white/55 transition-colors hover:bg-white/10 hover:text-white">
-                  <LogOut className="h-3.5 w-3.5" /> Logout
-                </button>
-              </form>
+
+        <ConsoleNav />
+
+        <div className="mt-6 rounded-xl border border-line bg-paper/60 p-3.5">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink text-xs font-bold text-white">
+              {initials(user.name)}
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold text-ink">{user.name}</p>
+              <p className="truncate text-[0.7rem] text-muted">{user.email}</p>
             </div>
           </div>
-          <p className="mt-4 px-1 text-center text-[0.65rem] leading-relaxed text-white/25">
-            Läuft auf motherhost · v1.0.0
-          </p>
+          <div className="mt-3 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1 rounded-md border border-line bg-white px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-muted">
+              <ShieldCheck className="h-3 w-3" /> {user.role === "admin" ? "Platform admin" : "Member"}
+            </span>
+            <form action={logoutAction}>
+              <button type="submit" className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-semibold text-muted transition-colors hover:bg-paper-2 hover:text-ink">
+                <LogOut className="h-3.5 w-3.5" /> Sign out
+              </button>
+            </form>
+          </div>
         </div>
+        <p className="mt-4 px-1 text-center text-[0.65rem] text-muted/70">SkillDesk · running on motherhost</p>
       </aside>
 
       <div className="min-w-0">
-        <header className="sticky top-0 z-30 border-b border-line bg-paper/85 px-4 py-3 backdrop-blur-xl lg:hidden">
+        <header className="sticky top-0 z-30 border-b border-line bg-paper/92 px-4 py-3 backdrop-blur-xl lg:hidden">
           <div className="flex items-center justify-between gap-3">
             <Logo href="/console" compact />
             <div className="flex items-center gap-2">
+              <span className="badge badge-neutral">{usage.planName}</span>
               <Link href="/" className="btn btn-ghost btn-sm">
-                Startseite
+                Website
               </Link>
               <form action={logoutAction}>
-                <button type="submit" className="btn btn-secondary btn-sm" aria-label="Logout">
+                <button type="submit" className="btn btn-secondary btn-sm" aria-label="Sign out">
                   <LogOut className="h-3.5 w-3.5" />
                 </button>
               </form>

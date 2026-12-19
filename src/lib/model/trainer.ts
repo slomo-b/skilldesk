@@ -11,7 +11,7 @@ import {
   type PreparedSkill,
   type SkillDoc,
 } from "../search-core";
-import { models, routeEvents, skills, trainingRuns } from "../schema";
+import { models, routeEvents, skillFeedback, skills, trainingRuns } from "../schema";
 import { analyzeQuery, hash32, normalizeText, stemToken, truncate, type QueryAnalysis } from "../text";
 import { mulberry32, softmaxFromLogits, trainLinearSoftmax, type ClassifierExample, type LinearClassifier } from "./classifier";
 import {
@@ -46,7 +46,7 @@ globalForTraining.__skilldeskTraining = trainingLock;
 
 export class TrainingInProgressError extends Error {
   constructor() {
-    super("Es läuft bereits ein Trainingslauf.");
+    super("A training run is already in progress.");
     this.name = "TrainingInProgressError";
   }
 }
@@ -83,9 +83,10 @@ function buildSyntheticItems(doc: SkillDoc): Array<{ text: string; kind: "real" 
   items.push({ text: `${doc.name}: ${doc.summary}`, kind: "descriptor" });
   items.push({ text: doc.summary, kind: "descriptor" });
   if (doc.whenToUse) items.push({ text: truncate(doc.whenToUse, 320), kind: "descriptor" });
-  if (doc.tags.length > 0) {
+  if (doc.tags.length > 0 || doc.category) {
     const lead = doc.triggers[0] ?? doc.summary;
-    items.push({ text: `${lead} (${doc.tags.slice(0, 4).join(", ")})`, kind: "descriptor" });
+    const labels = [doc.category, doc.domain, ...doc.tags.slice(0, 3)].filter(Boolean);
+    items.push({ text: `${lead} (${labels.join(", ")})`, kind: "descriptor" });
   }
   const seen = new Set<string>();
   const unique: typeof items = [];
@@ -459,7 +460,7 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
     const rows = await db.select().from(skills).where(eq(skills.status, "active")).orderBy(asc(skills.slug));
     const docs = rows.map(skillRowToDoc);
     if (docs.length < 2) {
-      throw new Error("Für das Training werden mindestens 2 aktive Skills benötigt.");
+      throw new Error("At least 2 active skills are required for training.");
     }
     const classCount = docs.length;
     const classes: ModelClass[] = docs.map((doc) => ({ skillId: doc.id, slug: doc.slug, name: doc.name }));
@@ -470,39 +471,61 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
     const epochCount = classCount > 300 ? 5 : classCount > 150 ? 8 : classCount > 100 ? 12 : classCount > 60 ? 18 : 26;
     const maxTrainSamples = classCount > 300 ? 2600 : classCount > 150 ? 2200 : classCount > 80 ? 2600 : 4500;
 
-    // Positive feedback becomes additional, higher-weighted training data.
+    // Outcome feedback becomes additional, higher-weighted training data.
+    // Corrections (wrong chosen skill, correct skill supplied) are the strongest signal.
     const feedbackRows = await db
-      .select()
-      .from(routeEvents)
-      .where(inArray(routeEvents.feedback, ["helpful", "wrong_skill"]))
-      .orderBy(desc(routeEvents.createdAt))
-      .limit(1200);
+      .select({
+        task: routeEvents.task,
+        context: routeEvents.context,
+        outcome: skillFeedback.outcome,
+        helpfulness: skillFeedback.helpfulness,
+        failureMode: skillFeedback.failureMode,
+        skillId: skillFeedback.skillId,
+        correctSkillId: skillFeedback.correctSkillId,
+        createdAt: skillFeedback.createdAt,
+      })
+      .from(skillFeedback)
+      .innerJoin(routeEvents, eq(skillFeedback.routeEventId, routeEvents.id))
+      .orderBy(desc(skillFeedback.createdAt))
+      .limit(2500);
     const allSkillRows = await db.select({ id: skills.id, slug: skills.slug }).from(skills);
     const slugById = new Map(allSkillRows.map((row) => [row.id, row.slug]));
     const feedbackExamples: LabeledExample[] = [];
     const feedbackSeen = new Set<string>();
-    for (const event of feedbackRows) {
-      const targetSlug =
-        (event.correctSkillId ? slugById.get(event.correctSkillId) : undefined) ??
-        (event.feedback === "helpful" ? event.skillSlug ?? undefined : undefined);
-      if (!targetSlug) continue;
+    for (const row of feedbackRows) {
+      let targetSlug: string | undefined;
+      let weight = 0;
+      const corrected = Boolean(row.correctSkillId && row.correctSkillId !== row.skillId);
+      if (corrected) {
+        targetSlug = slugById.get(row.correctSkillId!);
+        weight = 4;
+      } else if (row.outcome === "solved") {
+        targetSlug = row.skillId ? slugById.get(row.skillId) : undefined;
+        weight = row.helpfulness >= 4 ? 2.6 : 1.8;
+      } else if (row.outcome === "partially_solved" && row.failureMode !== "wrong_skill" && row.helpfulness >= 3) {
+        targetSlug = row.skillId ? slugById.get(row.skillId) : undefined;
+        weight = 1.3;
+      }
+      if (!targetSlug || weight <= 0) continue;
       const label = classIndexBySlug.get(targetSlug);
       if (label === undefined) continue;
-      const text = truncate([event.task, event.context ?? ""].join(" ").trim(), 1200);
+      const text = truncate([row.task, row.context ?? ""].join(" ").trim(), 1200);
       const key = `${label}:${normalizeText(text)}`;
       if (feedbackSeen.has(key)) continue;
       feedbackSeen.add(key);
-      feedbackExamples.push({ text, label, weight: 2, kind: "feedback", real: true });
+      feedbackExamples.push({ text, label, weight, kind: "feedback", real: true });
     }
+    // In-memory label for the split stage (feedback examples are already labeled).
+    const feedbackCount = feedbackExamples.length;
 
     await progress("splitting");
     const split = buildSplits(docs, feedbackExamples, classCount);
-    if (split.train.length === 0) throw new Error("Es konnten keine Trainingsbeispiele erzeugt werden.");
+    if (split.train.length === 0) throw new Error("No training examples could be generated.");
     const cappedTrain = limitTrainingExamples(split.train, maxTrainSamples);
     await updateRun(runId, {
       skillCount: classCount,
       exampleCount: cappedTrain.length + split.validation.length,
-      feedbackExamples: feedbackExamples.length,
+      feedbackExamples: feedbackCount,
     });
 
     // --- 1. Hashed linear intent classifier --------------------------------
@@ -563,7 +586,7 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
       temperature: 1,
       thresholds: DEFAULT_THRESHOLDS,
       metrics: placeholderMetrics,
-      feedbackExamples: feedbackExamples.length,
+      feedbackExamples: feedbackCount,
       trainExamples: split.train.length,
     };
     const tempCompiled = compileModel(tempArtifact);
@@ -589,7 +612,7 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
       if (sample) trainSamples.push(sample);
     }
     if (trainSamples.length === 0) {
-      throw new Error("Es konnten keine Kandidatenlisten für das Ranking erzeugt werden.");
+      throw new Error("No candidate lists could be generated for ranking.");
     }
     const validationSamples: RankerSample[] = [];
     // For very large libraries a stratified subset keeps calibration/evaluation fast.
@@ -669,7 +692,7 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
       temperature,
       thresholds: DEFAULT_THRESHOLDS,
       metrics,
-      feedbackExamples: feedbackExamples.length,
+      feedbackExamples: feedbackCount,
       trainExamples: cappedTrain.length,
     };
     const sizeBytes = Buffer.byteLength(JSON.stringify(artifact), "utf8");
@@ -686,7 +709,7 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
           artifact,
           skillCount: classCount,
           classCount,
-          feedbackExamples: feedbackExamples.length,
+          feedbackExamples: feedbackCount,
           sizeBytes,
           metrics: metrics as unknown as Record<string, unknown>,
           libraryRevision: revision,
@@ -712,11 +735,11 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
       version: modelRow.version,
       metrics,
       durationMs: Math.round(performance.now() - started),
-      feedbackExamples: feedbackExamples.length,
+      feedbackExamples: feedbackCount,
       skillCount: classCount,
     };
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Unbekannter Trainingsfehler";
+    const message = error instanceof Error ? error.message : "Unknown training error";
     await updateRun(runId, { status: "failed", stage: "failed", error: truncate(message, 600), finishedAt: new Date() }).catch(
       () => undefined,
     );

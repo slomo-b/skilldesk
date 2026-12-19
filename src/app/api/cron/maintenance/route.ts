@@ -12,7 +12,7 @@ function authorized(request: Request): boolean {
   return request.headers.get("authorization") === `Bearer ${secret}`;
 }
 
-async function runMaintenance(): Promise<ReturnType<typeof apiJson>> {
+async function runMaintenance() {
   const started = Date.now();
   const retentionDaysRaw = Number(process.env.ACTIVITY_RETENTION_DAYS ?? 90);
   const retentionDays = Number.isFinite(retentionDaysRaw) ? Math.min(3650, Math.max(1, Math.trunc(retentionDaysRaw))) : 90;
@@ -29,15 +29,12 @@ async function runMaintenance(): Promise<ReturnType<typeof apiJson>> {
   if (activeModel) {
     const since = activeModel.activatedAt ?? activeModel.createdAt;
     const rows = await client<Array<{ count: number }>>`
-      SELECT count(*)::int AS count FROM route_events WHERE feedback IS NOT NULL AND created_at > ${since.toISOString()}::timestamptz
+      SELECT count(*)::int AS count FROM skill_feedback WHERE created_at > ${since.toISOString()}::timestamptz
     `;
     feedbackSinceActive = rows[0]?.count ?? 0;
   }
 
-  let retrain: { ran: boolean; reason: string; version?: string; error?: string } = {
-    ran: false,
-    reason: "auto-retrain disabled",
-  };
+  let retrain: { ran: boolean; reason: string; version?: string; error?: string } = { ran: false, reason: "auto-retrain disabled" };
   if (!autoRetrainEnabled) {
     retrain = { ran: false, reason: "AUTO_RETRAIN=false" };
   } else if (!activeModel) {
@@ -49,23 +46,12 @@ async function runMaintenance(): Promise<ReturnType<typeof apiJson>> {
       const trained = await trainDecisionModel({ trigger: "cron" });
       retrain = { ran: true, reason: `${feedbackSinceActive} new feedback events`, version: trained.version };
     } catch (error) {
-      retrain = {
-        ran: false,
-        reason: "training failed or already running",
-        error: error instanceof TrainingInProgressError ? "training_in_progress" : "training_failed",
-      };
+      retrain = { ran: false, reason: "training failed or already running", error: error instanceof TrainingInProgressError ? "training_in_progress" : "training_failed" };
       console.error("cron auto-retrain failed", error instanceof Error ? error.message : error);
     }
   }
 
-  await setAppState("last_maintenance", {
-    at: new Date().toISOString(),
-    prunedEvents,
-    retentionDays,
-    feedbackSinceActive,
-    autoRetrain: retrain,
-  });
-
+  await setAppState("last_maintenance", { at: new Date().toISOString(), prunedEvents, retentionDays, feedbackSinceActive, autoRetrain: retrain });
   const latestModel = retrain.ran ? await getActiveModelSummary() : activeModel;
   return apiJson({
     ok: true,
@@ -80,12 +66,12 @@ async function runMaintenance(): Promise<ReturnType<typeof apiJson>> {
 }
 
 export async function GET(request: Request) {
-  if (!authorized(request)) return apiError(401, "unauthorized", "Ungültiges oder fehlendes Cron-Secret.");
+  if (!authorized(request)) return apiError(401, "unauthorized", "Missing or invalid cron secret.");
   try {
     return await runMaintenance();
   } catch (error) {
     console.error("maintenance cron failed", error instanceof Error ? error.message : error);
-    return apiError(500, "maintenance_failed", "Wartung fehlgeschlagen.");
+    return apiError(500, "maintenance_failed", "Maintenance failed.");
   }
 }
 

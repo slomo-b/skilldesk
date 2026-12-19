@@ -2,6 +2,13 @@
 
 Stand: Dezember 2026 · Ziel: SkillDesk vollständig auf der bestehenden motherhost-Infrastruktur betreiben (Contabo VPS, Coolify, Traefik, PostgreSQL, S3-Backups). Die App teilt sich **keine** Datenbank und **kein** Docker-Netz mit motherhost oder anderen Apps.
 
+> **Aktueller Produktionsstand (19.12.2026):** SkillDesk ist auf der motherhost-VPS via Coolify deployed und läuft unter **<https://skilldesk.169.58.168.180.sslip.io>**.
+> - Coolify-Projekt `SkillDesk` (Project `qbkkgrgyhachwl7stvf6ervt`, Environment `production`), App `skilldesk` (`mzr5cdzdocvyrkbjcot2y6hn`), public GitHub-Repo `slomo-b/skilldesk`, Branch `master`, Build-Pack Dockerfile.
+> - Postgres 17 `skilldesk-db` (`s6qycr4uqwyf1pvpi3b9uduh`) als eigene Ressource im Coolify-Projekt; tägliches S3-Backup (`0 3 * * *`, Storage `contabo-eu`, 14 Snapshots / 30 Tage), erster Backup-Lauf erfolgreich verifiziert.
+> - Wartungs-Cron als Coolify Scheduled Task `skilldesk-maintenance` (`30 3 * * *`, 300 s Timeout); erster manueller Lauf erfolgreich.
+> - 952 Skills importiert, Decision-Modell trainiert und aktiv, API-Keys `Default Agent` (route/search/read) und `Admin CLI` (alle Scopes) erstellt. Admin-Zugangsdaten und API-Keys liegen lokal auf dem Laptop unter `~/.skilldesk/` (Modus 600).
+> - Healthcheck-Host ist `127.0.0.1` (nicht `localhost`), weil Busybox-`wget` im Alpine-Container `localhost` zuerst über IPv6 auflöst.
+
 ## 1. Zielbild
 
 ```text
@@ -61,7 +68,7 @@ Den internen Hostnamen (bzw. die von Coolify angebotene „Internal Database URL
 3. **Port:** `3000`.
 4. **Domain:** `https://skilldesk.deine-domain.ch` (Traefik + Let's Encrypt; ggf. Cloudflare-Proxy davor).
 5. **Healthcheck:** Pfad `/api/health`, Methode `GET`, erwarteter Status `200`, Intervall 30 s, Timeout 5 s, Startperiode 30 s. (Das Dockerfile bringt zusätzlich einen `HEALTHCHECK` mit `fetch` mit.)
-6. **Pre-Deployment-Command:** `node scripts/migrate.mjs` (läuft im **laufenden** Container – siehe Fallstrick unten).
+6. **Migrationen:** Das Dockerfile startet mit `node scripts/migrate.mjs && exec node server.js`; Migrationen laufen also bei jedem Container-Start idempotent und advisory-lock-geschützt, bevor der Server healthy wird. Ein Pre-Deployment-Command ist nicht erforderlich (kann optional auf `node scripts/migrate.mjs` gesetzt werden).
 7. **Post-Deployment-Command:** leer lassen (das Laden des Katalogs und das Training erfolgen bewusst über die Konsole, damit der Start schnell und idempotent bleibt).
 8. **Restart-Policy:** `unless-stopped`.
 9. **Ressourcen:** 2 CPUs, 2 GB RAM; Log-Rotation in Coolify/Docker aktivieren.
@@ -90,11 +97,10 @@ Keine Secrets in Client-Variablen (`NEXT_PUBLIC_*`) ablegen; SkillDesk benötigt
 ## 5. Erster Deploy & Ersteinrichtung
 
 1. **Deploy starten.** Der Build läuft im Dockerfile (deps → build → runner). Prüfe im Deployment-Log, dass `next build` erfolgreich war.
-2. **Migrationen:** Der Pre-Deployment-Command läuft im **alten/laufenden** Container. Beim allerersten Deploy gibt es noch keinen Container, daher nach dem Start einmal ausführen:
+2. **Migrationen:** laufen automatisch beim Container-Start (Dockerfile-CMD) und stehen im Deployment-Log (`Migrationen angewandt: 0000_init.sql, 0001_source_attribution.sql` bzw. `Datenbank ist aktuell`). Manuell nachholen (falls je nötig):
    ```sh
    docker exec <skilldesk-container> node scripts/migrate.mjs
    ```
-   (oder direkt im Coolify-Terminal der App). Erwartete Ausgabe: `Migrationen angewandt: 0000_init.sql, 0001_source_attribution.sql`.
 3. **Healthcheck prüfen:**
    ```sh
    curl -fsS https://skilldesk.deine-domain.ch/api/health
@@ -157,11 +163,10 @@ Ohne `jq` einfach die JSON-Antwort lesen. Bei falschem Secret: `401`. Der Endpun
 ### App-Update
 
 1. Code pushen → Coolify deployt automatisch (GitHub App) oder manuell „Deploy“.
-2. Der Pre-Deployment-Command `node scripts/migrate.mjs` läuft im laufenden Container; neue Migrationen werden daher erst **nach** dem Deploy aktiv. Nach dem Deploy einmal im neuen Container ausführen:
+2. Migrationen laufen automatisch beim Start des neuen Containers (Dockerfile-CMD). Falls ein Deploy vor dem Healthcheck abbricht, im Deployment-Log prüfen oder manuell nachholen:
    ```sh
    docker exec <skilldesk-container> node scripts/migrate.mjs
    ```
-   (oder zweimal deployen).
 3. Healthcheck und Kernflow prüfen (Login, Playground-Route, `/api/health`).
 
 ### Katalog-Update (GitHub)

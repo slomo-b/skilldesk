@@ -6,6 +6,8 @@
 
 Kein LLM-Call pro Routing, keine externen Abhängigkeiten: Hybridsuche (Postgres-FTS + Trigramme + Konzeptschicht), ein auf der eigenen VPS trainierter **SkillRank**-Klassifikator und ein kleines **listwise-trainiertes MLP** entscheiden lokal. Die App läuft vollständig auf der **motherhost-VPS** (Coolify/Docker, eigene Postgres-Datenbank, Healthcheck, Cron, S3-Backup).
 
+> **Live auf motherhost:** <https://skilldesk.169.58.168.180.sslip.io> · Coolify-Projekt `SkillDesk` · Postgres `skilldesk-db` mit täglichem S3-Backup (03:00 UTC) · Wartungs-Cron `30 3 * * *`. Eine eigene Subdomain (z. B. `skilldesk.mo-freelancer.ch`) kann in Coolify unter **Domains** ergänzt werden, sobald der A-Record auf `169.58.168.180` zeigt.
+
 ---
 
 ## Was drin ist
@@ -256,8 +258,8 @@ Kurzfassung – vollständige Checkliste: [docs/deployment-motherhost.md](docs/d
 1. **Coolify-Projekt** (`own` oder neues Projekt `skilldesk`) mit einer **eigenen PostgreSQL-17-Ressource** (kein öffentlicher Port, Volume, tägliche S3-Backups).
 2. **App aus Git** mit Build-Pack **Dockerfile** anlegen; Domain z. B. `skilldesk.deine-domain.ch` (Traefik + Let's Encrypt), Container-Port `3000`, Healthcheck `GET /api/health`.
 3. **Environment-Variablen** (jede genau einmal): `DATABASE_URL`, `AUTH_SECRET`, `APP_URL=https://…`, `CRON_SECRET`, optional `SETUP_MODE`, `SETUP_WINDOW_MINUTES`, `ACTIVITY_RETENTION_DAYS`, `AUTO_RETRAIN`, `AUTO_RETRAIN_FEEDBACK_THRESHOLD`.
-4. **Pre-Deployment-Command:** `node scripts/migrate.mjs` (läuft im laufenden Container; nach dem ersten Deploy ggf. einmal `docker exec <container> node scripts/migrate.mjs`).
-5. Nach dem Start `/setup` aufrufen (Fenster `SETUP_WINDOW_MINUTES`, Standard 60 Min.), Admin anlegen, in der Konsole **Katalog laden** (952 Skills) und **Decision-Modell trainieren** (~1 Min., läuft im Hintergrund mit Live-Fortschritt).
+4. **Migrationen:** laufen automatisch beim Container-Start (`Dockerfile`-CMD: `node scripts/migrate.mjs && exec node server.js`, advisory-lock-geschützt und idempotent). Ein Pre-Deployment-Command ist daher nicht nötig.
+5. Nach dem Start `/setup` aufrufen (Fenster `SETUP_WINDOW_MINUTES`, Standard 60 Min.), Admin anlegen, in der Konsole **Katalog laden** (952 Skills) und **Decision-Modell trainieren** (~1–2 Min., läuft im Hintergrund mit Live-Fortschritt).
 6. **API-Key** unter „API-Keys“ erstellen und als Secret beim Agenten hinterlegen.
 7. **Cron** in Coolify (täglich, z. B. 03:30 UTC): `GET https://<domain>/api/cron/maintenance` mit `Authorization: Bearer $CRON_SECRET`. Löscht Routen älter als `ACTIVITY_RETENTION_DAYS` und trainiert automatisch bei genug neuem Feedback.
 8. **Backups:** Postgres-Dump täglich nach S3 (Coolify), Restore einmal testen; der Katalog selbst ist über Git und `npm run catalog:sync` reproduzierbar.

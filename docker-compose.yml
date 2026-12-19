@@ -1,0 +1,62 @@
+# Self-hosted SkillDesk stack for the motherhost VPS (alternative to Coolify's Dockerfile deploy).
+# Coolify is recommended for TLS/Traefik and backups; see docs/deployment-motherhost.md.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-skilldesk}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD muss gesetzt sein}
+      POSTGRES_DB: ${POSTGRES_DB:-skilldesk}
+    volumes:
+      - skilldesk-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-skilldesk} -d ${POSTGRES_DB:-skilldesk}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - backend
+    # No published port: Postgres is only reachable on the internal backend network.
+
+  app:
+    build:
+      context: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-skilldesk}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-skilldesk}
+      AUTH_SECRET: ${AUTH_SECRET:?AUTH_SECRET muss gesetzt sein}
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      SETUP_MODE: ${SETUP_MODE:-true}
+      SETUP_WINDOW_MINUTES: ${SETUP_WINDOW_MINUTES:-60}
+      CRON_SECRET: ${CRON_SECRET:-}
+      ACTIVITY_RETENTION_DAYS: ${ACTIVITY_RETENTION_DAYS:-90}
+      AUTO_RETRAIN: ${AUTO_RETRAIN:-true}
+      AUTO_RETRAIN_FEEDBACK_THRESHOLD: ${AUTO_RETRAIN_FEEDBACK_THRESHOLD:-25}
+    command: ["sh", "-c", "node scripts/migrate.mjs && node server.js"]
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 2g
+    cpus: 2.0
+    networks:
+      - backend
+      - edge
+
+volumes:
+  skilldesk-db:
+
+networks:
+  backend:
+    internal: true
+  edge:

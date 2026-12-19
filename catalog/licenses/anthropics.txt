@@ -1,0 +1,4 @@
+Anthropic Skills (anthropics/skills)
+License: Apache-2.0
+Attribution: Anthropic
+Source: https://github.com/anthropics/skills

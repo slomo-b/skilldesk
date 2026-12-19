@@ -1,0 +1,175 @@
+import type { DocScore, SkillDoc } from "../search-core";
+import {
+  classifierLogits,
+  classifierProbabilities,
+  softmaxFromLogits,
+  type LinearClassifier,
+} from "./classifier";
+import type { SparseFeature } from "./features";
+import { rankerLogits } from "./ranker";
+import {
+  MODEL_KIND,
+  RANKER_INPUTS,
+  TEXT_DIM,
+  type ModelArtifact,
+  type RankerWeights,
+} from "./types";
+
+export interface CompiledModel {
+  artifact: ModelArtifact;
+  version: string;
+  kind: string;
+  classes: ModelArtifact["classes"];
+  slugToClass: Map<string, number>;
+  classifier: LinearClassifier;
+  ranker: RankerWeights;
+  temperature: number;
+  thresholds: { route: number; review: number };
+  trainedAt: string;
+  libraryRevision: number;
+}
+
+export function compileModel(artifact: ModelArtifact): CompiledModel {
+  const classes = artifact.classes ?? [];
+  const classCount = classes.length;
+  const dim = artifact.textDim || TEXT_DIM;
+  const classifier: LinearClassifier = {
+    dim,
+    classes: classCount,
+    w: Float32Array.from(artifact.w ?? []),
+    b: Float32Array.from(artifact.b ?? []),
+  };
+  const slugToClass = new Map<string, number>();
+  classes.forEach((cls, index) => slugToClass.set(cls.slug, index));
+  const ranker: RankerWeights = {
+    inputs: artifact.ranker?.inputs ?? RANKER_INPUTS,
+    hidden: artifact.ranker?.hidden ?? 16,
+    w1: artifact.ranker?.w1 ?? [],
+    b1: artifact.ranker?.b1 ?? [],
+    w2: artifact.ranker?.w2 ?? [],
+    b2: artifact.ranker?.b2 ?? 0,
+  };
+  return {
+    artifact,
+    version: artifact.version,
+    kind: artifact.kind || MODEL_KIND,
+    classes,
+    slugToClass,
+    classifier,
+    ranker,
+    temperature: artifact.temperature || 1,
+    thresholds: artifact.thresholds ?? { route: 0.46, review: 0.2 },
+    trainedAt: artifact.trainedAt,
+    libraryRevision: artifact.libraryRevision,
+  };
+}
+
+export interface ClassifierPrediction {
+  probabilities: Float32Array;
+  /** 1-based rank per class index (higher probability = better rank). */
+  rankByClass: Int32Array;
+  rankScoreByClass: Float32Array;
+  topIndices: number[];
+}
+
+export function predictClasses(compiled: CompiledModel, features: SparseFeature[]): ClassifierPrediction {
+  const probabilities = classifierProbabilities(compiled.classifier, features);
+  const count = probabilities.length;
+  const order = Array.from({ length: count }, (_, i) => i).sort((a, b) => probabilities[b] - probabilities[a]);
+  const rankByClass = new Int32Array(count);
+  const rankScoreByClass = new Float32Array(count);
+  order.forEach((classIndex, position) => {
+    rankByClass[classIndex] = position + 1;
+    rankScoreByClass[classIndex] = 1 / (1 + position);
+  });
+  return { probabilities, rankByClass, rankScoreByClass, topIndices: order };
+}
+
+export function classifierLogitsFor(compiled: CompiledModel, features: SparseFeature[]): Float32Array {
+  return classifierLogits(compiled.classifier, features);
+}
+
+export function softmaxForLogits(logits: Float32Array | number[], temperature = 1): Float32Array {
+  return softmaxFromLogits(logits, temperature);
+}
+
+export interface RankerCandidateInput {
+  doc: SkillDoc;
+  score: DocScore;
+  retrievalRank: number;
+}
+
+export interface RankedCandidate {
+  doc: SkillDoc;
+  score: DocScore;
+  retrievalRank: number;
+  features: number[];
+  logit: number;
+  probability: number;
+  classifierProbability: number;
+  classifierRank: number | null;
+}
+
+/**
+ * Candidate feature vector (12 features):
+ * 0 lexical, 1 trigger, 2 concept, 3 fuzzy, 4 tag/tool, 5 name (+exact),
+ * 6 classifier probability, 7 classifier rank score, 8 retrieval rank score,
+ * 9 feedback quality prior, 10 popularity, 11 exact-name flag.
+ */
+export function buildCandidateFeatures(
+  candidate: RankerCandidateInput,
+  compiled: CompiledModel,
+  prediction: ClassifierPrediction,
+  maxRouteCount: number,
+): number[] | null {
+  const classIndex = compiled.slugToClass.get(candidate.doc.slug);
+  if (classIndex === undefined) return null;
+  const classifierProbability = prediction.probabilities[classIndex] ?? 0;
+  const classifierRankScore = prediction.rankScoreByClass[classIndex] ?? 0;
+  const { doc, score } = candidate;
+  void maxRouteCount;
+  const priorQuality = (doc.positiveFeedback + 2) / (doc.positiveFeedback + doc.negativeFeedback + 4);
+  // Fixed saturation scale instead of "max in candidate set": prevents a single
+  // route from making a skill look 100% popular when counts are still tiny.
+  const popularity = Math.min(1, Math.log1p(Math.max(0, doc.routeCount)) / Math.log1p(50));
+  return [
+    score.lexicalScore,
+    score.triggerScore,
+    score.conceptScore,
+    score.fuzzyScore,
+    score.tagToolScore,
+    score.nameScore,
+    classifierProbability,
+    classifierRankScore,
+    1 / (1 + Math.max(0, candidate.retrievalRank - 1)),
+    Math.min(1, Math.max(0, priorQuality)),
+    Math.min(1, Math.max(0, popularity)),
+    score.exactName,
+  ];
+}
+
+export function rankCandidates(
+  candidates: RankerCandidateInput[],
+  compiled: CompiledModel,
+  prediction: ClassifierPrediction,
+): RankedCandidate[] {
+  const usable = candidates.filter((c) => compiled.slugToClass.has(c.doc.slug));
+  if (usable.length === 0) return [];
+  const maxRouteCount = Math.max(...usable.map((c) => c.doc.routeCount), 1);
+  const featureVectors = usable.map((c) => buildCandidateFeatures(c, compiled, prediction, maxRouteCount)!);
+  const logits = rankerLogits(compiled.ranker, featureVectors);
+  const probabilities = softmaxFromLogits(logits, compiled.temperature);
+  return usable
+    .map((candidate, index) => {
+      const classIndex = compiled.slugToClass.get(candidate.doc.slug)!;
+      return {
+        ...candidate,
+        features: featureVectors[index],
+        logit: logits[index],
+        probability: probabilities[index],
+        classifierProbability: prediction.probabilities[classIndex] ?? 0,
+        classifierRank: prediction.rankByClass[classIndex] ?? null,
+      };
+    })
+    .sort((a, b) => b.probability - a.probability || b.logit - a.logit);
+}

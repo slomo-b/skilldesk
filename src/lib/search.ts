@@ -1,0 +1,356 @@
+import { client } from "./db";
+import {
+  filterPrepared,
+  prepareSkill,
+  searchPreparedSkills,
+  type PreparedSkill,
+  type ScoredSkill,
+  type SearchFilters,
+  type SearchMode,
+  type SkillDoc,
+} from "./search-core";
+import type { RiskLevel } from "./schema";
+import { analyzeQuery, type QueryAnalysis } from "./text";
+
+export interface SearchParams {
+  q: string;
+  limit?: number;
+  offset?: number;
+  mode?: SearchMode;
+  filters?: SearchFilters;
+}
+
+export interface SearchResponse {
+  query: string;
+  mode: SearchMode;
+  analysis: QueryAnalysis;
+  hits: ScoredSkill[];
+  totalRanked: number;
+  candidatesScored: number;
+  tookMs: number;
+}
+
+interface RawSkillRow {
+  id: string;
+  slug: string;
+  name: string;
+  summary: string;
+  description: string;
+  when_to_use: string;
+  when_not_to_use: string;
+  category: string;
+  tags: string[] | null;
+  tools: string[] | null;
+  triggers: string[] | null;
+  examples: unknown;
+  content: string;
+  risk_level: RiskLevel;
+  status: SkillDoc["status"];
+  version: string;
+  author: string | null;
+  license: string | null;
+  source_url: string | null;
+  source_repo: string | null;
+  source_path: string | null;
+  source_commit: string | null;
+  source: string;
+  content_hash: string;
+  route_count: number;
+  positive_feedback: number;
+  negative_feedback: number;
+  last_routed_at: Date | string | null;
+  created_at: Date | string;
+  updated_at: Date | string;
+}
+
+function toDate(value: Date | string | null | undefined): Date | null {
+  if (!value) return null;
+  return value instanceof Date ? value : new Date(value);
+}
+
+export function rawRowToSkillDoc(row: RawSkillRow): SkillDoc {
+  const examples = Array.isArray(row.examples)
+    ? (row.examples as Array<{ task?: unknown; context?: unknown }>).map((ex) => ({
+        task: String(ex?.task ?? ""),
+        ...(ex?.context ? { context: String(ex.context) } : {}),
+      }))
+    : [];
+  return {
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    summary: row.summary,
+    description: row.description ?? "",
+    whenToUse: row.when_to_use ?? "",
+    whenNotToUse: row.when_not_to_use ?? "",
+    category: row.category,
+    tags: row.tags ?? [],
+    tools: row.tools ?? [],
+    triggers: row.triggers ?? [],
+    examples,
+    content: row.content,
+    riskLevel: row.risk_level,
+    status: row.status,
+    version: row.version,
+    author: row.author,
+    license: row.license,
+    sourceUrl: row.source_url,
+    sourceRepo: row.source_repo,
+    sourcePath: row.source_path,
+    sourceCommit: row.source_commit,
+    source: row.source,
+    contentHash: row.content_hash,
+    routeCount: Number(row.route_count ?? 0),
+    positiveFeedback: Number(row.positive_feedback ?? 0),
+    negativeFeedback: Number(row.negative_feedback ?? 0),
+    lastRoutedAt: toDate(row.last_routed_at),
+    createdAt: toDate(row.created_at) ?? new Date(),
+    updatedAt: toDate(row.updated_at) ?? new Date(),
+  };
+}
+
+function normalizeFilters(filters?: SearchFilters): SearchFilters | undefined {
+  if (!filters) return undefined;
+  const normalized: SearchFilters = {};
+  if (filters.category?.trim()) normalized.category = filters.category.trim();
+  if (filters.risks?.length) normalized.risks = filters.risks;
+  if (filters.tags?.length) normalized.tags = filters.tags.map((t) => t.trim()).filter(Boolean);
+  if (filters.tools?.length) normalized.tools = filters.tools.map((t) => t.trim()).filter(Boolean);
+  return Object.keys(normalized).length > 0 ? normalized : undefined;
+}
+
+type SqlFragment = ReturnType<typeof client>;
+
+function buildWhere(filters?: SearchFilters): SqlFragment {
+  const conditions: SqlFragment[] = [client`s.status = 'active'`];
+  if (filters?.category) conditions.push(client`s.category = ${filters.category}`);
+  if (filters?.risks?.length) conditions.push(client`s.risk_level::text = ANY(${filters.risks}::text[])`);
+  if (filters?.tags?.length) conditions.push(client`s.tags && ${filters.tags}::text[]`);
+  if (filters?.tools?.length) conditions.push(client`s.tools && ${filters.tools}::text[]`);
+  return conditions.reduce((acc, condition) => client`${acc} AND ${condition}`);
+}
+
+export function buildTsQuery(analysis: QueryAnalysis): string {
+  const terms: string[] = [];
+  const add = (term: string) => {
+    if (!/^[a-z0-9]+$/.test(term)) return;
+    if (term.length < 2) return;
+    if (!terms.includes(term)) terms.push(term);
+  };
+  for (const term of analysis.terms) {
+    if (term.kind === "stem") add(term.term);
+  }
+  for (const term of analysis.terms) {
+    if (term.kind === "original") add(term.term);
+  }
+  for (const term of analysis.expanded) add(term);
+  return terms.slice(0, 32).map((t) => `'${t}'`).join(" | ");
+}
+
+async function fetchCandidates(query: string, analysis: QueryAnalysis, filters?: SearchFilters): Promise<SkillDoc[]> {
+  const where = buildWhere(filters);
+  const tsq = buildTsQuery(analysis);
+  const normalized = analysis.normalized.slice(0, 300);
+  const hasFuzzy = normalized.length >= 3;
+
+  // ts_rank (not ts_rank_cd) keeps scoring cheap even with very long skill bodies.
+  const ftsCte = tsq
+    ? client`fts AS (
+        SELECT s.id, ts_rank(s.search_vector, to_tsquery('simple', ${tsq})) AS fts_rank
+        FROM skills s
+        WHERE s.search_vector @@ to_tsquery('simple', ${tsq}) AND ${where}
+        ORDER BY fts_rank DESC
+        LIMIT 60
+      )`
+    : client`fts AS (SELECT NULL::uuid AS id WHERE false)`;
+
+  // Fuzzy candidate generation only compares against the short name, which is
+  // ~30x faster than searching the full metadata text and still catches typos.
+  const fuzzyCte = hasFuzzy
+    ? client`fuzzy AS (
+        SELECT s.id, word_similarity(${normalized}, s.name) AS sim
+        FROM skills s
+        WHERE ${where}
+        ORDER BY sim DESC, s.route_count DESC
+        LIMIT 25
+      )`
+    : client`fuzzy AS (SELECT NULL::uuid AS id WHERE false)`;
+
+  const popularCte = client`popular AS (
+      SELECT s.id
+      FROM skills s
+      WHERE ${where}
+      ORDER BY s.route_count DESC, s.updated_at DESC
+      LIMIT 25
+    )`;
+
+  const rows = await client<RawSkillRow[]>`
+    WITH ${ftsCte}, ${fuzzyCte}, ${popularCte},
+    ids AS (
+      SELECT id FROM fts
+      UNION
+      SELECT id FROM fuzzy
+      UNION
+      SELECT id FROM popular
+    )
+    SELECT s.*
+    FROM skills s
+    JOIN ids ON ids.id = s.id
+  `;
+  return rows.map(rawRowToSkillDoc);
+}
+
+interface PreparedCacheEntry {
+  contentHash: string;
+  prepared: PreparedSkill;
+}
+
+const globalForSearch = globalThis as unknown as {
+  __skilldeskPreparedCache?: Map<string, PreparedCacheEntry>;
+};
+const preparedCache = globalForSearch.__skilldeskPreparedCache ?? new Map<string, PreparedCacheEntry>();
+globalForSearch.__skilldeskPreparedCache = preparedCache;
+
+/**
+ * Preparing a skill tokenises its fields and builds trigram sets. That work is
+ * cached per skill content hash; only the small mutable stats (route count,
+ * feedback) are refreshed on every request.
+ */
+export function getPreparedSkill(doc: SkillDoc): PreparedSkill {
+  const cached = preparedCache.get(doc.slug);
+  if (cached && cached.contentHash === doc.contentHash) {
+    return { ...cached.prepared, doc };
+  }
+  const prepared = prepareSkill(doc);
+  preparedCache.set(doc.slug, { contentHash: doc.contentHash, prepared });
+  if (preparedCache.size > 5000) {
+    const oldest = preparedCache.keys().next().value;
+    if (oldest && oldest !== doc.slug) preparedCache.delete(oldest);
+  }
+  return prepared;
+}
+
+export async function searchLibrary(params: SearchParams): Promise<SearchResponse> {
+  const started = performance.now();
+  const q = params.q.trim().slice(0, 600);
+  const mode: SearchMode = params.mode ?? "hybrid";
+  const limit = Math.min(50, Math.max(1, params.limit ?? 10));
+  const offset = Math.max(0, params.offset ?? 0);
+  const filters = normalizeFilters(params.filters);
+  const analysis = analyzeQuery(q);
+  if (!q) {
+    return { query: q, mode, analysis, hits: [], totalRanked: 0, candidatesScored: 0, tookMs: 0 };
+  }
+  const docs = await fetchCandidates(q, analysis, filters);
+  const prepared = docs.map(getPreparedSkill);
+  const ranked = searchPreparedSkills(prepared, q, { mode, limit: 500 }).hits.map((hit, index) => ({
+    ...hit,
+    rank: index + 1,
+  }));
+  const hits = ranked.slice(offset, offset + limit);
+  return {
+    query: q,
+    mode,
+    analysis,
+    hits,
+    totalRanked: ranked.length,
+    candidatesScored: docs.length,
+    tookMs: Math.round((performance.now() - started) * 10) / 10,
+  };
+}
+
+export async function searchDocsInMemoryForTests(query: string, docs: SkillDoc[], limit = 10) {
+  return searchPreparedSkills(docs.map(prepareSkill), query, { limit });
+}
+
+export async function getSkillBySlug(slug: string, options?: { includeArchived?: boolean }): Promise<SkillDoc | null> {
+  const rows = await client<RawSkillRow[]>`
+    SELECT * FROM skills WHERE slug = ${slug} ${options?.includeArchived ? client`` : client`AND status = 'active'`} LIMIT 1
+  `;
+  return rows[0] ? rawRowToSkillDoc(rows[0]) : null;
+}
+
+export async function getSkillBySlugAnyStatus(slug: string): Promise<SkillDoc | null> {
+  const rows = await client<RawSkillRow[]>`SELECT * FROM skills WHERE slug = ${slug} LIMIT 1`;
+  return rows[0] ? rawRowToSkillDoc(rows[0]) : null;
+}
+
+export async function getSkillDocsBySlugs(slugs: string[]): Promise<SkillDoc[]> {
+  if (slugs.length === 0) return [];
+  const rows = await client<RawSkillRow[]>`SELECT * FROM skills WHERE slug = ANY(${slugs}::text[])`;
+  return rows.map(rawRowToSkillDoc);
+}
+
+export async function loadActiveSkillDocs(limit = 5000): Promise<SkillDoc[]> {
+  const rows = await client<RawSkillRow[]>`
+    SELECT * FROM skills WHERE status = 'active' ORDER BY route_count DESC, name ASC LIMIT ${limit}
+  `;
+  return rows.map(rawRowToSkillDoc);
+}
+
+export async function loadActivePreparedSkills(limit = 5000): Promise<PreparedSkill[]> {
+  const docs = await loadActiveSkillDocs(limit);
+  return docs.map(prepareSkill);
+}
+
+export async function countActiveSkills(): Promise<number> {
+  const [row] = await client<Array<{ count: number }>>`SELECT count(*)::int AS count FROM skills WHERE status = 'active'`;
+  return row?.count ?? 0;
+}
+
+export interface FacetBucket {
+  value: string;
+  count: number;
+}
+
+export interface LibraryFacets {
+  categories: FacetBucket[];
+  tags: FacetBucket[];
+  tools: FacetBucket[];
+  risks: FacetBucket[];
+}
+
+export async function getLibraryFacets(): Promise<LibraryFacets> {
+  const [categories, tags, tools, risks] = await Promise.all([
+    client<FacetBucket[]>`SELECT category AS value, count(*)::int AS count FROM skills WHERE status = 'active' GROUP BY category ORDER BY count DESC, value ASC`,
+    client<FacetBucket[]>`SELECT tag AS value, count(*)::int AS count FROM skills, unnest(tags) AS tag WHERE status = 'active' GROUP BY tag ORDER BY count DESC, value ASC LIMIT 40`,
+    client<FacetBucket[]>`SELECT tool AS value, count(*)::int AS count FROM skills, unnest(tools) AS tool WHERE status = 'active' GROUP BY tool ORDER BY count DESC, value ASC LIMIT 30`,
+    client<FacetBucket[]>`SELECT risk_level::text AS value, count(*)::int AS count FROM skills WHERE status = 'active' GROUP BY risk_level ORDER BY value ASC`,
+  ]);
+  return {
+    categories: categories.map((r) => ({ value: r.value, count: Number(r.count) })),
+    tags: tags.map((r) => ({ value: r.value, count: Number(r.count) })),
+    tools: tools.map((r) => ({ value: r.value, count: Number(r.count) })),
+    risks: risks.map((r) => ({ value: r.value, count: Number(r.count) })),
+  };
+}
+
+export interface BrowseParams {
+  filters?: SearchFilters;
+  limit?: number;
+  offset?: number;
+  sort?: "popular" | "name" | "recent";
+}
+
+export async function browseSkills(params: BrowseParams = {}): Promise<{ docs: SkillDoc[]; total: number }> {
+  const filters = normalizeFilters(params.filters);
+  const where = buildWhere(filters);
+  const limit = Math.min(60, Math.max(1, params.limit ?? 12));
+  const offset = Math.max(0, params.offset ?? 0);
+  const orderBy =
+    params.sort === "name"
+      ? client`s.name ASC`
+      : params.sort === "recent"
+        ? client`s.updated_at DESC`
+        : client`s.route_count DESC, s.name ASC`;
+  const [rows, countRows] = await Promise.all([
+    client<RawSkillRow[]>`SELECT s.* FROM skills s WHERE ${where} ORDER BY ${orderBy} LIMIT ${limit} OFFSET ${offset}`,
+    client<Array<{ count: number }>>`SELECT count(*)::int AS count FROM skills s WHERE ${where}`,
+  ]);
+  return { docs: rows.map(rawRowToSkillDoc), total: countRows[0]?.count ?? 0 };
+}
+
+/** Helper used by in-memory / script contexts where only a subset should be searched. */
+export function searchPrepared(prepared: PreparedSkill[], query: string, mode: SearchMode, limit: number) {
+  return searchPreparedSkills(filterPrepared(prepared), query, { mode, limit });
+}

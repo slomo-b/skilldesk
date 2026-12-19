@@ -1,0 +1,55 @@
+{
+  "name": "skilldesk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SkillDesk — searchable AI skill library with hybrid search, API routing, CLI and a small trained decision model.",
+  "type": "module",
+  "bin": {
+    "skilldesk": "./cli/skilldesk.mjs"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node scripts/start-standalone.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node scripts/migrate.mjs",
+    "db:migrate:prod": "node scripts/migrate.mjs",
+    "db:seed": "tsx scripts/seed.ts",
+    "catalog:sync": "tsx scripts/sync-catalog.ts",
+    "user:create": "tsx scripts/create-user.ts",
+    "key:create": "tsx scripts/create-key.ts",
+    "train": "tsx scripts/train.ts",
+    "cli": "node cli/skilldesk.mjs",
+    "test:smoke": "tsx scripts/smoke-test.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@fontsource-variable/manrope": "^5.2.8",
+    "clsx": "^2.1.1",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "lucide-react": "^0.560.0",
+    "next": "16.5.3",
+    "postgres": "^3.4.7",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "yaml": "^2.8.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "drizzle-kit": "^0.31.5",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

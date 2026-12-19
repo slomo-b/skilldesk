@@ -1,0 +1,34 @@
+import { NextResponse } from "next/server";
+
+import { pingDatabase } from "@/lib/db";
+import { getActiveModelSummary } from "@/lib/queries";
+import { countActiveSkills } from "@/lib/search";
+
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  const started = Date.now();
+  try {
+    const dbOk = await pingDatabase();
+    if (!dbOk) throw new Error("database unreachable");
+    const [skills, model] = await Promise.all([countActiveSkills(), getActiveModelSummary()]);
+    return NextResponse.json(
+      {
+        status: "ok",
+        service: "skilldesk",
+        database: "ok",
+        skills,
+        model: model ? { version: model.version, active: true, skillCount: model.skillCount } : null,
+        uptimeSeconds: Math.round(process.uptime()),
+        tookMs: Date.now() - started,
+      },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  } catch (error) {
+    console.error("health check failed", error instanceof Error ? error.message : error);
+    return NextResponse.json(
+      { status: "degraded", service: "skilldesk", database: "error", skills: 0, model: null, tookMs: Date.now() - started },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+}

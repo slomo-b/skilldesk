@@ -1,0 +1,4 @@
+OpenAI Skills (openai/skills)
+License: per-skill, see each SKILL.md
+Attribution: OpenAI
+Source: https://github.com/openai/skills

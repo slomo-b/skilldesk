@@ -10,9 +10,10 @@ No third-party model call per route: hybrid search (Postgres full-text + trigram
 intent classifier and a small listwise reranker decide on the server. The product is a multi-tenant SaaS running on the
 **motherhost VPS** (Coolify/Docker, own Postgres database, health check, scheduled maintenance and S3 backups).
 
-> **Current production URL:** <https://skilldesk.169.58.168.180.sslip.io> · target domain **`skilldesk.dev`** (pending domain
-> registration and DNS A record `skilldesk.dev → 169.58.168.180`). Coolify project `SkillDesk`, app `skilldesk`, database
-> `skilldesk-db`, daily S3 backup at 03:00 UTC, maintenance cron at 30 3 * * *.
+> **Current production URL:** <https://skilldesk.169.58.168.180.sslip.io> · target domain **`skilldesk.dev`**. The domain is
+> currently parked on a hosting page (`128.65.195.180`); change its DNS A record to `169.58.168.180` (and optionally `www`) to
+> switch production. Coolify project `SkillDesk`, app `skilldesk`, database `skilldesk-db`, daily S3 backup at 03:00 UTC,
+> maintenance cron at 30 3 * * *.
 
 ---
 

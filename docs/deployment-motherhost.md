@@ -17,8 +17,9 @@ domain switch procedures. Never commit secrets or print them in logs or chat.
 - **Scheduled task:** `skilldesk-maintenance`, cron `30 3 * * *`, calls `/api/cron/maintenance` with `CRON_SECRET` for retention
   cleanup and auto-retraining.
 - **Current URL:** <https://skilldesk.169.58.168.180.sslip.io>.
-- **Target domain:** `skilldesk.dev` (currently unregistered / no DNS). Register the domain and create an A record
-  `skilldesk.dev → 169.58.168.180` (and optionally `www` CNAME/A) before adding it to Coolify.
+- **Target domain:** `skilldesk.dev`. As of the last check it resolves to `128.65.195.180` and serves a hosting
+  “under construction” page. To switch production, point the DNS A record `skilldesk.dev → 169.58.168.180` (and optionally
+  `www`) and add the domain in Coolify as described below.
 
 Local production notes and credentials are stored on the developer laptop in `~/.skilldesk/` with mode 600:
 `admin-credentials.txt`, `api-keys.txt`, `deployment-secrets.json`, `deploy-state.json`, `README.txt`. Do not print these values.

@@ -388,14 +388,15 @@ export async function importCuratedCatalog(options: { userId?: string | null; au
       });
     }
   }
-  // Archive GitHub-sourced skills that are no longer part of the synced catalog
-  // (for example after a slug rename). User imports and API skills stay untouched.
+  // Archive catalog-sourced skills (GitHub mirrors and legacy curated originals) that are
+  // no longer part of the synced catalog (for example after a slug rename or taxonomy
+  // migration). User imports and API skills stay untouched.
   let archivedMissing = 0;
   if (result.errors.length === 0 && result.slugs.length > 0) {
     const stale = await db
       .select({ id: skills.id })
       .from(skills)
-      .where(and(eq(skills.source, "github"), eq(skills.status, "active"), notInArray(skills.slug, result.slugs)));
+      .where(and(inArray(skills.source, ["github", "curated"]), eq(skills.status, "active"), notInArray(skills.slug, result.slugs)));
     if (stale.length > 0) {
       await db.update(skills).set({ status: "archived", updatedAt: new Date() }).where(inArray(skills.id, stale.map((row) => row.id)));
       archivedMissing = stale.length;

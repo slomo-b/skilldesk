@@ -1,0 +1,168 @@
+{
+  "axe": {
+    "01-architecture-portfolio": {
+      "without": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 7,
+            "help": "Elements must meet minimum color contrast ratio thresholds"
+          }
+        ],
+        "passes": 20
+      },
+      "with": {
+        "violations": [],
+        "passes": 17
+      }
+    },
+    "02-keyboard-configurator": {
+      "without": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 2,
+            "help": "Elements must meet minimum color contrast ratio thresholds"
+          }
+        ],
+        "passes": 19
+      },
+      "with": {
+        "violations": [],
+        "passes": 25
+      }
+    },
+    "03-benefits-portal": {
+      "without": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 14,
+            "help": "Elements must meet minimum color contrast ratio thresholds"
+          }
+        ],
+        "passes": 16
+      },
+      "with": {
+        "violations": [],
+        "passes": 29
+      }
+    },
+    "04-fleet-dashboard": {
+      "without": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 29,
+            "help": "Elements must meet minimum color contrast ratio thresholds"
+          }
+        ],
+        "passes": 11
+      },
+      "with": {
+        "violations": [],
+        "passes": 29
+      }
+    },
+    "05-observability-landing": {
+      "without": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 19,
+            "help": "Elements must meet minimum color contrast ratio thresholds"
+          }
+        ],
+        "passes": 15
+      },
+      "with": {
+        "violations": [],
+        "passes": 25
+      }
+    }
+  },
+  "interactions": [
+    {
+      "name": "02 with: 3D canvas rendered with WebGL and no blank frame",
+      "ok": true,
+      "detail": "{\"w\":1050,\"h\":824,\"gl\":true,\"noWebgl\":false}"
+    },
+    {
+      "name": "02 with: case/keycap/switch controls update state",
+      "ok": true,
+      "detail": "Bone · Signal · Click"
+    },
+    {
+      "name": "02 with: exploded view toggles and announces state",
+      "ok": true,
+      "detail": "Reassemble"
+    },
+    {
+      "name": "02 with: add to build gives live status",
+      "ok": true,
+      "detail": "Build saved: Bone case, Signal keycaps, Click switches. Checkout is di"
+    },
+    {
+      "name": "04 with: status filter narrows watchlist",
+      "ok": true,
+      "detail": "2 vehicles: TRK-1088, TRK-1094"
+    },
+    {
+      "name": "04 with: search combines with filter",
+      "ok": true,
+      "detail": "1 vehicle"
+    },
+    {
+      "name": "04 with: theme switch swaps semantic tokens",
+      "ok": true,
+      "detail": "light bg=rgb(238, 242, 240)"
+    },
+    {
+      "name": "04 with: token layers dialog opens and closes",
+      "ok": true,
+      "detail": "opened + closed with dialog"
+    },
+    {
+      "name": "03 with: empty submit shows focus-managed error summary",
+      "ok": true,
+      "detail": "8 linked errors, focus=error-summary"
+    },
+    {
+      "name": "01 with: project hover shows SVG preview panel",
+      "ok": true,
+      "detail": "preview visible with SVG drawing"
+    },
+    {
+      "name": "05 with: FAQ opens additional answers",
+      "ok": true,
+      "detail": "2 FAQ items open"
+    }
+  ],
+  "consoleErrors": {
+    "01-architecture-portfolio": {
+      "without": [],
+      "with": []
+    },
+    "02-keyboard-configurator": {
+      "without": [],
+      "with": []
+    },
+    "03-benefits-portal": {
+      "without": [],
+      "with": []
+    },
+    "04-fleet-dashboard": {
+      "without": [],
+      "with": []
+    },
+    "05-observability-landing": {
+      "without": [],
+      "with": []
+    }
+  }
+}

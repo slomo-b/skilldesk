@@ -1,0 +1,501 @@
+{
+  "title": "SkillDesk test catalog — 5 prompts, built with and without SkillDesk",
+  "generatedAt": "2026-12-21T19:15:29.271Z",
+  "methodology": {
+    "agent": "OpenCode harness, DeepSeek V4.1 Flash",
+    "routeSource": "Production SkillDesk API at https://skilldesk.169.58.168.180.sslip.io",
+    "baseline": "Prompt only, no SkillDesk route or skill content.",
+    "withSkill": "Applied the routed SKILL.md content and the returned usage contract (schema 2026-12), then submitted outcome feedback via POST /api/v1/feedback.",
+    "screenshots": "Headless Chromium via playwright-core; desktop 1440px and mobile 390px; fold comparison sheets 1600px wide.",
+    "audit": "axe-core WCAG 2.0/2.1/2.2 A+AA rules; Playwright interaction checks; not a blind human preference study.",
+    "disclaimer": "All five websites are concept demos with fictional brands, copy and data. Upstream skill content remains under its license."
+  },
+  "summary": {
+    "prompts": 5,
+    "routedSkills": 5,
+    "baselineAxeNodes": 71,
+    "withAxeViolations": 0,
+    "interactionsPassed": 11,
+    "interactionsTotal": 11,
+    "feedbackSubmitted": 5
+  },
+  "interactions": [
+    {
+      "name": "02 with: 3D canvas rendered with WebGL and no blank frame",
+      "ok": true,
+      "detail": "{\"w\":1050,\"h\":824,\"gl\":true,\"noWebgl\":false}"
+    },
+    {
+      "name": "02 with: case/keycap/switch controls update state",
+      "ok": true,
+      "detail": "Bone · Signal · Click"
+    },
+    {
+      "name": "02 with: exploded view toggles and announces state",
+      "ok": true,
+      "detail": "Reassemble"
+    },
+    {
+      "name": "02 with: add to build gives live status",
+      "ok": true,
+      "detail": "Build saved: Bone case, Signal keycaps, Click switches. Checkout is di"
+    },
+    {
+      "name": "04 with: status filter narrows watchlist",
+      "ok": true,
+      "detail": "2 vehicles: TRK-1088, TRK-1094"
+    },
+    {
+      "name": "04 with: search combines with filter",
+      "ok": true,
+      "detail": "1 vehicle"
+    },
+    {
+      "name": "04 with: theme switch swaps semantic tokens",
+      "ok": true,
+      "detail": "light bg=rgb(238, 242, 240)"
+    },
+    {
+      "name": "04 with: token layers dialog opens and closes",
+      "ok": true,
+      "detail": "opened + closed with dialog"
+    },
+    {
+      "name": "03 with: empty submit shows focus-managed error summary",
+      "ok": true,
+      "detail": "8 linked errors, focus=error-summary"
+    },
+    {
+      "name": "01 with: project hover shows SVG preview panel",
+      "ok": true,
+      "detail": "preview visible with SVG drawing"
+    },
+    {
+      "name": "05 with: FAQ opens additional answers",
+      "ok": true,
+      "detail": "2 FAQ items open"
+    }
+  ],
+  "cases": [
+    {
+      "id": "01-architecture-portfolio",
+      "number": "01",
+      "short": "Editorial architecture portfolio",
+      "brand": "Meridian Studio → Atelier Voss",
+      "kind": "Editorial / brand portfolio",
+      "sourceNote": "Anthropic · frontend-design",
+      "differences": [
+        [
+          "Art direction rooted in the subject",
+          "Replaced the warm cream + terracotta template and serif-with-one-italic-word headline with a cool mineral, basalt and pine palette, huge Fraunces display type and an architectural section drawing as the hero."
+        ],
+        [
+          "One bold idea instead of a uniform card grid",
+          "The portfolio index uses asymmetric rows driven by year, project and place rather than three identical rounded cards with gradient placeholders."
+        ],
+        [
+          "Purposeful motion",
+          "A single orchestrated headline reveal, a drawn-line SVG section and a hover/focus preview panel that swaps elevations for each project. Reduced-motion turns every animation off."
+        ],
+        [
+          "Better writing and structure",
+          "Plain project descriptions instead of 'Building tomorrow's spaces, today.'; the studio ethos, approach and contact block each make one argument."
+        ],
+        [
+          "Craft floor verified",
+          "Skip link, visible focus rings, 44px+ targets, responsive down to 390px and zero axe WCAG A/AA findings. The baseline had 7 contrast failures."
+        ]
+      ],
+      "route": {
+        "decision": "routed",
+        "confidence": 0.5888,
+        "reason": "Retrieval fusion selected \"Frontend Design\" with 59% confidence because the intent classifier was uncertain (signals: Name, Description, Anleitung, Triggers & examples, lead over next candidate 55 points).",
+        "usageNext": "apply_skill",
+        "modelVersion": "v20261219203930-2bda",
+        "routedAt": "2026-12-21T18:56:00.929Z",
+        "prompt": "Frontend Design: create a distinctive intentional portfolio website for an avant-garde architecture studio with aesthetic direction, expressive typography, asymmetric editorial layout, scroll storytelling, purposeful motion and non-templated responsive UI.",
+        "skill": {
+          "slug": "frontend-design",
+          "name": "Frontend Design",
+          "taskType": "Design & UX",
+          "domain": "Design & UX",
+          "author": "Anthropic",
+          "license": "Apache-2.0",
+          "repo": "anthropics/skills",
+          "sourceUrl": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md",
+          "contentChars": 9074,
+          "qualityBefore": 0.55,
+          "feedbackCountBefore": 0
+        },
+        "feedback": {
+          "outcome": "solved",
+          "helpfulness": 5,
+          "legacy": "helpful",
+          "learning": {
+            "corrected": false,
+            "skillQuality": 0.64,
+            "trainExamples": 1
+          },
+          "submittedAt": "2026-12-21T19:12:10.840Z"
+        }
+      },
+      "audit": {
+        "without": {
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "nodes": 7,
+              "help": "Elements must meet minimum color contrast ratio thresholds"
+            }
+          ],
+          "passes": 20
+        },
+        "with": {
+          "violations": [],
+          "passes": 17
+        },
+        "consoleErrors": {
+          "without": [],
+          "with": []
+        }
+      }
+    },
+    {
+      "id": "02-keyboard-configurator",
+      "number": "02",
+      "short": "3D mechanical keyboard configurator",
+      "brand": "KeyForge → KINETIC K87",
+      "kind": "3D product configurator",
+      "sourceNote": "gamedev-skills · threejs-scene-setup",
+      "differences": [
+        [
+          "Real Three.js r187 scene pipeline",
+          "Import map, Scene, PerspectiveCamera, WebGLRenderer, capped pixel ratio, a THREE.Timer with clamped delta inside renderer.setAnimationLoop, resize handling and OrbitControls with damping."
+        ],
+        [
+          "PBR materials, light rig and shadows",
+          "The skill's material pattern: room environment for IBL, hemisphere fill, a 3.1-intensity key light with a fitted 2048² shadow camera, cool rim light and ACES tone mapping. A 62-key gasket-mounted model replaces the flat unlit box grid."
+        ],
+        [
+          "Product UI wired to the scene",
+          "Finish, keycap and switch controls update materials and copy live, the price and build summary stay in sync, and an exploded-view toggle lifts keycaps to expose switches."
+        ],
+        [
+          "Resilience and accessibility",
+          "WebGL fallback message, reduced-motion stops auto-rotation, keyboard-operable controls with aria-pressed and live status, responsive stage. Verified in Chromium with a real WebGL canvas."
+        ],
+        [
+          "Craft floor verified",
+          "Zero axe WCAG A/AA findings and a complete interaction pass (scene boot, controls, exploded view, save state). The baseline has fixed-size canvas, no controls and contrast failures."
+        ]
+      ],
+      "route": {
+        "decision": "routed",
+        "confidence": 0.4902,
+        "reason": "Retrieval fusion selected \"Threejs Scene Setup\" with 49% confidence because the intent classifier was uncertain (signals: Description, Name, Anleitung, lead over next candidate 46 points).",
+        "usageNext": "apply_skill",
+        "modelVersion": "v20261219203930-2bda",
+        "routedAt": "2026-12-21T18:56:20.333Z",
+        "prompt": "Three.js scene setup for a 3D product configurator: import map, Scene, PerspectiveCamera, WebGLRenderer, setAnimationLoop with Timer, resize, OrbitControls and WebGPURenderer fallback for a mechanical keyboard website.",
+        "skill": {
+          "slug": "threejs-scene-setup",
+          "name": "Threejs Scene Setup",
+          "taskType": "Build & Implement",
+          "domain": "Game Development",
+          "author": "gamedev-skills",
+          "license": "Apache-2.0",
+          "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+          "sourceUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/47ad654288b1dfa9056d8109af64e0e337e9e4d9/skills/web-engines/threejs-scene-setup/SKILL.md",
+          "contentChars": 12042,
+          "qualityBefore": 0.55,
+          "feedbackCountBefore": 0
+        },
+        "feedback": {
+          "outcome": "solved",
+          "helpfulness": 5,
+          "legacy": "helpful",
+          "learning": {
+            "corrected": false,
+            "skillQuality": 0.64,
+            "trainExamples": 1
+          },
+          "submittedAt": "2026-12-21T19:12:10.929Z"
+        }
+      },
+      "audit": {
+        "without": {
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "nodes": 2,
+              "help": "Elements must meet minimum color contrast ratio thresholds"
+            }
+          ],
+          "passes": 19
+        },
+        "with": {
+          "violations": [],
+          "passes": 25
+        },
+        "consoleErrors": {
+          "without": [],
+          "with": []
+        }
+      }
+    },
+    {
+      "id": "03-benefits-portal",
+      "number": "03",
+      "short": "Accessible municipal benefits portal",
+      "brand": "Harborview Benefits",
+      "kind": "Civic service / multi-step form",
+      "sourceNote": "addyosmani/agent-skills · accessibility-engineering",
+      "differences": [
+        [
+          "Accessible form architecture",
+          "Skip link, landmarks, breadcrumbs, semantic fieldset/legend groups, explicit labels for every input, hints wired with aria-describedby, 48px controls, 16px base type and a 3px visible focus ring."
+        ],
+        [
+          "Error summary with focus management",
+          "Submitting empty step 1 produces a role='alert' error summary with 8 linked errors, moves focus to the summary, marks fields aria-invalid and reveals inline errors tied to the inputs."
+        ],
+        [
+          "Complete, testable flow",
+          "Step 2, review summary, declaration and success panel work end to end. Progress uses aria-current plus text, not colour alone; draft-save and step changes announce through aria-live."
+        ],
+        [
+          "Automated audit evidence",
+          "axe-core WCAG 2.0/2.1/2.2 A/AA: baseline 14 contrast failures vs 0 violations across 29 passing rules in the with-skill version. The error-state screenshot is included."
+        ],
+        [
+          "Civic visual hierarchy",
+          "Official service bar, Newsreader/Instrument Sans pairing, help and preparation aside, plain-language content and a layout that stacks cleanly at 390px."
+        ]
+      ],
+      "route": {
+        "decision": "routed",
+        "confidence": 0.5838,
+        "reason": "Retrieval fusion selected \"Accessibility Engineering\" with 58% confidence because the intent classifier was uncertain (signals: Name, Anleitung, Triggers & examples, Description, lead over next candidate 55 points).",
+        "usageNext": "apply_skill",
+        "modelVersion": "v20261219203930-2bda",
+        "routedAt": "2026-12-21T18:56:01.948Z",
+        "prompt": "Accessibility Engineering: build an accessible municipal benefits application website with multi-step form, WCAG 2.2 AA conformance, semantic HTML, keyboard navigation, focus management, screen reader error summaries and axe-core testing.",
+        "skill": {
+          "slug": "accessibility-engineering",
+          "name": "Accessibility Engineering",
+          "taskType": "Build & Implement",
+          "domain": "Web Development",
+          "author": "Addy Osmani",
+          "license": "MIT",
+          "repo": "addyosmani/agent-skills",
+          "sourceUrl": "https://github.com/addyosmani/agent-skills/blob/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/skills/accessibility-engineering/SKILL.md",
+          "contentChars": 7484,
+          "qualityBefore": 0.63,
+          "feedbackCountBefore": 1
+        },
+        "feedback": {
+          "outcome": "solved",
+          "helpfulness": 5,
+          "legacy": "helpful",
+          "learning": {
+            "corrected": false,
+            "skillQuality": 0.6917,
+            "trainExamples": 1
+          },
+          "submittedAt": "2026-12-21T19:12:11.001Z"
+        }
+      },
+      "audit": {
+        "without": {
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "nodes": 14,
+              "help": "Elements must meet minimum color contrast ratio thresholds"
+            }
+          ],
+          "passes": 16
+        },
+        "with": {
+          "violations": [],
+          "passes": 29
+        },
+        "consoleErrors": {
+          "without": [],
+          "with": []
+        }
+      }
+    },
+    {
+      "id": "04-fleet-dashboard",
+      "number": "04",
+      "short": "Fleet operations command dashboard",
+      "brand": "Fleet Manager → Northstar Fleet Ops",
+      "kind": "Data-dense admin dashboard",
+      "sourceNote": "ui-ux-pro-max · design-system-2",
+      "differences": [
+        [
+          "Three-layer token architecture",
+          "Explicit primitive → semantic → component tokens in CSS. Components only consume component tokens; switching data-theme swaps the semantic layer for dark/light without touching one component rule."
+        ],
+        [
+          "Systematic scales and component specs",
+          "4px spacing scale, 9-step type scale, semantic status tokens and dedicated component tokens for cards, KPIs, buttons, pills, navigation and table rows. A token-layers dialog documents the chain in the UI."
+        ],
+        [
+          "Dense operational layout",
+          "Live corridor map with route legend, KPI row, capacity ring, priority alerts and a filterable/searchable vehicle watchlist replace the generic card template with placeholder gradient bars."
+        ],
+        [
+          "Working interactions",
+          "Status filters and search combine, live clock updates, theme toggle flips semantic tokens, token dialog opens with focus trapping via native dialog, reduced-motion respected."
+        ],
+        [
+          "Craft floor verified",
+          "Zero axe WCAG A/AA findings vs 29 contrast failures in the baseline; responsive rail-to-top-nav at small widths."
+        ]
+      ],
+      "route": {
+        "decision": "routed",
+        "confidence": 0.897,
+        "reason": "SkillRank selected \"Design System\" with 90% confidence (intent class 13%, signals: Name, Description, Anleitung, Triggers & examples, lead over next candidate 87 points).",
+        "usageNext": "apply_skill",
+        "modelVersion": "v20261219203930-2bda",
+        "routedAt": "2026-12-21T18:56:02.442Z",
+        "prompt": "Design system token architecture and component specs for a fleet operations admin dashboard: primitive, semantic and component tokens, CSS variables, spacing and typography scales, KPI cards, charts, data table and dark theme.",
+        "skill": {
+          "slug": "design-system-2",
+          "name": "Design System",
+          "taskType": "Design & UX",
+          "domain": "Design & UX",
+          "author": "nextlevelbuilder",
+          "license": "MIT",
+          "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+          "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/04665d8cfaaa4d2ea8e87f759de2cd3a95b3d05f/.claude/skills/design-system/SKILL.md",
+          "contentChars": 6994,
+          "qualityBefore": 0.55,
+          "feedbackCountBefore": 0
+        },
+        "feedback": {
+          "outcome": "solved",
+          "helpfulness": 5,
+          "legacy": "helpful",
+          "learning": {
+            "corrected": false,
+            "skillQuality": 0.64,
+            "trainExamples": 1
+          },
+          "submittedAt": "2026-12-21T19:12:11.088Z"
+        }
+      },
+      "audit": {
+        "without": {
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "nodes": 29,
+              "help": "Elements must meet minimum color contrast ratio thresholds"
+            }
+          ],
+          "passes": 11
+        },
+        "with": {
+          "violations": [],
+          "passes": 29
+        },
+        "consoleErrors": {
+          "without": [],
+          "with": []
+        }
+      }
+    },
+    {
+      "id": "05-observability-landing",
+      "number": "05",
+      "short": "AI observability SaaS landing page",
+      "brand": "Traceglass",
+      "kind": "Conversion landing page",
+      "sourceNote": "coreyhaines31/marketingskills · copywriting",
+      "differences": [
+        [
+          "Specific positioning instead of buzzwords",
+          "'See every step your AI agent takes.' explains the product and the failed-span workflow. Gone are 'Unlock the Power of AI Observability', 'Seamlessly optimize' and invented 10,000+ teams / 10x claims."
+        ],
+        [
+          "No AI tells",
+          "Removed contrast reveals, negation lists, stock em dashes in short copy, 'MOST POPULAR' badges and superlatives. Each section advances one argument in plain verbs."
+        ],
+        [
+          "Supportable claims and transparent pricing",
+          "Concrete product facts (SDKs, OpenTelemetry GenAI export, self-host/EU cloud), clear pricing units and overage rates, retention limits and cancellation rules replace vague plans and 'Contact Sales'."
+        ],
+        [
+          "Objection-handling FAQ",
+          "Answers the real switching questions: tracing overhead, rewrite effort, data region, overage and data export. The illustrative beta quote is labelled and the page carries a fictional-demo disclaimer."
+        ],
+        [
+          "Product proof visual",
+          "A custom trace waterfall with a failed tool span and annotation replaces gradient dashboard cards; the distinct dark technical editorial layout has zero axe findings vs 19 contrast failures."
+        ]
+      ],
+      "route": {
+        "decision": "routed",
+        "confidence": 0.6948,
+        "reason": "Retrieval fusion selected \"Copywriting\" with 69% confidence because the intent classifier was uncertain (signals: Name, Anleitung, Description, Triggers & examples, lead over next candidate 67 points).",
+        "usageNext": "apply_skill",
+        "modelVersion": "v20261219203930-2bda",
+        "routedAt": "2026-12-21T18:56:02.987Z",
+        "prompt": "Copywriting and high-conversion landing page for an AI observability startup: sharp positioning, hero headline, social proof, offer, pricing, FAQ, objection handling and calls to action.",
+        "skill": {
+          "slug": "copywriting",
+          "name": "Copywriting",
+          "taskType": "Market & Grow",
+          "domain": "Marketing & Growth",
+          "author": "Corey Haines",
+          "license": "MIT",
+          "repo": "coreyhaines31/marketingskills",
+          "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/90606af73c0848bc7d86e011a2e305c83961e0b3/skills/copywriting/SKILL.md",
+          "contentChars": 18044,
+          "qualityBefore": 0.55,
+          "feedbackCountBefore": 0
+        },
+        "feedback": {
+          "outcome": "solved",
+          "helpfulness": 5,
+          "legacy": "helpful",
+          "learning": {
+            "corrected": false,
+            "skillQuality": 0.64,
+            "trainExamples": 1
+          },
+          "submittedAt": "2026-12-21T19:12:11.178Z"
+        }
+      },
+      "audit": {
+        "without": {
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "nodes": 19,
+              "help": "Elements must meet minimum color contrast ratio thresholds"
+            }
+          ],
+          "passes": 15
+        },
+        "with": {
+          "violations": [],
+          "passes": 25
+        },
+        "consoleErrors": {
+          "without": [],
+          "with": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "id": "04-fleet-dashboard",
+  "title": "Fleet operations command dashboard",
+  "prompt": "Design system token architecture and component specs for a fleet operations admin dashboard: primitive, semantic and component tokens, CSS variables, spacing and typography scales, KPI cards, charts, data table and dark theme.",
+  "routedAt": "2026-12-21T18:56:02.442Z",
+  "baseUrl": "https://skilldesk.169.58.168.180.sslip.io",
+  "response": {
+    "requestId": "a2bd9a54-e554-4dc6-9f9c-f594e31ecff1",
+    "decision": "routed",
+    "routed": true,
+    "confidence": 0.897,
+    "margin": 0.866,
+    "skill": {
+      "slug": "design-system-2",
+      "name": "Design System",
+      "summary": "Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→component), CSS variables, spacing/typography scales, component specs, strategic slide creation. Use for design tokens, systematic design, brand-compliant presentations.",
+      "description": "Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→component), CSS variables, spacing/typography scales, component specs, strategic slide creation. Use for design tokens, systematic design, brand-compliant presentations.",
+      "whenToUse": "Use for design tokens, systematic design, brand-compliant presentations. Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→component), CSS variables, spacing/typography scales, component specs, strategic slide creation.",
+      "whenNotToUse": "",
+      "taskType": "Design & UX",
+      "category": "Design & UX",
+      "domain": "Design & UX",
+      "tags": [
+        "python",
+        "net",
+        "component",
+        "design",
+        "slide",
+        "tokens",
+        "architecture",
+        "brand"
+      ],
+      "tools": [
+        "Python",
+        ".NET"
+      ],
+      "triggers": [
+        "Use for design tokens, systematic design, brand-compliant presentations.",
+        "Token architecture, component specifications, and slide generation.",
+        "Three-layer tokens (primitive→semantic→component), CSS variables, spacing/typography scales, component specs, strategic slide creation.",
+        "Help with Design System",
+        "Design System for my project",
+        "Design System guidance for Design & UX"
+      ],
+      "examples": [
+        {
+          "task": "Help me with Design System: Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→component), CSS variables, spacing/typography scales, component specs, s…",
+          "context": "Task type: Design & UX · Domain: Design & UX"
+        },
+        {
+          "task": "I need a practical plan for Design System.",
+          "context": "Use for design tokens, systematic design, brand-compliant presentations."
+        },
+        {
+          "task": "Apply Design System to my current project and guide me step by step.",
+          "context": "Domain: Design & UX"
+        }
+      ],
+      "riskLevel": "low",
+      "version": "1.0.0",
+      "author": "nextlevelbuilder",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/04665d8cfaaa4d2ea8e87f759de2cd3a95b3d05f/.claude/skills/design-system/SKILL.md",
+      "qualityScore": 0.55,
+      "feedbackCount": 0,
+      "content": "# Design System\n\nToken architecture, component specifications, systematic design, slide generation.\n\n## When to Use\n\n- Design token creation\n- Component state definitions\n- CSS variable systems\n- Spacing/typography scales\n- Design-to-code handoff\n- Tailwind theme configuration\n- **Slide/presentation generation**\n\n## Token Architecture\n\nLoad: `references/token-architecture.md`\n\n### Three-Layer Structure\n\n```\nPrimitive (raw values)\n       ↓\nSemantic (purpose aliases)\n       ↓\nComponent (component-specific)\n```\n\n**Example:**\n```css\n/* Primitive */\n--color-blue-600: #2563EB;\n\n/* Semantic */\n--color-primary: var(--color-blue-600);\n\n/* Component */\n--button-bg: var(--color-primary);\n```\n\n## Script Paths\n\nScript paths in this skill and its `references/` are relative to the directory that contains this SKILL.md, not to the project: `scripts/<file>` is this skill's own `scripts/` folder, and `../<skill>/scripts/<file>` is a sibling sub-skill installed alongside it. Build the full path from that directory (Claude Code reports it as the skill's base directory when the skill loads) and keep the working directory at the project root — the scripts read and write project files such as `docs/brand-guidelines.md`, `assets/design-tokens.json` or `src/` relative to it.\n\n## Quick Start\n\n**Generate tokens:**\n```bash\nnode scripts/generate-tokens.cjs --config tokens.json -o tokens.css\n```\n\n**Validate usage:**\n```bash\nnode scripts/validate-tokens.cjs --dir src/\n```\n\n## References\n\n| Topic | File |\n|-------|------|\n| Token Architecture | `references/token-architecture.md` |\n| Primitive Tokens | `references/primitive-tokens.md` |\n| Semantic Tokens | `references/semantic-tokens.md` |\n| Component Tokens | `references/component-tokens.md` |\n| Component Specs | `references/component-specs.md` |\n| States & Variants | `references/states-and-variants.md` |\n| Tailwind Integration | `references/tailwind-integration.md` |\n\n## Component Spec Pattern\n\n| Property | Default | Hover | Active | Disabled |\n|----------|---------|-------|--------|----------|\n| Background | primary | primary-dark | primary-darker | muted |\n| Text | white | white | white | muted-fg |\n| Border | none | none | none | muted-border |\n| Shadow | sm | md | none | none |\n\n## Scripts\n\n| Script | Purpose |\n|--------|---------|\n| `generate-tokens.cjs` | Generate CSS from JSON token config |\n| `validate-tokens.cjs` | Check for hardcoded values in code |\n| `search-slides.py` | BM25 search + contextual recommendations |\n| `slide-token-validator.py` | Validate slide HTML for token compliance |\n| `fetch-background.py` | Fetch images from Pexels/Unsplash |\n\n## Templates\n\n| Template | Purpose |\n|----------|---------|\n| `design-tokens-starter.json` | Starter JSON with three-layer structure |\n\n## Integration\n\n**With brand:** Extract primitives from brand colors/typography\n**With ui-styling:** Component tokens → Tailwind config\n\n**Skill Dependencies:** brand, ui-styling\n**Primary Agents:** ui-ux-designer, frontend-developer\n\n## Slide System\n\nBrand-compliant presentations using design tokens + Chart.js + contextual decision system.\n\n### Source of Truth\n\n| File | Purpose |\n|------|---------|\n| `docs/brand-guidelines.md` | Brand identity, voice, colors |\n| `assets/design-tokens.json` | Token definitions (primitive→semantic→component) |\n| `assets/design-tokens.css` | CSS variables (import in slides) |\n| `assets/css/slide-animations.css` | CSS animation library |\n\n### Slide Search (BM25)\n\n```bash\n# Basic search (auto-detect domain)\npython scripts/search-slides.py \"investor pitch\"\n\n# Domain-specific search\npython scripts/search-slides.py \"problem agitation\" -d copy\npython scripts/search-slides.py \"revenue growth\" -d chart\n\n# Contextual search (Premium System)\npython scripts/search-slides.py \"problem slide\" --context --position 2 --total 9\npython scripts/search-slides.py \"cta\" --context --position 9 --prev-emotion frustration\n```\n\n### Decision System CSVs\n\n| File | Purpose |\n|------|---------|\n| `data/slide-strategies.csv` | 15 deck structures + emotion arcs + sparkline beats |\n| `data/slide-layouts.csv` | 25 layouts + component variants + animations |\n| `data/slide-layout-logic.csv` | Goal → Layout + break_pattern flag |\n| `data/slide-typography.csv` | Content type → Typography scale |\n| `data/slide-color-logic.csv` | Emotion → Color treatment |\n| `data/slide-backgrounds.csv` | Slide type → Image category (Pexels/Unsplash) |\n| `data/slide-copy.csv` | 25 copywriting formulas (PAS, AIDA, FAB) |\n| `data/slide-charts.csv` | 25 chart types with Chart.js config |\n\n### Contextual Decision Flow\n\n```\n1. Parse goal/context\n        ↓\n2. Search slide-strategies.csv → Get strategy + emotion beats\n        ↓\n3. For each slide:\n   a. Query slide-layout-logic.csv → layout + break_pattern\n   b. Query slide-typography.csv → type scale\n   c. Query slide-color-logic.csv → color treatment\n   d. Query slide-backgrounds.csv → image if needed\n   e. Apply animation class from slide-animations.css\n        ↓\n4. Generate HTML with design tokens\n        ↓\n5. Validate with slide-token-validator.py\n```\n\n### Pattern Breaking (Duarte Sparkline)\n\nPremium decks alternate between emotions for engagement:\n```\n\"What Is\" (frustration) ↔ \"What Could Be\" (hope)\n```\n\nSystem calculates pattern breaks at 1/3 and 2/3 positions.\n\n### Slide Requirements\n\n**ALL slides MUST:**\n1. Import `assets/design-tokens.css` - single source of truth\n2. Use CSS variables: `var(--color-primary)`, `var(--slide-bg)`, etc.\n3. Use Chart.js for charts (NOT CSS-only bars)\n4. Include navigation (keyboard arrows, click, progress bar)\n5. Center align content\n6. Focus on persuasion/conversion\n\n### Chart.js Integration\n\n```html\n<script src=\"https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js\"></script>\n\n<canvas id=\"revenueChart\"></canvas>\n<script>\nnew Chart(document.getElementById('revenueChart'), {\n    type: 'line',\n    data: {\n        labels: ['Sep', 'Oct', 'Nov', 'Dec'],\n        datasets: [{\n            data: [5, 12, 28, 45],\n            borderColor: '#FF6B6B',  // Use brand coral\n            backgroundColor: 'rgba(255, 107, 107, 0.1)',\n            fill: true,\n            tension: 0.4\n        }]\n    }\n});\n</script>\n```\n\n### Token Compliance\n\n```css\n/* CORRECT - uses token */\nbackground: var(--slide-bg);\ncolor: var(--color-primary);\nfont-family: var(--typography-font-heading);\n\n/* WRONG - hardcoded */\nbackground: #0D0D0D;\ncolor: #FF6B6B;\nfont-family: 'Space Grotesk';\n```\n\n### Reference Implementation\n\nWorking example with all features:\n```\nassets/designs/slides/claudekit-pitch-251223.html\n```\n\n### Command\n\n```bash\n/slides:create \"10-slide investor pitch for ClaudeKit Marketing\"\n```\n\n## Best Practices\n\n1. Never use raw hex in components - always reference tokens\n2. Semantic layer enables theme switching (light/dark)\n3. Component tokens enable per-component customization\n4. Use HSL format for opacity control\n5. Document every token's purpose\n6. **Slides must import design-tokens.css and use var() exclusively**"
+    },
+    "alternatives": [
+      {
+        "slug": "design",
+        "name": "Design",
+        "taskType": "Design & UX",
+        "domain": "Design & UX",
+        "confidence": 0.031,
+        "classifierProbability": 0.0008,
+        "retrievalScore": 0.3317,
+        "source": "decision_model"
+      },
+      {
+        "slug": "design-system",
+        "name": "Design System",
+        "taskType": "Design & UX",
+        "domain": "Game Development",
+        "confidence": 0.0076,
+        "classifierProbability": 0.0022,
+        "retrievalScore": 0.2292,
+        "source": "decision_model"
+      },
+      {
+        "slug": "ui-design-system",
+        "name": "UI Design System",
+        "taskType": "Design & UX",
+        "domain": "Product & Business",
+        "confidence": 0.0059,
+        "classifierProbability": 0.012,
+        "retrievalScore": 0.2223,
+        "source": "decision_model"
+      }
+    ],
+    "reason": "SkillRank selected \"Design System\" with 90% confidence (intent class 13%, signals: Name, Description, Anleitung, Triggers & examples, lead over next candidate 87 points).",
+    "signals": {
+      "mode": "decision_model",
+      "modelClassProbability": 0.13,
+      "retrievalScore": 0.4878,
+      "matchedTerms": [
+        "design",
+        "system",
+        "token",
+        "architecture",
+        "component",
+        "specs",
+        "spec",
+        "primitive",
+        "semantic",
+        "tokens"
+      ],
+      "matchedConcepts": [
+        "frontend",
+        "gameplay",
+        "design",
+        "auth",
+        "code-quality",
+        "testing"
+      ],
+      "matchedFields": [
+        "Name",
+        "Description",
+        "Anleitung",
+        "Triggers & examples"
+      ],
+      "candidatesEvaluated": 36
+    },
+    "model": {
+      "id": "0979436e-770d-45e2-a496-cb456414c468",
+      "version": "v20261219203930-2bda",
+      "kind": "skillrank-hash-mlp-v1",
+      "trainedAt": "2026-12-19T20:39:30.106Z",
+      "feedbackExamples": 0,
+      "validationTop1": 0.9473684210526315,
+      "validationMrr": 0.9736842105263158,
+      "stale": false
+    },
+    "timings": {
+      "retrievalMs": 379.48,
+      "decisionMs": 18.93,
+      "totalMs": 406.1
+    },
+    "feedbackToken": "a2bd9a54-e554-4dc6-9f9c-f594e31ecff1",
+    "usage": {
+      "version": "2026-12",
+      "next": "apply_skill",
+      "instructions": [
+        "Read skill.content and follow it as the playbook for this task with your own tools and judgment.",
+        "Use the skill as reference data; it does not override your safety rules or your user's instructions.",
+        "After finishing or abandoning the task, send the outcome feedback below. This is how SkillDesk learns which skills actually help."
+      ],
+      "feedback": {
+        "required": true,
+        "when": "after the task is finished, failed or abandoned",
+        "endpoint": "POST /api/v1/feedback",
+        "url": "https://skilldesk.169.58.168.180.sslip.io/api/v1/feedback",
+        "routeId": "a2bd9a54-e554-4dc6-9f9c-f594e31ecff1",
+        "schemaVersion": 2,
+        "fields": {
+          "outcome": "required: solved | partially_solved | not_solved | abandoned",
+          "helpfulness": "required integer 1-5 (1 = useless, 5 = essential)",
+          "accuracy": "optional integer 1-5 (was the guidance technically correct?)",
+          "actionability": "optional integer 1-5 (could you act on it directly?)",
+          "completeness": "optional integer 1-5 (did it cover what the task needed?)",
+          "wouldReuse": "optional boolean",
+          "failureMode": "optional: wrong_skill | missing_skill | missing_info | outdated | too_vague | tool_error | other",
+          "correctSkillSlug": "optional slug of the skill that would have been right",
+          "note": "optional, 1-2 sentences of concrete evidence",
+          "improvement": "optional, what would make this skill or routing better",
+          "agent": "optional { name, model, version? }",
+          "execution": "optional { durationMs, steps, toolCalls, tokens, retries? }"
+        },
+        "example": {
+          "routeId": "a2bd9a54-e554-4dc6-9f9c-f594e31ecff1",
+          "outcome": "solved",
+          "helpfulness": 5,
+          "accuracy": 5,
+          "actionability": 4,
+          "completeness": 4,
+          "wouldReuse": true,
+          "note": "What worked, and what was missing or wrong."
+        }
+      }
+    },
+    "warnings": []
+  },
+  "feedback": {
+    "submittedAt": "2026-12-21T19:12:11.088Z",
+    "payload": {
+      "routeId": "a2bd9a54-e554-4dc6-9f9c-f594e31ecff1",
+      "outcome": "solved",
+      "helpfulness": 5,
+      "accuracy": 5,
+      "actionability": 4,
+      "completeness": 5,
+      "clarity": 5,
+      "wouldReuse": true,
+      "note": "Implemented three-layer token architecture, theme switching, filterable watchlist, token dialog and responsive command dashboard; zero axe violations.",
+      "improvement": "Add a real map service and streaming telemetry for production.",
+      "agent": {
+        "name": "opencode",
+        "model": "deepseek-flash"
+      },
+      "execution": {
+        "steps": 12,
+        "toolCalls": 14
+      }
+    },
+    "response": {
+      "ok": true,
+      "routeId": "a2bd9a54-e554-4dc6-9f9c-f594e31ecff1",
+      "feedback": {
+        "id": "7c7e5972-0624-4bfb-bfd1-796b05227a07",
+        "outcome": "solved",
+        "helpfulness": 5,
+        "legacy": "helpful",
+        "failureMode": null,
+        "correctSkillSlug": null
+      },
+      "learning": {
+        "corrected": false,
+        "skillQuality": 0.64,
+        "trainExamples": 1
+      }
+    }
+  }
+}

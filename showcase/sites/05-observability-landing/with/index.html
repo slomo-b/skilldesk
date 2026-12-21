@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Traceglass — See every step your AI agent takes</title>
+<style>
+  @font-face{font-family:'Instrument Sans';src:url('../../../assets/fonts/InstrumentSans.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('../../../assets/fonts/JetBrainsMono.woff2') format('woff2');font-weight:100 800;font-display:swap}
+  @font-face{font-family:'Newsreader';src:url('../../../assets/fonts/Newsreader.woff2') format('woff2');font-weight:200 800;font-display:swap}
+  :root{
+    --ink:#0c1116;--ink-2:#121a21;--ink-3:#18232c;--paper:#f4f2eb;--white:#ffffff;--muted:#8d9ba1;--text-2:#49565d;
+    --line:rgba(244,242,235,.13);--line-dark:rgba(12,17,22,.14);--accent:#ff5b35;--accent-ink:#170b06;--accent-ink-text:#a83915;--cyan:#7be3ff;--lime:#d4f56a;
+    --sans:'Instrument Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--serif:'Newsreader',Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit}
+  :focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+  .skip{position:absolute;left:16px;top:-80px;background:var(--lime);color:var(--ink);padding:10px 16px;font-weight:700;z-index:100;border-radius:4px}
+  .skip:focus{top:12px}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+  .mono{font-family:var(--mono)}
+  /* nav */
+  header{position:sticky;top:0;z-index:40;background:rgba(12,17,22,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:18px;letter-spacing:-.03em}
+  .brand-mark{width:26px;height:26px;border:1.5px solid var(--paper);display:grid;place-items:center;border-radius:5px;position:relative}
+  .brand-mark:before,.brand-mark:after{content:"";position:absolute;background:var(--accent)}
+  .brand-mark:before{width:12px;height:2px;left:5px;top:9px}.brand-mark:after{width:8px;height:2px;left:5px;top:15px}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:#b9c4c8;font-weight:550}
+  .nav-links a:hover{color:var(--paper)}
+  .nav-actions{display:flex;align-items:center;gap:14px;font-size:14px}
+  .nav-actions .login{color:#b9c4c8;font-weight:550}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:7px;padding:13px 20px;font-weight:700;font-size:14px;border:1px solid transparent;transition:background .18s ease,transform .18s ease,border-color .18s ease}
+  .btn-accent{background:var(--accent);color:var(--accent-ink)}
+  .btn-accent:hover{background:#ff7352}
+  .btn-outline{border-color:rgba(244,242,235,.32);color:var(--paper);background:transparent}
+  .btn-outline:hover{border-color:var(--paper);background:rgba(244,242,235,.06)}
+  .btn-dark{background:var(--ink);color:var(--paper)}
+  .btn-dark:hover{background:#1c2932}
+  .btn-sm{padding:9px 15px;font-size:13px}
+  /* hero */
+  .hero{border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;opacity:.22;mask-image:linear-gradient(180deg,black,transparent 88%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:56px;align-items:center;padding:78px 0 84px;position:relative}
+  .hero-copy .tag{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:#aab8bc;border:1px solid var(--line);padding:7px 11px;border-radius:4px;margin-bottom:28px}
+  .hero-copy .tag i{width:6px;height:6px;border-radius:50%;background:var(--lime);display:block}
+  h1{font-size:clamp(46px,5.7vw,84px);line-height:.95;letter-spacing:-.052em;font-weight:750;margin:0 0 24px;max-width:11ch}
+  .hero-copy p.sub{color:#b4c0c4;font-size:19px;line-height:1.55;max-width:49ch;margin:0 0 30px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+  .hero-micro{font-size:13px;color:#819197;margin:0}
+  .hero-micro span{color:#b9c4c8}
+  /* trace panel */
+  .trace-wrap{position:relative}
+  .trace{background:var(--ink-2);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.85)}
+  .trace-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;color:#8f9fa5}
+  .trace-top .dots{display:flex;gap:5px}.trace-top .dots i{width:7px;height:7px;border-radius:50%;background:#35434b;display:block}
+  .trace-status{display:inline-flex;align-items:center;gap:7px;color:#ffb8a6}
+  .trace-status i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+  .trace-meta{display:flex;gap:18px;flex-wrap:wrap;padding:14px 15px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;color:#8f9fa5}
+  .trace-meta b{color:var(--paper);font-weight:500}
+  .spans{padding:12px 10px 12px 15px;display:flex;flex-direction:column;gap:5px}
+  .span{display:grid;grid-template-columns:132px minmax(0,1fr) 56px;gap:10px;align-items:center;min-height:35px;border-radius:5px;padding:0 6px;font-family:var(--mono);font-size:10.5px}
+  .span:hover{background:rgba(244,242,235,.05)}
+  .span .name{color:#c3cfd2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .span .bar-track{height:14px;position:relative;background:rgba(244,242,235,.05);border-radius:3px}
+  .span .bar{position:absolute;top:0;bottom:0;border-radius:3px;background:#2e4956}
+  .span.pr .bar{background:#5d4038}.span.tool .bar{background:#495a2f}.span.llm .bar{background:#2e4956}
+  .span.err .bar{background:var(--accent);box-shadow:0 0 0 1px rgba(255,91,53,.4)}
+  .span .ms{text-align:right;color:#8899a0}
+  .span.err .name,.span.err .ms{color:#ffc1b1}
+  .span-row-2{display:grid;grid-template-columns:1fr;gap:5px}
+  .span-row-2 .span{grid-template-columns:110px minmax(0,1fr) 56px;padding-left:26px;position:relative}
+  .span-row-2 .span:before{content:"";position:absolute;left:13px;top:0;bottom:0;width:1px;background:var(--line)}
+  .trace-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 15px;border-top:1px solid var(--line);background:rgba(0,0,0,.18);font-family:var(--mono);font-size:10px;color:#8f9fa5}
+  .trace-foot b{color:var(--lime);font-weight:500}
+  .trace-note{position:absolute;right:-18px;bottom:-20px;background:var(--paper);color:var(--ink);border-radius:8px;padding:13px 15px;box-shadow:0 24px 48px -18px rgba(0,0,0,.6);max-width:220px;font-size:12px;line-height:1.45}
+  .trace-note strong{display:block;font-size:12px;margin-bottom:2px}
+  .trace-note span{color:var(--text-2)}
+  /* proof strip */
+  .proof{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--line);background:var(--ink-2)}
+  .proof div{padding:22px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+  .proof div:last-child{border-right:0}
+  .proof strong{font-size:14px;font-weight:650;color:var(--paper)}
+  .proof span{font-family:var(--mono);font-size:10px;color:#8d9da3;letter-spacing:.02em}
+  /* light sections */
+  .light{background:var(--paper);color:var(--ink)}
+  .light .wrap{padding-top:82px;padding-bottom:82px}
+  .light .eyebrow,.light .step .num{color:var(--accent-ink-text)}
+  .section-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:48px}
+  .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+  .light h2{font-size:clamp(34px,4.2vw,54px);line-height:1.02;letter-spacing:-.045em;margin:0;font-weight:750}
+  .section-head p{color:var(--text-2);font-size:17px;line-height:1.6;margin:0;max-width:48ch;padding-bottom:4px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line-dark)}
+  .step{padding:26px 26px 0 0;border-right:1px solid var(--line-dark);margin-right:26px}
+  .step:last-child{border-right:0;margin-right:0;padding-right:0}
+  .step .num{font-family:var(--mono);font-size:10px;color:var(--accent-ink-text);letter-spacing:.06em;display:block;margin-bottom:36px}
+  .step h3{font-size:20px;letter-spacing:-.025em;margin:0 0 10px;font-weight:700}
+  .step p{color:var(--text-2);font-size:15px;line-height:1.62;margin:0}
+  .code-line{font-family:var(--mono);font-size:11px;background:#e8e5da;border:1px solid #d8d4c6;border-radius:5px;padding:3px 6px;color:#26343a;white-space:nowrap}
+  /* quote / why */
+  .why{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .why .wrap{padding-top:78px;padding-bottom:78px;display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+  .quote{border-left:2px solid var(--accent);padding-left:24px;margin:0}
+  .quote p{font-family:var(--serif);font-size:clamp(22px,2.5vw,31px);line-height:1.25;letter-spacing:-.02em;margin:0 0 18px;font-weight:450;color:var(--paper)}
+  .quote footer{font-family:var(--mono);font-size:10.5px;color:#8f9fa5;line-height:1.7}
+  .quote footer b{color:#c2ced1;font-weight:500}
+  .why-list h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.04em;line-height:1.04;margin:0 0 26px;font-weight:750}
+  .spec-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .spec-list li{display:grid;grid-template-columns:160px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.55;color:#b4c0c4}
+  .spec-list li b{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#8d9da3;font-weight:500;padding-top:3px}
+  /* pricing */
+  .pricing-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:36px}
+  .pricing-head p{color:var(--text-2);max-width:46ch;margin:0;font-size:16px}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .plan{border:1px solid var(--line-dark);border-radius:10px;padding:24px;display:flex;flex-direction:column;background:#faf9f5}
+  .plan.featured{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .plan-name{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;margin-bottom:16px}
+  .plan.featured .plan-name span{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);padding:4px 7px;border-radius:3px;font-weight:600}
+  .plan .price{font-size:42px;font-weight:750;letter-spacing:-.045em;line-height:1;margin-bottom:5px}
+  .plan .price small{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:0;color:var(--text-2)}
+  .plan.featured .price small{color:#9aabb0}
+  .plan .for{font-size:13.5px;color:var(--text-2);margin:0 0 20px;min-height:42px;line-height:1.5}
+  .plan.featured .for{color:#b4c0c4}
+  .plan ul{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;gap:9px;font-size:13.5px;flex:1}
+  .plan li{display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+  .plan li:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:6px;flex:none}
+  .plan .btn{width:100%}
+  .pricing-foot{font-family:var(--mono);font-size:10px;color:#4f5e64;margin:16px 0 0}
+  /* faq */
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+  .faq-grid h2{font-size:clamp(32px,3.8vw,48px);letter-spacing:-.04em;line-height:1.04;margin:0 0 16px;font-weight:750}
+  .faq-grid > div > p{color:var(--text-2);font-size:15.5px;line-height:1.6;margin:0;max-width:34ch}
+  details{border-bottom:1px solid var(--line-dark);padding:0}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 0;font-weight:650;font-size:16px;letter-spacing:-.01em}
+  details summary::-webkit-details-marker{display:none}
+  details summary:after{content:"+";font-family:var(--mono);font-size:17px;color:var(--accent);font-weight:400}
+  details[open] summary:after{content:"−"}
+  details p{margin:0 0 18px;color:var(--text-2);font-size:15px;line-height:1.62;max-width:62ch}
+  /* final cta */
+  .final{background:var(--accent);color:var(--accent-ink)}
+  .final .wrap{padding-top:66px;padding-bottom:66px;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+  .final h2{font-size:clamp(34px,4.6vw,60px);line-height:1;letter-spacing:-.045em;margin:0 0 12px;max-width:16ch;font-weight:750}
+  .final p{margin:0;max-width:48ch;font-size:16px;line-height:1.55;color:#3b1c11;font-weight:500}
+  .final .btn-dark{background:var(--ink);color:var(--paper);padding:16px 24px}
+  .final .btn-dark:hover{background:#1e2d36}
+  footer.site{background:var(--ink);color:#819197;border-top:1px solid var(--line)}
+  footer.site .wrap{padding-top:28px;padding-bottom:28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
+  footer.site .disclaimer{font-family:var(--mono);font-size:10px;max-width:60ch;line-height:1.6}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  @media(max-width:1020px){.hero-grid{grid-template-columns:1fr;gap:46px;padding:54px 0 62px}.trace-note{right:10px;bottom:-16px}.why .wrap,.faq-grid{grid-template-columns:1fr;gap:38px}.pricing-head{display:block}.pricing-head p{margin-top:12px}.section-head{grid-template-columns:1fr;gap:16px}}
+  @media(max-width:760px){.wrap{padding:0 20px}.nav-links{display:none}.proof{grid-template-columns:1fr 1fr}.proof div{padding:16px}.proof div:nth-child(2){border-right:0}.proof div:nth-child(-n+2){border-bottom:1px solid var(--line)}.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line-dark);margin-right:0;padding:24px 0}.step:last-child{border-bottom:0}.step .num{margin-bottom:16px}.plans{grid-template-columns:1fr}.spec-list li{grid-template-columns:1fr;gap:4px}.trace-note{display:none}.span{grid-template-columns:104px minmax(0,1fr) 46px;font-size:9.5px}.nav-actions .login{display:none}.light .wrap,.why .wrap{padding-top:54px;padding-bottom:54px}.final .wrap{padding-top:44px;padding-bottom:44px;display:block}.final .btn-dark{margin-top:22px}.hero-actions .btn{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="Traceglass home"><span class="brand-mark" aria-hidden="true"></span> traceglass</a>
+    <nav class="nav-links" aria-label="Primary"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#demo">Sample trace</a></nav>
+    <div class="nav-actions"><a class="login" href="#pricing">Sign in</a><a class="btn btn-accent btn-sm" href="#pricing">Start free</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="tag"><i aria-hidden="true"></i> OPEN TELEMETRY FOR AI AGENTS</span>
+        <h1>See every step your AI agent takes.</h1>
+        <p class="sub">Traceglass records each model call, retrieval result and tool call in one timeline. Open the failed span, replay the run and ship the fix before your users report it.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#pricing">Start tracing free</a>
+          <a class="btn btn-outline" href="#demo">See a sample trace <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero-micro"><span>14-day trial</span> · No card required · Self-host with Docker or use our EU cloud</p>
+      </div>
+      <div class="trace-wrap" id="demo">
+        <div class="trace" role="img" aria-label="Sample failed agent trace showing a chat request, document retrieval, an order lookup tool that returned an error after 2.4 seconds, and a final model response. Total cost 0.018 dollars.">
+          <div class="trace-top"><span class="dots"><i></i><i></i><i></i></span><span>workspace / support-agent / run_8f2a</span><span class="trace-status"><i></i> FAILED</span></div>
+          <div class="trace-meta"><span>started <b>14:31:08</b></span><span>duration <b>4.31s</b></span><span>tokens <b>3,812</b></span><span>cost <b>$0.018</b></span></div>
+          <div class="spans">
+            <div class="span"><span class="name">POST /chat</span><span class="bar-track"><span class="bar" style="left:0;width:100%"></span></span><span class="ms">4.31s</span></div>
+            <div class="span-row-2">
+              <div class="span pr"><span class="name">retrieve.docs</span><span class="bar-track"><span class="bar" style="left:2%;width:11%"></span></span><span class="ms">480ms</span></div>
+              <div class="span tool err"><span class="name">tool.lookup_order</span><span class="bar-track"><span class="bar" style="left:15%;width:56%"></span></span><span class="ms">2.41s</span></div>
+              <div class="span llm"><span class="name">llm.generate</span><span class="bar-track"><span class="bar" style="left:73%;width:24%"></span></span><span class="ms">1.02s</span></div>
+            </div>
+          </div>
+          <div class="trace-foot"><span>ERROR in tool.lookup_order · HTTP 409</span><span><b>Replay run →</b></span></div>
+        </div>
+        <div class="trace-note"><strong>Failed span found</strong><span>Order lookup returned 409 for a cancelled subscription. The retry used the stale order ID.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof" aria-label="Product facts">
+    <div class="wrap" style="padding:0;display:contents">
+      <div><strong>TypeScript and Python SDKs</strong><span>TRACE AGENTS, JOBS AND TOOLS</span></div>
+      <div><strong>OpenTelemetry GenAI export</strong><span>NO LOCK-IN ON SPAN FORMAT</span></div>
+      <div><strong>Self-host or EU cloud</strong><span>DOCKER IMAGE · DATA STAYS IN YOUR REGION</span></div>
+      <div><strong>Trace, prompt and tool replay</strong><span>RE-RUN ONE SPAN WITHOUT REPLAYING THE TASK</span></div>
+    </div>
+  </section>
+
+  <section id="how" class="light">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">How it works</p><h2>From failed run to fix in one view.</h2></div>
+        <p>Instrument your agent once. When something goes wrong in production, follow the trace down to the exact prompt, tool response or retrieval chunk that changed the outcome.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><span class="num">01 / CAPTURE</span><h3>Wrap your agent in a trace</h3><p>Add two lines to your entry point, or point your OpenTelemetry exporter at Traceglass. Each model call, tool call and retrieval step becomes a span with inputs, outputs, latency and token cost.</p></article>
+        <article class="step"><span class="num">02 / INSPECT</span><h3>Open the span that failed</h3><p>Filter by error, tool name, model or latency. Open a span to compare the prompt, retrieved context and response side by side with the spans before it.</p></article>
+        <article class="step"><span class="num">03 / REPLAY</span><h3>Replay the run with a change</h3><p>Edit one prompt, swap a model or patch a tool response, then replay that span against the original output. Save the run as a regression case for your next deploy.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap">
+      <blockquote class="quote">
+        <p>“We replaced three log searches with one trace. The failing tool call is on the first screen, next to the prompt that caused it.”</p>
+        <footer><b>Illustrative beta feedback</b><br>Platform engineering lead, logistics company<br>Concept demo copy</footer>
+      </blockquote>
+      <div class="why-list">
+        <h2>Built for the failure you cannot reproduce locally.</h2>
+        <ul class="spec-list">
+          <li><b>Agent frameworks</b><span>Works with plain HTTP clients, the OpenAI and Anthropic SDKs, LangGraph and custom tool loops. No framework rewrite.</span></li>
+          <li><b>Data region</b><span>Run the Docker image inside your VPC, or use our managed EU region. Raw payload retention defaults to 14 days and is configurable per project.</span></li>
+          <li><b>Pricing unit</b><span>One retained span is one model call, retrieval step or tool call. We do not bill per seat, and failed spans are billed like any other span.</span></li>
+          <li><b>Export</b><span>Download any trace as JSON or stream spans to your warehouse with the OpenTelemetry GenAI schema.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="light">
+    <div class="wrap">
+      <div class="pricing-head">
+        <div><p class="eyebrow">Pricing</p><h2>Pay for retained spans.</h2></div>
+        <p>Every plan includes the full trace viewer, replay and SDKs. Prices are in US dollars, billed monthly, and you can cancel from the billing page at any time.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <div class="plan-name">Developer</div>
+          <div class="price">$0 <small>/ month</small></div>
+          <p class="for">For one engineer testing an agent before launch.</p>
+          <ul><li>50,000 spans per month</li><li>7-day retention</li><li>1 project, 1 seat</li><li>Community support</li></ul>
+          <a class="btn btn-dark" href="#">Start free</a>
+        </article>
+        <article class="plan featured">
+          <div class="plan-name">Team <span>14-day trial</span></div>
+          <div class="price">$49 <small>/ month</small></div>
+          <p class="for">For a product team running customer-facing agents.</p>
+          <ul><li>2 million spans per month</li><li>30-day retention</li><li>Unlimited projects and seats</li><li>Replay and regression cases</li><li>Email support, next business day</li></ul>
+          <a class="btn btn-accent" href="#">Start 14-day trial</a>
+        </article>
+        <article class="plan">
+          <div class="plan-name">Scale</div>
+          <div class="price">$199 <small>/ month</small></div>
+          <p class="for">For teams with compliance reviews and higher volume.</p>
+          <ul><li>20 million spans per month</li><li>90-day retention</li><li>SSO and audit export</li><li>Self-hosted licence option</li><li>Shared Slack channel</li></ul>
+          <a class="btn btn-dark" href="#">Choose Scale</a>
+        </article>
+      </div>
+      <p class="pricing-foot">Overage: $15 per additional 1M spans on Team and Scale. Need a custom retention window? Email sales@traceglass.example.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="light" style="padding-top:0">
+    <div class="wrap faq-grid">
+      <div><p class="eyebrow">Before you switch</p><h2>Questions teams ask first.</h2><p>If your question is not here, send it to hello@traceglass.example and an engineer will answer it.</p></div>
+      <div>
+        <details open><summary>Will tracing slow down my agent?</summary><p>Spans are queued in memory and sent in batches outside the request path. In our sample instrumented agent, a traced run adds about 4 ms of local overhead before export. You can set a batch size and sampling rate per project.</p></details>
+        <details><summary>Do I have to rewrite my agent?</summary><p>No. If you already use OpenTelemetry, point your exporter at Traceglass. Otherwise wrap your model and tool functions with the SDK helper or send spans over HTTP from any language.</p></details>
+        <details><summary>Where is trace data stored?</summary><p>On the Team and Scale cloud plans, data is stored in the EU (Frankfurt) by default. Scale customers can run the same Docker image in their own VPC and keep all payloads on their infrastructure.</p></details>
+        <details><summary>What happens if I go over my span limit?</summary><p>We keep accepting spans until the end of the billing period and charge $15 per additional 1M on Team or Scale. We send an email at 80% and 100% of your included volume so there is no surprise invoice.</p></details>
+        <details><summary>Can I cancel or export my data?</summary><p>Yes. Cancel from the billing page at any time; your data stays available until the end of the paid period. Export any trace as JSON or stream spans to your warehouse with the OpenTelemetry GenAI schema.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div><h2>Trace your next failed run.</h2><p>Start with the free Developer plan, or try every team feature for 14 days. No card required to begin.</p></div>
+      <a class="btn btn-dark" href="#pricing">Start tracing free <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 Traceglass · Concept demo, fictional product</span>
+    <span class="disclaimer">Demo page for the SkillDesk showcase. Product, pricing, sample trace and quote are fictional and written to demonstrate the copywriting skill.</span>
+  </div>
+</footer>
+</body>
+</html>

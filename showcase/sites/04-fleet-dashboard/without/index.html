@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Fleet Manager — Operations Dashboard</title>
+<style>
+  @font-face{font-family:'Instrument Sans';src:url('../../../assets/fonts/InstrumentSans.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f4f6fb;color:#263248;font-family:'Instrument Sans',sans-serif;font-size:14px}
+  .app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
+  .side{background:linear-gradient(180deg,#3d4bd8,#6b3be0);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:6px}
+  .side .brand{font-weight:800;font-size:18px;padding:0 8px 20px;letter-spacing:-.02em}
+  .side a{color:#dedfff;text-decoration:none;padding:11px 12px;border-radius:10px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:9px}
+  .side a.active{background:rgba(255,255,255,.18);color:#fff}
+  .side .foot{margin-top:auto;background:rgba(255,255,255,.12);border-radius:12px;padding:12px;font-size:11px;color:#e6e2ff;line-height:1.5}
+  .main{padding:22px 26px 40px;min-width:0}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+  .top h1{font-size:24px;margin:0;letter-spacing:-.03em;color:#1e2a42}
+  .top p{margin:2px 0 0;color:#8491a8;font-size:12px}
+  .avatar{width:36px;height:36px;border-radius:50%;background:#e3e8f8;display:grid;place-items:center;font-weight:700;color:#4b58cf}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+  .stat{background:#fff;border-radius:16px;padding:18px;border:1px solid #e7ebf5;box-shadow:0 12px 28px -24px rgba(50,60,120,.4)}
+  .stat small{font-size:11px;color:#8a96ab;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+  .stat strong{display:block;font-size:28px;letter-spacing:-.03em;margin:8px 0 4px;color:#1e2a42}
+  .stat span{font-size:11px;color:#2ca36b}
+  .grid{display:grid;grid-template-columns:1.35fr .85fr;gap:16px;margin-bottom:16px}
+  .card{background:#fff;border:1px solid #e7ebf5;border-radius:16px;padding:18px;box-shadow:0 12px 28px -24px rgba(50,60,120,.4)}
+  .card h2{font-size:15px;margin:0 0 12px;color:#1e2a42}
+  .map{height:250px;border-radius:12px;background:#eef2fb;position:relative;overflow:hidden;border:1px solid #e0e6f4}
+  .map:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#dce4f5 1px,transparent 1px),linear-gradient(90deg,#dce4f5 1px,transparent 1px);background-size:36px 36px}
+  .route{position:absolute;height:4px;border-radius:4px;background:#5b6ce2;opacity:.75}
+  .r1{width:42%;left:12%;top:38%;transform:rotate(12deg)}
+  .r2{width:35%;left:44%;top:58%;transform:rotate(-18deg);background:#38b88b}
+  .r3{width:28%;left:20%;top:72%;transform:rotate(-4deg);background:#f2994a}
+  .dot{position:absolute;width:12px;height:12px;border-radius:50%;background:#4d5fe0;border:2px solid #fff;box-shadow:0 2px 6px rgba(30,40,120,.35)}
+  .chart{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:10px}
+  .chart div{flex:1;background:linear-gradient(180deg,#6373ea,#9ea8f4);border-radius:6px 6px 0 0}
+  .legend{display:flex;gap:16px;font-size:11px;color:#8491a8;margin-top:12px}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;background:#6373ea}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:11px;color:#8a96ab;text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-bottom:1px solid #edf0f7}
+  td{padding:11px 10px;border-bottom:1px solid #f1f3f9;color:#35415a;font-size:13px}
+  .pill{padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700}
+  .moving{background:#e7f7ef;color:#20875a}.idle{background:#eef0f8;color:#62708d}.delayed{background:#fff1e3;color:#b86a16}
+  @media(max-width:900px){.app{grid-template-columns:1fr}.side{flex-direction:row;align-items:center;overflow:auto;padding:12px}.side .brand{padding:0 12px 0 0}.side .foot{display:none}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.main{padding:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">Fleet Manager</div>
+    <a class="active" href="#">Dashboard</a><a href="#">Vehicles</a><a href="#">Routes</a><a href="#">Drivers</a><a href="#">Reports</a><a href="#">Settings</a>
+    <div class="foot">Need help? Contact your fleet administrator.</div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div><h1>Operations Dashboard</h1><p>Overview of your fleet activity and performance</p></div>
+      <div class="avatar">AD</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>Active Vehicles</small><strong>1,248</strong><span>+4.2% this week</span></div>
+      <div class="stat"><small>On-Time Deliveries</small><strong>94.2%</strong><span>+1.1% this week</span></div>
+      <div class="stat"><small>Average Dwell Time</small><strong>38m</strong><span>-6% this week</span></div>
+      <div class="stat"><small>Open Alerts</small><strong>6</strong><span>2 need attention</span></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h2>Live Fleet Map</h2>
+        <div class="map">
+          <div class="route r1"></div><div class="route r2"></div><div class="route r3"></div>
+          <div class="dot" style="left:22%;top:34%"></div><div class="dot" style="left:45%;top:32%"></div><div class="dot" style="left:58%;top:54%;background:#38b88b"></div><div class="dot" style="left:31%;top:68%;background:#f2994a"></div>
+        </div>
+        <div class="legend"><span><i></i>In transit</span><span><i style="background:#38b88b"></i>On schedule</span><span><i style="background:#f2994a"></i>Delayed</span></div>
+      </div>
+      <div class="card"><h2>Deliveries This Week</h2>
+        <div class="chart"><div style="height:55%"></div><div style="height:70%"></div><div style="height:62%"></div><div style="height:84%"></div><div style="height:76%"></div><div style="height:92%"></div><div style="height:68%"></div></div>
+        <div class="legend"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Recent Vehicles</h2>
+      <table>
+        <thead><tr><th>Vehicle</th><th>Driver</th><th>Route</th><th>Status</th><th>Speed</th></tr></thead>
+        <tbody>
+          <tr><td>TRK-1042</td><td>M. Alvarez</td><td>Rotterdam → Antwerp</td><td><span class="pill moving">Moving</span></td><td>62 km/h</td></tr>
+          <tr><td>TRK-1088</td><td>J. Novak</td><td>Ghent → Brussels</td><td><span class="pill delayed">Delayed</span></td><td>0 km/h</td></tr>
+          <tr><td>VAN-2210</td><td>S. Okafor</td><td>Harbor loop</td><td><span class="pill moving">Moving</span></td><td>44 km/h</td></tr>
+          <tr><td>TRK-1027</td><td>L. Meyer</td><td>Eindhoven → Venlo</td><td><span class="pill idle">Idle</span></td><td>0 km/h</td></tr>
+          <tr><td>VAN-2233</td><td>K. Patel</td><td>City centre</td><td><span class="pill moving">Moving</span></td><td>38 km/h</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>KINETIC K87 — Configure your keyboard</title>
+<style>
+  @font-face{font-family:'Manrope';src:url('../../../assets/fonts/Manrope.woff2') format('woff2');font-weight:200 800;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('../../../assets/fonts/JetBrainsMono.woff2') format('woff2');font-weight:100 800;font-display:swap}
+  :root{
+    --bg:#0b0c0e;--panel:#121417;--panel-2:#181b1f;--ink:#f2f0ea;--muted:#8f958f;--line:rgba(242,240,234,.12);
+    --lime:#d7ff52;--lime-ink:#11140a;--radius:14px;
+    --font:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  button,select{font:inherit}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+  .skip{position:absolute;left:-999px;top:10px;background:var(--lime);color:var(--lime-ink);padding:10px 16px;z-index:50;font-weight:700}
+  .skip:focus{left:16px}
+  .app{min-height:100vh;display:flex;flex-direction:column}
+  header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;border-bottom:1px solid var(--line);position:relative;z-index:10}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.16em;font-size:14px}
+  .brand-mark{width:22px;height:22px;background:var(--lime);display:grid;place-items:center;color:var(--lime-ink);font-family:var(--mono);font-size:11px;font-weight:800;border-radius:4px}
+  .topmeta{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.08em}
+  .bag{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer}
+  .bag:hover{border-color:rgba(242,240,234,.35)}
+  .layout{flex:1;display:grid;grid-template-columns:390px minmax(0,1fr);min-height:0}
+  /* Left panel */
+  .panel{padding:38px 32px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:0;position:relative;z-index:5;background:linear-gradient(180deg,#0d0f11,#0b0c0e)}
+  .model{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.08em}
+  .model strong{color:var(--lime);font-weight:600}
+  h1{font-size:42px;line-height:1.03;letter-spacing:-.045em;font-weight:800;margin:26px 0 14px;max-width:310px}
+  .lede{color:#a8ada6;font-size:14px;line-height:1.65;margin:0;max-width:295px}
+  .specs{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0;padding:0;list-style:none}
+  .specs li{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:#c1c6be;border:1px solid var(--line);padding:5px 8px;border-radius:4px}
+  .config{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+  .group{border:0;padding:0;margin:0}
+  .group legend{width:100%;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:0;margin-bottom:10px}
+  .group legend span{letter-spacing:0;text-transform:none;font-size:11px;color:#d4d7d1}
+  .swatches{display:flex;gap:8px}
+  .swatch{position:relative;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px;display:flex;align-items:center;gap:8px;color:#cfd3cc;font-size:12px;font-weight:600;cursor:pointer;flex:1;min-height:42px;transition:border-color .15s ease,background .15s ease}
+  .swatch:hover{border-color:rgba(242,240,234,.3)}
+  .swatch[aria-pressed="true"]{border-color:var(--lime);background:rgba(215,255,82,.07);color:var(--ink)}
+  .swatch i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:block;flex:none}
+  .swatch b{font-weight:600}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .seg button{background:transparent;border:0;border-right:1px solid var(--line);color:var(--muted);padding:11px 6px;font-size:12px;font-weight:650;cursor:pointer}
+  .seg button:last-child{border-right:0}
+  .seg button:hover{color:var(--ink)}
+  .seg button[aria-pressed="true"]{background:var(--lime);color:var(--lime-ink)}
+  .switch-note{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.5;min-height:17px}
+  .buy{margin-top:auto;padding-top:26px}
+  .price-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+  .price-row span{font-size:12px;color:var(--muted)}
+  .price-row strong{font-size:28px;letter-spacing:-.03em;font-weight:800}
+  .price-row small{font-family:var(--mono);font-size:10px;color:var(--muted);margin-left:6px;font-weight:400}
+  .cta{width:100%;background:var(--lime);color:var(--lime-ink);border:0;border-radius:10px;padding:15px 18px;font-weight:800;font-size:14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:transform .15s ease,filter .15s ease}
+  .cta:hover{filter:brightness(1.06)}
+  .cta:active{transform:translateY(1px)}
+  .cta span.key{font-family:var(--mono);font-size:10px;border:1px solid rgba(17,20,10,.3);padding:3px 6px;border-radius:4px}
+  .status{margin:10px 0 0;font-size:11px;color:var(--lime);min-height:16px}
+  /* Stage */
+  .stage{position:relative;overflow:hidden;min-height:0;background:
+    radial-gradient(ellipse 60% 48% at 54% 46%,rgba(215,255,82,.075),transparent 62%),
+    radial-gradient(ellipse 50% 60% at 82% 18%,rgba(120,150,180,.10),transparent 60%),
+    linear-gradient(160deg,#101215 0%,#0b0c0e 70%)}
+  .stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 75%);pointer-events:none}
+  #c{width:100%;height:100%;display:block;position:absolute;inset:0;touch-action:none}
+  .stage-top{position:absolute;left:26px;right:26px;top:22px;display:flex;justify-content:space-between;align-items:center;z-index:3;pointer-events:none}
+  .stage-tag{font-family:var(--mono);font-size:10px;color:#9ba39b;letter-spacing:.08em}
+  .view-toggle{pointer-events:auto;border:1px solid var(--line);background:rgba(12,14,16,.65);backdrop-filter:blur(10px);color:var(--ink);border-radius:999px;padding:9px 13px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  .view-toggle:hover{border-color:rgba(242,240,234,.35)}
+  .view-toggle i{width:7px;height:7px;border-radius:50%;background:var(--muted);display:block}
+  .view-toggle[aria-pressed="true"]{border-color:var(--lime);color:var(--lime)}
+  .view-toggle[aria-pressed="true"] i{background:var(--lime)}
+  .stage-foot{position:absolute;left:26px;right:26px;bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;z-index:3;pointer-events:none}
+  .orbit-hint{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;color:#8e958e;letter-spacing:.03em}
+  .orbit-hint svg{width:26px;height:26px}
+  .build-card{border:1px solid var(--line);background:rgba(12,14,16,.68);backdrop-filter:blur(10px);border-radius:12px;padding:12px 14px;text-align:right}
+  .build-card span{display:block;font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.08em}
+  .build-card strong{display:block;font-size:13px;margin-top:3px;font-weight:700}
+  .fallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:30px;color:var(--muted);font-size:14px;line-height:1.6}
+  .stage.no-webgl #c{display:none}.stage.no-webgl .fallback{display:grid}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  @media(max-width:920px){
+    .layout{grid-template-columns:1fr}
+    .panel{border-right:0;border-bottom:1px solid var(--line);padding:28px 22px 26px;order:2}
+    .stage{order:1;height:min(56vh,460px);min-height:340px}
+    header{padding:16px 20px}.topmeta{display:none}
+    h1{font-size:34px;margin-top:18px;max-width:420px}.lede{max-width:520px}
+    .buy{margin-top:24px}.config{margin-top:22px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#configurator">Skip to configurator</a>
+<div class="app">
+  <header>
+    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">K</span> KINETIC</a>
+    <span class="topmeta">K87 / SERIES 04 / CONCEPT DEMO</span>
+    <button class="bag" type="button" aria-label="Shopping bag, 0 items">Bag (0)</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel" id="configurator" aria-labelledby="product-title">
+      <div class="model"><span>MODEL <strong>K87</strong> · 75%</span><span>IN STOCK · SHIPS IN 3 DAYS</span></div>
+      <h1 id="product-title">Built to your hand.</h1>
+      <p class="lede">A 75% gasket-mounted keyboard with a CNC aluminium case, hot-swap PCB and a low, even typing feel. Pick a finish, keycaps and switches; the 3D model updates with you.</p>
+      <ul class="specs" aria-label="Highlights">
+        <li>Gasket mount</li><li>Hot-swap 3/5-pin</li><li>USB-C · 2.4 GHz · BT 5.3</li><li>4000 mAh</li>
+      </ul>
+
+      <form class="config" onsubmit="return false">
+        <fieldset class="group">
+          <legend>Case finish <span id="finish-label">Graphite</span></legend>
+          <div class="swatches" role="group" aria-label="Case finish">
+            <button class="swatch" type="button" data-finish="Graphite" data-case="#3c4046" aria-pressed="true"><i style="background:#3c4046"></i><b>Graphite</b></button>
+            <button class="swatch" type="button" data-finish="Bone" data-case="#d7d2c5" aria-pressed="false"><i style="background:#d7d2c5"></i><b>Bone</b></button>
+            <button class="swatch" type="button" data-finish="Moss" data-case="#3f4d3c" aria-pressed="false"><i style="background:#3f4d3c"></i><b>Moss</b></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Keycaps <span id="caps-label">Midnight</span></legend>
+          <div class="swatches" role="group" aria-label="Keycap set">
+            <button class="swatch" type="button" data-caps="Midnight" data-key="#24272c" data-accent="#d7ff52" data-ink="#e8e6e0" aria-pressed="true"><i style="background:#24272c;box-shadow:inset 0 0 0 3px #d7ff52"></i><b>Midnight</b></button>
+            <button class="swatch" type="button" data-caps="Parchment" data-key="#e9e5d8" data-accent="#b8442c" data-ink="#1a1a18" aria-pressed="false"><i style="background:#e9e5d8"></i><b>Parchment</b></button>
+            <button class="swatch" type="button" data-caps="Signal" data-key="#5a6a55" data-accent="#f0a35e" data-ink="#f2f0ea" aria-pressed="false"><i style="background:#5a6a55;box-shadow:inset 0 0 0 3px #f0a35e"></i><b>Signal</b></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Switches <span id="switch-label">Tactile</span></legend>
+          <div class="seg" role="group" aria-label="Switch type">
+            <button type="button" data-switch="Linear" aria-pressed="false">Linear</button>
+            <button type="button" data-switch="Tactile" aria-pressed="true">Tactile</button>
+            <button type="button" data-switch="Click" aria-pressed="false">Click</button>
+          </div>
+          <p class="switch-note" id="switch-note" aria-live="polite">Tactile brown · 55 g · pre-lubed · quiet bump at 2 mm.</p>
+        </fieldset>
+      </form>
+
+      <div class="buy">
+        <div class="price-row"><span>K87, configured</span><strong>$189<small>+ tax</small></strong></div>
+        <button class="cta" id="add-build" type="button">Add to build <span class="key">ENTER</span></button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="stage" id="stage" aria-label="Interactive 3D keyboard preview">
+      <canvas id="c" role="img" aria-label="Rotating 3D model of the KINETIC K87 mechanical keyboard. Drag to orbit or use the buttons to change finish, keycaps and switches."></canvas>
+      <div class="fallback" id="fallback"><p>The interactive 3D preview needs WebGL.<br>Your configuration options and price still work.</p></div>
+      <div class="stage-top">
+        <span class="stage-tag">WEBGL · THREE.JS r187 · ORBIT ENABLED</span>
+        <button class="view-toggle" id="explode" type="button" aria-pressed="false"><i aria-hidden="true"></i> Exploded view</button>
+      </div>
+      <div class="stage-foot">
+        <div class="orbit-hint">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="14" cy="14" r="10"/><path d="M4 14c3-3 17-3 20 0M14 4c-3 3-3 17 0 20M9 8l5-4 5 4"/></svg>
+          DRAG TO ORBIT · SCROLL TO ZOOM
+        </div>
+        <div class="build-card"><span>LIVE PREVIEW</span><strong id="build-summary">Graphite · Midnight · Tactile</strong></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../../assets/vendor/three/three.module.js",
+    "three/addons/": "../../../assets/vendor/three/addons/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const canvas = document.getElementById('c');
+const stage = document.getElementById('stage');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+} catch (error) {
+  stage.classList.add('no-webgl');
+  throw error;
+}
+
+// Scene, camera, renderer — r187 budgets and explicit resize handling.
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+renderer.setSize(stage.clientWidth || 1000, stage.clientHeight || 700, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+camera.position.set(4.9, 4.35, 6.25);
+camera.lookAt(0, 0.1, 0);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+// Light rig: hemisphere fill + key (with fitted shadow camera) + cool rim.
+scene.add(new THREE.HemisphereLight(0xf3efe4, 0x14161a, 1.15));
+const key = new THREE.DirectionalLight(0xfff7ea, 3.1);
+key.position.set(4.5, 7, 5);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.near = 1;
+key.shadow.camera.far = 24;
+key.shadow.camera.left = -5;
+key.shadow.camera.right = 5;
+key.shadow.camera.top = 5;
+key.shadow.camera.bottom = -5;
+key.shadow.bias = -0.0004;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x8eabff, 2.2);
+rim.position.set(-5, 3.5, -4.5);
+scene.add(rim);
+
+// Shadow catcher floor.
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.ShadowMaterial({ color: 0x000000, opacity: 0.36 }));
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -0.52;
+floor.receiveShadow = true;
+scene.add(floor);
+
+// Keyboard model assembled from three layers so it can separate on demand.
+const keyboard = new THREE.Group();
+keyboard.position.y = 0.15;
+scene.add(keyboard);
+
+const caseMat = new THREE.MeshStandardMaterial({ color: 0x3c4046, metalness: 0.78, roughness: 0.3 });
+const plateMat = new THREE.MeshStandardMaterial({ color: 0x1b1d20, metalness: 0.55, roughness: 0.48 });
+const screwMat = new THREE.MeshStandardMaterial({ color: 0x9ba0a5, metalness: 0.95, roughness: 0.24 });
+const switchMat = new THREE.MeshStandardMaterial({ color: 0x272a2e, roughness: 0.42, metalness: 0.1 });
+const stemMat = new THREE.MeshStandardMaterial({ color: 0xd7ff52, roughness: 0.5, metalness: 0 });
+
+const caseGroup = new THREE.Group();
+const caseMesh = new THREE.Mesh(new RoundedBoxGeometry(4.9, 0.34, 1.94, 5, 0.085), caseMat);
+caseMesh.position.y = 0.02;
+caseMesh.castShadow = true;
+caseMesh.receiveShadow = true;
+caseGroup.add(caseMesh);
+
+const underside = new THREE.Mesh(new RoundedBoxGeometry(4.66, 0.14, 1.7, 4, 0.05), new THREE.MeshStandardMaterial({ color: 0x16181b, roughness: 0.62, metalness: 0.35 }));
+underside.position.y = -0.19;
+caseGroup.add(underside);
+for (const x of [-2.22, 2.22]) for (const z of [-0.74, 0.74]) {
+  const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.03, 16), screwMat);
+  screw.position.set(x, 0.2, z);
+  caseGroup.add(screw);
+}
+keyboard.add(caseGroup);
+
+const plateGroup = new THREE.Group();
+const plate = new THREE.Mesh(new RoundedBoxGeometry(4.68, 0.09, 1.72, 4, 0.045), plateMat);
+plate.position.y = 0.2;
+plate.receiveShadow = true;
+plate.castShadow = true;
+plateGroup.add(plate);
+keyboard.add(plateGroup);
+
+const keysGroup = new THREE.Group();
+const switchesGroup = new THREE.Group();
+keyboard.add(keysGroup, switchesGroup);
+
+const rows = [
+  [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+  [1.5,1,1,1,1,1,1,1,1,1,1,1,1,1.5],
+  [1.75,1,1,1,1,1,1,1,1,1,1,1,2.25],
+  [2.25,1,1,1,1,1,1,1,1,1,1,2.75],
+  [1.25,1.25,1.25,6.25,1,1,1,1],
+];
+const pitchX = 4.5 / 15;
+const pitchZ = 0.285;
+const keycapGeoCache = new Map();
+const unitKeyGeo = (w, d) => new RoundedBoxGeometry(w, 0.17, d, 3, 0.04);
+
+const keyMaterials = [];
+const accentIndices = new Set([0, 15 + 13, 30 + 12, 45 + 3]);
+let keyIndex = 0;
+rows.forEach((row, r) => {
+  let cursor = 0;
+  row.forEach((units) => {
+    const w = units * pitchX - 0.042;
+    const d = pitchZ - 0.04;
+    const x = -2.25 + (cursor + units / 2) * pitchX;
+    const z = -0.57 + r * pitchZ;
+    const isAccent = accentIndices.has(keyIndex);
+    const mat = new THREE.MeshStandardMaterial({ color: 0x24272c, roughness: 0.52, metalness: 0.04 });
+    const cap = new THREE.Mesh(unitKeyGeo(w, d), mat);
+    cap.position.set(x, 0.395, z);
+    cap.castShadow = true;
+    cap.receiveShadow = true;
+    cap.userData = { baseY: 0.395, isAccent };
+    keysGroup.add(cap);
+    keyMaterials.push(mat);
+
+    const base = new THREE.Mesh(new THREE.BoxGeometry(w * 0.82, 0.12, d * 0.82), switchMat);
+    base.position.set(x, 0.3, z);
+    switchesGroup.add(base);
+    const stem = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.11, 0.075), stemMat);
+    stem.position.set(x, 0.39, z);
+    switchesGroup.add(stem);
+
+    cursor += units;
+    keyIndex += 1;
+  });
+});
+
+// Subtle user-state object; meshes stay a view and are updated from state each frame.
+const state = {
+  exploded: false,
+  caseColor: '#3c4046',
+  keyColor: '#24272c',
+  accentColor: '#d7ff52',
+  finish: 'Graphite',
+  caps: 'Midnight',
+  switchType: 'Tactile',
+};
+
+function applyColors() {
+  caseMat.color.set(state.caseColor);
+  keysGroup.children.forEach((cap) => {
+    const mat = cap.material;
+    mat.color.set(cap.userData.isAccent ? state.accentColor : state.keyColor);
+  });
+}
+
+// Animation loop with THREE.Timer and clamped delta.
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.12, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.enablePan = false;
+controls.minDistance = 4.4;
+controls.maxDistance = 12;
+controls.minPolarAngle = 0.55;
+controls.maxPolarAngle = 1.48;
+controls.autoRotate = !reducedMotion;
+controls.autoRotateSpeed = 0.55;
+controls.update();
+
+const timer = new THREE.Timer();
+timer.connect(document);
+
+function resize() {
+  const w = stage.clientWidth || 1;
+  const h = stage.clientHeight || 1;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  // Keep the keyboard generously framed on narrow stages.
+  camera.fov = w < 520 ? 40 : 30;
+  camera.updateProjectionMatrix();
+}
+resize();
+window.addEventListener('resize', resize);
+if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize).observe(stage);
+
+renderer.setAnimationLoop(() => {
+  timer.update();
+  const dt = Math.min(Math.max(timer.getDelta(), 0), 0.1);
+  const ease = 1 - Math.exp(-dt * 8);
+  const targetKeyY = state.exploded ? 1.02 : 0;
+  const targetCaseY = state.exploded ? -0.28 : 0;
+  keysGroup.position.y += (targetKeyY - keysGroup.position.y) * ease;
+  switchesGroup.position.y += ((state.exploded ? 0.36 : 0) - switchesGroup.position.y) * ease;
+  caseGroup.position.y += (targetCaseY - caseGroup.position.y) * ease;
+  controls.update();
+  renderer.render(scene, camera);
+});
+
+// UI wiring
+const status = document.getElementById('status');
+const buildSummary = document.getElementById('build-summary');
+function syncSummary() {
+  buildSummary.textContent = `${state.finish} · ${state.caps} · ${state.switchType}`;
+}
+function selectInGroup(selector, current) {
+  document.querySelectorAll(selector).forEach((btn) => {
+    const on = btn === current;
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+document.querySelectorAll('[data-finish]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    state.finish = btn.dataset.finish;
+    state.caseColor = btn.dataset.case;
+    document.getElementById('finish-label').textContent = state.finish;
+    selectInGroup('[data-finish]', btn);
+    applyColors();
+    syncSummary();
+  });
+});
+document.querySelectorAll('[data-caps]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    state.caps = btn.dataset.caps;
+    state.keyColor = btn.dataset.key;
+    state.accentColor = btn.dataset.accent;
+    document.getElementById('caps-label').textContent = state.caps;
+    selectInGroup('[data-caps]', btn);
+    applyColors();
+    syncSummary();
+  });
+});
+const switchNotes = {
+  Linear: 'Linear red · 45 g · smooth travel with no bump.',
+  Tactile: 'Tactile brown · 55 g · pre-lubed · quiet bump at 2 mm.',
+  Click: 'Click blue · 60 g · crisp bar and audible click.',
+};
+document.querySelectorAll('[data-switch]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    state.switchType = btn.dataset.switch;
+    document.getElementById('switch-label').textContent = state.switchType;
+    document.getElementById('switch-note').textContent = switchNotes[state.switchType];
+    selectInGroup('[data-switch]', btn);
+    syncSummary();
+  });
+});
+const explodeBtn = document.getElementById('explode');
+explodeBtn.addEventListener('click', () => {
+  state.exploded = !state.exploded;
+  explodeBtn.setAttribute('aria-pressed', state.exploded ? 'true' : 'false');
+  explodeBtn.lastChild.textContent = state.exploded ? ' Reassemble' : ' Exploded view';
+  controls.autoRotate = !reducedMotion && !state.exploded;
+});
+document.getElementById('add-build').addEventListener('click', () => {
+  status.textContent = `Build saved: ${state.finish} case, ${state.caps} keycaps, ${state.switchType} switches. Checkout is disabled in this concept demo.`;
+});
+applyColors();
+syncSummary();
+</script>
+</body>
+</html>

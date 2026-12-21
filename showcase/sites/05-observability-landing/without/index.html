@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Traceglass AI — Unlock the Power of AI Observability</title>
+<style>
+  @font-face{font-family:'Instrument Sans';src:url('../../../assets/fonts/InstrumentSans.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:#1d2435;font-family:'Instrument Sans',sans-serif;-webkit-font-smoothing:antialiased}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .logo span{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#6d5dfc,#b255ff);display:grid;place-items:center;color:#fff;font-size:14px}
+  nav{display:flex;gap:26px;font-size:14px;color:#65708a;font-weight:500}
+  .nav-cta{display:flex;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:700;font-size:14px;border:1px solid transparent}
+  .btn.primary{background:linear-gradient(135deg,#675dfc,#a855f7);color:#fff;box-shadow:0 14px 30px -14px rgba(109,93,252,.65)}
+  .btn.ghost{border-color:#dfe3ee;color:#26314a;background:#fff}
+  .hero{background:radial-gradient(circle at 80% 0%,rgba(185,137,255,.35),transparent 40%),linear-gradient(180deg,#f7f5ff,#fff);padding:46px 0 56px;text-align:center;border-bottom:1px solid #eef0f7}
+  .eyebrow{display:inline-block;background:#efeaff;color:#6d5dfc;font-size:12px;font-weight:700;padding:7px 14px;border-radius:999px;letter-spacing:.02em}
+  h1{font-size:clamp(42px,6vw,70px);line-height:1.04;letter-spacing:-.045em;margin:20px auto 18px;max-width:900px;font-weight:800}
+  h1 span{background:linear-gradient(135deg,#675dfc,#d946ef);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{max-width:640px;margin:0 auto;color:#67728b;font-size:18px;line-height:1.65}
+  .hero-actions{display:flex;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .trust{margin-top:26px;font-size:12px;color:#98a2b7}
+  .mock{margin:44px auto 0;max-width:980px;background:linear-gradient(135deg,#211a4d,#442b8f 58%,#7b3ed6);border-radius:26px;padding:22px;box-shadow:0 40px 80px -36px rgba(77,42,180,.65);text-align:left}
+  .mock-bar{display:flex;gap:6px;margin-bottom:16px}.mock-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);display:block}
+  .mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .mock-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;color:#fff}
+  .mock-card small{font-size:10px;color:#cfc6ff;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+  .mock-card strong{display:block;font-size:28px;margin-top:8px;letter-spacing:-.03em}
+  .mock-card span{font-size:11px;color:#b6e8c8}
+  .logos{padding:36px 0;border-bottom:1px solid #eef0f7;text-align:center}
+  .logos p{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#98a2b7;font-weight:700;margin:0 0 18px}
+  .logos div{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;color:#9aa4b8;font-weight:800;font-size:18px;letter-spacing:-.03em}
+  section{padding:74px 0}
+  .center{text-align:center;max-width:660px;margin:0 auto 40px}
+  .center .eyebrow{margin-bottom:12px}
+  h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.035em;line-height:1.1;margin:0 0 12px;font-weight:800}
+  .center p{color:#67728b;line-height:1.65;margin:0}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{border:1px solid #e7eaf3;border-radius:20px;padding:26px;background:#fff;box-shadow:0 20px 45px -34px rgba(60,50,150,.35)}
+  .icon{width:42px;height:42px;border-radius:12px;background:#f0edff;color:#6d5dfc;display:grid;place-items:center;font-size:19px;margin-bottom:16px}
+  .card h3{font-size:18px;margin:0 0 8px}.card p{margin:0;color:#6d7890;font-size:14px;line-height:1.6}
+  .pricing{background:#f8f8fc}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .plan{background:#fff;border:1px solid #e7eaf3;border-radius:20px;padding:26px}
+  .plan.featured{border:2px solid #7c5dfa;box-shadow:0 26px 50px -32px rgba(109,93,252,.5);position:relative}
+  .plan .tag{position:absolute;top:-12px;right:20px;background:#6d5dfc;color:#fff;font-size:10px;font-weight:700;padding:5px 10px;border-radius:999px}
+  .plan h3{margin:0 0 4px;font-size:16px}.plan .price{font-size:36px;font-weight:800;letter-spacing:-.04em;margin:12px 0 4px}
+  .plan p{font-size:13px;color:#75819a;margin:0 0 18px}
+  .plan ul{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-direction:column;gap:9px;font-size:14px;color:#3d4860}
+  .plan li:before{content:"✓";color:#6d5dfc;font-weight:800;margin-right:8px}
+  .plan a{display:block;text-align:center}
+  .faq{padding:60px 0 74px}
+  .faq details{border-bottom:1px solid #e7eaf3;padding:16px 0}
+  .faq summary{font-weight:700;cursor:pointer;font-size:15px}
+  .faq p{color:#6d7890;font-size:14px;line-height:1.6;margin:10px 0 0}
+  .cta{background:linear-gradient(135deg,#5b4bf0,#8b3fe0);color:#fff;border-radius:26px;padding:48px;text-align:center;margin-bottom:60px}
+  .cta h2{color:#fff}.cta p{color:#e1dcff;max-width:520px;margin:0 auto 22px;line-height:1.6}
+  .cta .btn{background:#fff;color:#4b3ddb}
+  footer{border-top:1px solid #eef0f7;padding:26px 0 40px;text-align:center;color:#98a2b7;font-size:12px}
+  @media(max-width:860px){nav{display:none}.cards,.plans,.mock-grid{grid-template-columns:1fr}.mock{padding:14px}.hero{padding:32px 0 40px}.cta{padding:32px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#"><span>◎</span> Traceglass AI</a>
+    <nav><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#">Docs</a></nav>
+    <div class="nav-cta"><a class="btn ghost" href="#">Sign In</a><a class="btn primary" href="#pricing">Get Started</a></div>
+  </header>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">✨ AI-Powered Observability Platform</span>
+    <h1>Unlock the Power of <span>AI Observability</span></h1>
+    <p class="lede">Seamlessly monitor, optimize, and scale your AI applications with our cutting-edge platform. Trusted by 10,000+ teams worldwide to deliver 10x faster insights.</p>
+    <div class="hero-actions"><a class="btn primary" href="#pricing">Get Started Free</a><a class="btn ghost" href="#">Book a Demo →</a></div>
+    <div class="trust">No credit card required · 99.99% uptime SLA</div>
+    <div class="mock" aria-hidden="true">
+      <div class="mock-bar"><i></i><i></i><i></i></div>
+      <div class="mock-grid">
+        <div class="mock-card"><small>Performance</small><strong>10x</strong><span>↑ Faster insights</span></div>
+        <div class="mock-card"><small>Accuracy</small><strong>99.9%</strong><span>↑ AI-powered precision</span></div>
+        <div class="mock-card"><small>Cost Savings</small><strong>70%</strong><span>↑ Optimized spend</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="logos">
+  <div class="wrap"><p>Trusted by industry leaders worldwide</p><div><span>ACME CORP</span><span>GLOBEX</span><span>INITECH</span><span>UMBRELLA</span><span>SOYLENT</span></div></div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Why Choose Us</span><h2>Everything you need to succeed with AI</h2><p>Our comprehensive suite of powerful tools helps you streamline your AI workflows and unlock unprecedented value.</p></div>
+    <div class="cards">
+      <div class="card"><div class="icon">📊</div><h3>Advanced Analytics</h3><p>Gain deep, actionable insights from your AI systems with powerful real-time analytics dashboards.</p></div>
+      <div class="card"><div class="icon">⚡</div><h3>Real-Time Monitoring</h3><p>Monitor every interaction in real time and proactively identify issues before they impact your users.</p></div>
+      <div class="card"><div class="icon">🔒</div><h3>Enterprise-Grade Security</h3><p>Rest easy knowing your data is protected with bank-level encryption and industry-leading security.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Pricing</span><h2>Simple, transparent pricing</h2><p>Choose the perfect plan for your growing business. Upgrade anytime.</p></div>
+    <div class="plans">
+      <div class="plan"><h3>Starter</h3><div class="price">$29<span style="font-size:14px;font-weight:500;color:#8792aa">/mo</span></div><p>For small teams getting started with AI observability.</p><ul><li>Up to 10,000 events</li><li>Basic analytics dashboard</li><li>Email support</li><li>7-day log retention</li></ul><a class="btn ghost" href="#">Get Started</a></div>
+      <div class="plan featured"><span class="tag">MOST POPULAR</span><h3>Professional</h3><div class="price">$99<span style="font-size:14px;font-weight:500;color:#8792aa">/mo</span></div><p>For growing teams that need advanced capabilities.</p><ul><li>Up to 100,000 events</li><li>Advanced analytics &amp; alerts</li><li>Priority 24/7 support</li><li>30-day log retention</li><li>Custom dashboards</li></ul><a class="btn primary" href="#">Start Free Trial</a></div>
+      <div class="plan"><h3>Enterprise</h3><div class="price">Custom</div><p>For large organizations with custom requirements.</p><ul><li>Unlimited events</li><li>Dedicated success manager</li><li>SSO &amp; advanced security</li><li>Custom retention policies</li><li>SLA guarantee</li></ul><a class="btn ghost" href="#">Contact Sales</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap" style="max-width:820px">
+    <div class="center"><span class="eyebrow">FAQ</span><h2>Frequently asked questions</h2></div>
+    <details><summary>What is AI observability?</summary><p>AI observability is the practice of monitoring and understanding how your AI applications behave in production to improve performance and reliability.</p></details>
+    <details><summary>Is my data secure?</summary><p>Yes. We use enterprise-grade encryption and follow industry-leading security best practices to keep your data safe and compliant.</p></details>
+    <details><summary>Can I cancel anytime?</summary><p>Absolutely! You can upgrade, downgrade, or cancel your subscription at any time with no hidden fees.</p></details>
+    <details><summary>Do you offer a free trial?</summary><p>Yes, we offer a free trial on all plans so you can experience the power of our platform before committing.</p></details>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="cta">
+    <span class="eyebrow" style="background:rgba(255,255,255,.15);color:#fff">Ready to get started?</span>
+    <h2>Take your AI to the next level today</h2>
+    <p>Join thousands of innovative teams using Traceglass AI to unlock the full potential of their AI applications.</p>
+    <a class="btn" href="#pricing">Start Your Free Trial</a>
+  </div>
+</div>
+<footer>© 2026 Traceglass AI · All rights reserved · Concept demo, fictional product</footer>
+</body>
+</html>

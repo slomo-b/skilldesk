@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Housing assistance application — City of Harborview</title>
+<style>
+  @font-face{font-family:'Newsreader';src:url('../../../assets/fonts/Newsreader.woff2') format('woff2');font-weight:200 800;font-display:swap}
+  @font-face{font-family:'Instrument Sans';src:url('../../../assets/fonts/InstrumentSans.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  :root{
+    --paper:#f5f6f1;--surface:#ffffff;--ink:#15242a;--muted:#465a62;--line:#c8d1cf;--line-soft:#e1e6e3;
+    --brand:#123c4a;--brand-strong:#0b2d38;--accent:#0b57d0;--success:#146c43;--danger:#a4262c;--danger-bg:#fdf2f2;
+    --focus:#0b57d0;--radius:10px;
+    --sans:'Instrument Sans',system-ui,sans-serif;--serif:'Newsreader',Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-underline-offset:3px}
+  button,input,select{font:inherit}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .skip-link{position:absolute;left:16px;top:-80px;background:var(--brand-strong);color:#fff;padding:12px 18px;border-radius:6px;z-index:100;font-weight:700}
+  .skip-link:focus{top:12px}
+  .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .service-bar{background:var(--brand-strong);color:#e9f1ef;font-size:0.8125rem}
+  .service-bar .inner{max-width:1180px;margin:0 auto;padding:8px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .service-bar strong{font-weight:700}
+  .service-bar a{color:#fff}
+  header.site{background:var(--surface);border-bottom:1px solid var(--line)}
+  .site-inner{max-width:1180px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .wordmark{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--brand-strong)}
+  .seal{width:42px;height:42px;border-radius:50%;border:2px solid var(--brand);display:grid;place-items:center;flex:none}
+  .wordmark b{display:block;font-family:var(--serif);font-size:1.25rem;font-weight:600;line-height:1.05}
+  .wordmark span{display:block;font-size:0.75rem;letter-spacing:.02em;color:var(--muted)}
+  .site-nav{display:flex;gap:22px;font-size:0.9375rem;font-weight:600}
+  .site-nav a{color:var(--brand-strong);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+  .site-nav a:hover{border-color:var(--brand)}
+  .crumbs{max-width:1180px;margin:0 auto;padding:18px 24px 0;font-size:0.875rem;color:var(--muted)}
+  .crumbs ol{display:flex;gap:8px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  .crumbs li+li:before{content:"/";margin-right:8px;color:#7a8b90}
+  .crumbs a{color:var(--muted)}
+  .page{max-width:1180px;margin:0 auto;padding:18px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start}
+  .page-head{grid-column:1/-1;max-width:760px}
+  .page-head h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4vw,3.25rem);line-height:1.05;letter-spacing:-.025em;margin:0 0 10px;color:var(--brand-strong)}
+  .page-head p{margin:0;color:var(--muted);font-size:1.0625rem;max-width:66ch}
+  .meta-row{display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:16px;font-size:0.875rem;color:var(--muted)}
+  .meta-row span{display:inline-flex;align-items:center;gap:7px}
+  .meta-row svg{flex:none}
+  /* stepper */
+  .stepper{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:18px}
+  .stepper ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stepper li{display:flex;align-items:center;gap:10px;font-size:0.875rem;font-weight:600;color:var(--muted);padding:8px 10px;border-radius:8px;min-height:44px}
+  .stepper li .num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #8fa0a4;font-size:0.8125rem;flex:none}
+  .stepper li[aria-current="step"]{background:#e8f0fb;color:var(--brand-strong);font-weight:700}
+  .stepper li[aria-current="step"] .num{background:var(--brand-strong);border-color:var(--brand-strong);color:#fff}
+  .stepper li.done{color:var(--success)}
+  .stepper li.done .num{background:#e4f3eb;border-color:var(--success);color:var(--success)}
+  /* form */
+  .form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 1px 2px rgba(20,30,35,.04)}
+  .form-card h2{font-family:var(--serif);font-weight:500;font-size:1.65rem;letter-spacing:-.02em;margin:0 0 4px;color:var(--brand-strong)}
+  .section-intro{margin:0 0 22px;color:var(--muted);font-size:0.9375rem}
+  .required-note{font-size:0.875rem;color:var(--muted);margin:0 0 18px;padding:10px 12px;background:#f3f6f3;border-left:3px solid var(--brand);border-radius:0 6px 6px 0}
+  .error-summary{border:2px solid var(--danger);background:var(--danger-bg);border-radius:var(--radius);padding:18px 20px;margin-bottom:22px}
+  .error-summary h3{margin:0 0 8px;font-size:1.125rem;color:var(--danger)}
+  .error-summary p{margin:0 0 8px;font-size:0.9375rem}
+  .error-summary ul{margin:8px 0 0;padding-left:20px}
+  .error-summary li{margin:4px 0}
+  .error-summary a{color:var(--danger);font-weight:700}
+  .error-summary a:hover{text-decoration-thickness:2px}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 18px}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field.full{grid-column:1/-1}
+  .field label{font-weight:700;font-size:0.9375rem;color:var(--ink)}
+  .field .optional{font-weight:500;color:var(--muted)}
+  .field .hint{margin:0;font-size:0.875rem;color:var(--muted)}
+  .control{height:48px;border:1.5px solid #6e8187;border-radius:8px;padding:0 12px;background:#fff;color:var(--ink);width:100%;font-size:1rem}
+  .control:hover{border-color:var(--brand)}
+  select.control{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2315242a' stroke-width='2.2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+  .control[aria-invalid="true"]{border-color:var(--danger);border-width:2px;background:#fffafa}
+  .field-error{display:flex;gap:7px;align-items:flex-start;margin:0;color:var(--danger);font-size:0.875rem;font-weight:700}
+  .field-error svg{flex:none;margin-top:3px}
+  .money-wrap{position:relative}
+  .money-wrap span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
+  .money-wrap input{padding-left:28px}
+  .checks{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:8px;padding:14px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:0.9375rem}
+  .check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--brand);flex:none}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:26px;padding-top:20px;border-top:1px solid var(--line-soft)}
+  .actions-left,.actions-right{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{min-height:46px;border-radius:8px;padding:10px 20px;border:1.5px solid transparent;font-weight:700;font-size:0.9375rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+  .btn-primary{background:var(--brand-strong);color:#fff}
+  .btn-primary:hover{background:#071e26}
+  .btn-secondary{background:#fff;color:var(--brand-strong);border-color:#6e8187}
+  .btn-secondary:hover{border-color:var(--brand-strong);background:#f7faf9}
+  .btn-link{background:transparent;color:var(--accent);border:0;padding:10px 6px;font-weight:700;text-decoration:underline;cursor:pointer}
+  .saved-note{font-size:0.875rem;color:var(--success);font-weight:600;min-height:22px}
+  /* aside */
+  .aside{display:flex;flex-direction:column;gap:16px}
+  .aside-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .aside-card h2{font-size:1rem;margin:0 0 10px;color:var(--brand-strong)}
+  .aside-card ul{margin:0;padding-left:20px;font-size:0.9375rem;color:var(--muted);display:flex;flex-direction:column;gap:7px}
+  .aside-card p{margin:0 0 8px;font-size:0.9375rem;color:var(--muted)}
+  .aside-card p:last-child{margin-bottom:0}
+  .aside-card a{font-weight:700}
+  .phone{display:block;font-weight:700;font-size:1.0625rem;color:var(--brand-strong);margin:2px 0}
+  .success-panel{background:#f0f8f4;border:1px solid #9ac7b1;border-radius:var(--radius);padding:28px;text-align:left}
+  .success-panel h2{font-family:var(--serif);font-weight:500;font-size:2rem;margin:0 0 8px;color:var(--brand-strong)}
+  .success-panel p{color:#284d3e;max-width:58ch}
+  /* summary */
+  .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;margin:14px 0 20px}
+  .summary-grid div{background:#fff;padding:12px 14px}
+  .summary-grid dt{font-size:0.8125rem;color:var(--muted);margin-bottom:2px}
+  .summary-grid dd{margin:0;font-weight:650}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+  @media(max-width:940px){.page{grid-template-columns:1fr}.aside{order:3}.site-nav{display:none}}
+  @media(max-width:640px){.page{padding:16px 16px 48px}.form-card{padding:20px 16px}.fields{grid-template-columns:1fr}.stepper li{flex-direction:column;align-items:flex-start;gap:6px;font-size:0.78125rem;padding:8px 6px}.stepper li .num{width:24px;height:24px}.site-inner{padding:14px 16px}.crumbs{padding:14px 16px 0}.summary-grid{grid-template-columns:1fr}.actions{align-items:stretch;flex-direction:column}.actions-left,.actions-right{width:100%}.actions-right .btn{width:100%;justify-content:center}.actions-left .btn{flex:1}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to application form</a>
+<div class="service-bar">
+  <div class="inner">
+    <span><strong>Official service</strong> · City of Harborview</span>
+    <a href="#help">Get help with this form</a>
+  </div>
+</div>
+<header class="site">
+  <div class="site-inner">
+    <a class="wordmark" href="#">
+      <span class="seal" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#123c4a" stroke-width="1.6"><path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-6h6v6M3 10l9-7 9 7"/></svg>
+      </span>
+      <span><b>City of Harborview</b><span>Health &amp; Human Services</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary"><a href="#">Benefits</a><a href="#">Housing</a><a href="#">Contact</a></nav>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol><li><a href="#">Home</a></li><li><a href="#">Benefits</a></li><li><a href="#">Housing</a></li><li aria-current="page">Housing assistance application</li></ol>
+</nav>
+
+<main class="page" id="main">
+  <div class="page-head">
+    <h1>Apply for housing assistance</h1>
+    <p>Answer a few questions about your household and income. We use them to check which housing support you can receive and what documents we need next.</p>
+    <div class="meta-row">
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> About 10 minutes</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Your details stay private</span>
+      <span>You can save and finish later</span>
+    </div>
+  </div>
+
+  <div>
+    <nav class="stepper" aria-label="Application progress">
+      <ol>
+        <li id="step-1" aria-current="step"><span class="num" aria-hidden="true">1</span><span>Household</span></li>
+        <li id="step-2"><span class="num" aria-hidden="true">2</span><span>Income</span></li>
+        <li id="step-3"><span class="num" aria-hidden="true">3</span><span>Review</span></li>
+      </ol>
+    </nav>
+
+    <div class="form-card">
+      <form id="application" novalidate>
+        <div id="error-summary" class="error-summary" role="alert" tabindex="-1" hidden>
+          <h3>There is a problem</h3>
+          <p id="error-count">Some required details are missing or need correcting.</p>
+          <ul id="error-list"></ul>
+        </div>
+
+        <section id="form-step-1" aria-labelledby="step-1-title">
+          <h2 id="step-1-title">Tell us about your household</h2>
+          <p class="section-intro">Start with the person applying. The other questions help us understand your current housing.</p>
+          <p class="required-note">All fields are required unless marked optional.</p>
+
+          <div class="fields">
+            <div class="field">
+              <label for="first-name">First name</label>
+              <input class="control" id="first-name" name="first-name" type="text" autocomplete="given-name" aria-describedby="err-first-name" required>
+              <p class="field-error" id="err-first-name" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Enter your first name.</span></p>
+            </div>
+            <div class="field">
+              <label for="last-name">Last name</label>
+              <input class="control" id="last-name" name="last-name" type="text" autocomplete="family-name" aria-describedby="err-last-name" required>
+              <p class="field-error" id="err-last-name" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Enter your last name.</span></p>
+            </div>
+            <div class="field">
+              <label for="dob">Date of birth</label>
+              <p class="hint" id="hint-dob">Format: month/day/year, for example 04/18/1988.</p>
+              <input class="control" id="dob" name="dob" type="text" inputmode="numeric" autocomplete="bday" aria-describedby="hint-dob err-dob" placeholder="MM/DD/YYYY" required>
+              <p class="field-error" id="err-dob" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Enter your date of birth as MM/DD/YYYY.</span></p>
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <p class="hint" id="hint-email">We send your application reference and updates here.</p>
+              <input class="control" id="email" name="email" type="email" autocomplete="email" aria-describedby="hint-email err-email" required>
+              <p class="field-error" id="err-email" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Enter an email address in the format name@example.com.</span></p>
+            </div>
+            <div class="field full">
+              <label for="address">Street address</label>
+              <p class="hint" id="hint-address">Include apartment or unit number if you have one.</p>
+              <input class="control" id="address" name="address" type="text" autocomplete="street-address" aria-describedby="hint-address err-address" required>
+              <p class="field-error" id="err-address" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Enter your current street address.</span></p>
+            </div>
+            <div class="field">
+              <label for="household-size">People in your household</label>
+              <select class="control" id="household-size" name="household-size" aria-describedby="err-household-size" required>
+                <option value="">Select household size</option>
+                <option>1 person</option><option>2 people</option><option>3 people</option><option>4 people</option><option>5 or more people</option>
+              </select>
+              <p class="field-error" id="err-household-size" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Select how many people live in your household.</span></p>
+            </div>
+            <div class="field">
+              <label for="housing-status">Current housing situation</label>
+              <select class="control" id="housing-status" name="housing-status" aria-describedby="err-housing-status" required>
+                <option value="">Select your situation</option>
+                <option>Renting</option><option>Own a home</option><option>Staying with family or friends</option><option>Temporary shelter or hotel</option><option>Unsheltered</option>
+              </select>
+              <p class="field-error" id="err-housing-status" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Select your current housing situation.</span></p>
+            </div>
+            <div class="field">
+              <label for="income">Monthly household income</label>
+              <p class="hint" id="hint-income">Before taxes. Enter 0 if you have no income right now.</p>
+              <div class="money-wrap"><span aria-hidden="true">$</span><input class="control" id="income" name="income" type="text" inputmode="decimal" aria-describedby="hint-income err-income" placeholder="0" required></div>
+              <p class="field-error" id="err-income" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Enter your monthly household income as a number.</span></p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone number <span class="optional">(optional)</span></label>
+              <p class="hint" id="hint-phone">For time-sensitive updates only.</p>
+              <input class="control" id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="hint-phone">
+            </div>
+          </div>
+
+          <div class="actions">
+            <div class="actions-left">
+              <button class="btn-link" type="button" id="save-draft">Save and finish later</button>
+            </div>
+            <div class="actions-right">
+              <button class="btn btn-primary" type="submit">Continue to income</button>
+            </div>
+          </div>
+          <p class="saved-note" id="saved-note" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="form-step-2" aria-labelledby="step-2-title" hidden>
+          <h2 id="step-2-title">Income and benefits</h2>
+          <p class="section-intro">These details help us confirm the right level of support. You will review everything before submitting.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="employment">Employment status</label>
+              <select class="control" id="employment" name="employment" aria-describedby="err-employment">
+                <option value="">Select employment status</option>
+                <option>Employed full-time</option><option>Employed part-time</option><option>Self-employed</option><option>Unemployed</option><option>Retired</option><option>Unable to work</option>
+              </select>
+              <p class="field-error" id="err-employment" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Select your employment status.</span></p>
+            </div>
+            <div class="field">
+              <label for="rent">Monthly rent or mortgage</label>
+              <p class="hint" id="hint-rent">Enter 0 if you do not pay rent or a mortgage.</p>
+              <div class="money-wrap"><span aria-hidden="true">$</span><input class="control" id="rent" name="rent" type="text" inputmode="decimal" aria-describedby="hint-rent err-rent" placeholder="0"></div>
+              <p class="field-error" id="err-rent" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Enter your monthly rent or mortgage as a number.</span></p>
+            </div>
+            <fieldset class="field full" aria-describedby="err-benefits" style="border:0;padding:0;margin:0">
+              <legend style="font-weight:700;font-size:.9375rem;margin-bottom:6px">Benefits you currently receive</legend>
+              <div class="checks">
+                <label class="check"><input type="checkbox" name="benefits" value="snap"> SNAP food assistance</label>
+                <label class="check"><input type="checkbox" name="benefits" value="ssi"> Supplemental Security Income (SSI)</label>
+                <label class="check"><input type="checkbox" name="benefits" value="tanf"> Temporary Assistance for Needy Families (TANF)</label>
+                <label class="check"><input type="checkbox" name="benefits" value="none" id="benefits-none"> I do not receive any of these</label>
+              </div>
+              <p class="field-error" id="err-benefits" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Select at least one option, or “I do not receive any of these”.</span></p>
+            </fieldset>
+          </div>
+          <div class="actions">
+            <div class="actions-left"><button class="btn btn-secondary" type="button" id="back-to-1">Back to household</button></div>
+            <div class="actions-right"><button class="btn btn-primary" type="button" id="to-review">Review application</button></div>
+          </div>
+        </section>
+
+        <section id="form-step-3" aria-labelledby="step-3-title" hidden>
+          <h2 id="step-3-title">Review and submit</h2>
+          <p class="section-intro">Check the details below. You can go back and edit any step before submitting.</p>
+          <dl class="summary-grid" id="summary"></dl>
+          <label class="check" style="margin-bottom:22px"><input type="checkbox" id="declaration"> <span>I confirm that the information in this application is accurate and complete to the best of my knowledge.</span></label>
+          <p class="field-error" id="err-declaration" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Confirm the declaration before submitting.</span></p>
+          <div class="actions">
+            <div class="actions-left"><button class="btn btn-secondary" type="button" id="back-to-2">Back to income</button></div>
+            <div class="actions-right"><button class="btn btn-primary" type="submit" id="submit-application">Submit application</button></div>
+          </div>
+        </section>
+      </form>
+
+      <section class="success-panel" id="success-panel" tabindex="-1" aria-labelledby="success-title" hidden>
+        <h2 id="success-title">Application received</h2>
+        <p>Thank you. Your housing assistance application has been saved under reference <strong>HRV-2026-0417</strong>.</p>
+        <p>We will email you within 3 working days if we need more information. You can save this reference number for your records.</p>
+        <p style="margin-top:20px"><button class="btn btn-secondary" type="button" id="start-over">Start a new application</button></p>
+      </section>
+    </div>
+  </div>
+
+  <aside class="aside" id="help" aria-label="Help and preparation">
+    <div class="aside-card">
+      <h2>What you will need</h2>
+      <ul>
+        <li>Photo ID for each adult in the household</li>
+        <li>Proof of income for the last 30 days</li>
+        <li>Your current lease or mortgage statement</li>
+      </ul>
+      <p style="margin-top:12px;font-size:.875rem">You can upload copies after submitting.</p>
+    </div>
+    <div class="aside-card">
+      <h2>Need help?</h2>
+      <p>Speak with a benefits adviser Monday to Friday, 8am to 5pm.</p>
+      <a class="phone" href="tel:5550142">555-0142</a>
+      <p>For TTY, dial 711 and ask for extension 0142.</p>
+    </div>
+    <div class="aside-card">
+      <h2>How we use your information</h2>
+      <p>We use these details only to assess your application for housing support and to contact you about it. Read the <a href="#">privacy notice</a>.</p>
+    </div>
+  </aside>
+</main>
+
+<script>
+(function () {
+  const form = document.getElementById('application');
+  const summary = document.getElementById('error-summary');
+  const errorList = document.getElementById('error-list');
+  const errorCount = document.getElementById('error-count');
+  const step1 = document.getElementById('form-step-1');
+  const step2 = document.getElementById('form-step-2');
+  const step3 = document.getElementById('form-step-3');
+  const success = document.getElementById('success-panel');
+  const steps = [document.getElementById('step-1'), document.getElementById('step-2'), document.getElementById('step-3')];
+  const savedNote = document.getElementById('saved-note');
+
+  const rules = {
+    'first-name': { el: 'first-name', err: 'err-first-name', label: 'First name', test: (v) => v.trim().length > 0 },
+    'last-name': { el: 'last-name', err: 'err-last-name', label: 'Last name', test: (v) => v.trim().length > 0 },
+    dob: { el: 'dob', err: 'err-dob', label: 'Date of birth', test: (v) => /^\d{2}\/\d{2}\/\d{4}$/.test(v.trim()) },
+    email: { el: 'email', err: 'err-email', label: 'Email address', test: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+    address: { el: 'address', err: 'err-address', label: 'Street address', test: (v) => v.trim().length > 0 },
+    'household-size': { el: 'household-size', err: 'err-household-size', label: 'People in your household', test: (v) => v !== '' },
+    'housing-status': { el: 'housing-status', err: 'err-housing-status', label: 'Current housing situation', test: (v) => v !== '' },
+    income: { el: 'income', err: 'err-income', label: 'Monthly household income', test: (v) => /^\d+(\.\d{1,2})?$/.test(v.trim()) },
+    employment: { el: 'employment', err: 'err-employment', label: 'Employment status', test: (v) => v !== '' },
+    rent: { el: 'rent', err: 'err-rent', label: 'Monthly rent or mortgage', test: (v) => v.trim() === '' || /^\d+(\.\d{1,2})?$/.test(v.trim()) },
+  };
+
+  function setError(key, hasError) {
+    const r = rules[key];
+    const input = document.getElementById(r.el);
+    const err = document.getElementById(r.err);
+    if (hasError) {
+      input.setAttribute('aria-invalid', 'true');
+      err.hidden = false;
+    } else {
+      input.removeAttribute('aria-invalid');
+      err.hidden = true;
+    }
+  }
+  function validate(keys) {
+    const problems = [];
+    for (const key of keys) {
+      if (key === 'benefits') continue;
+      const r = rules[key];
+      const val = document.getElementById(r.el).value;
+      const bad = !r.test(val);
+      setError(key, bad);
+      if (bad) problems.push({ key, label: r.label, el: r.el });
+    }
+    if (keys.includes('benefits')) {
+      const checked = document.querySelectorAll('input[name="benefits"]:checked').length > 0;
+      document.getElementById('err-benefits').hidden = checked;
+      if (!checked) problems.push({ key: 'benefits', label: 'Benefits you currently receive', el: 'benefits-none' });
+    }
+    return problems;
+  }
+  function showSummary(problems) {
+    if (problems.length === 0) { summary.hidden = true; errorList.innerHTML = ''; return; }
+    errorCount.textContent = problems.length === 1 ? 'One field needs your attention.' : `${problems.length} fields need your attention.`;
+    errorList.innerHTML = '';
+    for (const p of problems) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = '#';
+      a.textContent = p.label;
+      a.addEventListener('click', (e) => { e.preventDefault(); const target = document.getElementById(p.el); if (target) target.focus(); });
+      li.appendChild(a);
+      errorList.appendChild(li);
+    }
+    summary.hidden = false;
+    summary.focus();
+  }
+  function clearForStep(keys) {
+    for (const key of keys) {
+      if (key === 'benefits') { document.getElementById('err-benefits').hidden = true; continue; }
+      setError(key, false);
+    }
+  }
+
+  let current = 1;
+  function showStep(n) {
+    current = n;
+    [step1, step2, step3].forEach((el, i) => { el.hidden = i + 1 !== n; });
+    steps.forEach((el, i) => {
+      el.removeAttribute('aria-current');
+      el.classList.toggle('done', i + 1 < n);
+      if (i + 1 === n) el.setAttribute('aria-current', 'step');
+    });
+    summary.hidden = true;
+    if (n === 3) renderSummary();
+    const heading = document.querySelector(`#form-step-${n} h2`);
+    if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  const step1Keys = ['first-name', 'last-name', 'dob', 'email', 'address', 'household-size', 'housing-status', 'income'];
+  const step2Keys = ['employment', 'rent', 'benefits'];
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (current === 1) {
+      clearForStep(step1Keys);
+      const problems = validate(step1Keys);
+      if (problems.length) return showSummary(problems);
+      showStep(2);
+      return;
+    }
+    if (current === 3) {
+      const declaration = document.getElementById('declaration');
+      const bad = !declaration.checked;
+      document.getElementById('err-declaration').hidden = !bad;
+      declaration.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad) {
+        showSummary([{ key: 'declaration', label: 'Confirm the declaration', el: 'declaration' }]);
+        return;
+      }
+      form.hidden = true;
+      steps.forEach((el) => el.removeAttribute('aria-current'));
+      document.querySelector('.stepper').hidden = true;
+      success.hidden = false;
+      success.focus();
+    }
+  });
+
+  document.getElementById('back-to-1').addEventListener('click', () => showStep(1));
+  document.getElementById('to-review').addEventListener('click', () => {
+    clearForStep(step2Keys);
+    const problems = validate(step2Keys);
+    if (problems.length) return showSummary(problems);
+    showStep(3);
+  });
+  document.getElementById('back-to-2').addEventListener('click', () => showStep(2));
+  document.getElementById('save-draft').addEventListener('click', () => { savedNote.textContent = 'Draft saved. You can return using the link sent to your email.'; });
+  document.getElementById('start-over').addEventListener('click', () => window.location.reload());
+
+  // When "I do not receive any of these" is checked, clear the other boxes; and vice versa.
+  const benefitBoxes = Array.from(document.querySelectorAll('input[name="benefits"]'));
+  benefitBoxes.forEach((box) => box.addEventListener('change', () => {
+    if (box.value === 'none' && box.checked) benefitBoxes.filter((b) => b !== box).forEach((b) => { b.checked = false; });
+    else if (box.value !== 'none' && box.checked) { const none = document.getElementById('benefits-none'); if (none) none.checked = false; }
+  }));
+
+  function renderSummary() {
+    const val = (id) => document.getElementById(id).value || 'Not provided';
+    const benefits = benefitBoxes.filter((b) => b.checked).map((b) => b.parentElement.textContent.trim()).join(', ') || 'None selected';
+    const rows = [
+      ['Name', `${val('first-name')} ${val('last-name')}`],
+      ['Date of birth', val('dob')],
+      ['Email', val('email')],
+      ['Address', val('address')],
+      ['Household size', val('household-size')],
+      ['Housing situation', val('housing-status')],
+      ['Monthly income', `$${val('income')}`],
+      ['Employment', val('employment')],
+      ['Rent or mortgage', `$${val('rent') || '0'}`],
+      ['Benefits', benefits],
+    ];
+    summary.innerHTML = rows.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join('');
+  }
+})();
+</script>
+</body>
+</html>

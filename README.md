@@ -203,6 +203,7 @@ Local production credentials live in `~/.skilldesk/` (mode 600, not in Git).
 - [Catalog, taxonomy & attribution](docs/catalog.md)
 - [Deployment on motherhost](docs/deployment-motherhost.md)
 - [Agent integrations: OpenCode, Codex, T3 Code, Hermes](docs/integrations.md)
+- [Test catalog: 5 demanding prompts built with and without SkillDesk](showcase/README.md)
 
 Skill content remains under its upstream license. SkillDesk mirrors only `SKILL.md` files from public repositories with pinned
 attribution.

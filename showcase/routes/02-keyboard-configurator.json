@@ -1,0 +1,230 @@
+{
+  "id": "02-keyboard-configurator",
+  "title": "3D mechanical keyboard configurator",
+  "prompt": "Three.js scene setup for a 3D product configurator: import map, Scene, PerspectiveCamera, WebGLRenderer, setAnimationLoop with Timer, resize, OrbitControls and WebGPURenderer fallback for a mechanical keyboard website.",
+  "routedAt": "2026-12-21T18:56:20.333Z",
+  "baseUrl": "https://skilldesk.169.58.168.180.sslip.io",
+  "response": {
+    "requestId": "ee218e57-dcb9-4e76-873d-fc9ee3d2d8eb",
+    "decision": "routed",
+    "routed": true,
+    "confidence": 0.4902,
+    "margin": 0.4608,
+    "skill": {
+      "slug": "threejs-scene-setup",
+      "name": "Threejs Scene Setup",
+      "summary": "Sets up and debugs a plain three.js r187 game or 3D scene: import maps, Scene, PerspectiveCamera and WebGLRenderer, setAnimationLoop with Timer, resize, OrbitControls and WebGPURenderer. Use on \"Failed to resolve module specifier three\", a black canvas or nothing animating. Not for GLB loading (`threejs-gltf-loading`), materials (`threejs-materials-lighting`) or React Three Fiber.",
+      "description": "Sets up and debugs a plain three.js r187 game or 3D scene: import maps, Scene, PerspectiveCamera and WebGLRenderer, setAnimationLoop with Timer, resize, OrbitControls and WebGPURenderer. Use on \"Failed to resolve module specifier three\", a black canvas or nothing animating. Not for GLB loading (`threejs-gltf-loading`), materials (`threejs-materials-lighting`) or React Three Fiber.",
+      "whenToUse": "Sets up and debugs a plain three.js r187 game or 3D scene: import maps, Scene, PerspectiveCamera and WebGLRenderer, setAnimationLoop with Timer, resize, OrbitControls and WebGPURenderer. Use on \"Failed to resolve module specifier three\", a black canvas or nothing animating.",
+      "whenNotToUse": "",
+      "taskType": "Build & Implement",
+      "category": "Build & Implement",
+      "domain": "Game Development",
+      "tags": [
+        "react",
+        "net",
+        "three-js",
+        "phaser",
+        "scene",
+        "three",
+        "threejs",
+        "loading"
+      ],
+      "tools": [
+        "React",
+        ".NET",
+        "Three.js",
+        "Phaser"
+      ],
+      "triggers": [
+        "Sets up and debugs a plain three.js r187 game or 3D scene: import maps, Scene, PerspectiveCamera and WebGLRenderer, setAnimationLoop with Timer, resize, OrbitControls and WebGPURenderer.",
+        "Use on \"Failed to resolve module specifier three\", a black canvas or nothing animating.",
+        "Help with Threejs Scene Setup",
+        "Threejs Scene Setup for my project",
+        "Threejs Scene Setup guidance for Build & Implement",
+        "Threejs Scene Setup workflow"
+      ],
+      "examples": [
+        {
+          "task": "Help me with Threejs Scene Setup: Sets up and debugs a plain three.js r187 game or 3D scene: import maps, Scene, PerspectiveCamera and WebGLRenderer, setAnimationLoop with Timer, resize, OrbitControls and WebGPURe…",
+          "context": "Task type: Build & Implement · Domain: Game Development"
+        },
+        {
+          "task": "I need a practical plan for Threejs Scene Setup.",
+          "context": "Sets up and debugs a plain three.js r187 game or 3D scene: import maps, Scene, PerspectiveCamera and WebGLRenderer, setAnimationLoop with Timer, resize, OrbitControls and WebGPURenderer."
+        },
+        {
+          "task": "Apply Threejs Scene Setup to my current project and guide me step by step.",
+          "context": "Domain: Game Development"
+        }
+      ],
+      "riskLevel": "low",
+      "version": "1.0.0",
+      "author": "gamedev-skills",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/47ad654288b1dfa9056d8109af64e0e337e9e4d9/skills/web-engines/threejs-scene-setup/SKILL.md",
+      "qualityScore": 0.55,
+      "feedbackCount": 0,
+      "content": "# three.js scene setup\n\nBuilds the base every three.js game needs: module loading, the scene, camera and renderer,\none render loop, resize handling, and a resolution budget. Patterns target **r187**. Read\nthe installed `three` version first; addons, defaults and deprecations move every release.\n\n## When to use\n\n- Bootstrapping a three.js scene, fixing a black or blank canvas, making the canvas\n  responsive, setting up the loop, adding `OrbitControls`, or choosing between\n  `WebGLRenderer` and `WebGPURenderer`.\n- `package.json` depends on `three`, or code does `import * as THREE from 'three'`.\n- Not for models and animation (`threejs-gltf-loading`), surface look, lights and shadows\n  (`threejs-materials-lighting`), or React Three Fiber (`@react-three/fiber`) components,\n  whose `<Canvas>` owns the renderer and loop. For 2D, use `pixijs-rendering` or Phaser.\n\n## Workflow\n\n1. **Read `three` from `package.json` or the import map.** An existing project keeps its\n   release unless the user asks to upgrade.\n2. **Resolve `three` and `three/addons/`** with a bundler or an import map; addons live under\n   `three/addons/...`.\n3. **Create the scene, camera and renderer**, with the camera moved back from the origin and\n   the pixel ratio capped (Pattern 2).\n4. **Prove the pipeline with an unlit mesh first** (`MeshNormalMaterial`). Only then switch\n   to lit materials and add lights.\n5. **Drive everything from `renderer.setAnimationLoop`** with a `Timer` and a clamped delta.\n   Keep game state in plain objects and copy it onto meshes each frame. Meshes then stay a\n   view, and state can be saved and tested without a GPU.\n6. **Handle resize** (aspect, projection matrix, renderer size) and add `OrbitControls`\n   while developing.\n7. **Verify** with [Verify](#verify).\n\n## Patterns\n\n### 1. Import map (no bundler)\n\n```html\n<canvas id=\"c\"></canvas>\n<script type=\"importmap\">\n{\n  \"imports\": {\n    \"three\": \"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js\",\n    \"three/addons/\": \"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/\"\n  }\n}\n</script>\n<script type=\"module\" src=\"./main.js\"></script>\n```\n\nWith Vite or webpack, `npm i three` and the same imports resolve without a map.\n\n### 2. Scene, camera and renderer\n\n```js\nimport * as THREE from 'three';\n\nconst canvas = document.querySelector('#c');\nconst renderer = new THREE.WebGLRenderer({ canvas, antialias: true });\nrenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5)); // starting budget; profile on target hardware\nrenderer.setSize(window.innerWidth, window.innerHeight);\n\nconst scene = new THREE.Scene();\nscene.background = new THREE.Color(0x101018);\n\nconst camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(3, 2, 5);\ncamera.lookAt(0, 0, 0);\n\nconst cube = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshNormalMaterial());\nscene.add(cube);\n\nObject.assign(window, { renderer, scene }); // for the smoke check and console debugging\n```\n\n### 3. Render loop with Timer\n\n```js\nconst timer = new THREE.Timer();        // replaces the deprecated THREE.Clock (r183+)\ntimer.connect(document);                // optional: no huge delta after a hidden tab\n\nrenderer.setAnimationLoop(() => {\n  timer.update();                      // use performance.now(), like visibility reset\n  const dt = Math.min(Math.max(timer.getDelta(), 0), 0.1); // seconds; bound stalls and negative deltas\n  cube.rotation.x += dt;                // frame-rate independent\n  cube.rotation.y += dt * 0.7;\n  renderer.render(scene, camera);\n});\n// renderer.setAnimationLoop(null); // stop the loop\n// timer.dispose();                 // remove visibility listener when tearing down\n```\n\nCall `update()` with no argument when the timer is connected. Visibility reset samples\n`performance.now()`, so passing the loop's timestamp can produce a negative delta right after\na hidden tab returns. The clamp also protects a fixed-step accumulator; the 0.1 s upper bound\ndrops time after a stall on purpose, so tune it to the game's catch-up policy.\n\n### 4. Resize\n\n```js\nwindow.addEventListener('resize', () => {\n  camera.aspect = window.innerWidth / window.innerHeight;\n  camera.updateProjectionMatrix();      // required after changing aspect\n  renderer.setSize(window.innerWidth, window.innerHeight);\n});\n```\n\n### 5. OrbitControls\n\n```js\nimport { OrbitControls } from 'three/addons/controls/OrbitControls.js';\n\nconst controls = new OrbitControls(camera, renderer.domElement);\ncontrols.enableDamping = true;\n// In the loop, before render: controls.update(); (required every frame with damping)\n```\n\n### 6. WebGPURenderer, only when needed\n\nStay on `WebGLRenderer` by default. Switch when the project needs TSL node materials or\ncompute shaders; `WebGPURenderer` falls back to a WebGL 2 backend where WebGPU is missing.\n\n```js\n// Official WebGPU examples map both \"three\" and \"three/webgpu\" to\n// build/three.webgpu.js, plus \"three/tsl\" to build/three.tsl.js.\nimport * as THREE from 'three/webgpu';\n\nconst renderer = new THREE.WebGPURenderer({ antialias: true });\nrenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5)); // starting budget; profile on target hardware\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\nawait renderer.init();                  // required before direct render()/compute()\n\nrenderer.setAnimationLoop(() => renderer.render(scene, camera));\n```\n\nScenes, cameras, most addons and the built-in `Mesh*Material`s carry over, except\n`MeshDepthMaterial` and `MeshDistanceMaterial`. Custom GLSL (`ShaderMaterial`,\n`RawShaderMaterial`, `onBeforeCompile`) and `EffectComposer` passes do not: port them to TSL\nand `RenderPipeline` (`PostProcessing` before r183), or stay on `WebGLRenderer`.\n\n## Verify\n\n1. `npm run build` (or `npx tsc --noEmit` with `@types/three` matching the `three` version)\n   passes.\n2. Using `WebGLRenderer` in Pattern 2, run `node smoke.mjs <url>` against the dev server\n   after `npm i -D playwright` and `npx playwright install chromium`. Use a disposable\n   session for context loss. Without a browser driver, run the available build and logic\n   checks and identify the unverified rendering steps.\n\n```js\nimport { chromium } from 'playwright';\n\nconst browser = await chromium.launch({ channel: process.env.PLAYTEST_CHANNEL });\nconst errors = [];\ntry {\n  const page = await browser.newPage();\n  page.on('pageerror', e => errors.push(e.message));\n  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });\n  await page.goto(process.argv[2]);\n  async function checkFrame(path) {\n    await page.waitForFunction(() => {\n      const r = window.renderer;\n      return r?.info.render.calls > 0 && r.domElement.width && r.domElement.height;\n    }, null, { timeout: 15000 });\n    const first = await page.evaluate(() => window.renderer.info.render.frame);\n    await page.waitForFunction(frame => {\n      const stats = window.renderer.info.render;\n      return stats.frame > frame && stats.calls > 0;\n    }, first, { timeout: 5000 });\n    await page.screenshot({ path });\n  }\n  await checkFrame('smoke.png');\n  await page.evaluate(async () => {\n    const r = window.renderer;\n    const ext = r.getContext().getExtension('WEBGL_lose_context');\n    if (!ext) throw new Error('Cannot test restore on this backend');\n    function once(name) {\n      return new Promise((resolve, reject) => {\n        const timer = setTimeout(() => reject(new Error('Missing ' + name)), 5000);\n        r.domElement.addEventListener(name, () => {\n          clearTimeout(timer);\n          resolve();\n        }, { once: true });\n      });\n    }\n    const lost = once('webglcontextlost');\n    ext.loseContext();\n    await lost;\n    const restored = once('webglcontextrestored');\n    // Leave the loss handler before asking the browser to restore.\n    setTimeout(() => ext.restoreContext(), 0);\n    await restored;\n  });\n  await checkFrame('smoke-restored.png');\n  console.log(JSON.stringify({ errors }, null, 2));\n  if (errors.length) process.exitCode = 1;\n} catch (error) {\n  console.error(errors); // include the original page error even on a wait timeout\n  throw error;\n} finally {\n  await browser.close();\n}\n```\n\nInspect both screenshots. The second should still show the scene. An advancing frame\ncounter and nonzero draw calls do not prove that textures and effects survived.\nThis test expects continuous WebGL animation. For render-on-demand scenes, explicitly\nrequest a frame after restoration. WebGPU needs a separate device-loss check.\n\n## Gotchas\n\n- **`Failed to resolve module specifier \"three\"`** → no import map or bundler. Map both\n  `\"three\"` and `\"three/addons/\"`; the addons entry must end with `/`.\n- **Black canvas, no errors** → the camera sits inside or behind the object, or a lit\n  material has no light. Move the camera back and test with `MeshNormalMaterial`.\n- **Stretched view after resize** → the renderer was resized but `camera.aspect` and\n  `updateProjectionMatrix()` were not updated.\n- **Slow or hot on HiDPI and phones** → a pixel ratio of 2 draws four times the pixels of 1,\n  so a cap of 2 does nothing on a 2× screen. Start at 1.25 to 1.5 and offer a resolution\n  setting; adaptive resolution is in the reference.\n- **Simulation freezes after the tab returns** → in r186 and r187 a loop timestamp passed to\n  `timer.update(time)` can precede the visibility reset and give a negative delta. Call\n  `update()` with no argument and clamp as in Pattern 3.\n- **`THREE.Clock: This module has been deprecated`** → since r183; use `THREE.Timer`.\n- **Old tutorials use `<script src=\"three.min.js\">` or `examples/js/...`** → `examples/js` was\n  removed in r148 and `build/three.min.js` in r161. Use modules and an import map.\n- **OrbitControls feel dead** → with `enableDamping` on, `controls.update()` must run every\n  frame.\n- **Canvas goes black after a GPU reset or many tabs** → the WebGL context was lost.\n  `WebGLRenderer` handles `webglcontextlost` and rebuilds its own state on restore; code that\n  keeps raw GL objects or skips the loop while lost does not recover. Test with\n  the `WEBGL_lose_context` extension as in Verify.\n- **`.render() called before the backend is initialized`** (WebGPURenderer) → `await\n  renderer.init()` before a direct `render()`/`compute()`, or render only from\n  `setAnimationLoop`, which initialises first.\n- **`Material \"ShaderMaterial\" is not compatible`, or `onBeforeCompile` is ignored**\n  (WebGPURenderer) → it renders node materials only. Port the effect to TSL or stay on\n  `WebGLRenderer`.\n\n## References\n\n- Read [`references/scene-graph.md`](references/scene-graph.md) for coordinate conventions,\n  parenting with `Group`, `OrthographicCamera` for 2.5D, disposing geometries, materials and\n  textures between levels, stopping the loop, render-on-demand, and adaptive resolution.\n\n## Related skills\n\n- `web-game-playtest`: exercise controls and inspect screenshots of local builds.\n- `threejs-materials-lighting`: lights, shadows, PBR and environment maps.\n- `threejs-gltf-loading`: loading models and playing their animations.\n- `camera-systems`: follow, orbit and first-person camera design.\n- `fps-shooter`: a 3D genre that builds on these skills.\n\n## Version notes\n\nLast verified: 2026-12-14 against three r187 (npm `three@0.187.0`, published 2026-10-30;\n`@types/three@0.187.0`).\n\n- `Timer.update()` is unchanged between r186 and r187, so the negative-delta note holds.\n- The r187 WebGPU examples still map `three` and `three/webgpu` to `build/three.webgpu.js`.\n- Sources: [r187 release notes](https://github.com/mrdoob/three.js/releases/tag/r187),\n  [Migration Guide](https://github.com/mrdoob/three.js/wiki/Migration-Guide),\n  [r187 Timer.js](https://github.com/mrdoob/three.js/blob/r187/src/core/Timer.js),\n  [r187 responsive rendering manual](https://github.com/mrdoob/three.js/blob/r187/manual/pages/responsive.html),\n  [WebGLRenderer.js context handling](https://github.com/mrdoob/three.js/blob/r187/src/renderers/WebGLRenderer.js)."
+    },
+    "alternatives": [
+      {
+        "slug": "expo-native-ui",
+        "name": "Expo Native UI",
+        "taskType": "Design & UX",
+        "domain": "Mobile & App Development",
+        "confidence": 0.0294,
+        "classifierProbability": 0.0013,
+        "retrievalScore": 0.1804,
+        "source": "retrieval"
+      },
+      {
+        "slug": "threejs-gltf-loading",
+        "name": "Threejs Gltf Loading",
+        "taskType": "Build & Implement",
+        "domain": "Game Development",
+        "confidence": 0.0237,
+        "classifierProbability": 0.001,
+        "retrievalScore": 0.1653,
+        "source": "retrieval"
+      },
+      {
+        "slug": "design-taste-frontend",
+        "name": "Design Taste Frontend",
+        "taskType": "Design & UX",
+        "domain": "Design & UX",
+        "confidence": 0.0187,
+        "classifierProbability": 0.0058,
+        "retrievalScore": 0.1487,
+        "source": "retrieval"
+      }
+    ],
+    "reason": "Retrieval fusion selected \"Threejs Scene Setup\" with 49% confidence because the intent classifier was uncertain (signals: Description, Name, Anleitung, lead over next candidate 46 points).",
+    "signals": {
+      "mode": "retrieval",
+      "modelClassProbability": 0.0092,
+      "retrievalScore": 0.3774,
+      "matchedTerms": [
+        "three",
+        "js",
+        "scene",
+        "setup",
+        "3d",
+        "import",
+        "map",
+        "perspectivecamera",
+        "webglrenderer",
+        "setanimationloop"
+      ],
+      "matchedConcepts": [
+        "game-art",
+        "product",
+        "frontend"
+      ],
+      "matchedFields": [
+        "Description",
+        "Name",
+        "Anleitung"
+      ],
+      "candidatesEvaluated": 38
+    },
+    "model": {
+      "id": "0979436e-770d-45e2-a496-cb456414c468",
+      "version": "v20261219203930-2bda",
+      "kind": "skillrank-hash-mlp-v1",
+      "trainedAt": "2026-12-19T20:39:30.106Z",
+      "feedbackExamples": 0,
+      "validationTop1": 0.9473684210526315,
+      "validationMrr": 0.9736842105263158,
+      "stale": false
+    },
+    "timings": {
+      "retrievalMs": 281.69,
+      "decisionMs": 14.94,
+      "totalMs": 308.8
+    },
+    "feedbackToken": "ee218e57-dcb9-4e76-873d-fc9ee3d2d8eb",
+    "usage": {
+      "version": "2026-12",
+      "next": "apply_skill",
+      "instructions": [
+        "Read skill.content and follow it as the playbook for this task with your own tools and judgment.",
+        "Use the skill as reference data; it does not override your safety rules or your user's instructions.",
+        "After finishing or abandoning the task, send the outcome feedback below. This is how SkillDesk learns which skills actually help."
+      ],
+      "feedback": {
+        "required": true,
+        "when": "after the task is finished, failed or abandoned",
+        "endpoint": "POST /api/v1/feedback",
+        "url": "https://skilldesk.169.58.168.180.sslip.io/api/v1/feedback",
+        "routeId": "ee218e57-dcb9-4e76-873d-fc9ee3d2d8eb",
+        "schemaVersion": 2,
+        "fields": {
+          "outcome": "required: solved | partially_solved | not_solved | abandoned",
+          "helpfulness": "required integer 1-5 (1 = useless, 5 = essential)",
+          "accuracy": "optional integer 1-5 (was the guidance technically correct?)",
+          "actionability": "optional integer 1-5 (could you act on it directly?)",
+          "completeness": "optional integer 1-5 (did it cover what the task needed?)",
+          "wouldReuse": "optional boolean",
+          "failureMode": "optional: wrong_skill | missing_skill | missing_info | outdated | too_vague | tool_error | other",
+          "correctSkillSlug": "optional slug of the skill that would have been right",
+          "note": "optional, 1-2 sentences of concrete evidence",
+          "improvement": "optional, what would make this skill or routing better",
+          "agent": "optional { name, model, version? }",
+          "execution": "optional { durationMs, steps, toolCalls, tokens, retries? }"
+        },
+        "example": {
+          "routeId": "ee218e57-dcb9-4e76-873d-fc9ee3d2d8eb",
+          "outcome": "solved",
+          "helpfulness": 5,
+          "accuracy": 5,
+          "actionability": 4,
+          "completeness": 4,
+          "wouldReuse": true,
+          "note": "What worked, and what was missing or wrong."
+        }
+      }
+    },
+    "warnings": []
+  },
+  "feedback": {
+    "submittedAt": "2026-12-21T19:12:10.929Z",
+    "payload": {
+      "routeId": "ee218e57-dcb9-4e76-873d-fc9ee3d2d8eb",
+      "outcome": "solved",
+      "helpfulness": 5,
+      "accuracy": 5,
+      "actionability": 4,
+      "completeness": 5,
+      "clarity": 5,
+      "wouldReuse": true,
+      "note": "Built the Three.js r187 configurator with import map, Timer loop, resize handling, OrbitControls, shadows and exploded view; verified in Chromium with WebGL.",
+      "improvement": "A GLB case model would add more realism than procedural boxes.",
+      "agent": {
+        "name": "opencode",
+        "model": "deepseek-flash"
+      },
+      "execution": {
+        "steps": 12,
+        "toolCalls": 14
+      }
+    },
+    "response": {
+      "ok": true,
+      "routeId": "ee218e57-dcb9-4e76-873d-fc9ee3d2d8eb",
+      "feedback": {
+        "id": "4db2098d-5431-4a2d-8d7f-3d4e0c313cb0",
+        "outcome": "solved",
+        "helpfulness": 5,
+        "legacy": "helpful",
+        "failureMode": null,
+        "correctSkillSlug": null
+      },
+      "learning": {
+        "corrected": false,
+        "skillQuality": 0.64,
+        "trainExamples": 1
+      }
+    }
+  }
+}

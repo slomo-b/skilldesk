@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Atelier Voss — Buildings that keep the weather</title>
+<style>
+  @font-face{font-family:'Fraunces';src:url('../../../assets/fonts/Fraunces.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  @font-face{font-family:'Fraunces';src:url('../../../assets/fonts/Fraunces-Italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+  @font-face{font-family:'Instrument Sans';src:url('../../../assets/fonts/InstrumentSans.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('../../../assets/fonts/JetBrainsMono.woff2') format('woff2');font-weight:100 800;font-display:swap}
+  :root{
+    --mineral:#e8eae4;--mineral-deep:#d7dbd2;--ink:#111513;--pine:#163f3a;--pine-soft:#2b5a53;
+    --brick:#b8442c;--line:rgba(17,21,19,.18);--serif:'Fraunces',Georgia,serif;--sans:'Instrument Sans',sans-serif;--mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--mineral);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit}
+  :focus-visible{outline:3px solid var(--brick);outline-offset:4px}
+  .skip{position:absolute;left:-999px;top:12px;background:var(--ink);color:var(--mineral);padding:10px 16px;z-index:20}
+  .skip:focus{left:16px}
+  .wrap{max-width:1380px;margin:0 auto;padding:0 36px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:26px 0 22px;border-bottom:1px solid var(--line);position:relative;z-index:5}
+  .brand{display:flex;align-items:baseline;gap:12px}
+  .brand strong{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:-.025em}
+  .brand span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--pine)}
+  nav{display:flex;gap:28px;font-size:14px;font-weight:600}
+  nav a{position:relative;padding:6px 0}
+  nav a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--ink);transition:right .25s ease}
+  nav a:hover:after,nav a:focus-visible:after{right:0}
+  .status{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;color:var(--pine)}
+  .status i{width:6px;height:6px;border-radius:50%;background:var(--brick);display:inline-block}
+  /* Hero */
+  .hero{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(420px,.82fr);gap:0;border-bottom:1px solid var(--line);min-height:min(730px,calc(100vh - 78px))}
+  .hero-copy{padding:74px 46px 54px 0;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+  .hero h1{font-family:var(--serif);font-weight:450;font-size:clamp(58px,8.2vw,126px);line-height:.92;letter-spacing:-.055em;margin:0;max-width:780px}
+  .hero h1 .line{display:block;overflow:hidden}
+  .hero h1 .line > span{display:block;transform:translateY(110%);animation:rise 1.05s cubic-bezier(.22,1,.36,1) forwards}
+  .hero h1 .line:nth-child(2) > span{animation-delay:.12s}
+  .hero h1 .line:nth-child(3) > span{animation-delay:.24s}
+  .hero h1 em{font-style:italic;color:var(--pine);font-weight:400}
+  @keyframes rise{to{transform:translateY(0)}}
+  .hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding-top:40px}
+  .hero-foot p{max-width:410px;margin:0;font-size:16px;line-height:1.62;color:#38423c}
+  .hero-link{display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:var(--mineral);padding:16px 22px;border-radius:2px;font-weight:650;font-size:14px;white-space:nowrap;transition:background .2s ease}
+  .hero-link:hover{background:var(--pine)}
+  .hero-link .dot{width:22px;height:22px;border:1px solid rgba(255,255,255,.4);border-radius:50%;display:grid;place-items:center;font-size:14px}
+  .hero-art{position:relative;background:var(--pine);overflow:hidden;display:grid;place-items:center;isolation:isolate}
+  .hero-art:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(232,234,228,.18) 1px,transparent 1px);background-size:24px 24px;opacity:.55}
+  .hero-art svg{width:92%;height:auto;position:relative;z-index:1}
+  .hero-art .draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2.4s .35s cubic-bezier(.22,1,.36,1) forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .art-note{position:absolute;left:26px;bottom:22px;color:var(--mineral);font-family:var(--mono);font-size:10px;line-height:1.6;z-index:2;opacity:.8}
+  .art-tag{position:absolute;right:26px;top:24px;color:var(--mineral);font-family:var(--mono);font-size:10px;border:1px solid rgba(232,234,228,.3);padding:6px 10px;border-radius:999px;z-index:2}
+  /* Index */
+  .index-head{display:flex;justify-content:space-between;align-items:baseline;padding:54px 0 22px;border-bottom:1px solid var(--line)}
+  .index-head h2{font-family:var(--serif);font-weight:480;font-size:32px;letter-spacing:-.03em;margin:0}
+  .index-head p{font-family:var(--mono);font-size:10px;margin:0;color:#4b554f}
+  .project{display:grid;grid-template-columns:80px 1.15fr 1fr 150px;gap:22px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:padding .25s ease,background .25s ease;background:transparent}
+  .project:hover,.project:focus-visible{padding-left:12px;background:rgba(255,255,255,.35)}
+  .project .year{font-family:var(--mono);font-size:11px;color:#4e5953}
+  .project h3{font-family:var(--serif);font-weight:480;font-size:clamp(28px,3.2vw,46px);letter-spacing:-.04em;margin:0;line-height:1}
+  .project .meta{font-size:13px;line-height:1.55;color:#3d4741}
+  .project .place{font-family:var(--mono);font-size:10px;color:#4e5953;text-align:right}
+  /* Story strip */
+  .story{background:var(--ink);color:var(--mineral);padding:78px 0}
+  .story-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:60px;align-items:start}
+  .story-label{font-family:var(--mono);font-size:10px;color:#9ba59f;line-height:1.7;max-width:220px}
+  .story blockquote{font-family:var(--serif);font-weight:380;font-size:clamp(32px,4.2vw,58px);line-height:1.08;letter-spacing:-.035em;margin:0;max-width:900px}
+  .story blockquote em{font-style:italic;color:#c9d5c9}
+  .story-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:54px;padding-top:26px;border-top:1px solid rgba(232,234,228,.22)}
+  .story-stats strong{display:block;font-family:var(--serif);font-weight:450;font-size:32px;letter-spacing:-.03em}
+  .story-stats span{font-size:11px;color:#9ba59f}
+  .approach{padding:78px 0;display:grid;grid-template-columns:1fr 1.2fr;gap:60px}
+  .approach h2{font-family:var(--serif);font-weight:450;font-size:clamp(36px,4.6vw,62px);line-height:1;letter-spacing:-.045em;margin:0}
+  .approach-cols{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+  .approach-cols h3{font-size:14px;margin:0 0 10px}
+  .approach-cols p{font-size:14px;line-height:1.68;color:#3d4741;margin:0}
+  .contact{background:var(--pine);color:var(--mineral);padding:60px 0}
+  .contact-inner{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+  .contact h2{font-family:var(--serif);font-weight:430;font-size:clamp(36px,5vw,72px);letter-spacing:-.045em;line-height:.98;margin:0}
+  .contact a.mail{display:inline-block;margin-top:22px;font-size:18px;border-bottom:1px solid rgba(232,234,228,.5);padding-bottom:4px}
+  .contact small{font-family:var(--mono);font-size:10px;line-height:1.8;text-align:right;color:#bfd0c6}
+  /* floating preview */
+  .preview{position:fixed;width:300px;height:220px;pointer-events:none;z-index:30;background:var(--ink);border:1px solid rgba(255,255,255,.15);opacity:0;transform:translate(-50%,-50%) scale(.96);transition:opacity .18s ease,transform .18s ease;display:grid;place-items:center;overflow:hidden}
+  .preview.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .preview svg{width:80%;height:80%}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.hero h1 .line>span{transform:none}.preview{display:none}}
+  @media(max-width:980px){
+    .wrap{padding:0 22px}.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:52px 0 40px}.hero-art{min-height:400px;padding:26px 0}.hero-foot{flex-direction:column;align-items:flex-start}
+    .project{grid-template-columns:58px 1fr;row-gap:8px}.project .meta{grid-column:2}.project .place{grid-column:2;text-align:left}.story-grid,.approach{grid-template-columns:1fr;gap:30px}.story-stats{grid-template-columns:repeat(2,1fr)}.contact-inner{display:block}.contact small{display:block;text-align:left;margin-top:28px}.approach-cols{grid-template-columns:1fr}nav{display:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#main"><strong>Atelier Voss</strong><span>ARCHITECTURE · ROTTERDAM</span></a>
+    <nav aria-label="Primary"><a href="#index">Index</a><a href="#approach">Approach</a><a href="#contact">Contact</a></nav>
+    <div class="status"><i aria-hidden="true"></i> Open for 2027 commissions</div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">
+          <span class="line"><span>Buildings</span></span>
+          <span class="line"><span>that keep</span></span>
+          <span class="line"><span>the <em>weather.</em></span></span>
+        </h1>
+        <div class="hero-foot">
+          <p>Atelier Voss is a small architecture practice working between Rotterdam and the North Sea. We design public rooms, homes and cultural buildings that age well, hold water and welcome a little weather.</p>
+          <a class="hero-link" href="#index"><span class="dot" aria-hidden="true">↓</span> View the project index</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Architectural section drawing of a courtyard building with sun path">
+        <span class="art-tag">SECTION · 01 / 04</span>
+        <svg viewBox="0 0 520 560" fill="none" aria-hidden="true">
+          <g stroke="#e8eae4" stroke-width="1.2" opacity=".9" class="draw">
+            <path d="M56 486h408"/>
+            <path d="M92 486V250h132v236M240 486V176h182v310"/>
+            <path d="M92 250l66-62 66 62M240 176l91-80 91 80"/>
+            <path d="M122 250v-34h44v34M276 222h54v48h-54zM358 222h38v48h-38zM276 308h120v50H276z"/>
+            <path d="M150 486v-92h44v92M276 388h44v98M348 388h48v98"/>
+            <path d="M264 486v-66h14v66M500 486h20"/>
+          </g>
+          <g stroke="#e8eae4" stroke-width=".8" opacity=".38">
+            <path d="M24 486h472M24 520h472"/><path d="M80 80h380M80 110h380"/>
+            <path d="M64 486V120M456 486V150" stroke-dasharray="3 6"/>
+          </g>
+          <circle cx="384" cy="104" r="34" stroke="#c7d2c7" stroke-width="1" opacity=".8"/>
+          <path d="M352 104h64M384 72v64" stroke="#c7d2c7" stroke-width=".7" opacity=".6"/>
+          <g fill="#e8eae4" opacity=".8"><path d="M356 104a28 28 0 0 1 56 0z" opacity=".14"/></g>
+          <g fill="#e8eae4" font-family="JetBrains Mono, monospace" font-size="9" opacity=".62">
+            <text x="96" y="238">COURTYARD</text><text x="278" y="270">GALLERY</text><text x="24" y="506">±0.00</text><text x="404" y="70">SOLAR PATH</text>
+          </g>
+          <path d="M98 486V448l66-62 66 62v38" stroke="#c9d5c9" stroke-width="1" opacity=".45" fill="rgba(232,234,228,.06)"/>
+        </svg>
+        <div class="art-note">Harbor Baths, 2025<br>Brick · basalt · tidal concrete</div>
+      </div>
+    </section>
+
+    <section id="index" aria-labelledby="index-title">
+      <div class="index-head"><h2 id="index-title">Selected work</h2><p>4 projects · 2019–2025</p></div>
+      <div class="projects">
+        <a class="project" href="#contact" data-drawing="0">
+          <span class="year">2025</span><h3>Harbor Baths</h3><span class="meta">Public bath house raised above the tide line, with brick vaults and a tidal courtyard that fills twice a day.</span><span class="place">IJMUIDEN, NL</span>
+        </a>
+        <a class="project" href="#contact" data-drawing="1">
+          <span class="year">2024</span><h3>Salt Archive</h3><span class="meta">A coastal archive and reading room built from weathered timber, tucked into the working harbor.</span><span class="place">BERGEN, NO</span>
+        </a>
+        <a class="project" href="#contact" data-drawing="2">
+          <span class="year">2022</span><h3>Civic Stair</h3><span class="meta">One long limestone stair that links the square to a rooftop market and a small neighborhood library.</span><span class="place">GHENT, BE</span>
+        </a>
+        <a class="project" href="#contact" data-drawing="3">
+          <span class="year">2019</span><h3>House for a Cellist</h3><span class="meta">Two quiet rooms, a rehearsal space and a garden wall that shelters the cello from the road.</span><span class="place">ZEELAND, NL</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="story" aria-label="Studio statement">
+      <div class="wrap" style="padding:0">
+        <div class="story-grid">
+          <div class="story-label">ATELIER VOSS<br>Practice note, 2026<br><br>We keep the studio small on purpose. Four architects, one model table, and a long relationship with each site.</div>
+          <div>
+            <blockquote>We start with the ground, the light and the people who will cross the threshold. The building comes <em>after.</em></blockquote>
+            <div class="story-stats">
+              <div><strong>16</strong><span>built projects</span></div>
+              <div><strong>4</strong><span>architects</span></div>
+              <div><strong>2</strong><span>coastal studios</span></div>
+              <div><strong>2027</strong><span>next opening</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach" class="approach" aria-labelledby="approach-title">
+      <h2 id="approach-title">A slower kind of making.</h2>
+      <div class="approach-cols">
+        <div><h3>Site first</h3><p>We spend time on site before drawing. Wind, water, neighbors and the path of the sun all become part of the brief.</p></div>
+        <div><h3>Simple materials</h3><p>Brick, timber, limestone and concrete, left close to their natural state so they can be repaired by hand in fifty years.</p></div>
+        <div><h3>Rooms for people</h3><p>Every plan is tested against real mornings and evenings: where does the light land, where do people stop, where can a child hide?</p></div>
+        <div><h3>Built to age</h3><p>Details are drawn for weather and maintenance, not for a photograph. A good building should look better after ten winters.</p></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap" style="padding:0">
+        <div class="contact-inner">
+          <div>
+            <h2>Tell us about<br>your site.</h2>
+            <a class="mail" href="mailto:studio@ateliervoss.example">studio@ateliervoss.example</a>
+          </div>
+          <small>ATELIER VOSS<br>Waalhaven Oostzijde 14, Rotterdam<br>+31 (0)10 555 0148<br>Concept demo · fictional studio</small>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="preview" id="preview" aria-hidden="true"></div>
+<script>
+  const drawings = [
+    '<svg viewBox="0 0 240 180" fill="none" stroke="#e8eae4"><path d="M20 150h200M40 150V86h60v64M110 150V60h90v90M40 86l30-26 30 26M110 60l45-30 45 30"/><path d="M55 150v-30h22v30M132 108h26v42h-26zM170 108h18v42h-18z" stroke-width="1.2"/><circle cx="192" cy="42" r="16" stroke="#c7d2c7"/></svg>',
+    '<svg viewBox="0 0 240 180" fill="none" stroke="#e8eae4"><path d="M20 150h200M50 150V48h140v102M50 78h140M50 110h140"/><path d="M80 150v-40h30v40M130 150v-40h30v40M50 48l70-28 70 28" stroke-width="1.2"/><path d="M64 92h112M64 124h112" stroke="#c7d2c7" opacity=".5"/></svg>',
+    '<svg viewBox="0 0 240 180" fill="none" stroke="#e8eae4"><path d="M20 150h200"/><path d="M44 150l26-40h100l26 40M70 110v-22h100v22M92 88V66h56v22" stroke-width="1.2"/><path d="M58 130h124M82 122V96M118 122V96M154 122V96" stroke="#c7d2c7" opacity=".6"/></svg>',
+    '<svg viewBox="0 0 240 180" fill="none" stroke="#e8eae4"><path d="M20 150h200M70 150V70h100v80M70 70l50-32 50 32"/><path d="M98 150v-48h44v48M126 102v48" stroke-width="1.2"/><circle cx="174" cy="44" r="18" stroke="#c7d2c7"/></svg>'
+  ];
+  const preview = document.getElementById('preview');
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.project').forEach((row) => {
+      row.addEventListener('mouseenter', () => { preview.innerHTML = drawings[Number(row.dataset.drawing)]; preview.classList.add('on'); });
+      row.addEventListener('mouseleave', () => preview.classList.remove('on'));
+      row.addEventListener('mousemove', (e) => { preview.style.left = `${e.clientX + 24}px`; preview.style.top = `${e.clientY}px`; });
+    });
+  }
+</script>
+</body>
+</html>

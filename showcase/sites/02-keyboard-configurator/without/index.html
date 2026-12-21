@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>KeyForge K87 — 3D Keyboard Configurator</title>
+<style>
+  @font-face{font-family:'Instrument Sans';src:url('../../../assets/fonts/InstrumentSans.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  *{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#1c2536;font-family:'Instrument Sans',sans-serif}
+  a{color:inherit;text-decoration:none}
+  header{background:#fff;border-bottom:1px solid #e4e9f2;padding:16px 28px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-weight:800;font-size:19px;letter-spacing:-.02em}.logo span{color:#4f7cff}
+  nav{display:flex;gap:22px;font-size:14px;color:#6a768c}
+  .wrap{max-width:1120px;margin:0 auto;padding:40px 24px 60px}
+  h1{font-size:42px;line-height:1.1;letter-spacing:-.035em;margin:0 0 10px;text-align:center}
+  .sub{text-align:center;color:#6a768c;margin:0 auto 30px;max-width:560px;line-height:1.6}
+  .config{display:grid;grid-template-columns:1.4fr .8fr;gap:22px;align-items:start}
+  .viewer{background:linear-gradient(180deg,#e9f0ff,#dbe7ff);border:1px solid #d5e0f5;border-radius:20px;padding:18px;box-shadow:0 18px 40px -28px rgba(40,70,130,.45)}
+  .viewer canvas{width:100%;height:360px;display:block;border-radius:12px;background:#e6eeff}
+  .hint{font-size:12px;color:#71809a;margin:10px 6px 0}
+  .panel{background:#fff;border:1px solid #e4e9f2;border-radius:20px;padding:24px;box-shadow:0 18px 40px -30px rgba(40,70,130,.4)}
+  .panel h2{font-size:18px;margin:0 0 16px}
+  label{display:block;font-size:12px;font-weight:700;color:#4b5870;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+  select{width:100%;padding:11px 12px;border:1px solid #d5dceb;border-radius:10px;font:inherit;background:#fff;color:#1c2536}
+  .price{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 14px;padding-top:16px;border-top:1px solid #eef1f7}
+  .price strong{font-size:30px;letter-spacing:-.03em}
+  .btn{width:100%;padding:14px 18px;border-radius:12px;border:0;background:#3767f5;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  .btn:hover{background:#2b55d6}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .feature{background:#fff;border:1px solid #e4e9f2;border-radius:14px;padding:16px}
+  .feature strong{display:block;font-size:14px;margin-bottom:4px}.feature span{font-size:12px;color:#6a768c;line-height:1.5}
+  footer{text-align:center;color:#7b879c;font-size:12px;padding:26px 20px 40px}
+  @media(max-width:860px){.config{grid-template-columns:1fr}nav{display:none}h1{font-size:32px}.features{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#">Key<span>Forge</span></a><nav><a href="#">Keyboards</a><a href="#">Switches</a><a href="#">Support</a></nav></header>
+<div class="wrap">
+  <h1>Design Your Perfect Keyboard</h1>
+  <p class="sub">Customize the K87 mechanical keyboard with your favorite color and switch type. Built for work and play.</p>
+  <div class="config">
+    <div class="viewer">
+      <canvas id="view" width="720" height="360" aria-label="3D preview of the K87 keyboard"></canvas>
+      <p class="hint">3D preview of your configuration</p>
+    </div>
+    <div class="panel">
+      <h2>Configure your K87</h2>
+      <label for="color">Case Color</label>
+      <select id="color"><option value="slate">Slate</option><option value="silver">Silver</option><option value="navy">Navy</option></select>
+      <label for="switch">Switch Type</label>
+      <select id="switch"><option>Linear Red</option><option>Tactile Brown</option><option>Click Blue</option></select>
+      <label for="layout">Layout</label>
+      <select id="layout"><option>75% ANSI</option><option>75% ISO</option></select>
+      <div class="price"><span>Total</span><strong>$149</strong></div>
+      <button class="btn" type="button" onclick="alert('Added to cart')">Add to Cart</button>
+    </div>
+  </div>
+  <div class="features">
+    <div class="feature"><strong>Hot-swappable</strong><span>Change switches whenever you want without soldering.</span></div>
+    <div class="feature"><strong>Wireless ready</strong><span>Connect via Bluetooth, 2.4 GHz dongle or USB-C cable.</span></div>
+    <div class="feature"><strong>RGB backlight</strong><span>Bright per-key lighting with multiple effects and colors.</span></div>
+  </div>
+</div>
+<footer>© 2026 KeyForge · Concept demo, fictional product</footer>
+<script type="importmap">{"imports":{"three":"../../../assets/vendor/three/three.module.js"}}</script>
+<script type="module">
+  import * as THREE from 'three';
+  const canvas = document.getElementById('view');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setSize(720, 360, false);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xe6eeff);
+  const camera = new THREE.PerspectiveCamera(45, 720 / 360, 0.1, 100);
+  camera.position.set(0, 3.2, 5.2);
+  camera.lookAt(0, 0, 0);
+  const caseMesh = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.25, 1.9), new THREE.MeshStandardMaterial({ color: 0x5c6577, roughness: 0.6 }));
+  scene.add(caseMesh);
+  const keyMat = new THREE.MeshStandardMaterial({ color: 0xd9dde5, roughness: 0.7 });
+  for (let row = 0; row < 5; row++) {
+    for (let col = 0; col < 14; col++) {
+      const key = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.14, 0.24), keyMat);
+      key.position.set(-2.08 + col * 0.32, 0.2, -0.72 + row * 0.36);
+      scene.add(key);
+    }
+  }
+  scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+  const light = new THREE.DirectionalLight(0xffffff, 1.5);
+  light.position.set(3, 5, 4);
+  scene.add(light);
+  renderer.render(scene, camera);
+</script>
+</body>
+</html>

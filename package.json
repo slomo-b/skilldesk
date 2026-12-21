@@ -22,6 +22,7 @@
     "key:create": "tsx scripts/create-key.ts",
     "train": "tsx scripts/train.ts",
     "cli": "node cli/skilldesk.mjs",
+    "integrate": "node integrations/install.mjs",
     "test:smoke": "tsx scripts/smoke-test.ts"
   },
   "dependencies": {

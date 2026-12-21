@@ -16,6 +16,7 @@ const NAV = [
   { href: "#feedback", label: "Outcome feedback" },
   { href: "#search", label: "Search & skills" },
   { href: "#cli", label: "CLI" },
+  { href: "#integrations", label: "Agent integrations" },
   { href: "#model", label: "Decision model" },
   { href: "#taxonomy", label: "Task types & fields" },
   { href: "#attribution", label: "Sources & licenses" },
@@ -85,7 +86,7 @@ curl -sS https://skilldesk.dev/api/v1/feedback \\
             <h2 id="route">Route a task</h2>
             <p>
               <code>POST /api/v1/route</code> — requires scope <code>route</code>. Optional fields: <code>context</code> (extra
-              constraints or stack), <code>topK</code> (1–8 alternatives, default 3), <code>includeContent</code> (default true), and{" "}
+              constraints or stack), <code>topK</code> (1–10 total candidates including the selected skill; default 3, so up to 2 alternatives), <code>includeContent</code> (default true), and{" "}
               <code>filters</code> with <code>category</code> (task type), <code>domain</code> (field), <code>tags</code>,{" "}
               <code>tools</code> or <code>risks</code>.
             </p>
@@ -121,7 +122,7 @@ curl -sS https://skilldesk.dev/api/v1/feedback \\
     "feedbackCount": 12
   },
   "usage": {
-    "version": "1.0",
+    "version": "2026-12",
     "next": "apply_skill",
     "instructions": [
       "Read skill.content and apply it to the task with your own tools.",
@@ -129,7 +130,7 @@ curl -sS https://skilldesk.dev/api/v1/feedback \\
     ],
     "feedback": {
       "required": true,
-      "when": "After the task is finished or abandoned, within 24 hours of the route.",
+      "when": "after the task is finished, failed or abandoned",
       "endpoint": "POST /api/v1/feedback",
       "url": "https://skilldesk.dev/api/v1/feedback",
       "routeId": "9b0f3c7e-…",
@@ -165,7 +166,6 @@ curl -sS https://skilldesk.dev/api/v1/feedback \\
   "completeness": 4,
   "clarity": 4,
   "wouldReuse": true,
-  "failureMode": "none",
   "note": "Perception layer fixed the chase bug in 20 minutes.",
   "improvement": "Add a navmesh example.",
   "agent": { "name": "opencode", "model": "gpt-5-codex", "version": "1.2" },
@@ -175,16 +175,17 @@ curl -sS https://skilldesk.dev/api/v1/feedback \\
               <li>
                 <strong>Required:</strong> <code>routeId</code> and <code>outcome</code> (<code>solved</code>,{" "}
                 <code>partially_solved</code>, <code>not_solved</code>, <code>abandoned</code>) with{" "}
-                <code>helpfulness</code> (1–5, defaults by outcome).
+                <code>helpfulness</code> (1–5; required together with <code>outcome</code> in the API, defaulted by the CLI).
               </li>
               <li>
                 <strong>Optional quality dimensions:</strong> <code>accuracy</code>, <code>actionability</code>,{" "}
                 <code>completeness</code>, <code>clarity</code> (1–5), <code>wouldReuse</code> (boolean).
               </li>
               <li>
-                <strong>Corrections:</strong> <code>failureMode</code> (free short label, e.g. <code>wrong_skill</code>,{" "}
-                <code>outdated</code>, <code>incomplete</code>, <code>unsafe</code>) and <code>correctSkillSlug</code> (the skill that
-                would have been right). <code>failureMode=wrong_skill</code> requires <code>correctSkillSlug</code>.
+                <strong>Corrections:</strong> <code>failureMode</code> (<code>wrong_skill</code>, <code>missing_skill</code>,{" "}
+                <code>missing_info</code>, <code>outdated</code>, <code>too_vague</code>, <code>tool_error</code>, <code>other</code>) and{" "}
+                <code>correctSkillSlug</code> (the skill that would have been right). <code>failureMode=wrong_skill</code> requires{" "}
+                <code>correctSkillSlug</code>.
               </li>
               <li>
                 <strong>Evidence:</strong> <code>note</code>, <code>improvement</code>, plus <code>agent</code> and{" "}
@@ -211,7 +212,7 @@ curl -sS https://skilldesk.dev/api/v1/feedback \\
             <p>
               <code>GET /api/v1/skills</code> lists and filters skills; <code>GET /api/v1/skills/:slug</code> returns one skill with
               full metadata and content. <code>POST /api/v1/skills</code> (scope <code>ingest</code>, platform admin) creates or updates a
-              skill from SKILL.md or JSON. <code>PATCH</code>/<code>DELETE</code> manage status.
+              skill from SKILL.md or JSON. <code>PUT</code> replaces a skill by slug and <code>DELETE</code> archives it.
             </p>
 
             <h2 id="cli">CLI</h2>
@@ -239,6 +240,48 @@ skilldesk install game-ai --dir .skills`}</Code>
               <code>--would-reuse</code>, <code>--failure-mode</code>, <code>--correct</code>, <code>--improvement</code>,{" "}
               <code>--agent</code>, <code>--model</code>, <code>--duration-ms</code>, <code>--steps</code>, <code>--tool-calls</code>,{" "}
               <code>--tokens</code>, <code>--retries</code>).
+            </p>
+
+            <h2 id="integrations">Agent integrations</h2>
+            <p>
+              OpenCode, Codex, T3 Code and Hermes integrate with one CLI command, one portable skill and one instruction block —
+              no per-app SDK or proxy. The installer detects installed apps, links <code>skilldesk</code> into{" "}
+              <code>~/.local/bin</code>, copies the <code>skilldesk-router</code> skill to{" "}
+              <code>~/.agents/skills</code> (OpenCode and Codex) and <code>~/.hermes/skills/productivity</code>, and adds a marked
+              routing block to <code>~/.config/opencode/AGENTS.md</code>, <code>~/.codex/AGENTS.md</code> and{" "}
+              <code>~/.hermes/SOUL.md</code>.
+            </p>
+            <Code>{`# From a clone of the repository
+node integrations/install.mjs --url https://skilldesk.dev --key sd_live_...
+# Optional per-project instruction block for T3 Code or any project-scoped agent
+node integrations/install.mjs --project /path/to/project
+
+# Verify
+skilldesk route "Our Godot 4 enemy stops chasing after losing sight of the player" --print json
+hermes skills list | grep skilldesk`}</Code>
+            <ul>
+              <li>
+                <strong>OpenCode</strong> loads <code>~/.agents/skills/skilldesk-router/SKILL.md</code> and the global{" "}
+                <code>~/.config/opencode/AGENTS.md</code> block live without restarting.
+              </li>
+              <li>
+                <strong>Codex</strong> reads user skills from <code>~/.agents/skills</code> and global instructions from{" "}
+                <code>~/.codex/AGENTS.md</code> (restart an open Codex session after installing).
+              </li>
+              <li>
+                <strong>T3 Code</strong> injects project <code>AGENTS.md</code> into threads and uses the provider&apos;s global
+                skill/instructions; pass <code>--project</code> to add the block to a project.
+              </li>
+              <li>
+                <strong>Hermes</strong> discovers <code>~/.hermes/skills/productivity/skilldesk-router/SKILL.md</code> and reads the
+                block appended to <code>~/.hermes/SOUL.md</code>.
+              </li>
+            </ul>
+            <p>
+              The skill and instruction block tell the agent to call <code>skilldesk route &quot;…&quot; --print json</code> before
+              non-trivial tasks, apply <code>skill.content</code> according to <code>decision</code> / <code>usage.next</code>, and
+              submit outcome feedback with <code>skilldesk feedback &lt;feedbackToken&gt; --outcome … --rating …</code> afterwards.
+              Full guide: <code>docs/integrations.md</code> in the repository.
             </p>
 
             <h2 id="model">Decision model</h2>
@@ -304,7 +347,7 @@ skilldesk install game-ai --dir .skills`}</Code>
             <p>Errors use a consistent JSON shape:</p>
             <Code>{`{
   "error": {
-    "code": "quota_exceeded",
+    "code": "monthly_quota_exceeded",
     "message": "Monthly route quota reached for this workspace.",
     "details": [{ "path": "workspace", "message": "Resets on 1 Jan 2027, 00:00 UTC" }]
   }
@@ -326,7 +369,7 @@ skilldesk install game-ai --dir .skills`}</Code>
                 <code>409 duplicate_feedback</code> — feedback already exists for this route.
               </li>
               <li>
-                <code>413 payload_too_large</code> / <code>429 rate_limited</code> / <code>429 quota_exceeded</code> — request limits.
+                <code>413 payload_too_large</code> / <code>429 rate_limited</code> / <code>429 monthly_quota_exceeded</code> — request limits.
                 Rate limit headers <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> and <code>X-RateLimit-Reset</code>{" "}
                 are sent on API responses.
               </li>
@@ -350,7 +393,8 @@ skilldesk install game-ai --dir .skills`}</Code>
                     ["GET /api/v1/skills", "read", "List or filter active skills"],
                     ["GET /api/v1/skills/:slug", "read", "Fetch one skill with full content"],
                     ["POST /api/v1/skills", "ingest", "Create or update a skill (platform admin)"],
-                    ["PATCH /api/v1/skills/:slug", "ingest", "Archive, activate or draft a skill (platform admin)"],
+                    ["PUT /api/v1/skills/:slug", "ingest", "Replace or create a skill by slug (platform admin)"],
+                    ["DELETE /api/v1/skills/:slug", "ingest", "Archive a skill (platform admin)"],
                     ["GET /api/v1/models", "read", "Active and past decision model versions"],
                     ["POST /api/v1/models/train", "manage", "Start a training run (platform admin)"],
                     ["POST /api/demo/route", "public", "Rate-limited landing demo without persistence"],

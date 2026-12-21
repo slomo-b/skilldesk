@@ -11,7 +11,7 @@ All requests and responses are JSON. API keys use the prefix `sd_live_...` and a
 | `route` | `POST /api/v1/route` and `POST /api/v1/feedback` |
 | `search` | `GET /api/v1/search` |
 | `read` | `GET /api/v1/skills`, `GET /api/v1/skills/:slug`, `GET /api/v1/models` |
-| `ingest` | `POST /api/v1/skills`, `PATCH /api/v1/skills/:slug` (platform admin keys only) |
+| `ingest` | `POST /api/v1/skills`, `PUT /api/v1/skills/:slug`, `DELETE /api/v1/skills/:slug` (platform admin keys only) |
 | `manage` | `POST /api/v1/models/train` (platform admin keys only) |
 
 Keys belong to a workspace. Every key has its own rate limit (10–6,000 requests/minute, default 240). Responses carry
@@ -26,14 +26,14 @@ Error shape:
   "error": {
     "code": "validation_error",
     "message": "Invalid request body.",
-    "details": [{ "path": "task", "message": "Too small: expected string to have >=4 characters" }]
+    "details": [{ "path": "task", "message": "task must be at least 3 characters." }]
   }
 }
 ```
 
 Common codes: `400 invalid_request` / `invalid_json`, `401 missing_api_key` / `invalid_api_key`,
 `403 insufficient_scope`, `404 not_found`, `409 duplicate_feedback`, `413 payload_too_large`,
-`422 validation_error`, `429 rate_limited`, `429 quota_exceeded`, `500 internal_error`.
+`422 validation_error`, `429 rate_limited`, `429 monthly_quota_exceeded`, `500 internal_error`.
 
 ---
 
@@ -45,9 +45,9 @@ Request body:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `task` | string, 4–2000 chars | **Required.** What the agent should do, with technology and goal. |
+| `task` | string, 3–2000 chars | **Required.** What the agent should do, with technology and goal. |
 | `context` | string, ≤4000 chars | Optional extra constraints, stack or prior attempts. |
-| `topK` | integer 1–8 | Number of alternatives to include (default 3). |
+| `topK` | integer 1–10 | Total candidates to return, including the selected skill (default 3, so up to `topK - 1` alternatives). |
 | `includeContent` | boolean | Include full `skill.content` (default `true`). |
 | `filters` | object | Optional `category` (task type name), `domain` (field name), `tags` (string[]), `tools` (string[]), `risks` (`low`/`medium`/`high`[]). |
 
@@ -106,7 +106,7 @@ Response (shortened):
   "timings": { "retrievalMs": 12.4, "decisionMs": 3.1, "totalMs": 15.5 },
   "feedbackToken": "4e6d2f1c-…",
   "usage": {
-    "version": "1.0",
+    "version": "2026-12",
     "next": "apply_skill",
     "instructions": [
       "Read skill.content and apply it to the task with your own tools.",
@@ -114,7 +114,7 @@ Response (shortened):
     ],
     "feedback": {
       "required": true,
-      "when": "After the task is finished or abandoned, within 24 hours of the route.",
+      "when": "after the task is finished, failed or abandoned",
       "endpoint": "POST /api/v1/feedback",
       "url": "https://skilldesk.dev/api/v1/feedback",
       "routeId": "4e6d2f1c-…",
@@ -127,7 +127,7 @@ Response (shortened):
         "completeness": "1-5 (optional)",
         "clarity": "1-5 (optional)",
         "wouldReuse": "boolean (optional)",
-        "failureMode": "short label (optional)",
+        "failureMode": "optional: wrong_skill | missing_skill | missing_info | outdated | too_vague | tool_error | other",
         "correctSkillSlug": "slug of the skill that would have been right (optional)",
         "note": "evidence or what happened (optional)",
         "improvement": "what would make the skill better (optional)",
@@ -166,21 +166,22 @@ The `usage.next` value mirrors this: `apply_skill`, `review_then_apply` or `refi
 ## POST /api/v1/feedback
 
 Scope: `route`. Stores an immutable outcome report for a route ID (one report per route; duplicates return `409`). The route must
-belong to the same workspace as the key.
+belong to the same workspace as the key. For v2 reports, `helpfulness` is required whenever `outcome` is provided; legacy v1 fields
+(`helpful` / `label`) remain accepted without it.
 
 ### v2 fields
 
 | Field | Type | Notes |
 | --- | --- | --- |
 | `routeId` | string (UUID) | Required. The `feedbackToken` / `requestId` returned by route. |
-| `outcome` | `solved` \| `partially_solved` \| `not_solved` \| `abandoned` | Required (or use legacy fields). |
-| `helpfulness` | integer 1–5 | Overall usefulness. Defaults by outcome (solved 4, partial 3, not solved 2, abandoned 2). |
+| `outcome` | `solved` \| `partially_solved` \| `not_solved` \| `abandoned` | Required with `helpfulness` (or use legacy fields). |
+| `helpfulness` | integer 1–5 | Required when `outcome` is provided. Overall usefulness (solved 5, partial 3, not solved 2, abandoned 1 in the CLI defaults). |
 | `accuracy` | integer 1–5 | Optional. Was the guidance technically correct? |
 | `actionability` | integer 1–5 | Optional. Could the agent execute it? |
 | `completeness` | integer 1–5 | Optional. Did it cover the task end to end? |
 | `clarity` | integer 1–5 | Optional. Was it easy to follow? |
 | `wouldReuse` | boolean | Optional. Would the agent use this skill again? |
-| `failureMode` | string ≤40 | Optional label, e.g. `none`, `wrong_skill`, `outdated`, `incomplete`, `unsafe`, `out_of_scope`. `wrong_skill` requires `correctSkillSlug`. |
+| `failureMode` | enum | Optional: `wrong_skill`, `missing_skill`, `missing_info`, `outdated`, `too_vague`, `tool_error`, `other`. `wrong_skill` requires `correctSkillSlug`. |
 | `correctSkillSlug` | string | Optional. The skill that would have been right; recorded as a correction. |
 | `note` | string ≤2000 | Optional evidence of what happened. |
 | `improvement` | string ≤2000 | Optional suggestion for improving the skill. |
@@ -262,9 +263,13 @@ Scope: `ingest` (platform admin). Body is either `{ markdown: "---\nname: …\n-
 agent skills with only `name` and `description` are normalised and enriched. Creates or updates by slug and bumps the library
 revision. Returns `{ created, updated?, skill }` (201 on create, 200 on update).
 
-### PATCH /api/v1/skills/:slug
+### PUT /api/v1/skills/:slug
 
-Scope: `ingest` (platform admin). Body `{ status: "active" | "draft" | "archived" }`.
+Scope: `ingest` (platform admin). Replaces or creates the skill at this slug from `SKILL.md` markdown (`{ markdown }`) or JSON (same format as `POST /api/v1/skills`).
+
+### DELETE /api/v1/skills/:slug
+
+Scope: `ingest` (platform admin). Archives the skill (sets status `archived`).
 
 ---
 
@@ -329,3 +334,16 @@ skilldesk models [--json]
 
 Human-readable `route` output includes the skill metadata, route ID and the exact next-step instructions plus a ready feedback
 command. `--print slug` writes only the slug (exit code 2 when there is no match), which is convenient in agent shell loops.
+
+### Agent integration (OpenCode, Codex, T3 Code, Hermes)
+
+Use the portable skill in `integrations/skilldesk-router/SKILL.md` plus the instruction block in
+`integrations/agents-snippet.md`. The installer links the CLI, writes the skill into the standard discovery locations and adds a
+marked block to the apps' instruction files:
+
+```bash
+node integrations/install.mjs --url https://skilldesk.dev --key sd_live_...
+node integrations/install.mjs --project /path/to/project   # optional project AGENTS.md block for T3 Code
+```
+
+See [integrations.md](integrations.md) for per-app paths, manual setup and verification.

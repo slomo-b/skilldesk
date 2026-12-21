@@ -473,8 +473,8 @@ export async function routeTask(input: RouteInput): Promise<RouteResult> {
         task,
         context: context ?? null,
         filters: (filters ?? null) as unknown as Record<string, unknown> | null,
-        skillId: top?.doc.id ?? null,
-        skillSlug: top?.doc.slug ?? null,
+        skillId: selected?.doc.id ?? null,
+        skillSlug: selected?.doc.slug ?? null,
         decision,
         confidence,
         runnerUpSlug: second?.doc.slug ?? null,
@@ -699,6 +699,9 @@ export async function submitRouteFeedback(input: RouteFeedbackInput): Promise<Fe
   else if (failureMode === "wrong_skill" || input.label === "wrong_skill") legacy = "wrong_skill";
   else legacy = "not_helpful";
 
+  // A no_match route delivers no skill, so its feedback must never be attributed
+  // to the closest candidate (including historical rows that stored it).
+  const routedSkillId = event.decision === "no_match" ? null : event.skillId;
   const note = input.note?.trim().slice(0, 2000) || null;
   const improvement = input.improvement?.trim().slice(0, 2000) || null;
   const accuracy = clampInt(input.accuracy, 1, 5) ?? null;
@@ -719,7 +722,7 @@ export async function submitRouteFeedback(input: RouteFeedbackInput): Promise<Fe
         .values({
           workspaceId: event.workspaceId,
           routeEventId: event.id,
-          skillId: event.skillId,
+          skillId: routedSkillId,
           correctSkillId,
           apiKeyId: event.apiKeyId,
           schemaVersion: input.outcome ? 2 : 1,
@@ -754,24 +757,24 @@ export async function submitRouteFeedback(input: RouteFeedbackInput): Promise<Fe
         .where(eq(routeEvents.id, event.id));
 
       // Legacy counters (kept for older dashboards and API consumers).
-      if (event.skillId) {
+      if (routedSkillId) {
         await tx
           .update(skills)
           .set({
             positiveFeedback: sql`${skills.positiveFeedback} + ${legacy === "helpful" ? 1 : 0}`,
             negativeFeedback: sql`${skills.negativeFeedback} + ${legacy === "helpful" ? 0 : 1}`,
           })
-          .where(eq(skills.id, event.skillId));
+          .where(eq(skills.id, routedSkillId));
       }
       if (legacy === "wrong_skill" && correctSkillId) {
         await tx.update(skills).set({ positiveFeedback: sql`${skills.positiveFeedback} + 1` }).where(eq(skills.id, correctSkillId));
       }
 
       let chosenQuality: number | null = null;
-      if (event.skillId) chosenQuality = await recomputeSkillQuality(tx, event.skillId);
-      if (correctSkillId && correctSkillId !== event.skillId) await recomputeSkillQuality(tx, correctSkillId);
+      if (routedSkillId) chosenQuality = await recomputeSkillQuality(tx, routedSkillId);
+      if (correctSkillId && correctSkillId !== routedSkillId) await recomputeSkillQuality(tx, correctSkillId);
 
-      return { id: inserted.id, chosenQuality, corrected: Boolean(correctSkillId && correctSkillId !== event.skillId) };
+      return { id: inserted.id, chosenQuality, corrected: Boolean(correctSkillId && correctSkillId !== routedSkillId) };
     });
 
     if (!result) return { ok: false, code: "duplicate", message: "Feedback has already been recorded for this route ID." };

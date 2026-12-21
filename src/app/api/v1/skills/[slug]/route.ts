@@ -29,7 +29,7 @@ export async function GET(request: Request, context: { params: Promise<{ slug: s
   void touchApiKey(auth.key.id).catch(() => undefined);
   const includeArchived = new URL(request.url).searchParams.get("includeArchived") === "true";
   const doc = includeArchived ? await getSkillBySlugAnyStatus(slug) : await getSkillBySlug(slug);
-  if (!doc) return apiError(404, "skill_not_found", `Skill "${slug}" was not found.`);
+  if (!doc) return apiError(404, "not_found", `Skill "${slug}" was not found.`);
   return apiJson(serializeSkillFull(doc, true), { headers: rateLimitHeaders(limitResult) });
 }
 
@@ -86,6 +86,6 @@ export async function DELETE(request: Request, context: { params: Promise<{ slug
   }
   void touchApiKey(auth.key.id).catch(() => undefined);
   const updated = await setSkillStatus(slug, "archived", null);
-  if (!updated) return apiError(404, "skill_not_found", `Skill "${slug}" was not found.`);
+  if (!updated) return apiError(404, "not_found", `Skill "${slug}" was not found.`);
   return apiJson({ archived: true, slug }, { headers: rateLimitHeaders(limitResult) });
 }

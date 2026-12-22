@@ -1,5 +1,5 @@
 ---
-name: SkillDesk Router
+name: skilldesk-router
 description: Route substantial tasks to the right skill, skip trivial work locally, reuse cached routes and report outcomes.
 version: 2.0.0
 author: SkillDesk

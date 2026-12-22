@@ -24,7 +24,9 @@
     "cli": "node cli/skilldesk.mjs",
     "integrate": "node integrations/install.mjs",
     "test:smoke": "tsx scripts/smoke-test.ts",
-    "test:gate": "node scripts/test-cli-gate.mjs"
+    "test:gate": "node scripts/test-cli-gate.mjs",
+    "assets:sync": "node scripts/sync-agent-assets.mjs",
+    "test:setup": "node scripts/test-agent-setup.mjs"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",

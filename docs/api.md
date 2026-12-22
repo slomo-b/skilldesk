@@ -316,10 +316,19 @@ Scope: `manage` (platform admin). Starts a training run if none is active; retur
 
 ## CLI reference
 
-Install/link with `npm link` or invoke `node cli/skilldesk.mjs`. Config resolution: flags > environment (`SKILLDESK_URL`,
-`SKILLDESK_API_KEY`) > `~/.config/skilldesk/config.json`.
+Install the standalone CLI and configure all detected agent harnesses in one command:
 
 ```bash
+curl -fsSL https://raw.githubusercontent.com/slomo-b/skilldesk/master/install.sh | sh -s -- \
+  --url https://skilldesk.dev --key sd_live_...
+```
+
+From a checkout use `node integrations/install.mjs ...` or `npm link`; the standalone CLI can be invoked directly with
+`node cli/skilldesk.mjs`. Config resolution: flags > environment (`SKILLDESK_URL`, `SKILLDESK_API_KEY`) >
+`~/.config/skilldesk/config.json`.
+
+```bash
+skilldesk setup --url https://skilldesk.dev --key sd_live_... [--targets auto|all|LIST] [--project DIR]
 skilldesk config --url https://skilldesk.dev --key sd_live_...
 
 # Route (local gate → local cache → API dedupe cache → decision model)
@@ -347,6 +356,8 @@ skilldesk ingest <file-or-folder> [--json]
 skilldesk train [--json]
 skilldesk models [--json]
 skilldesk stats [--json] [--reset]
+skilldesk setup [--url URL --key KEY] [--targets auto|all|LIST] [--project DIR]
+               [--copy|--link] [--dry-run] [--remove] [--skip-cli]
 skilldesk config [--url <url>] [--key <api-key>] [--gate on|off] [--cache-ttl SECONDS] [--min-gate-score 5-95]
 ```
 
@@ -368,15 +379,34 @@ skilldesk config [--url <url>] [--key <api-key>] [--gate on|off] [--cache-ttl SE
 Human-readable `route` output includes the skill metadata, route ID and the exact next-step instructions plus a ready feedback
 command. `--print slug` writes only the slug (exit code 2 when there is no match), which is convenient in agent shell loops.
 
-### Agent integration (OpenCode, Codex, T3 Code, Hermes)
+### Agent integration (OpenCode, Codex, Claude Code, Cursor, Hermes, Gemini CLI, Windsurf, T3 Code)
 
-Use the portable skill in `integrations/skilldesk-router/SKILL.md` plus the instruction block in
-`integrations/agents-snippet.md`. The installer links the CLI, writes the skill into the standard discovery locations and adds a
-marked block to the apps' instruction files:
+`skilldesk setup` is self-contained: the portable skill and instruction block are embedded in `cli/agent-assets.mjs`, so a
+standalone CLI install (or the one-command `install.sh`) can configure every harness without a repository clone. It always writes
+`~/.agents/skills/skilldesk-router/SKILL.md` and, for each detected harness (or the explicit `--targets`/`--all` selection),
+installs:
+
+| Target | Skill | Instructions |
+| --- | --- | --- |
+| OpenCode | universal `~/.agents/skills/skilldesk-router` | `~/.config/opencode/AGENTS.md` |
+| Codex CLI | universal `~/.agents/skills/skilldesk-router` | `~/.codex/AGENTS.md` |
+| Claude Code | `~/.claude/skills/skilldesk-router/SKILL.md` | `~/.claude/CLAUDE.md` |
+| Cursor | `~/.cursor/skills/skilldesk-router/SKILL.md` | `~/.cursor/rules/skilldesk-router.mdc` (`alwaysApply: true`) |
+| Hermes | `~/.hermes/skills/productivity/skilldesk-router/SKILL.md` | `~/.hermes/SOUL.md` |
+| Gemini CLI | universal skill via `~/.agents/skills` alias | `~/.gemini/GEMINI.md` |
+| Windsurf | — | `~/.codeium/windsurf/memories/global_rules.md` |
+| T3 Code / projects | inherits provider global skill | `<project>/AGENTS.md` via `--project DIR` |
+
+Every install is idempotent, preserves existing instruction content, and supports `--dry-run`, `--remove`, `--copy`, `--link` and
+`--all` (preinstall for harnesses not installed yet). The canonical embedded asset is materialized at
+`~/.local/share/skilldesk/agent/skilldesk-router/SKILL.md`.
 
 ```bash
-node integrations/install.mjs --url https://skilldesk.dev --key sd_live_...
-node integrations/install.mjs --project /path/to/project   # optional project AGENTS.md block for T3 Code
+curl -fsSL https://raw.githubusercontent.com/slomo-b/skilldesk/master/install.sh | sh -s -- --url https://skilldesk.dev --key sd_live_...
+skilldesk setup --all                                      # preinstall for every supported harness
+skilldesk setup --project /path/to/project                 # project AGENTS.md block for T3 Code
+skilldesk setup --dry-run                                  # preview changes
+skilldesk setup --remove                                   # remove skill dirs, Cursor rule and marked blocks
 ```
 
-See [integrations.md](integrations.md) for per-app paths, manual setup and verification.
+See [integrations.md](integrations.md) for per-app paths, gating, cache, manual setup and verification.

@@ -217,12 +217,18 @@ curl -sS https://skilldesk.dev/api/v1/feedback \\
 
             <h2 id="cli">CLI</h2>
             <p>
-              The zero-dependency Node.js CLI lives at <code>cli/skilldesk.mjs</code>. Configure the URL and key once, then let agents
-              call it from shell tools.
+              The zero-dependency Node.js CLI installs standalone in one command and configures every detected agent harness on the
+              machine. The local gate inside the CLI skips trivial tasks without a network call, caches identical routes for six
+              hours, and lets the server dedupe repeats without consuming quota.
             </p>
-            <Code>{`skilldesk config --url https://skilldesk.dev --key sd_live_...
+            <Code>{`# One command: standalone CLI + skill + instructions for every harness
+curl -fsSL https://raw.githubusercontent.com/slomo-b/skilldesk/master/install.sh | sh -s -- \\
+  --url https://skilldesk.dev --key sd_live_...
+
+skilldesk config --url https://skilldesk.dev --key sd_live_...
 
 skilldesk route "Godot 4 enemy stops chasing after losing sight of the player"
+skilldesk route "hi" --print json        # decision: skipped, no API call
 skilldesk route "Audit our checkout form for WCAG 2.2 AA" --print slug
 skilldesk route "Plan a zero-downtime Postgres migration" --install .skills
 
@@ -232,7 +238,8 @@ skilldesk feedback <routeId> --outcome solved --rating 5 \\
 
 skilldesk search "docker hardening" --domain "DevOps & Cloud"
 skilldesk get game-ai --meta
-skilldesk install game-ai --dir .skills`}</Code>
+skilldesk install game-ai --dir .skills
+skilldesk stats --json`}</Code>
             <p>
               On a routed task the human-readable output prints the skill metadata, the route ID and the exact feedback command to run
               when the task is done. Flags map 1:1 to the feedback API fields (<code>--outcome</code>, <code>--rating</code>,{" "}
@@ -244,21 +251,22 @@ skilldesk install game-ai --dir .skills`}</Code>
 
             <h2 id="integrations">Agent integrations</h2>
             <p>
-              OpenCode, Codex, T3 Code and Hermes integrate with one CLI command, one portable skill and one instruction block —
-              no per-app SDK or proxy. The installer detects installed apps, links <code>skilldesk</code> into{" "}
-              <code>~/.local/bin</code>, copies the <code>skilldesk-router</code> skill to{" "}
-              <code>~/.agents/skills</code> (OpenCode and Codex) and <code>~/.hermes/skills/productivity</code>, and adds a marked
-              routing block to <code>~/.config/opencode/AGENTS.md</code>, <code>~/.codex/AGENTS.md</code> and{" "}
-              <code>~/.hermes/SOUL.md</code>.
+              OpenCode, Codex, Claude Code, Cursor, Hermes, Gemini CLI, Windsurf and project-scoped agents (T3 Code) integrate with
+              one command, one embedded skill and one instruction block — no per-app SDK or proxy. <code>skilldesk setup</code>{" "}
+              detects installed harnesses, writes the universal <code>~/.agents/skills/skilldesk-router/SKILL.md</code>, installs
+              harness-specific skill directories and upserts marked instruction blocks or a Cursor <code>alwaysApply</code> rule.
             </p>
-            <Code>{`# From a clone of the repository
-node integrations/install.mjs --url https://skilldesk.dev --key sd_live_...
-# Optional per-project instruction block for T3 Code or any project-scoped agent
-node integrations/install.mjs --project /path/to/project
+            <Code>{`# Preinstall for all harnesses, or target specific ones
+skilldesk setup --all
+skilldesk setup --targets claude,cursor,codex
 
-# Verify
+# Project block for T3 Code or any project-scoped agent
+skilldesk setup --project /path/to/project
+
+# Verify and preview
+skilldesk setup --dry-run
 skilldesk route "Our Godot 4 enemy stops chasing after losing sight of the player" --print json
-hermes skills list | grep skilldesk`}</Code>
+skilldesk stats --json`}</Code>
             <ul>
               <li>
                 <strong>OpenCode</strong> loads <code>~/.agents/skills/skilldesk-router/SKILL.md</code> and the global{" "}
@@ -269,19 +277,32 @@ hermes skills list | grep skilldesk`}</Code>
                 <code>~/.codex/AGENTS.md</code> (restart an open Codex session after installing).
               </li>
               <li>
-                <strong>T3 Code</strong> injects project <code>AGENTS.md</code> into threads and uses the provider&apos;s global
-                skill/instructions; pass <code>--project</code> to add the block to a project.
+                <strong>Claude Code</strong> gets <code>~/.claude/skills/skilldesk-router/SKILL.md</code> and a block in{" "}
+                <code>~/.claude/CLAUDE.md</code>.
+              </li>
+              <li>
+                <strong>Cursor</strong> gets <code>~/.cursor/skills/skilldesk-router/SKILL.md</code> and an always-apply rule at{" "}
+                <code>~/.cursor/rules/skilldesk-router.mdc</code>.
               </li>
               <li>
                 <strong>Hermes</strong> discovers <code>~/.hermes/skills/productivity/skilldesk-router/SKILL.md</code> and reads the
                 block appended to <code>~/.hermes/SOUL.md</code>.
               </li>
+              <li>
+                <strong>Gemini CLI</strong> reads the block in <code>~/.gemini/GEMINI.md</code> and the universal skill alias;{" "}
+                <strong>Windsurf</strong> reads <code>~/.codeium/windsurf/memories/global_rules.md</code>.
+              </li>
+              <li>
+                <strong>T3 Code</strong> injects project <code>AGENTS.md</code> into threads and uses the provider&apos;s global
+                skill/instructions; run <code>skilldesk setup --project DIR</code> to add the block.
+              </li>
             </ul>
             <p>
-              The skill and instruction block tell the agent to call <code>skilldesk route &quot;…&quot; --print json</code> before
-              non-trivial tasks, apply <code>skill.content</code> according to <code>decision</code> / <code>usage.next</code>, and
-              submit outcome feedback with <code>skilldesk feedback &lt;feedbackToken&gt; --outcome … --rating …</code> afterwards.
-              Full guide: <code>docs/integrations.md</code> in the repository.
+              The skill and instruction block tell the agent to call <code>skilldesk route &quot;…&quot; --print json</code>{" "}
+              <strong>once per substantial task</strong> (not per message or sub-step), honor <code>decision: skipped</code> and{" "}
+              <code>cached: true</code>, apply <code>skill.content</code> according to <code>usage.next</code>, and submit outcome
+              feedback only when <code>usage.feedback.required</code> is true. Full guide: <code>docs/integrations.md</code> in the
+              repository.
             </p>
 
             <h2 id="model">Decision model</h2>

@@ -30,7 +30,8 @@ intent classifier and a small listwise reranker decide on the server. The produc
 | **Decision model** | SkillRank: hashed linear intent classifier + **14-feature** listwise-trained reranker with Bayesian quality prior from outcome feedback, gated retrieval fallback, atomic activation, model history and validation metrics |
 | **Multi-tenant SaaS** | Self-serve signup, workspaces, Free (1,000 routes/month, 3 keys), Pro (25,000, 10 keys, on request) and Team (100,000, 25 keys, on request) plans, monthly quotas, workspace-scoped keys, history and intel |
 | **Public website** | English marketing site with live routing demo, task-type library index, API handoff, feedback loop, model status, pricing and docs — neutral ink/paper design with one warm orange accent |
-| **CLI** | Dependency-free Node.js CLI: `route`, `search`, `get`, `install`, `feedback` (v2 flags), `ingest`, `models`, `train`, `stats`, `config`; local gate skips trivial tasks without network and caches identical routes, with server-side dedupe as a second layer |
+| **CLI** | Dependency-free Node.js CLI: `route`, `search`, `get`, `install`, `feedback` (v2 flags), `ingest`, `models`, `train`, `stats`, `setup`, `config`; local gate skips trivial tasks without network and caches identical routes, with server-side dedupe as a second layer |
+| **One-command agent setup** | `install.sh` / `skilldesk setup` downloads the standalone CLI, embeds the skill and instruction block, and configures OpenCode, Codex, Claude Code, Cursor, Hermes, Gemini CLI, Windsurf and project `AGENTS.md` (T3 Code) idempotently |
 | **Console** | Overview, Playground, Library, Feedback intel, Decision model, API keys, Activity/audit log, Settings |
 | **Operations** | Next.js standalone Docker image (non-root), Compose stack, `/api/health`, `/api/cron/maintenance` (retention + auto-retrain), audit log, scoped API keys, per-key rate limits |
 
@@ -87,7 +88,11 @@ src/lib/routing.ts         Routing pipeline, usage contract, feedback v2, qualit
 src/app/api/               REST API, public demo, health, cron
 src/app/console/           Authenticated workspace console
 src/app/                   Public site, pricing, docs, library, skill pages, auth
-cli/skilldesk.mjs          Zero-dependency CLI
+cli/skilldesk.mjs          Zero-dependency CLI (route, setup, stats, …)
+cli/gate.mjs               Local trivial-task gate (no network)
+cli/agent-setup.mjs        Self-contained harness installer
+cli/agent-assets.mjs       Embedded skill + instruction block (generated)
+install.sh                 One-command standalone CLI + agent setup
 docs/                      API, model, catalog and deployment documentation
 ```
 
@@ -123,8 +128,27 @@ Useful scripts:
 | `npm run cli -- route "…"` | Run the CLI |
 | `npm run test:smoke -- --url …` | End-to-end smoke test against a running instance |
 | `npm run test:gate` | Local gate/cache/stats/feedback-idempotence tests against a mock API |
+| `npm run test:setup` | Agent setup tests: harness detection, targets, idempotence, remove, install.sh |
+| `npm run assets:sync` | Re-embed `integrations/*` into `cli/agent-assets.mjs` (checked by tests) |
 
 `SETUP_MODE=true` opens `/setup` once for the first admin when no users exist. `SIGNUP_ENABLED=false` disables self-serve signup.
+
+---
+
+## Install the CLI for every agent on your machine
+
+Requirements: Node.js 20+, `curl` or `wget`. One command downloads the standalone CLI and configures every detected harness
+(OpenCode, Codex, Claude Code, Cursor, Hermes, Gemini CLI, Windsurf; T3 Code via `--project DIR`):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/slomo-b/skilldesk/master/install.sh | sh -s -- \
+  --url https://skilldesk.169.58.168.180.sslip.io --key sd_live_...
+```
+
+Or from a clone: `node integrations/install.mjs --url ... --key ...` (same `skilldesk setup`). Use `skilldesk setup --all` to
+preinstall for harnesses you add later, `--dry-run` to preview and `--remove` to uninstall. The skill tells agents to route once
+per substantial task; the CLI gates trivial tasks locally (no network) and caches identical routes, with server-side dedupe as a
+second layer. Check savings with `skilldesk stats`.
 
 ---
 

@@ -10,9 +10,10 @@ import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync
 import os from "node:os";
 import path from "node:path";
 
+import { runAgentSetup } from "./agent-setup.mjs";
 import { evaluateGate, GATE_VERSION } from "./gate.mjs";
 
-const VERSION = "2.0.0";
+const VERSION = "2.1.0";
 const CACHE_VERSION = 1;
 const DEFAULT_CACHE_TTL_SECONDS = 21600;
 const CONFIG_PATH = process.env.SKILLDESK_CONFIG || path.join(os.homedir(), ".config", "skilldesk", "config.json");
@@ -871,6 +872,8 @@ Usage:
   skilldesk models [--json]
   skilldesk train [--json]                      (platform admin key with manage scope)
   skilldesk stats [--json] [--reset]            local gate/cache savings
+  skilldesk setup [--url URL --key KEY] [--targets auto|all|LIST] [--project DIR]
+                         [--copy|--link] [--dry-run] [--remove]   install skill + instructions for all harnesses
   skilldesk config [--url <url>] [--key <api-key>] [--gate on|off] [--cache-ttl SECONDS] [--min-gate-score 5-95]
 
 Local gate and cache:
@@ -913,6 +916,7 @@ async function main() {
     case "models": return cmdModels(rest);
     case "train": return cmdTrain(rest);
     case "stats": return cmdStats(rest);
+    case "setup": return runAgentSetup(rest);
     case "config": return cmdConfig(rest);
     default:
       console.error(`Unknown command: ${command}`);

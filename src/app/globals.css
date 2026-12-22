@@ -17,10 +17,10 @@
   --color-brand-300: #ffa484;
   --color-brand-400: #f9744c;
   --color-brand-500: #ea4c1d;
-  --color-brand-600: #cf3b10;
-  --color-brand-700: #a9300d;
-  --color-brand-800: #84280e;
-  --color-brand-900: #64200d;
+  --color-brand-600: #c7370d;
+  --color-brand-700: #a82f0b;
+  --color-brand-800: #84270d;
+  --color-brand-900: #661f0c;
 
   --color-ink-950: #121417;
   --color-ink-900: #1a1d21;
@@ -47,6 +47,11 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+[id] {
+  scroll-margin-top: 5.5rem;
 }
 
 body {
@@ -107,7 +112,9 @@ body {
 .select:focus-visible,
 .textarea:focus-visible,
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible,
+pre:focus-visible {
   outline: 2px solid var(--color-brand-500);
   outline-offset: 2px;
 }
@@ -121,13 +128,15 @@ button:focus-visible {
 }
 .btn-primary:hover:not(:disabled) {
   background: #2a2f35;
+  transform: translateY(-1px);
 }
 .btn-accent {
-  background: var(--color-brand-500);
+  background: var(--color-brand-600);
   color: #ffffff;
 }
 .btn-accent:hover:not(:disabled) {
-  background: var(--color-brand-600);
+  background: var(--color-brand-700);
+  transform: translateY(-1px);
 }
 .btn-secondary {
   background: #ffffff;
@@ -280,6 +289,21 @@ button:focus-visible {
 }
 
 /* ---------- Landing primitives ---------- */
+
+.hero-wash {
+  position: relative;
+  isolation: isolate;
+}
+.hero-wash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(36rem 22rem at 88% -5%, rgba(234, 76, 29, 0.075), transparent 70%),
+    radial-gradient(28rem 18rem at 0% 105%, rgba(20, 22, 25, 0.04), transparent 70%);
+}
 
 .rule {
   border-top: 1px solid var(--color-line);
@@ -499,5 +523,8 @@ button:focus-visible {
   .animate-pulse-dot,
   .spin {
     animation: none;
+  }
+  .btn:hover:not(:disabled) {
+    transform: none;
   }
 }

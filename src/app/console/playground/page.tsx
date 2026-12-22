@@ -121,7 +121,7 @@ export default async function PlaygroundPage({
           <div className="grid gap-4 md:grid-cols-[1fr_210px_210px_150px]">
             <div>
               <label htmlFor="context" className="label">
-                Context <span className="font-medium text-muted/70">(optional)</span>
+                Context <span className="font-medium text-muted">(optional)</span>
               </label>
               <input
                 id="context"
@@ -174,7 +174,7 @@ export default async function PlaygroundPage({
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted/70">Examples</span>
+              <span className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted">Examples</span>
               {EXAMPLES.map((example) => (
                 <Link
                   key={example.label}
@@ -250,7 +250,7 @@ export default async function PlaygroundPage({
                 >
                   <div className="flex h-[58px] w-[58px] flex-col items-center justify-center rounded-full bg-white">
                     <span className="text-lg font-bold leading-none tracking-tight">{Math.round(result.confidence * 100)}%</span>
-                    <span className="mt-0.5 text-[0.56rem] font-bold uppercase tracking-wider text-muted/70">Confidence</span>
+                    <span className="mt-0.5 text-[0.56rem] font-bold uppercase tracking-wider text-muted">Confidence</span>
                   </div>
                 </div>
               </div>
@@ -267,13 +267,13 @@ export default async function PlaygroundPage({
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <div className="rounded-lg border border-line bg-paper/50 px-3 py-2.5">
-                    <p className="flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-muted/75">
+                    <p className="flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-muted">
                       <Gauge className="h-3.5 w-3.5" /> Mode
                     </p>
                     <p className="mt-1 text-sm font-bold">{result.signals.mode === "decision_model" ? "Decision model" : "Retrieval fallback"}</p>
                   </div>
                   <div className="rounded-lg border border-line bg-paper/50 px-3 py-2.5">
-                    <p className="flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-muted/75">
+                    <p className="flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-muted">
                       <BrainCircuit className="h-3.5 w-3.5" /> Class probability
                     </p>
                     <p className="mt-1 text-sm font-bold">
@@ -281,13 +281,13 @@ export default async function PlaygroundPage({
                     </p>
                   </div>
                   <div className="rounded-lg border border-line bg-paper/50 px-3 py-2.5">
-                    <p className="flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-muted/75">
+                    <p className="flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-muted">
                       <Search className="h-3.5 w-3.5" /> Candidates
                     </p>
                     <p className="mt-1 text-sm font-bold">{result.signals.candidatesEvaluated} evaluated</p>
                   </div>
                   <div className="rounded-lg border border-line bg-paper/50 px-3 py-2.5">
-                    <p className="flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-muted/75">
+                    <p className="flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-muted">
                       <Clock3 className="h-3.5 w-3.5" /> Latency
                     </p>
                     <p className="mt-1 text-sm font-bold">{formatMs(result.timings.totalMs)}</p>
@@ -296,7 +296,7 @@ export default async function PlaygroundPage({
 
                 {result.signals.matchedFields.length > 0 && (
                   <div>
-                    <p className="text-[0.65rem] font-bold uppercase tracking-wider text-muted/75">Matched signals</p>
+                    <p className="text-[0.65rem] font-bold uppercase tracking-wider text-muted">Matched signals</p>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                       {result.signals.matchedFields.map((field) => (
                         <span key={field} className="rounded-md bg-sky-soft px-2 py-0.5 text-[0.7rem] font-semibold text-sky-ink">

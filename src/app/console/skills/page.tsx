@@ -145,7 +145,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
             ) : (
               <p className="mt-4 text-sm text-muted">The platform admin has not loaded the catalog yet.</p>
             )}
-            <p className="mt-6 text-[0.72rem] leading-relaxed text-muted/80">
+            <p className="mt-6 text-[0.72rem] leading-relaxed text-muted">
               GitHub refresh: <span className="code-inline">npm run catalog:sync</span> pulls the latest snapshots into{" "}
               <span className="code-inline">content/catalog/</span>.
             </p>
@@ -157,7 +157,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
             <form action="/console/skills" method="get" className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_200px_200px_140px_150px_auto]">
               {tag && <input type="hidden" name="tag" value={tag} />}
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted/60" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
                 <input
                   type="search"
                   name="q"
@@ -214,7 +214,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
                   !category ? "bg-ink text-white" : "bg-paper text-muted hover:bg-paper-2 hover:text-ink",
                 )}
               >
-                All <span className="opacity-60">{formatNumber(totalActive)}</span>
+                All <span className="text-[0.72rem]">{formatNumber(totalActive)}</span>
               </Link>
               {facets.taskTypes.map((item) => {
                 const def = TASK_TYPE_BY_NAME.get(item.value);
@@ -228,7 +228,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
                     )}
                   >
                     {def && <TaskTypeIcon slug={def.slug} className="h-3.5 w-3.5" />}
-                    {item.value} <span className="opacity-60">{item.count}</span>
+                    {item.value} <span className="text-[0.72rem]">{item.count}</span>
                   </Link>
                 );
               })}
@@ -330,7 +330,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
                           {item}
                         </span>
                       ))}
-                      {doc.tags.length > 4 && <span className="px-1 py-0.5 text-[0.67rem] font-semibold text-muted/60">+{doc.tags.length - 4}</span>}
+                      {doc.tags.length > 4 && <span className="px-1 py-0.5 text-[0.67rem] font-semibold text-muted">+{doc.tags.length - 4}</span>}
                     </div>
                     <div className="mt-4 flex items-center justify-between gap-2 border-t border-line pt-3 text-[0.72rem] font-semibold text-muted">
                       <span className="flex min-w-0 items-center gap-1.5 truncate">
@@ -358,7 +358,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
                     <ArrowLeft className="h-3.5 w-3.5" /> Previous
                   </Link>
                 ) : (
-                  <span className="btn btn-secondary btn-sm pointer-events-none opacity-45">
+                  <span className="btn btn-secondary btn-sm pointer-events-none border-dashed text-muted">
                     <ArrowLeft className="h-3.5 w-3.5" /> Previous
                   </span>
                 )}
@@ -368,7 +368,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
                     Next <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 ) : (
-                  <span className="btn btn-secondary btn-sm pointer-events-none opacity-45">
+                  <span className="btn btn-secondary btn-sm pointer-events-none border-dashed text-muted">
                     Next <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 )}

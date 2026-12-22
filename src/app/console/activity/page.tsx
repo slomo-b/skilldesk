@@ -77,7 +77,7 @@ export default async function ActivityPage() {
             <Activity className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Routes in log</p>
+            <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Routes in log</p>
             <p className="mt-0.5 text-2xl font-bold tracking-[-0.03em]">{events.length}</p>
           </div>
         </div>
@@ -86,7 +86,7 @@ export default async function ActivityPage() {
             <ListChecks className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Routed</p>
+            <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Routed</p>
             <p className="mt-0.5 text-2xl font-bold tracking-[-0.03em]">
               {routed} <span className="text-sm font-semibold text-muted">/ {events.length}</span>
             </p>
@@ -97,7 +97,7 @@ export default async function ActivityPage() {
             <MessageSquareText className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Outcome feedback</p>
+            <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Outcome feedback</p>
             <p className="mt-0.5 text-2xl font-bold tracking-[-0.03em]">
               {withFeedback} <span className="text-sm font-semibold text-muted">· {solved} solved</span>
             </p>
@@ -129,7 +129,7 @@ export default async function ActivityPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1040px] text-left text-sm">
               <thead>
-                <tr className="border-b border-line text-[0.66rem] font-bold uppercase tracking-[0.1em] text-muted/75">
+                <tr className="border-b border-line text-[0.66rem] font-bold uppercase tracking-[0.1em] text-muted">
                   <th className="px-5 py-2.5 font-bold sm:px-6">Time</th>
                   <th className="px-3 py-2.5 font-bold">Source</th>
                   <th className="px-3 py-2.5 font-bold">Task</th>
@@ -172,7 +172,7 @@ export default async function ActivityPage() {
                     </td>
                     <td className="px-3 py-3.5">
                       <span className={decisionBadge(event.decision)}>{decisionLabel(event.decision)}</span>
-                      <span className="mt-1 block text-[0.66rem] font-semibold text-muted/75">
+                      <span className="mt-1 block text-[0.66rem] font-semibold text-muted">
                         {event.decisionMode === "model" ? "Decision model" : "Retrieval"}
                       </span>
                     </td>
@@ -195,7 +195,7 @@ export default async function ActivityPage() {
                     </td>
                     <td className="px-3 py-3.5 text-right">
                       <span className="font-mono text-xs font-bold tabular-nums">{formatPercent(event.confidence)}</span>
-                      <span className="ml-1 text-[0.65rem] text-muted/70">±{formatPercent(event.margin)}</span>
+                      <span className="ml-1 text-[0.65rem] text-muted">±{formatPercent(event.margin)}</span>
                     </td>
                     <td className="whitespace-nowrap px-3 py-3.5 text-right font-mono text-xs tabular-nums text-muted">{formatMs(event.totalMs)}</td>
                     <td className="whitespace-nowrap px-5 py-3.5 text-[0.7rem] text-muted sm:px-6">

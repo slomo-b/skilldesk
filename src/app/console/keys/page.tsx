@@ -112,7 +112,7 @@ export default async function KeysPage() {
 
                     <div className="mt-4 grid gap-2.5 border-t border-line pt-3.5 text-xs sm:grid-cols-2 lg:grid-cols-4">
                       <div>
-                        <p className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-muted/70">
+                        <p className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-muted">
                           <Activity className="h-3.5 w-3.5" /> Routes
                         </p>
                         <p className="mt-1 font-bold text-ink">
@@ -120,17 +120,17 @@ export default async function KeysPage() {
                         </p>
                       </div>
                       <div>
-                        <p className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-muted/70">
+                        <p className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-muted">
                           <Clock3 className="h-3.5 w-3.5" /> Last used
                         </p>
                         <p className="mt-1 font-bold text-ink" title={formatDateTime(key.lastUsedAt)}>{key.lastUsedAt ? formatRelative(key.lastUsedAt) : "never"}</p>
                       </div>
                       <div>
-                        <p className="font-bold uppercase tracking-wider text-muted/70">Limit</p>
+                        <p className="font-bold uppercase tracking-wider text-muted">Limit</p>
                         <p className="mt-1 font-bold text-ink">{formatNumber(key.rateLimitPerMin)} / min</p>
                       </div>
                       <div>
-                        <p className="font-bold uppercase tracking-wider text-muted/70">Created</p>
+                        <p className="font-bold uppercase tracking-wider text-muted">Created</p>
                         <p className="mt-1 font-bold text-ink">{formatDateTime(key.createdAt)}</p>
                       </div>
                     </div>

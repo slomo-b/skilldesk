@@ -92,7 +92,7 @@ export function CreateKeyForm({
             ))}
             {canManagePlatform && (
               <>
-                <p className="pt-1 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/70">Platform admin only</p>
+                <p className="pt-1 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Platform admin only</p>
                 {PLATFORM_SCOPES.map((scope) => (
                   <label key={scope} className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-line bg-paper/40 px-3 py-2.5 transition-colors hover:border-line-strong">
                     <input type="checkbox" name="scopes" value={scope} className="mt-0.5 h-4 w-4 accent-brand-600" />

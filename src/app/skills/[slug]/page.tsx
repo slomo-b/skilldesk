@@ -82,22 +82,22 @@ export default async function PublicSkillPage({ params }: { params: Promise<{ sl
               </h2>
               <dl className="mt-4 space-y-3 text-sm">
                 <div>
-                  <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted/75">Task type</dt>
+                  <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted">Task type</dt>
                   <dd className="mt-0.5 font-semibold text-ink">{skill.category}</dd>
                 </div>
                 <div>
-                  <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted/75">Field</dt>
+                  <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted">Field</dt>
                   <dd className="mt-0.5 font-semibold text-ink">{skill.domain}</dd>
                 </div>
                 {skill.whenToUse && (
                   <div>
-                    <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted/75">When to use</dt>
+                    <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted">When to use</dt>
                     <dd className="mt-1 text-[0.82rem] leading-relaxed text-muted">{skill.whenToUse}</dd>
                   </div>
                 )}
                 {skill.tags.length > 0 && (
                   <div>
-                    <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted/75">Tags</dt>
+                    <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted">Tags</dt>
                     <dd className="mt-1.5 flex flex-wrap gap-1.5">
                       {skill.tags.slice(0, 12).map((tag) => (
                         <span key={tag} className="rounded-md bg-paper-2 px-2 py-0.5 text-[0.7rem] font-semibold text-muted">
@@ -109,7 +109,7 @@ export default async function PublicSkillPage({ params }: { params: Promise<{ sl
                 )}
                 {skill.tools.length > 0 && (
                   <div>
-                    <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted/75">Tools &amp; technologies</dt>
+                    <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted">Tools &amp; technologies</dt>
                     <dd className="mt-1.5 flex flex-wrap gap-1.5">
                       {skill.tools.slice(0, 12).map((tool) => (
                         <span key={tool} className="rounded-md border border-line bg-white px-2 py-0.5 text-[0.7rem] font-semibold text-ink">
@@ -121,7 +121,7 @@ export default async function PublicSkillPage({ params }: { params: Promise<{ sl
                 )}
                 {skill.routeCount > 0 && (
                   <div>
-                    <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted/75">Routing</dt>
+                    <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted">Routing</dt>
                     <dd className="mt-0.5 flex items-center gap-1.5 text-[0.82rem] font-semibold text-ink">
                       <Route className="h-3.5 w-3.5 text-brand-600" /> Routed {formatNumber(skill.routeCount)} times
                     </dd>
@@ -153,28 +153,28 @@ export default async function PublicSkillPage({ params }: { params: Promise<{ sl
               <dl className="mt-4 space-y-3 text-[0.82rem]">
                 {skill.sourceRepo && (
                   <div>
-                    <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted/75">Repository</dt>
+                    <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted">Repository</dt>
                     <dd className="mt-0.5 font-mono text-[0.76rem] font-semibold text-ink">{skill.sourceRepo}</dd>
                   </div>
                 )}
                 {skill.author && (
                   <div>
-                    <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted/75">Author / collection</dt>
+                    <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted">Author / collection</dt>
                     <dd className="mt-0.5 font-semibold text-ink">{skill.author}</dd>
                   </div>
                 )}
                 <div>
-                  <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted/75">License</dt>
+                  <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted">License</dt>
                   <dd className="mt-0.5 font-semibold text-ink">{skill.license ?? "See source repository"}</dd>
                 </div>
                 {skill.sourceCommit && (
                   <div>
-                    <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted/75">Commit</dt>
+                    <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted">Commit</dt>
                     <dd className="mt-0.5 font-mono text-[0.76rem] text-muted">{shortSha(skill.sourceCommit, 12)}</dd>
                   </div>
                 )}
                 <div>
-                  <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted/75">Last updated</dt>
+                  <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted">Last updated</dt>
                   <dd className="mt-0.5 text-muted">{formatDate(skill.updatedAt)}</dd>
                 </div>
               </dl>
@@ -183,7 +183,7 @@ export default async function PublicSkillPage({ params }: { params: Promise<{ sl
                   <Globe2 className="h-3.5 w-3.5" /> Original on GitHub <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               )}
-              <p className="mt-3 text-[0.7rem] leading-relaxed text-muted/80">
+              <p className="mt-3 text-[0.7rem] leading-relaxed text-muted">
                 SkillDesk mirrors the SKILL.md only; scripts and references stay in the upstream repository. Attribution never affects
                 the skill&apos;s task type or field.
               </p>

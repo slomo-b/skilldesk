@@ -24,7 +24,6 @@ import {
 } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { getDashboardData } from "@/lib/queries";
-import { TASK_TYPE_BY_NAME } from "@/lib/taxonomy";
 import { getWorkspaceUsage, requireWorkspace } from "@/lib/workspaces";
 
 export const dynamic = "force-dynamic";
@@ -110,7 +109,7 @@ export default async function ConsoleOverviewPage() {
         <div className="card p-5">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted/80">Routes this month</p>
+              <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted">Routes this month</p>
               <p className="mt-2 text-3xl font-bold tracking-[-0.04em]">{formatNumber(usage.routesUsed)}</p>
             </div>
             <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
@@ -126,7 +125,7 @@ export default async function ConsoleOverviewPage() {
         <div className="card p-5">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted/80">Routes · 7 days</p>
+              <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted">Routes · 7 days</p>
               <p className="mt-2 text-3xl font-bold tracking-[-0.04em]">{formatNumber(routes.last7d)}</p>
             </div>
             <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-sky-soft text-sky-ink">
@@ -141,7 +140,7 @@ export default async function ConsoleOverviewPage() {
         <div className="card p-5">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted/80">Outcome feedback</p>
+              <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted">Outcome feedback</p>
               <p className="mt-2 text-3xl font-bold tracking-[-0.04em]">
                 {feedback.total > 0 ? formatPercent(feedback.solvedRate) : "—"}
               </p>
@@ -160,7 +159,7 @@ export default async function ConsoleOverviewPage() {
         <div className="card p-5">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted/80">Decision model</p>
+              <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted">Decision model</p>
               <p className="mt-2 truncate text-xl font-bold tracking-[-0.02em]" title={activeModel?.version}>
                 {activeModel ? activeModel.version.split("-")[0] : "Retrieval fallback"}
               </p>
@@ -218,7 +217,7 @@ export default async function ConsoleOverviewPage() {
                       </span>
                     )}
                   </div>
-                  <span className="text-[0.62rem] font-semibold tabular-nums text-muted/70">{point.day.slice(8, 10)}</span>
+                  <span className="text-[0.62rem] font-semibold tabular-nums text-muted">{point.day.slice(8, 10)}</span>
                 </div>
               );
             })}
@@ -304,7 +303,7 @@ export default async function ConsoleOverviewPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-line text-[0.68rem] font-bold uppercase tracking-[0.1em] text-muted/75">
+                  <tr className="border-b border-line text-[0.68rem] font-bold uppercase tracking-[0.1em] text-muted">
                     <th className="px-5 py-2.5 font-bold sm:px-6">Time</th>
                     <th className="px-3 py-2.5 font-bold">Task</th>
                     <th className="px-3 py-3 font-bold">Skill</th>

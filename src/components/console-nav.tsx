@@ -55,7 +55,7 @@ export function ConsoleNav({ orientation = "vertical" }: { orientation?: "vertic
 
   return (
     <nav className="mt-7 flex flex-1 flex-col gap-0.5" aria-label="Console navigation">
-      <p className="mb-2 px-3 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-muted/70">Workspace</p>
+      <p className="mb-2 px-3 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-muted">Workspace</p>
       {ITEMS.map((item) => {
         const active = isActive(item.href);
         return (
@@ -67,7 +67,7 @@ export function ConsoleNav({ orientation = "vertical" }: { orientation?: "vertic
               active ? "bg-ink text-white" : "text-muted hover:bg-paper hover:text-ink",
             )}
           >
-            <item.icon className={cn("h-[1.05rem] w-[1.05rem]", active ? "text-brand-300" : "text-muted/70 group-hover:text-ink")} />
+            <item.icon className={cn("h-[1.05rem] w-[1.05rem]", active ? "text-brand-300" : "text-muted group-hover:text-ink")} />
             {item.label}
           </Link>
         );

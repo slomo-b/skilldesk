@@ -84,7 +84,7 @@ export default async function IntelPage() {
             <div className="card p-5">
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted/80">Weighted solve rate</p>
+                  <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted">Weighted solve rate</p>
                   <p className="mt-2 text-3xl font-bold tracking-[-0.04em]">{formatPercent(totals.solvedRate)}</p>
                 </div>
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-mint-50 text-mint-600">
@@ -99,7 +99,7 @@ export default async function IntelPage() {
             <div className="card p-5">
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted/80">Helpfulness</p>
+                  <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted">Helpfulness</p>
                   <p className="mt-2 text-3xl font-bold tracking-[-0.04em]">{totals.avgHelpfulness.toFixed(2)} / 5</p>
                 </div>
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
@@ -113,7 +113,7 @@ export default async function IntelPage() {
             <div className="card p-5">
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted/80">Quality dimensions</p>
+                  <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted">Quality dimensions</p>
                   <p className="mt-2 text-3xl font-bold tracking-[-0.04em]">{totals.avgAccuracy.toFixed(1)} / 5</p>
                 </div>
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-sky-soft text-sky-ink">
@@ -127,7 +127,7 @@ export default async function IntelPage() {
             <div className="card p-5">
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted/80">Learning signals</p>
+                  <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted">Learning signals</p>
                   <p className="mt-2 text-3xl font-bold tracking-[-0.04em]">{formatNumber(totals.corrections)}</p>
                 </div>
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-soft text-amber-ink">
@@ -188,7 +188,7 @@ export default async function IntelPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="border-b border-line text-[0.68rem] font-bold uppercase tracking-[0.1em] text-muted/75">
+                    <tr className="border-b border-line text-[0.68rem] font-bold uppercase tracking-[0.1em] text-muted">
                       <th className="px-5 py-2.5 font-bold sm:px-6">Task type</th>
                       <th className="px-3 py-2.5 text-right font-bold">Reports</th>
                       <th className="px-3 py-2.5 text-right font-bold">Solved rate</th>

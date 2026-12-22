@@ -25,7 +25,7 @@ const NAV = [
 ];
 
 function Code({ children }: { children: string }) {
-  return <pre className="code-block code-block-wrap">{children}</pre>;
+  return <pre tabIndex={0} className="code-block code-block-wrap">{children}</pre>;
 }
 
 export default function DocsPage() {
@@ -35,7 +35,7 @@ export default function DocsPage() {
       <main className="mx-auto grid w-full max-w-[1240px] gap-10 px-5 py-10 sm:px-8 sm:py-14 lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-14">
         <aside className="hidden lg:block">
           <nav className="sticky top-24 space-y-1" aria-label="Docs sections">
-            <p className="mb-3 px-2 text-xs font-bold uppercase tracking-[0.14em] text-muted/70">Documentation</p>
+            <p className="mb-3 px-2 text-xs font-bold uppercase tracking-[0.14em] text-muted">Documentation</p>
             {NAV.map((item) => (
               <a
                 key={item.href}
@@ -62,8 +62,8 @@ export default function DocsPage() {
             <h2 id="quickstart">Quickstart</h2>
             <p>
               Create a free workspace, generate an API key in the console and store it in your agent&apos;s environment as{" "}
-              <code>SKILLDESK_API_KEY</code>. The public base URL is <code>https://skilldesk.dev</code> (the current deployment is also
-              reachable at its sslip.io host).
+              <code>SKILLDESK_API_KEY</code>. The public base URL is <code>https://skilldesk.dev</code> (the legacy sslip.io host
+              remains reachable as a fallback).
             </p>
             <Code>{`# 1. Route a task
 curl -sS https://skilldesk.dev/api/v1/route \\

@@ -23,7 +23,7 @@ export function PricingTable({ showFootnote = true }: { showFootnote?: boolean }
                 <span
                   className={
                     featured
-                      ? "rounded-md bg-brand-500 px-2 py-0.5 text-xs font-semibold text-white"
+                      ? "rounded-md bg-brand-600 px-2 py-0.5 text-xs font-semibold text-white"
                       : "rounded-md border border-line bg-paper px-2 py-0.5 text-xs font-medium text-muted"
                   }
                 >
@@ -33,9 +33,9 @@ export function PricingTable({ showFootnote = true }: { showFootnote?: boolean }
               <p className={`mt-2 min-h-[2.6rem] text-sm leading-relaxed ${featured ? "text-white/60" : "text-muted"}`}>{plan.tagline}</p>
               <div className="mt-5 flex items-baseline gap-1.5">
                 <span className={`text-4xl font-bold tracking-[-0.04em] ${featured ? "text-white" : "text-ink"}`}>{plan.priceLabel}</span>
-                <span className={`text-sm ${featured ? "text-white/45" : "text-muted"}`}>/ month</span>
+                <span className={`text-sm ${featured ? "text-white/65" : "text-muted"}`}>/ month</span>
               </div>
-              <p className={`mt-1.5 text-xs ${featured ? "text-white/45" : "text-muted"}`}>excl. VAT · {formatLimit(plan.routesPerMonth)} routes / month</p>
+              <p className={`mt-1.5 text-xs ${featured ? "text-white/65" : "text-muted"}`}>excl. VAT · {formatLimit(plan.routesPerMonth)} routes / month</p>
               <ul className="mt-6 flex-1 space-y-2.5">
                 {plan.features.map((feature) => (
                   <li key={feature} className={`flex items-start gap-2.5 text-sm leading-relaxed ${featured ? "text-white/80" : "text-[#3d4249]"}`}>

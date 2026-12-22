@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { PricingTable } from "@/components/pricing-table";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";

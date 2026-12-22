@@ -14,6 +14,7 @@ import {
   Workflow,
 } from "lucide-react";
 
+import { CopyButton } from "@/components/copy-button";
 import { PricingTable } from "@/components/pricing-table";
 import { RouteDemo } from "@/components/route-demo";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
@@ -22,7 +23,7 @@ import { formatNumber, formatPercent } from "@/lib/format";
 import { getAppUrl } from "@/lib/http";
 import { getPublicStats } from "@/lib/queries";
 import { getLibraryFacets } from "@/lib/search";
-import { TASK_TYPE_BY_NAME, TASK_TYPES } from "@/lib/taxonomy";
+import { TASK_TYPES } from "@/lib/taxonomy";
 
 export const dynamic = "force-dynamic";
 
@@ -66,6 +67,16 @@ const ROUTE_EXAMPLE = `{
   }
 }`;
 
+function Eyebrow({ index, children }: { index: string; children: React.ReactNode }) {
+  return (
+    <p className="flex items-center gap-2 text-sm font-medium text-brand-600">
+      <span className="font-mono text-[0.68rem] font-semibold tracking-[0.12em] text-brand-600">{index}</span>
+      <span className="h-px w-4 bg-brand-300" aria-hidden />
+      {children}
+    </p>
+  );
+}
+
 export default async function LandingPage() {
   const [stats, facets, demo] = await Promise.all([getPublicStats(), getLibraryFacets(), getDemoPreview(DEFAULT_TASK)]);
   const taskTypeCounts = new Map(facets.taskTypes.map((item) => [item.value, item.count]));
@@ -84,7 +95,7 @@ export default async function LandingPage() {
 
       <main>
         {/* 1 · Opening */}
-        <section className="relative overflow-hidden border-b border-line">
+        <section className="hero-wash relative overflow-hidden border-b border-line">
           <div className="mx-auto w-full max-w-[1240px] px-5 pb-12 pt-14 sm:px-8 sm:pb-16 sm:pt-20 lg:pt-24">
             <div className="grid items-end gap-10 lg:grid-cols-[1.08fr_0.92fr]">
               <div>
@@ -150,32 +161,41 @@ export default async function LandingPage() {
         <section id="why" className="border-b border-line">
           <div className="mx-auto grid w-full max-w-[1240px] gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr_1fr] lg:gap-20">
             <div>
-              <p className="text-sm font-medium text-brand-600">Why SkillDesk exists</p>
+              <Eyebrow index="01">Why SkillDesk exists</Eyebrow>
               <h2 className="mt-4 max-w-[15ch] text-balance text-4xl font-bold leading-[1.04] tracking-[-0.04em] text-ink sm:text-5xl">
                 An agent with the wrong skill works fast in the wrong direction.
               </h2>
             </div>
             <div className="space-y-7 lg:pt-9">
-              <div>
-                <h3 className="text-lg font-semibold tracking-[-0.015em] text-ink">Search finds words, not work.</h3>
-                <p className="mt-2 max-w-[58ch] text-base leading-relaxed text-muted">
-                  Keyword search returns skills that repeat the words in a prompt. Real tasks need judgment about what kind
-                  of work is being done: fixing, reviewing, designing, planning or shipping.
-                </p>
+              <div className="grid grid-cols-[1.75rem_1fr] gap-3">
+                <span className="pt-1 font-mono text-[0.68rem] font-semibold text-brand-600">01</span>
+                <div>
+                  <h3 className="text-lg font-semibold tracking-[-0.015em] text-ink">Search finds words, not work.</h3>
+                  <p className="mt-2 max-w-[58ch] text-base leading-relaxed text-muted">
+                    Keyword search returns skills that repeat the words in a prompt. Real tasks need judgment about what kind
+                    of work is being done: fixing, reviewing, designing, planning or shipping.
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-lg font-semibold tracking-[-0.015em] text-ink">A library is only useful when it is used.</h3>
-                <p className="mt-2 max-w-[58ch] text-base leading-relaxed text-muted">
-                  Every route returns the complete skill content, the decision signals and a usage contract that tells the
-                  agent how to apply the skill and how to report back. No guessing about the next step.
-                </p>
+              <div className="grid grid-cols-[1.75rem_1fr] gap-3">
+                <span className="pt-1 font-mono text-[0.68rem] font-semibold text-brand-600">02</span>
+                <div>
+                  <h3 className="text-lg font-semibold tracking-[-0.015em] text-ink">A library is only useful when it is used.</h3>
+                  <p className="mt-2 max-w-[58ch] text-base leading-relaxed text-muted">
+                    Every route returns the complete skill content, the decision signals and a usage contract that tells the
+                    agent how to apply the skill and how to report back. No guessing about the next step.
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-lg font-semibold tracking-[-0.015em] text-ink">An outcome is training data.</h3>
-                <p className="mt-2 max-w-[58ch] text-base leading-relaxed text-muted">
-                  Did the task get solved? Was the guidance accurate, actionable and complete? Which skill would have been
-                  right? SkillDesk turns each finished task into a weighted signal for the next model.
-                </p>
+              <div className="grid grid-cols-[1.75rem_1fr] gap-3">
+                <span className="pt-1 font-mono text-[0.68rem] font-semibold text-brand-600">03</span>
+                <div>
+                  <h3 className="text-lg font-semibold tracking-[-0.015em] text-ink">An outcome is training data.</h3>
+                  <p className="mt-2 max-w-[58ch] text-base leading-relaxed text-muted">
+                    Did the task get solved? Was the guidance accurate, actionable and complete? Which skill would have been
+                    right? SkillDesk turns each finished task into a weighted signal for the next model.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -186,7 +206,7 @@ export default async function LandingPage() {
           <div className="mx-auto w-full max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="max-w-2xl">
-                <p className="text-sm font-medium text-brand-600">Library</p>
+                <Eyebrow index="02">Library</Eyebrow>
                 <h2 className="mt-3 text-balance text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-ink sm:text-5xl">
                   Categorised by the work, not by where it came from.
                 </h2>
@@ -200,7 +220,7 @@ export default async function LandingPage() {
               </Link>
             </div>
 
-            <div className="mt-10 grid gap-x-16 sm:grid-cols-2">
+            <div className="mt-10 grid gap-x-16 border-t border-line sm:grid-cols-2">
               {topTaskTypes.map((type) => (
                 <Link key={type.slug} href={`/library?task=${type.slug}`} className="task-row group">
                   <span className="min-w-0">
@@ -221,7 +241,7 @@ export default async function LandingPage() {
         <section id="api" className="bg-ink-950 text-white">
           <div className="mx-auto grid w-full max-w-[1240px] gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[0.86fr_1.14fr] lg:gap-16">
             <div>
-              <p className="text-sm font-medium text-brand-400">One call, complete handoff</p>
+              <p className="flex items-center gap-2 text-sm font-medium text-brand-400"><span className="font-mono text-[0.68rem] font-semibold tracking-[0.12em] text-brand-400">03</span><span className="h-px w-4 bg-brand-400/60" aria-hidden />One call, complete handoff</p>
               <h2 className="mt-4 max-w-[14ch] text-balance text-4xl font-bold leading-[1.04] tracking-[-0.04em] sm:text-5xl">
                 The response tells the agent what to do next.
               </h2>
@@ -254,22 +274,25 @@ export default async function LandingPage() {
 
             <div className="min-w-0 space-y-4">
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-xs font-medium text-white/55">
+                <div className="mb-3 flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-2 text-xs font-medium text-white/65">
                     <Terminal className="h-3.5 w-3.5" /> Request
                   </span>
-                  <span className="font-mono text-[0.68rem] text-white/30">POST /api/v1/route</span>
+                  <div className="flex items-center gap-2">
+                    <span className="hidden font-mono text-[0.68rem] text-white/65 sm:inline">POST /api/v1/route</span>
+                    <CopyButton text={curlExample} label="Copy" compact />
+                  </div>
                 </div>
-                <pre className="code-block code-block-wrap border-white/5 bg-black/30 !p-4">{curlExample}</pre>
+                <pre tabIndex={0} className="code-block code-block-wrap border-white/5 bg-black/30 !p-4">{curlExample}</pre>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-xs font-medium text-white/55">
+                  <span className="flex items-center gap-2 text-xs font-medium text-white/65">
                     <Layers className="h-3.5 w-3.5" /> Response · shortened
                   </span>
-                  <span className="font-mono text-[0.68rem] text-white/30">200 OK</span>
+                  <span className="font-mono text-[0.68rem] text-white/65">200 OK</span>
                 </div>
-                <pre className="code-block max-h-[390px] overflow-auto border-white/5 bg-black/30 !p-4 text-[0.74rem]">{ROUTE_EXAMPLE}</pre>
+                <pre tabIndex={0} className="code-block max-h-[390px] overflow-auto border-white/5 bg-black/30 !p-4 text-[0.74rem]">{ROUTE_EXAMPLE}</pre>
               </div>
             </div>
           </div>
@@ -278,8 +301,8 @@ export default async function LandingPage() {
         {/* 6 · Feedback loop */}
         <section id="how-it-works" className="border-b border-line">
           <div className="mx-auto grid w-full max-w-[1240px] gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
-            <div>
-              <p className="text-sm font-medium text-brand-600">The loop</p>
+            <div className="min-w-0">
+              <Eyebrow index="04">The loop</Eyebrow>
               <h2 className="mt-4 max-w-[13ch] text-balance text-4xl font-bold leading-[1.04] tracking-[-0.04em] text-ink sm:text-5xl">
                 The agent reports what happened. The router gets better.
               </h2>
@@ -292,7 +315,7 @@ export default async function LandingPage() {
               </Link>
             </div>
 
-            <ol className="relative space-y-0">
+            <ol className="relative min-w-0 space-y-0">
               {[
                 {
                   icon: ClipboardCheck,
@@ -323,14 +346,14 @@ export default async function LandingPage() {
                   <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-sm font-semibold text-ink">
                     {item.step}
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.015em] text-ink">
                       <item.icon className="h-4 w-4 text-brand-600" />
                       {item.title}
                     </h3>
                     <p className="mt-2 max-w-[60ch] text-[0.95rem] leading-relaxed text-muted">{item.text}</p>
                     {item.step === "3" && (
-                      <pre className="code-block mt-4 max-h-[230px] overflow-auto !text-[0.72rem]">{FEEDBACK_EXAMPLE}</pre>
+                      <pre tabIndex={0} className="code-block mt-4 max-h-[230px] max-w-full overflow-auto !text-[0.72rem]">{FEEDBACK_EXAMPLE}</pre>
                     )}
                   </div>
                 </li>
@@ -344,7 +367,7 @@ export default async function LandingPage() {
           <div className="mx-auto w-full max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
             <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
               <div>
-                <p className="text-sm font-medium text-brand-600">Decision model</p>
+                <Eyebrow index="05">Decision model</Eyebrow>
                 <h2 className="mt-4 max-w-[15ch] text-balance text-4xl font-bold leading-[1.04] tracking-[-0.04em] text-ink sm:text-5xl">
                   Confidence that learns from outcomes, not from guesses.
                 </h2>
@@ -434,7 +457,7 @@ export default async function LandingPage() {
           <div className="mx-auto w-full max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
               <div className="max-w-2xl">
-                <p className="text-sm font-medium text-brand-600">Pricing</p>
+                <Eyebrow index="06">Pricing</Eyebrow>
                 <h2 className="mt-3 text-balance text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-ink sm:text-5xl">
                   Start free. Upgrade when your agents depend on it.
                 </h2>
@@ -452,8 +475,9 @@ export default async function LandingPage() {
         </section>
 
         {/* 10 · Closing */}
-        <section className="bg-ink-950 text-white">
-          <div className="mx-auto flex w-full max-w-[1240px] flex-col items-start justify-between gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:flex-row lg:items-end">
+        <section className="relative overflow-hidden bg-ink-950 text-white">
+          <div className="dot-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden />
+          <div className="relative mx-auto flex w-full max-w-[1240px] flex-col items-start justify-between gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
               <p className="text-sm font-medium text-brand-400">Your next agent task</p>
               <h2 className="mt-3 text-balance text-4xl font-bold leading-[1.04] tracking-[-0.04em] sm:text-5xl">

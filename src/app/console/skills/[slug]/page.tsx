@@ -119,17 +119,17 @@ export default async function ConsoleSkillDetailPage({ params }: { params: Promi
               <div className="rounded-lg border border-line bg-paper/50 px-2 py-3">
                 <Route className="mx-auto h-4 w-4 text-brand-600" />
                 <p className="mt-1.5 text-lg font-bold leading-none">{formatNumber(stats?.routeCount ?? 0)}</p>
-                <p className="mt-1 text-[0.62rem] font-bold uppercase tracking-wider text-muted/70">Routes</p>
+                <p className="mt-1 text-[0.62rem] font-bold uppercase tracking-wider text-muted">Routes</p>
               </div>
               <div className="rounded-lg border border-line bg-paper/50 px-2 py-3">
                 <CheckCircle2 className="mx-auto h-4 w-4 text-mint-600" />
                 <p className="mt-1.5 text-lg font-bold leading-none">{formatNumber(stats?.solved ?? 0)}</p>
-                <p className="mt-1 text-[0.62rem] font-bold uppercase tracking-wider text-muted/70">Solved</p>
+                <p className="mt-1 text-[0.62rem] font-bold uppercase tracking-wider text-muted">Solved</p>
               </div>
               <div className="rounded-lg border border-line bg-paper/50 px-2 py-3">
                 <XCircle className="mx-auto h-4 w-4 text-rose-ink" />
                 <p className="mt-1.5 text-lg font-bold leading-none">{formatNumber(stats?.failed ?? 0)}</p>
-                <p className="mt-1 text-[0.62rem] font-bold uppercase tracking-wider text-muted/70">Failed</p>
+                <p className="mt-1 text-[0.62rem] font-bold uppercase tracking-wider text-muted">Failed</p>
               </div>
             </div>
             <div className="mt-3 flex items-center justify-between text-[0.72rem] text-muted">
@@ -148,12 +148,12 @@ export default async function ConsoleSkillDetailPage({ params }: { params: Promi
             <dl className="mt-4 space-y-3 text-sm">
               {skill.whenToUse && (
                 <div>
-                  <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">When to use</dt>
+                  <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">When to use</dt>
                   <dd className="mt-1 text-[0.82rem] leading-relaxed text-muted">{skill.whenToUse}</dd>
                 </div>
               )}
               <div>
-                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Tags</dt>
+                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Tags</dt>
                 <dd className="mt-1.5 flex flex-wrap gap-1.5">
                   {skill.tags.map((tag) => (
                     <Link key={tag} href={`/console/skills?tag=${encodeURIComponent(tag)}`} className="rounded-md bg-paper-2 px-2 py-0.5 text-[0.7rem] font-semibold text-muted hover:bg-brand-50 hover:text-brand-700">
@@ -164,7 +164,7 @@ export default async function ConsoleSkillDetailPage({ params }: { params: Promi
               </div>
               {skill.tools.length > 0 && (
                 <div>
-                  <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Tools</dt>
+                  <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Tools</dt>
                   <dd className="mt-1.5 flex flex-wrap gap-1.5">
                     {skill.tools.map((tool) => (
                       <span key={tool} className="rounded-md border border-line bg-white px-2 py-0.5 text-[0.7rem] font-semibold text-ink">
@@ -175,7 +175,7 @@ export default async function ConsoleSkillDetailPage({ params }: { params: Promi
                 </div>
               )}
               <div>
-                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Content hash</dt>
+                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Content hash</dt>
                 <dd className="mt-0.5 font-mono text-[0.7rem] text-muted">{shortSha(skill.contentHash, 16)}</dd>
               </div>
             </dl>
@@ -204,29 +204,29 @@ export default async function ConsoleSkillDetailPage({ params }: { params: Promi
             <dl className="mt-4 space-y-3 text-[0.82rem]">
               {skill.sourceRepo && (
                 <div>
-                  <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Repository</dt>
+                  <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Repository</dt>
                   <dd className="mt-0.5 font-mono text-[0.76rem] font-semibold text-ink">{skill.sourceRepo}</dd>
                 </div>
               )}
               {skill.sourcePath && (
                 <div>
-                  <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Path</dt>
+                  <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Path</dt>
                   <dd className="mt-0.5 break-all font-mono text-[0.7rem] text-muted">{skill.sourcePath}</dd>
                 </div>
               )}
               {skill.sourceCommit && (
                 <div>
-                  <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Commit</dt>
+                  <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Commit</dt>
                   <dd className="mt-0.5 font-mono text-[0.72rem] text-muted">{shortSha(skill.sourceCommit, 12)}</dd>
                 </div>
               )}
               <div>
-                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">License</dt>
+                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">License</dt>
                 <dd className="mt-0.5 font-semibold text-ink">{skill.license ?? "See source repository"}</dd>
               </div>
               {skill.author && (
                 <div>
-                  <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Author</dt>
+                  <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Author</dt>
                   <dd className="mt-0.5 font-semibold text-ink">{skill.author}</dd>
                 </div>
               )}

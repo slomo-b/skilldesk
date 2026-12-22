@@ -103,7 +103,7 @@ export default async function ModelsPage() {
         <div className="card overflow-hidden">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line px-5 py-5 sm:px-6">
             <div>
-              <p className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-muted/75">Active model</p>
+              <p className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-muted">Active model</p>
               <h2 className="mt-1.5 text-2xl font-bold tracking-[-0.03em]">
                 {activeModel ? activeModel.version : "Retrieval fallback"}
               </h2>
@@ -128,9 +128,9 @@ export default async function ModelsPage() {
                   { label: "LogLoss", value: (metrics?.validation?.logLoss ?? 0).toFixed(3), hint: "Calibration loss" },
                 ].map((item) => (
                   <div key={item.label} className="rounded-xl border border-line bg-paper/45 p-4">
-                    <p className="text-[0.64rem] font-bold uppercase tracking-[0.12em] text-muted/75">{item.label}</p>
+                    <p className="text-[0.64rem] font-bold uppercase tracking-[0.12em] text-muted">{item.label}</p>
                     <p className="mt-2 text-2xl font-bold tracking-[-0.03em]">{item.value}</p>
-                    <p className="mt-1 text-[0.68rem] text-muted/80">{item.hint}</p>
+                    <p className="mt-1 text-[0.68rem] text-muted">{item.hint}</p>
                   </div>
                 ))}
               </div>
@@ -157,7 +157,7 @@ export default async function ModelsPage() {
               </dl>
 
               <div className="mt-5 rounded-xl border border-line bg-paper/45 p-4">
-                <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">How a decision is made</p>
+                <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">How a decision is made</p>
                 <p className="mt-1.5 text-[0.82rem] leading-relaxed text-muted">
                   Candidates from Postgres full-text search, trigram matching and concept expansion are merged with the top classes
                   of the intent classifier. For each candidate the reranker scores a 14-feature vector: lexical, trigger, concept,
@@ -188,11 +188,11 @@ export default async function ModelsPage() {
 
           <div className="mt-4 grid grid-cols-2 gap-2.5">
             <div className="rounded-lg border border-line bg-paper/45 px-3 py-2.5">
-              <p className="text-[0.64rem] font-bold uppercase tracking-wider text-muted/75">Active skills</p>
+              <p className="text-[0.64rem] font-bold uppercase tracking-wider text-muted">Active skills</p>
               <p className="mt-1 text-xl font-bold">{formatNumber(data.activeSkills)}</p>
             </div>
             <div className="rounded-lg border border-line bg-paper/45 px-3 py-2.5">
-              <p className="text-[0.64rem] font-bold uppercase tracking-wider text-muted/75">Your feedback</p>
+              <p className="text-[0.64rem] font-bold uppercase tracking-wider text-muted">Your feedback</p>
               <p className="mt-1 text-xl font-bold">{formatNumber(data.workspaceFeedbackTotal)}</p>
             </div>
           </div>
@@ -225,7 +225,7 @@ export default async function ModelsPage() {
           </ul>
 
           <div className="mt-5 border-t border-line pt-4">
-            <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Feedback loop</p>
+            <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Feedback loop</p>
             <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[0.72rem] font-bold text-muted">
               <span className="rounded-md bg-paper-2 px-2.5 py-1.5">Agent routes</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -252,7 +252,7 @@ export default async function ModelsPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="border-b border-line text-[0.68rem] font-bold uppercase tracking-[0.1em] text-muted/75">
+                    <tr className="border-b border-line text-[0.68rem] font-bold uppercase tracking-[0.1em] text-muted">
                       <th className="px-5 py-2.5 font-bold sm:px-6">Status</th>
                       <th className="px-3 py-2.5 font-bold">Trigger</th>
                       <th className="px-3 py-2.5 font-bold">Stage</th>
@@ -309,7 +309,7 @@ export default async function ModelsPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="border-b border-line text-[0.68rem] font-bold uppercase tracking-[0.1em] text-muted/75">
+                    <tr className="border-b border-line text-[0.68rem] font-bold uppercase tracking-[0.1em] text-muted">
                       <th className="px-5 py-2.5 font-bold sm:px-6">Version</th>
                       <th className="px-3 py-2.5 font-bold">Status</th>
                       <th className="px-3 py-2.5 text-right font-bold">Classes</th>
@@ -348,7 +348,7 @@ export default async function ModelsPage() {
         </>
       )}
 
-      <p className="text-xs leading-relaxed text-muted/80">
+      <p className="text-xs leading-relaxed text-muted">
         Tip: training can also run via CLI (<span className="code-inline">npm run train</span>), through{" "}
         <span className="code-inline">POST /api/v1/models/train</span> (scope <span className="code-inline">manage</span>) or the nightly
         maintenance cron (<span className="code-inline">/api/cron/maintenance</span>).{" "}

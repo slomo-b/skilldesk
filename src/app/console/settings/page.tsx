@@ -36,19 +36,19 @@ export default async function SettingsPage() {
             </div>
             <dl className="mt-5 grid gap-3 border-t border-line pt-4 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Slug</dt>
+                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Slug</dt>
                 <dd className="mt-0.5 font-mono text-xs font-semibold text-ink">{workspace.slug}</dd>
               </div>
               <div>
-                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Your role</dt>
+                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Your role</dt>
                 <dd className="mt-0.5 text-xs font-semibold capitalize text-ink">{membershipRole}</dd>
               </div>
               <div>
-                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Created</dt>
+                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Created</dt>
                 <dd className="mt-0.5 text-xs font-semibold text-ink">{formatDateTime(workspace.createdAt)}</dd>
               </div>
               <div>
-                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Type</dt>
+                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Type</dt>
                 <dd className="mt-0.5 text-xs font-semibold text-ink">{workspace.isPlatform ? "Platform workspace" : "Customer workspace"}</dd>
               </div>
             </dl>
@@ -70,15 +70,15 @@ export default async function SettingsPage() {
             </div>
             <dl className="mt-5 grid gap-3 border-t border-line pt-4 text-xs sm:grid-cols-3">
               <div>
-                <dt className="font-bold uppercase tracking-wider text-muted/70">Remaining</dt>
+                <dt className="font-bold uppercase tracking-wider text-muted">Remaining</dt>
                 <dd className="mt-1 text-sm font-bold text-ink">{formatNumber(usage.routesRemaining)}</dd>
               </div>
               <div>
-                <dt className="font-bold uppercase tracking-wider text-muted/70">Resets</dt>
+                <dt className="font-bold uppercase tracking-wider text-muted">Resets</dt>
                 <dd className="mt-1 text-sm font-bold text-ink">{usage.resetsAt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</dd>
               </div>
               <div>
-                <dt className="font-bold uppercase tracking-wider text-muted/70">API keys</dt>
+                <dt className="font-bold uppercase tracking-wider text-muted">API keys</dt>
                 <dd className="mt-1 text-sm font-bold text-ink">
                   {usage.apiKeysActive} / {usage.apiKeysLimit}
                 </dd>
@@ -126,15 +126,15 @@ export default async function SettingsPage() {
             </h2>
             <dl className="mt-4 space-y-3 text-sm">
               <div>
-                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Name</dt>
+                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Name</dt>
                 <dd className="mt-0.5 font-semibold text-ink">{user.name}</dd>
               </div>
               <div>
-                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Email</dt>
+                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Email</dt>
                 <dd className="mt-0.5 font-semibold text-ink">{user.email}</dd>
               </div>
               <div>
-                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted/75">Role</dt>
+                <dt className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Role</dt>
                 <dd className="mt-0.5 font-semibold text-ink">{user.role === "admin" ? "Platform admin" : "Member"}</dd>
               </div>
             </dl>

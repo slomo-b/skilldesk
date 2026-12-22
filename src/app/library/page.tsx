@@ -94,7 +94,7 @@ export default async function PublicLibraryPage({ searchParams }: { searchParams
             <form action="/library" method="get" className="mt-8 grid gap-3 md:grid-cols-[minmax(0,1fr)_220px_auto]">
               {taskSlug && <input type="hidden" name="task" value={taskSlug} />}
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted/60" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
                 <input
                   type="search"
                   name="q"
@@ -132,7 +132,7 @@ export default async function PublicLibraryPage({ searchParams }: { searchParams
                   !taskSlug ? "bg-ink text-white" : "bg-paper text-muted hover:bg-paper-2 hover:text-ink",
                 )}
               >
-                All tasks <span className="opacity-55">{formatNumber(totalSkills)}</span>
+                All tasks <span className="text-[0.72rem]">{formatNumber(totalSkills)}</span>
               </Link>
               {taskTypes.map((item) => {
                 const def = TASK_TYPE_BY_NAME.get(item.value);
@@ -147,7 +147,7 @@ export default async function PublicLibraryPage({ searchParams }: { searchParams
                     )}
                   >
                     <TaskTypeIcon slug={slug} className="h-3.5 w-3.5" />
-                    {item.value} <span className="opacity-55">{item.count}</span>
+                    {item.value} <span className="text-[0.72rem]">{item.count}</span>
                   </Link>
                 );
               })}
@@ -192,7 +192,7 @@ export default async function PublicLibraryPage({ searchParams }: { searchParams
                 return (
                   <li key={doc.slug} className="border-b border-line last:border-b-0">
                     <Link href={`/skills/${doc.slug}`} className="group grid gap-3 px-5 py-5 transition-colors hover:bg-paper/60 sm:grid-cols-[2.2rem_minmax(0,1fr)_210px] sm:gap-5 sm:px-6">
-                      <span className="hidden pt-0.5 font-mono text-xs text-muted/60 sm:block">{String(offset + index + 1).padStart(2, "0")}</span>
+                      <span className="hidden pt-0.5 font-mono text-xs text-muted sm:block">{String(offset + index + 1).padStart(2, "0")}</span>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                           <h3 className="text-[1.06rem] font-semibold leading-snug tracking-[-0.02em] text-ink transition-colors group-hover:text-brand-600">{doc.name}</h3>
@@ -243,14 +243,14 @@ export default async function PublicLibraryPage({ searchParams }: { searchParams
                     <ArrowLeft className="h-3.5 w-3.5" /> Previous
                   </Link>
                 ) : (
-                  <span className="btn btn-secondary btn-sm pointer-events-none opacity-40"><ArrowLeft className="h-3.5 w-3.5" /> Previous</span>
+                  <span className="btn btn-secondary btn-sm pointer-events-none border-dashed text-muted"><ArrowLeft className="h-3.5 w-3.5" /> Previous</span>
                 )}
                 {page < totalPages ? (
                   <Link href={makeHref({ page: String(page + 1) })} className="btn btn-secondary btn-sm">
                     Next <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 ) : (
-                  <span className="btn btn-secondary btn-sm pointer-events-none opacity-40">Next <ArrowRight className="h-3.5 w-3.5" /></span>
+                  <span className="btn btn-secondary btn-sm pointer-events-none border-dashed text-muted">Next <ArrowRight className="h-3.5 w-3.5" /></span>
                 )}
               </div>
             </div>

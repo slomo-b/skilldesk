@@ -48,7 +48,7 @@ export function CopyButton({
       aria-label={label}
     >
       {copied ? <Check className="h-3.5 w-3.5 text-mint-600" /> : <Copy className="h-3.5 w-3.5" />}
-      {copied ? "Kopiert" : label}
+      {copied ? "Copied" : label}
     </button>
   );
 }

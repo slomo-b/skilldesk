@@ -78,9 +78,9 @@ export function RouteDemo({ initial }: { initial: DemoPreview }) {
                 <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-brand-400" />
                 Live routing preview
               </span>
-              <span className="font-mono text-[0.68rem] text-white/35">POST /api/v1/route</span>
+              <span className="font-mono text-[0.68rem] text-white/65">POST /api/v1/route</span>
             </div>
-            <label htmlFor="demo-task" className="mt-5 block text-xs font-medium text-white/45">
+            <label htmlFor="demo-task" className="mt-5 block text-xs font-medium text-white/65">
               What should your agent do?
             </label>
             <textarea
@@ -89,7 +89,7 @@ export function RouteDemo({ initial }: { initial: DemoPreview }) {
               onChange={(event) => setTask(event.target.value)}
               rows={3}
               maxLength={500}
-              className="mt-2 w-full resize-none rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-3 text-[0.95rem] leading-relaxed text-white outline-none transition-colors placeholder:text-white/30 focus:border-white/35"
+              className="mt-2 w-full resize-none rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-3 text-[0.95rem] leading-relaxed text-white outline-none transition-colors placeholder:text-white/65 focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20"
               placeholder="Describe the task, stack and constraints…"
             />
             <div className="mt-3 flex flex-wrap gap-1.5">
@@ -101,7 +101,7 @@ export function RouteDemo({ initial }: { initial: DemoPreview }) {
                     setTask(example);
                     void run(example);
                   }}
-                  className="rounded-lg border border-white/10 px-2.5 py-1 text-left text-[0.7rem] leading-snug text-white/55 transition-colors hover:border-white/25 hover:text-white"
+                  className="rounded-lg border border-white/10 px-2.5 py-1 text-left text-[0.7rem] leading-snug text-white/65 transition-colors hover:border-white/25 hover:text-white"
                 >
                   {example.length > 38 ? `${example.slice(0, 36)}…` : example}
                 </button>
@@ -109,7 +109,7 @@ export function RouteDemo({ initial }: { initial: DemoPreview }) {
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="max-w-[15rem] text-[0.7rem] leading-relaxed text-white/35">
+            <p className="max-w-[15rem] text-[0.7rem] leading-relaxed text-white/65">
               Real routing against the live library. No sign-up, no full skill content.
             </p>
             <button type="submit" disabled={pending} className="btn btn-accent">
@@ -120,7 +120,7 @@ export function RouteDemo({ initial }: { initial: DemoPreview }) {
         </form>
 
         {/* Output side */}
-        <div className="relative flex min-h-[340px] flex-col justify-between bg-[#fbfbf9] p-6 text-ink sm:p-7">
+        <div className="relative flex min-h-[340px] flex-col justify-between bg-[#fbfbf9] p-6 text-ink sm:p-7" aria-live="polite">
           {error && <p className="mb-3 rounded-lg border border-rose-200 bg-rose-soft px-3 py-2 text-xs font-medium text-rose-ink">{error}</p>}
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -141,7 +141,7 @@ export function RouteDemo({ initial }: { initial: DemoPreview }) {
                   </h3>
                 </Link>
                 <p className="mt-2 text-sm font-medium text-muted">
-                  {result.skill.taskType} <span className="text-muted/45">/</span> {result.skill.domain}
+                  {result.skill.taskType} <span className="text-muted">/</span> {result.skill.domain}
                 </p>
                 <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[#3d4249]">{result.skill.summary}</p>
                 <div className="mt-4 flex flex-wrap gap-1.5">

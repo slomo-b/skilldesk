@@ -30,7 +30,7 @@ intent classifier and a small listwise reranker decide on the server. The produc
 | **Decision model** | SkillRank: hashed linear intent classifier + **14-feature** listwise-trained reranker with Bayesian quality prior from outcome feedback, gated retrieval fallback, atomic activation, model history and validation metrics |
 | **Multi-tenant SaaS** | Self-serve signup, workspaces, Free (1,000 routes/month, 3 keys), Pro (25,000, 10 keys, on request) and Team (100,000, 25 keys, on request) plans, monthly quotas, workspace-scoped keys, history and intel |
 | **Public website** | English marketing site with live routing demo, task-type library index, API handoff, feedback loop, model status, pricing and docs — neutral ink/paper design with one warm orange accent |
-| **CLI** | Dependency-free Node.js CLI: `route`, `search`, `get`, `install`, `feedback` (v2 flags), `ingest`, `models`, `train`, `config` |
+| **CLI** | Dependency-free Node.js CLI: `route`, `search`, `get`, `install`, `feedback` (v2 flags), `ingest`, `models`, `train`, `stats`, `config`; local gate skips trivial tasks without network and caches identical routes, with server-side dedupe as a second layer |
 | **Console** | Overview, Playground, Library, Feedback intel, Decision model, API keys, Activity/audit log, Settings |
 | **Operations** | Next.js standalone Docker image (non-root), Compose stack, `/api/health`, `/api/cron/maintenance` (retention + auto-retrain), audit log, scoped API keys, per-key rate limits |
 
@@ -122,6 +122,7 @@ Useful scripts:
 | `npm run train` | Train and activate a new decision model |
 | `npm run cli -- route "…"` | Run the CLI |
 | `npm run test:smoke -- --url …` | End-to-end smoke test against a running instance |
+| `npm run test:gate` | Local gate/cache/stats/feedback-idempotence tests against a mock API |
 
 `SETUP_MODE=true` opens `/setup` once for the first admin when no users exist. `SIGNUP_ENABLED=false` disables self-serve signup.
 
@@ -144,7 +145,9 @@ curl -sS https://skilldesk.dev/api/v1/feedback \
 ```
 
 The route response includes a `usage` contract with `next` (`apply_skill | review_then_apply | refine_task`), instructions and a
-ready feedback example. Decision values are `routed`, `review` and `no_match`.
+ready feedback example. Decision values are `routed`, `review` and `no_match`; the CLI adds a local `skipped` decision for trivial
+tasks and marks cached responses with `cached: true`. Route calls should be made once per substantial task, not per message or
+sub-step.
 
 CLI:
 
@@ -154,6 +157,8 @@ export SKILLDESK_API_KEY=sd_live_...
 
 node cli/skilldesk.mjs route "Audit our checkout form for WCAG 2.2 AA" --print slug
 node cli/skilldesk.mjs route "Plan a zero-downtime Postgres migration" --install .skills
+node cli/skilldesk.mjs route "hi" --print json        # skipped locally, no API call
+node cli/skilldesk.mjs stats --json                    # API calls avoided by gate + cache
 node cli/skilldesk.mjs feedback <routeId> --outcome solved --rating 5 --accuracy 5 --would-reuse
 node cli/skilldesk.mjs search "docker hardening" --domain "DevOps & Cloud"
 ```

@@ -15,9 +15,10 @@ All requests and responses are JSON. API keys use the prefix `sd_live_...` and a
 | `manage` | `POST /api/v1/models/train` (platform admin keys only) |
 
 Keys belong to a workspace. Every key has its own rate limit (10–6,000 requests/minute, default 240). Responses carry
-`X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`. Each successful `POST /api/v1/route` counts once against the
-workspace's monthly route quota (Free 1,000, Pro 25,000, Team 100,000; resets at 00:00 UTC on the first of each month). Search,
-reads, feedback and model status do not consume route quota.
+`X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`. Each new `POST /api/v1/route` counts once against the
+workspace's monthly route quota (Free 1,000, Pro 25,000, Team 100,000; resets at 00:00 UTC on the first of each month). A route
+served from the server dedupe cache (`X-SkillDesk-Cache: hit`, `cached: true`) does **not** consume quota and is still allowed
+when the quota is exhausted. Search, reads, feedback and model status do not consume route quota.
 
 Error shape:
 
@@ -149,7 +150,8 @@ Response (shortened):
       }
     }
   },
-  "warnings": []
+  "warnings": [],
+  "cached": false
 }
 ```
 
@@ -160,6 +162,19 @@ Decisions:
 - `no_match` — confidence below threshold; no skill content is returned. Add technology, goal or constraints and route again.
 
 The `usage.next` value mirrors this: `apply_skill`, `review_then_apply` or `refine_task`.
+
+### Server dedupe cache
+
+Identical requests from the same workspace within `ROUTE_CACHE_TTL_SECONDS` (default `900` = 15 minutes; `0` disables) are
+fingerprinted by workspace + normalized task/context + `topK` + `includeContent` + filters and return the previous response:
+
+- Response fields add `cached: true` and `cache: { hit: true, source: "server", ageMs, expiresAt }`.
+- Header `X-SkillDesk-Cache` is `hit`, `miss` or `disabled`; quota headers keep the same `used` value on a hit.
+- `requestId` and `feedbackToken` stay the same. If feedback was already submitted for that route event, the cached response sets
+  `usage.feedback.required: false`, `usage.feedback.alreadySubmitted: true` and replaces the feedback instruction with
+  "already recorded — do not send it again".
+- No new `route_events` row is inserted, no skill route count is incremented, and `route_cache` expires are pruned by the
+  maintenance cron.
 
 ---
 
@@ -294,8 +309,8 @@ Scope: `manage` (platform admin). Starts a training run if none is active; retur
   Never writes route events or counts against a workspace.
 - `GET /api/health` — database, library, model and migration health.
 - `POST /api/cron/maintenance` — requires `Authorization: Bearer $CRON_SECRET`. Prunes route events older than
-  `ACTIVITY_RETENTION_DAYS`, recomputes quality stats if needed, and triggers auto-retraining when feedback events since the
-  active model exceed `AUTO_RETRAIN_FEEDBACK_THRESHOLD` (unless `AUTO_RETRAIN=false`).
+  `ACTIVITY_RETENTION_DAYS` and expired `route_cache` rows, recomputes quality stats if needed, and triggers auto-retraining when
+  feedback events since the active model exceed `AUTO_RETRAIN_FEEDBACK_THRESHOLD` (unless `AUTO_RETRAIN=false`).
 
 ---
 
@@ -307,10 +322,11 @@ Install/link with `npm link` or invoke `node cli/skilldesk.mjs`. Config resoluti
 ```bash
 skilldesk config --url https://skilldesk.dev --key sd_live_...
 
-# Route
+# Route (local gate → local cache → API dedupe cache → decision model)
 skilldesk route "<task>" [--top 3] [--context "…"] [--category "<Task type>"] [--domain "<Field>"]
                   [--tag X] [--tool X] [--risk low,medium] [--print human|json|slug|skill]
-                  [--no-content] [--install [dir]]
+                  [--no-content] [--install [dir]] [--force] [--refresh] [--no-cache]
+                  [--threshold 38] [--cache-ttl SECONDS]
 
 # Search / read / install
 skilldesk search "<query>" [--limit 8] [--mode hybrid|keyword|semantic] [--category X] [--domain X] [--json]
@@ -330,7 +346,24 @@ skilldesk feedback <routeId> --outcome <solved|partially_solved|not_solved|aband
 skilldesk ingest <file-or-folder> [--json]
 skilldesk train [--json]
 skilldesk models [--json]
+skilldesk stats [--json] [--reset]
+skilldesk config [--url <url>] [--key <api-key>] [--gate on|off] [--cache-ttl SECONDS] [--min-gate-score 5-95]
 ```
+
+### Local gate, cache and feedback idempotence
+
+- `skilldesk route` first runs the local gate (`cli/gate.mjs`, default threshold 38). Simple tasks return
+  `decision: "skipped"`, `skipped: true`, `feedbackToken: null`, `usage.next: "proceed_without_skill"` and exit `0` without a
+  network call or API key. `--print slug|skill` exits `2` when skipped. `--force`, explicit filters (`--category`, `--domain`,
+  `--tag`, `--tool`, `--risk`), `SKILLDESK_GATE=off` or `skilldesk config --gate off` bypass the gate.
+- Identical normalized task + context + filters reuse the local cache (`~/.cache/skilldesk/routes.json`, default TTL 21600s,
+  max 200 entries) with `cached: true` and `cache.source: "local"`. `--refresh` bypasses cache reads; `--no-cache` disables
+  cache read/write; `SKILLDESK_CACHE_TTL=0` disables; `SKILLDESK_CACHE_DIR` changes the directory.
+- The cache stores results and only a hash fragment of the API key — never the key.
+- `skilldesk feedback` treats `409 duplicate` as success ("already recorded", exit `0`) and marks matching cached entries with
+  `feedbackSubmittedAt`, so later cached responses set `usage.feedback.required: false`.
+- `skilldesk stats [--json]` reports local `gateSkipped`, `cacheHits`, `apiCalls`, `serverCacheHits`, feedback counts and
+  `estimatedApiCallsAvoided = gateSkipped + cacheHits`. `--reset` clears counters.
 
 Human-readable `route` output includes the skill metadata, route ID and the exact next-step instructions plus a ready feedback
 command. `--print slug` writes only the slug (exit code 2 when there is no match), which is convenient in agent shell loops.

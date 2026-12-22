@@ -8,6 +8,8 @@
  * events and feedback entries, but does not modify the skill library or retrain the model.
  */
 import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { loadScriptEnv } from "./_env";
 
@@ -32,7 +34,7 @@ function check(name: string, condition: boolean, detail: string): void {
   console.log(`${condition ? "✓" : "✗"} ${name}${detail ? ` – ${detail}` : ""}`);
 }
 
-async function call(pathname: string, init: RequestInit = {}, key = apiKey): Promise<{ status: number; data: Record<string, unknown>; raw: string }> {
+async function call(pathname: string, init: RequestInit = {}, key = apiKey): Promise<{ status: number; data: Record<string, unknown>; raw: string; headers: Headers }> {
   const response = await fetch(`${baseUrl}${pathname}`, {
     ...init,
     headers: {
@@ -48,7 +50,7 @@ async function call(pathname: string, init: RequestInit = {}, key = apiKey): Pro
   } catch {
     data = { raw };
   }
-  return { status: response.status, data, raw };
+  return { status: response.status, data, raw, headers: response.headers };
 }
 
 function pick(obj: unknown, ...keys: string[]): unknown {
@@ -62,6 +64,8 @@ function pick(obj: unknown, ...keys: string[]): unknown {
 
 async function main(): Promise<void> {
   console.log(`SkillDesk smoke test against ${baseUrl}\n`);
+  // Unique per run so tasks that submit feedback do not collide with the server dedupe cache on re-runs.
+  const smokeRun = `smoke-${Date.now().toString(36)}`;
 
   // 1. Health
   const health = await call("/api/health", {}, "");
@@ -87,7 +91,7 @@ async function main(): Promise<void> {
   // 4. Route: game AI (gated ensemble / game dev expected)
   const game = await call("/api/v1/route", {
     method: "POST",
-    body: JSON.stringify({ task: "Our Godot 4 enemy stops chasing after losing sight of the player", topK: 3, includeContent: false }),
+    body: JSON.stringify({ task: "Our Godot 4 enemy stops chasing after losing sight of the player", context: smokeRun, topK: 3, includeContent: false }),
   });
   const gameSlug = String(pick(game.data, "skill", "slug") ?? "");
   check(
@@ -104,10 +108,25 @@ async function main(): Promise<void> {
     `alternatives=${(game.data.alternatives as unknown[])?.length ?? 0}`,
   );
 
+  // 4b. Server dedupe: identical requests inside the cache TTL do not create another event or quota use.
+  const dedupeBody = JSON.stringify({ task: "Dedupe cache probe: design a responsive pricing page with an accessible comparison table", includeContent: false });
+  const dedupe1 = await call("/api/v1/route", { method: "POST", body: dedupeBody });
+  const dedupe2 = await call("/api/v1/route", { method: "POST", body: dedupeBody.replace("Dedupe cache probe", "  dedupe   CACHE probe  ") });
+  check(
+    "Route dedupe cache hit",
+    dedupe1.status === 200 && dedupe2.status === 200 && dedupe2.data.cached === true && dedupe2.data.feedbackToken === dedupe1.data.feedbackToken && dedupe2.headers.get("x-skilldesk-cache") === "hit",
+    `cache=${String(dedupe2.headers.get("x-skilldesk-cache"))} cached=${String(dedupe2.data.cached)}`,
+  );
+  check(
+    "Dedupe cache hit does not consume quota",
+    dedupe1.headers.get("x-skilldesk-quota-used") === dedupe2.headers.get("x-skilldesk-quota-used"),
+    `used ${String(dedupe1.headers.get("x-skilldesk-quota-used"))} -> ${String(dedupe2.headers.get("x-skilldesk-quota-used"))}`,
+  );
+
   // 5. Route: Postgres migration
   const pg = await call("/api/v1/route", {
     method: "POST",
-    body: JSON.stringify({ task: "Plan a zero downtime Postgres migration for a 5 million row table", includeContent: false }),
+    body: JSON.stringify({ task: "Plan a zero downtime Postgres migration for a 5 million row table", context: smokeRun, includeContent: false }),
   });
   check(
     "Route: Postgres migration task",
@@ -222,16 +241,21 @@ async function main(): Promise<void> {
 
   // 12. CLI
   const cliPath = path.resolve(process.cwd(), "cli", "skilldesk.mjs");
+  const cliCache = mkdtempSync(path.join(os.tmpdir(), "skilldesk-smoke-cache-"));
   try {
-    const env = { ...process.env, SKILLDESK_URL: baseUrl, SKILLDESK_API_KEY: apiKey };
-    const slug = execFileSync(process.execPath, [cliPath, "route", "Our Godot 4 enemy stops chasing after losing sight of the player", "--slug"], { env, encoding: "utf8" }).trim();
+    const env = { ...process.env, SKILLDESK_URL: baseUrl, SKILLDESK_API_KEY: apiKey, SKILLDESK_CACHE_DIR: cliCache, NO_COLOR: "1" };
+    const slug = execFileSync(process.execPath, [cliPath, "route", "Our Godot 4 enemy stops chasing after losing sight of the player", "--context", smokeRun, "--slug"], { env, encoding: "utf8" }).trim();
     check("CLI: route --slug", slug.length > 0 && slug === gameSlug, `slug=${slug}`);
+    const skipped = JSON.parse(execFileSync(process.execPath, [cliPath, "route", "hi", "--print", "json"], { env, encoding: "utf8" })) as { decision?: string; usage?: { next?: string } };
+    check("CLI: local gate skips trivial task", skipped.decision === "skipped" && skipped.usage?.next === "proceed_without_skill", `decision=${String(skipped.decision)}`);
     const cliSearch = JSON.parse(execFileSync(process.execPath, [cliPath, "search", "react performance", "--limit", "3", "--json"], { env, encoding: "utf8" })) as { results?: unknown[] };
     check("CLI: search --json", Array.isArray(cliSearch.results) && cliSearch.results.length === 3, `results=${cliSearch.results?.length ?? 0}`);
     const cliHelp = execFileSync(process.execPath, [cliPath, "--help"], { env, encoding: "utf8" });
     check("CLI: help", cliHelp.includes("skilldesk route") && cliHelp.includes("--outcome"), "ok");
   } catch (error) {
     check("CLI calls", false, error instanceof Error ? error.message : String(error));
+  } finally {
+    rmSync(cliCache, { recursive: true, force: true });
   }
 
   const failed = results.filter((r) => !r.ok);

@@ -224,6 +224,29 @@ export const routeEvents = pgTable(
   ],
 );
 
+export const routeCache = pgTable(
+  "route_cache",
+  {
+    fingerprint: text("fingerprint").primaryKey(),
+    workspaceId: uuid("workspace_id")
+      .notNull()
+      .references(() => workspaces.id, { onDelete: "cascade" }),
+    routeEventId: bigint("route_event_id", { mode: "number" })
+      .notNull()
+      .references(() => routeEvents.id, { onDelete: "cascade" }),
+    response: jsonb("response").$type<Record<string, unknown>>().notNull(),
+    hits: integer("hits").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    lastHitAt: timestamp("last_hit_at", { withTimezone: true }).notNull().defaultNow(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index("route_cache_workspace_idx").on(t.workspaceId),
+    index("route_cache_event_idx").on(t.routeEventId),
+    index("route_cache_expires_idx").on(t.expiresAt),
+  ],
+);
+
 export const skillFeedback = pgTable(
   "skill_feedback",
   {
@@ -292,6 +315,7 @@ export type SkillRow = typeof skills.$inferSelect;
 export type ModelRow = typeof models.$inferSelect;
 export type TrainingRun = typeof trainingRuns.$inferSelect;
 export type RouteEvent = typeof routeEvents.$inferSelect;
+export type RouteCacheRow = typeof routeCache.$inferSelect;
 export type Workspace = typeof workspaces.$inferSelect;
 export type WorkspaceMember = typeof workspaceMembers.$inferSelect;
 export type SkillFeedback = typeof skillFeedback.$inferSelect;

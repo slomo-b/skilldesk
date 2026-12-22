@@ -5,11 +5,16 @@
  *
  * Config resolution: flags > env (SKILLDESK_URL, SKILLDESK_API_KEY) > ~/.config/skilldesk/config.json
  */
-import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const VERSION = "1.1.0";
+import { evaluateGate, GATE_VERSION } from "./gate.mjs";
+
+const VERSION = "2.0.0";
+const CACHE_VERSION = 1;
+const DEFAULT_CACHE_TTL_SECONDS = 21600;
 const CONFIG_PATH = process.env.SKILLDESK_CONFIG || path.join(os.homedir(), ".config", "skilldesk", "config.json");
 const useColor = process.stdout.isTTY && !process.env.NO_COLOR;
 const c = {
@@ -25,6 +30,7 @@ const VALUE_FLAGS = new Set([
   "top", "context", "category", "domain", "tag", "tool", "risk", "limit", "mode", "print", "dir", "note", "role", "url", "key",
   "install", "outcome", "rating", "helpfulness", "accuracy", "actionability", "completeness", "clarity", "failure-mode", "correct",
   "improvement", "agent", "model", "agent-version", "duration-ms", "steps", "tool-calls", "tokens", "retries",
+  "threshold", "cache-ttl", "gate", "min-gate-score",
 ]);
 
 function readConfig() {
@@ -47,9 +53,14 @@ function writeConfig(config) {
 
 function resolveConfig() {
   const file = readConfig();
+  const ttlRaw = Number(file.cacheTtlSeconds);
+  const gateRaw = Number(file.minGateScore);
   return {
     url: (process.env.SKILLDESK_URL || file.url || "http://localhost:3000").replace(/\/+$/, ""),
     apiKey: process.env.SKILLDESK_API_KEY || file.apiKey || "",
+    gate: file.gate !== false,
+    cacheTtlSeconds: Number.isFinite(ttlRaw) ? Math.max(0, Math.trunc(ttlRaw)) : DEFAULT_CACHE_TTL_SECONDS,
+    minGateScore: Number.isFinite(gateRaw) ? gateRaw : undefined,
   };
 }
 
@@ -98,7 +109,7 @@ function buildUrl(base, pathname, query) {
   return target;
 }
 
-async function request(pathname, { method = "GET", body, query, throwOnError = false } = {}) {
+async function request(pathname, { method = "GET", body, query, throwOnError = false, acceptStatuses = [] } = {}) {
   const { url, apiKey } = resolveConfig();
   if (!apiKey) fail("No API key configured. Set SKILLDESK_API_KEY or run `skilldesk config --key sd_live_...`.");
   let response;
@@ -124,7 +135,7 @@ async function request(pathname, { method = "GET", body, query, throwOnError = f
   } catch {
     data = { raw: text };
   }
-  if (!response.ok) {
+  if (!response.ok && !acceptStatuses.includes(response.status)) {
     const message = data?.error?.message || `HTTP ${response.status}`;
     const code = data?.error?.code ? ` [${data.error.code}]` : "";
     const details = Array.isArray(data?.error?.details)
@@ -140,11 +151,224 @@ function pct(value) {
   return `${Math.round((Number(value) || 0) * 100)}%`;
 }
 
+// ---------------------------------------------------------------------------
+// Local route cache + stats (best effort, never stores API keys)
+// ---------------------------------------------------------------------------
+
+function cachePaths() {
+  const dir = process.env.SKILLDESK_CACHE_DIR || path.join(process.env.XDG_CACHE_HOME || path.join(os.homedir(), ".cache"), "skilldesk");
+  return { dir, routes: path.join(dir, "routes.json"), stats: path.join(dir, "stats.json") };
+}
+
+function readJsonFile(file, fallback) {
+  try {
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    return fallback;
+  }
+}
+
+function writeJsonAtomic(file, value) {
+  try {
+    mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
+    const tmp = `${file}.${process.pid}.${Date.now()}.tmp`;
+    writeFileSync(tmp, `${JSON.stringify(value)}\n`, { mode: 0o600 });
+    try {
+      renameSync(tmp, file);
+    } catch {
+      writeFileSync(file, `${JSON.stringify(value)}\n`, { mode: 0o600 });
+    }
+  } catch {
+    // Local caching and stats are best effort; never break routing.
+  }
+}
+
+function stableStringify(value) {
+  if (Array.isArray(value)) return `[${value.map((item) => stableStringify(item)).join(",")}]`;
+  if (value && typeof value === "object") {
+    return `{${Object.keys(value)
+      .sort()
+      .filter((key) => value[key] !== undefined)
+      .map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`)
+      .join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+
+function collapseText(value) {
+  return String(value ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .trim();
+}
+
+function resolveCacheTtl(flags, config) {
+  const raw = flags["cache-ttl"] ?? process.env.SKILLDESK_CACHE_TTL ?? config.cacheTtlSeconds;
+  const ttl = Number(raw);
+  if (!Number.isFinite(ttl)) return DEFAULT_CACHE_TTL_SECONDS;
+  return Math.max(0, Math.trunc(ttl));
+}
+
+function routeCacheKey(config, body) {
+  const keyHash = createHash("sha256").update(config.apiKey).digest("hex").slice(0, 16);
+  const normalizedBody = {
+    task: collapseText(body.task),
+    context: body.context ? collapseText(body.context) : undefined,
+    topK: body.topK ?? 3,
+    includeContent: body.includeContent !== false,
+    filters: body.filters ?? null,
+  };
+  return createHash("sha256").update(stableStringify({ v: CACHE_VERSION, url: config.url, key: keyHash, body: normalizedBody })).digest("hex");
+}
+
+function readRouteCache() {
+  const raw = readJsonFile(cachePaths().routes, null);
+  if (!raw || raw.version !== CACHE_VERSION || typeof raw.entries !== "object" || raw.entries === null) {
+    return { version: CACHE_VERSION, entries: {} };
+  }
+  return raw;
+}
+
+function writeRouteCache(cache) {
+  const now = Date.now();
+  const entries = {};
+  const live = Object.entries(cache.entries || {})
+    .filter(([, entry]) => entry && entry.result && (!entry.expiresAt || entry.expiresAt > now))
+    .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0))
+    .slice(0, 200);
+  for (const [key, entry] of live) entries[key] = entry;
+  writeJsonAtomic(cachePaths().routes, { version: CACHE_VERSION, entries });
+}
+
+function adjustCachedResult(result, entry) {
+  const out = JSON.parse(JSON.stringify(result));
+  out.cached = true;
+  out.cache = {
+    hit: true,
+    source: "local",
+    ageMs: Math.max(0, Date.now() - (entry.createdAt || Date.now())),
+    expiresAt: new Date(entry.expiresAt || Date.now()).toISOString(),
+  };
+  if (entry.feedbackSubmittedAt && out.usage?.feedback) {
+    out.usage.feedback.required = false;
+    out.usage.feedback.alreadySubmitted = true;
+    if (Array.isArray(out.usage.instructions)) {
+      const kept = out.usage.instructions.filter((line) => !/feedback/i.test(String(line)));
+      kept.push("Feedback for this cached route was already recorded. Do not send it again.");
+      out.usage.instructions = kept;
+    }
+  }
+  return out;
+}
+
+function statsDefaults() {
+  return {
+    version: 1,
+    routeCommands: 0,
+    gateSkipped: 0,
+    cacheHits: 0,
+    apiCalls: 0,
+    serverCacheHits: 0,
+    feedbackSubmitted: 0,
+    feedbackDuplicates: 0,
+    byReason: {},
+    lastUpdated: null,
+  };
+}
+
+function readStats() {
+  const raw = readJsonFile(cachePaths().stats, null);
+  const base = statsDefaults();
+  if (!raw || typeof raw !== "object") return base;
+  return {
+    ...base,
+    ...raw,
+    byReason: raw.byReason && typeof raw.byReason === "object" ? raw.byReason : {},
+  };
+}
+
+function updateStats(updater) {
+  const stats = readStats();
+  updater(stats);
+  stats.lastUpdated = new Date().toISOString();
+  writeJsonAtomic(cachePaths().stats, stats);
+}
+
+function markFeedbackInCache(routeId) {
+  if (!routeId) return;
+  const cache = readRouteCache();
+  let changed = false;
+  for (const entry of Object.values(cache.entries)) {
+    if (entry?.result?.feedbackToken === routeId && !entry.feedbackSubmittedAt) {
+      entry.feedbackSubmittedAt = Date.now();
+      changed = true;
+    }
+  }
+  if (changed) writeRouteCache(cache);
+}
+
+function buildSkippedResult(gate, elapsedMs) {
+  return {
+    requestId: null,
+    decision: "skipped",
+    routed: false,
+    confidence: 0,
+    margin: 0,
+    skill: null,
+    alternatives: [],
+    reason: gate.summary,
+    signals: {
+      mode: "local_gate",
+      modelClassProbability: null,
+      retrievalScore: 0,
+      matchedTerms: [],
+      matchedConcepts: [],
+      matchedFields: [],
+      candidatesEvaluated: 0,
+    },
+    model: null,
+    timings: { retrievalMs: 0, decisionMs: elapsedMs, totalMs: elapsedMs },
+    feedbackToken: null,
+    usage: {
+      version: "2027-01",
+      next: "proceed_without_skill",
+      instructions: [
+        "No skill needed for this task. Proceed with your own tools and judgment.",
+        "Do not send feedback for a skipped task.",
+      ],
+      feedback: {
+        required: false,
+        when: "skipped tasks are not routed",
+        endpoint: "",
+        url: "",
+        routeId: null,
+        schemaVersion: 2,
+        fields: {},
+        example: null,
+      },
+    },
+    warnings: [],
+    skipped: true,
+    gate: {
+      version: gate.version,
+      score: gate.score,
+      threshold: gate.threshold,
+      reason: gate.reason,
+      summary: gate.summary,
+      matched: gate.matched,
+      elapsedMs: gate.elapsedMs,
+    },
+  };
+}
+
 function printRouteHuman(result, { showContent = true } = {}) {
   const color = result.decision === "routed" ? c.green : result.decision === "review" ? c.yellow : c.red;
   const label = result.decision === "routed" ? "routed" : result.decision === "review" ? "review" : "no match";
   console.log("");
   console.log(`${c.bold("SkillDesk")} ${c.dim(`· ${label} · ${pct(result.confidence)} confidence`)}`);
+  if (result.cached) console.log(c.dim(`  cached result (${Math.round((result.cache?.ageMs ?? 0) / 1000)}s old, no new API route consumed)`));
   if (result.warnings?.length) for (const warning of result.warnings) console.log(c.yellow(`! ${warning}`));
   console.log("");
   if (result.skill) {
@@ -174,7 +398,7 @@ function printRouteHuman(result, { showContent = true } = {}) {
     console.log(c.dim("\nNext step"));
     for (const line of result.usage.instructions ?? []) console.log(`  - ${line}`);
     const example = result.usage.feedback?.example;
-    if (example) {
+    if (example && result.usage.feedback?.required !== false) {
       const { routeId: _routeId, ...feedbackFields } = example;
       console.log(c.dim("\nReport the outcome after finishing:"));
       console.log(`  skilldesk feedback ${result.feedbackToken} ${feedbackArgsFromExample(feedbackFields)}`);
@@ -207,17 +431,7 @@ function optionalFilters(flags) {
   return Object.keys(filters).length > 0 ? filters : undefined;
 }
 
-async function cmdRoute(argv) {
-  const { positional, flags } = parseFlags(argv);
-  const task = positional.join(" ").trim();
-  if (!task) fail('Provide a task: skilldesk route "Describe the work your agent should do"');
-  const body = { task, includeContent: !flags["no-content"] };
-  if (flags.context) body.context = flags.context;
-  if (flags.top) body.topK = Number(flags.top);
-  const filters = optionalFilters(flags);
-  if (filters) body.filters = filters;
-  const result = await request("/api/v1/route", { method: "POST", body });
-  const printMode = flags.print || (flags.json ? "json" : flags.slug ? "slug" : flags.skill ? "skill" : "human");
+async function outputRouteResult(result, printMode, flags) {
   if (printMode === "json") {
     console.log(JSON.stringify(result, null, 2));
     return;
@@ -244,6 +458,87 @@ async function cmdRoute(argv) {
     if (result.skill) await installSkill(result.skill.slug, typeof flags.install === "string" ? flags.install : flags.dir, { quiet: false });
     else console.error(c.yellow("Nothing installed: no skill was selected."));
   }
+}
+
+async function cmdRoute(argv) {
+  const started = performance.now();
+  const { positional, flags } = parseFlags(argv);
+  const task = positional.join(" ").trim();
+  if (!task) fail('Provide a task: skilldesk route "Describe the work your agent should do"');
+  const config = resolveConfig();
+  const body = { task, includeContent: !flags["no-content"] };
+  if (flags.context) body.context = flags.context;
+  if (flags.top) body.topK = Number(flags.top);
+  const filters = optionalFilters(flags);
+  if (filters) body.filters = filters;
+  const printMode = flags.print || (flags.json ? "json" : flags.slug ? "slug" : flags.skill ? "skill" : "human");
+
+  // 1. Local gate: simple tasks are answered locally and never reach the API.
+  const gateEnabled = !flags.force && !flags["no-gate"] && config.gate && process.env.SKILLDESK_GATE !== "off";
+  if (gateEnabled && !filters) {
+    const thresholdRaw = flags.threshold ?? process.env.SKILLDESK_GATE_THRESHOLD ?? config.minGateScore;
+    const gate = evaluateGate(task, { context: typeof flags.context === "string" ? flags.context : undefined, threshold: thresholdRaw });
+    if (!gate.shouldRoute) {
+      const elapsedMs = Math.round((performance.now() - started) * 100) / 100;
+      const result = buildSkippedResult(gate, elapsedMs);
+      updateStats((stats) => {
+        stats.routeCommands += 1;
+        stats.gateSkipped += 1;
+        stats.byReason[gate.reason] = (stats.byReason[gate.reason] ?? 0) + 1;
+      });
+      if (printMode === "json") {
+        console.log(JSON.stringify(result, null, 2));
+        return;
+      }
+      if (printMode === "slug" || printMode === "skill") {
+        process.exitCode = 2;
+        return;
+      }
+      console.log(c.dim(`SkillDesk · skipped · ${gate.summary}`));
+      return;
+    }
+  }
+
+  // 2. Local route cache: identical task + context + filters within TTL reuse the previous response.
+  const ttl = resolveCacheTtl(flags, config);
+  const cacheEnabled = ttl > 0 && !flags["no-cache"];
+  const cacheKey = cacheEnabled ? routeCacheKey(config, body) : null;
+  if (cacheEnabled && !flags.refresh) {
+    const cache = readRouteCache();
+    const entry = cache.entries[cacheKey];
+    if (entry && entry.result && (!entry.expiresAt || entry.expiresAt > Date.now())) {
+      const result = adjustCachedResult(entry.result, entry);
+      updateStats((stats) => {
+        stats.routeCommands += 1;
+        stats.cacheHits += 1;
+      });
+      await outputRouteResult(result, printMode, flags);
+      return;
+    }
+  }
+
+  // 3. Network route.
+  const result = await request("/api/v1/route", { method: "POST", body });
+  const serverCached = Boolean(result?.cached);
+  updateStats((stats) => {
+    stats.routeCommands += 1;
+    stats.apiCalls += 1;
+    if (serverCached) stats.serverCacheHits += 1;
+  });
+  if (cacheEnabled && result && typeof result.decision === "string") {
+    const cache = readRouteCache();
+    const now = Date.now();
+    const stored = JSON.parse(JSON.stringify(result));
+    delete stored.cached;
+    delete stored.cache;
+    cache.entries[cacheKey] = {
+      createdAt: now,
+      expiresAt: now + ttl * 1000,
+      result: stored,
+    };
+    writeRouteCache(cache);
+  }
+  await outputRouteResult(result, printMode, flags);
 }
 
 async function cmdSearch(argv) {
@@ -387,7 +682,22 @@ async function cmdFeedback(argv) {
   if (flags.retries !== undefined) execution.retries = integerFlag(flags.retries);
   if (Object.keys(execution).length > 0) body.execution = execution;
 
-  const result = await request("/api/v1/feedback", { method: "POST", body });
+  const result = await request("/api/v1/feedback", { method: "POST", body, acceptStatuses: [409] });
+  if (result?.error?.code === "duplicate") {
+    markFeedbackInCache(routeId);
+    updateStats((stats) => {
+      stats.feedbackDuplicates += 1;
+    });
+    console.log(c.yellow("Feedback was already recorded for this route — nothing to do."));
+    return;
+  }
+  if (result?.ok === false || result?.error) {
+    fail(result?.error?.message || "Feedback could not be saved.");
+  }
+  markFeedbackInCache(routeId);
+  updateStats((stats) => {
+    stats.feedbackSubmitted += 1;
+  });
   console.log(c.green(`Feedback saved: ${result.feedback.outcome} · helpfulness ${result.feedback.helpfulness}/5 (${result.feedback.legacy})`));
   if (result.learning?.corrected) console.log(c.dim("Correction recorded as a high-weight training example for the correct skill."));
   if (result.learning?.skillQuality !== null && result.learning?.skillQuality !== undefined) console.log(c.dim(`Updated skill quality: ${(result.learning.skillQuality * 100).toFixed(1)}%`));
@@ -474,18 +784,70 @@ async function cmdModels(argv) {
 
 async function cmdConfig(argv) {
   const { flags } = parseFlags(argv);
-  if (!flags.url && !flags.key) {
-    const { url, apiKey } = resolveConfig();
+  const changing =
+    flags.url !== undefined ||
+    flags.key !== undefined ||
+    flags.gate !== undefined ||
+    flags["cache-ttl"] !== undefined ||
+    flags["min-gate-score"] !== undefined;
+  if (!changing) {
+    const { url, apiKey, gate, cacheTtlSeconds, minGateScore } = resolveConfig();
+    const paths = cachePaths();
     console.log(`URL: ${url}`);
     console.log(`API key: ${apiKey ? `${apiKey.slice(0, 12)}... (${process.env.SKILLDESK_API_KEY ? "from ENV" : "from config"})` : "not set"}`);
+    console.log(`Local gate: ${gate ? "on" : "off"}${minGateScore !== undefined ? ` (threshold ${minGateScore})` : ""}`);
+    console.log(`Local cache: ${cacheTtlSeconds > 0 ? `${cacheTtlSeconds}s TTL` : "off"} · ${paths.dir}`);
     console.log(c.dim(`Config file: ${CONFIG_PATH}`));
     return;
   }
   const current = readConfig();
-  if (flags.url) current.url = String(flags.url).replace(/\/+$/, "");
-  if (flags.key) current.apiKey = String(flags.key);
+  if (flags.url !== undefined) current.url = String(flags.url).replace(/\/+$/, "");
+  if (flags.key !== undefined) current.apiKey = String(flags.key);
+  if (flags.gate !== undefined) {
+    const raw = String(flags.gate).toLowerCase();
+    current.gate = !["off", "false", "0", "no"].includes(raw);
+  }
+  if (flags["cache-ttl"] !== undefined) {
+    const ttl = Number(flags["cache-ttl"]);
+    if (!Number.isFinite(ttl) || ttl < 0) fail("--cache-ttl must be a non-negative number of seconds.");
+    current.cacheTtlSeconds = Math.trunc(ttl);
+  }
+  if (flags["min-gate-score"] !== undefined) {
+    const threshold = Number(flags["min-gate-score"]);
+    if (!Number.isFinite(threshold) || threshold < 5 || threshold > 95) fail("--min-gate-score must be between 5 and 95.");
+    current.minGateScore = threshold;
+  }
   writeConfig(current);
   console.log(c.green(`Configuration saved: ${CONFIG_PATH}`));
+}
+
+async function cmdStats(argv) {
+  const { flags } = parseFlags(argv);
+  if (flags.reset) {
+    writeJsonAtomic(cachePaths().stats, statsDefaults());
+    if (flags.json) console.log(JSON.stringify(statsDefaults(), null, 2));
+    else console.log(c.green("Local SkillDesk stats reset."));
+    return;
+  }
+  const stats = readStats();
+  const out = {
+    ...stats,
+    estimatedApiCallsAvoided: (stats.gateSkipped || 0) + (stats.cacheHits || 0),
+    cacheDir: cachePaths().dir,
+  };
+  if (flags.json) {
+    console.log(JSON.stringify(out, null, 2));
+    return;
+  }
+  console.log(c.bold("SkillDesk local routing stats"));
+  console.log(`  Route commands:          ${out.routeCommands}`);
+  console.log(`  Skipped locally by gate: ${out.gateSkipped}`);
+  console.log(`  Served from local cache: ${out.cacheHits}`);
+  console.log(`  Network API calls:       ${out.apiCalls}${out.serverCacheHits ? ` (${out.serverCacheHits} deduplicated by server)` : ""}`);
+  console.log(c.green(`  API calls avoided:       ${out.estimatedApiCallsAvoided}`));
+  const reasons = Object.entries(out.byReason || {});
+  if (reasons.length > 0) console.log(c.dim(`  Gate reasons: ${reasons.map(([key, value]) => `${key}=${value}`).join(", ")}`));
+  console.log(c.dim(`  Cache dir: ${out.cacheDir}`));
 }
 
 function help() {
@@ -494,7 +856,8 @@ function help() {
 Usage:
   skilldesk route "<task>" [--top 3] [--context "..."] [--category "Debug & Fix"] [--domain "Web Development"]
                          [--tag X] [--tool X] [--risk low,medium] [--print human|json|slug|skill]
-                         [--no-content] [--install [dir]]
+                         [--no-content] [--install [dir]] [--force] [--refresh] [--no-cache]
+                         [--threshold 38] [--cache-ttl SECONDS]
   skilldesk search "<query>" [--limit 8] [--mode hybrid|keyword|semantic] [--category X] [--domain X] [--json]
   skilldesk get <slug> [--json|--meta]
   skilldesk install <slug> [--dir .skills]
@@ -507,16 +870,31 @@ Usage:
   skilldesk ingest <file-or-folder> [--json]     (platform admin key with ingest scope)
   skilldesk models [--json]
   skilldesk train [--json]                      (platform admin key with manage scope)
-  skilldesk config [--url <url>] [--key <api-key>]
+  skilldesk stats [--json] [--reset]            local gate/cache savings
+  skilldesk config [--url <url>] [--key <api-key>] [--gate on|off] [--cache-ttl SECONDS] [--min-gate-score 5-95]
+
+Local gate and cache:
+  Simple tasks (greetings, one-off shell/file operations, short factual questions, tiny edits) are
+  skipped locally and never call the API. Decide with decision: skipped / usage.next: proceed_without_skill.
+  Identical task + context + filters within the cache TTL reuse the previous route without an API call.
+  Use --force to bypass the gate, --refresh to bypass the cache, or --no-cache to disable cache read/write.
+  Gate is on by default; disable with SKILLDESK_GATE=off or skilldesk config --gate off.
+  Cache TTL defaults to 21600s (6h); disable with SKILLDESK_CACHE_TTL=0 or --cache-ttl 0.
 
 Environment:
-  SKILLDESK_URL       e.g. https://skilldesk.dev (default: http://localhost:3000)
-  SKILLDESK_API_KEY   workspace API key (sd_live_...)
-  SKILLDESK_CONFIG    alternative path to the config file
+  SKILLDESK_URL            e.g. https://skilldesk.dev (default: http://localhost:3000)
+  SKILLDESK_API_KEY        workspace API key (sd_live_...)
+  SKILLDESK_CONFIG         alternative path to the config file
+  SKILLDESK_CACHE_DIR      alternative cache directory (default: ~/.cache/skilldesk)
+  SKILLDESK_CACHE_TTL      local route cache TTL in seconds (0 disables)
+  SKILLDESK_GATE           off to always route (default: on)
+  SKILLDESK_GATE_THRESHOLD local gate threshold (default: 38)
 
 Examples:
   skilldesk route "Godot 4 enemy stops reacting after losing sight" --slug
   skilldesk route "Audit our checkout form for WCAG 2.2 AA" --install .skills
+  skilldesk route "list the files" --print json        # decision: skipped, no API call
+  skilldesk stats --json
   skilldesk feedback 0b6e5d2e-... --outcome solved --rating 5 --would-reuse --note "Checklist fixed the FSM bug"
 `);
 }
@@ -534,6 +912,7 @@ async function main() {
     case "ingest": return cmdIngest(rest);
     case "models": return cmdModels(rest);
     case "train": return cmdTrain(rest);
+    case "stats": return cmdStats(rest);
     case "config": return cmdConfig(rest);
     default:
       console.error(`Unknown command: ${command}`);

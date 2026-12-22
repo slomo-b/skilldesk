@@ -81,6 +81,8 @@ export interface UsageContract {
     schemaVersion: 2;
     fields: Record<string, string>;
     example: Record<string, unknown>;
+    /** True when this cached route already has outcome feedback on record. */
+    alreadySubmitted?: boolean;
   };
 }
 
@@ -116,6 +118,14 @@ export interface RouteResult {
   feedbackToken: string;
   usage: UsageContract;
   warnings: string[];
+  /** Set when the response was served from the server-side dedupe cache. */
+  cached?: boolean;
+  cache?: {
+    hit: boolean;
+    source: "server" | "local";
+    ageMs: number;
+    expiresAt: string;
+  };
 }
 
 export interface RouteCandidate {

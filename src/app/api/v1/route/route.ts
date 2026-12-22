@@ -2,7 +2,8 @@ import { z } from "zod";
 
 import { authenticateApiKey, checkRateLimit, rateLimitHeaders, touchApiKey } from "@/lib/api-keys";
 import { apiError, apiJson, readJsonBody, zodDetails } from "@/lib/http";
-import { routeTask } from "@/lib/routing";
+import { applyRouteCacheMetadata, findRouteCache, routeCacheFingerprint, routeCacheTtlMs, storeRouteCache } from "@/lib/route-cache";
+import { routeTask, type RouteResult } from "@/lib/routing";
 import { checkWorkspaceQuota } from "@/lib/workspaces";
 
 export const dynamic = "force-dynamic";
@@ -37,7 +38,50 @@ export async function POST(request: Request) {
     return apiError(422, "validation_error", "Invalid input for /api/v1/route.", zodDetails(parsed.error));
   }
   void touchApiKey(auth.key.id).catch(() => undefined);
-  const quota = await checkWorkspaceQuota(auth.key.workspaceId);
+  const input = parsed.data;
+  const source = request.headers.get("x-skilldesk-client")?.toLowerCase() === "cli" ? "cli" : "api";
+  const topK = input.topK ?? 3;
+  const includeContent = input.includeContent ?? true;
+  const workspaceId = auth.key.workspaceId;
+  const ttlMs = workspaceId ? routeCacheTtlMs() : 0;
+  const fingerprint = workspaceId
+    ? routeCacheFingerprint({
+        workspaceId,
+        task: input.task,
+        context: input.context,
+        topK,
+        includeContent,
+        filters: input.filters,
+      })
+    : null;
+  const quota = await checkWorkspaceQuota(workspaceId);
+
+  // Identical requests within the dedupe TTL return the previous answer without
+  // creating a route event or consuming monthly quota. Cache hits are still
+  // allowed when the workspace is over quota.
+  if (ttlMs > 0 && fingerprint) {
+    try {
+      const cached = await findRouteCache(fingerprint);
+      if (cached) {
+        const result = applyRouteCacheMetadata(cached.response, {
+          ageMs: cached.ageMs,
+          expiresAt: cached.expiresAt,
+          feedbackSubmitted: cached.feedbackSubmitted,
+        });
+        const headers = rateLimitHeaders(limit);
+        headers["X-SkillDesk-Cache"] = "hit";
+        headers["X-SkillDesk-Model"] = result.model?.version ?? "retrieval";
+        headers["X-SkillDesk-Skill"] = result.skill?.slug ?? "";
+        headers["X-SkillDesk-Quota-Limit"] = String(quota.limit);
+        headers["X-SkillDesk-Quota-Used"] = String(quota.used);
+        headers["X-SkillDesk-Quota-Remaining"] = String(quota.remaining);
+        return apiJson(result, { headers });
+      }
+    } catch (error) {
+      console.error("route cache lookup failed", error instanceof Error ? error.message : error);
+    }
+  }
+
   if (!quota.allowed) {
     return apiError(429, "monthly_quota_exceeded", "Monthly route quota reached. Upgrade the workspace plan or wait for the next period.", {
       used: quota.used,
@@ -45,26 +89,38 @@ export async function POST(request: Request) {
       resetsAt: new Date(quota.resetAt).toISOString(),
     });
   }
-  const input = parsed.data;
-  const source = request.headers.get("x-skilldesk-client")?.toLowerCase() === "cli" ? "cli" : "api";
   try {
     const result = await routeTask({
       task: input.task,
       context: input.context,
-      topK: input.topK ?? 3,
-      includeContent: input.includeContent ?? true,
+      topK,
+      includeContent,
       filters: input.filters,
       source,
       apiKeyId: auth.key.id,
       workspaceId: auth.key.workspaceId,
     });
+    if (ttlMs > 0 && fingerprint && workspaceId) {
+      try {
+        await storeRouteCache({
+          fingerprint,
+          workspaceId,
+          requestId: result.requestId,
+          result,
+          ttlMs,
+        });
+      } catch (error) {
+        console.error("route cache store failed", error instanceof Error ? error.message : error);
+      }
+    }
     const headers = rateLimitHeaders(limit);
+    headers["X-SkillDesk-Cache"] = ttlMs > 0 ? "miss" : "disabled";
     headers["X-SkillDesk-Model"] = result.model?.version ?? "retrieval";
     headers["X-SkillDesk-Skill"] = result.skill?.slug ?? "";
     headers["X-SkillDesk-Quota-Limit"] = String(quota.limit);
     headers["X-SkillDesk-Quota-Used"] = String(quota.used + 1);
     headers["X-SkillDesk-Quota-Remaining"] = String(Math.max(0, quota.remaining - 1));
-    return apiJson(result, { headers });
+    return apiJson(result as RouteResult, { headers });
   } catch (error) {
     console.error("route failed", error instanceof Error ? error.message : error);
     return apiError(500, "routing_failed", "Routing failed. Please try again later.");

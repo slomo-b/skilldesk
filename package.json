@@ -2,7 +2,7 @@
   "name": "skilldesk",
   "version": "1.0.0",
   "private": true,
-  "description": "SkillDesk — searchable AI skill library with hybrid search, API routing, CLI and a small trained decision model.",
+  "description": "SkillDesk \u2014 searchable AI skill library with hybrid search, API routing, CLI and a small trained decision model.",
   "type": "module",
   "bin": {
     "skilldesk": "./cli/skilldesk.mjs"
@@ -23,7 +23,8 @@
     "train": "tsx scripts/train.ts",
     "cli": "node cli/skilldesk.mjs",
     "integrate": "node integrations/install.mjs",
-    "test:smoke": "tsx scripts/smoke-test.ts"
+    "test:smoke": "tsx scripts/smoke-test.ts",
+    "test:gate": "node scripts/test-cli-gate.mjs"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",

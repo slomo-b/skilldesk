@@ -19,6 +19,8 @@ async function runMaintenance() {
 
   const deleted = await client`DELETE FROM route_events WHERE created_at < now() - (${retentionDays} * interval '1 day')`;
   const prunedEvents = Number(deleted.count ?? 0);
+  const expiredCache = await client`DELETE FROM route_cache WHERE expires_at < now()`;
+  const prunedCache = Number(expiredCache.count ?? 0);
 
   const activeModel = await getActiveModelSummary();
   const thresholdRaw = Number(process.env.AUTO_RETRAIN_FEEDBACK_THRESHOLD ?? 25);
@@ -51,11 +53,12 @@ async function runMaintenance() {
     }
   }
 
-  await setAppState("last_maintenance", { at: new Date().toISOString(), prunedEvents, retentionDays, feedbackSinceActive, autoRetrain: retrain });
+  await setAppState("last_maintenance", { at: new Date().toISOString(), prunedEvents, prunedCache, retentionDays, feedbackSinceActive, autoRetrain: retrain });
   const latestModel = retrain.ran ? await getActiveModelSummary() : activeModel;
   return apiJson({
     ok: true,
     prunedEvents,
+    prunedCache,
     retentionDays,
     activeModel: latestModel ? { version: latestModel.version, skillCount: latestModel.skillCount } : null,
     feedbackSinceActive,

@@ -6,32 +6,93 @@ skill + one instruction block** — no per-app SDK, no proxy and no extra model 
 ## How it works
 
 ```text
-Agent starts a non-trivial task
+Agent starts a substantial task (once per task, not per step)
         │
-        ├─ instruction block (AGENTS.md / SOUL.md / skill description)
-        │    tells the agent to route the task first
+        ├─ instruction block + skill: route only substantial work
         ▼
   skilldesk route "<task summary>" --print json
         │
+        ├─ 1. LOCAL GATE (no network): trivial task?
+        │      └─ decision: skipped → proceed without a skill, no feedback
+        ├─ 2. LOCAL CACHE (no network): same task/context/filters seen recently?
+        │      └─ cached: true → reuse skill, no new API route
+        ▼
+  3. API POST /api/v1/route
+        ├─ server dedupe cache (15 min): identical request returns cached: true, no quota
         ├─ SkillDesk returns decision + skill.content + usage contract + feedbackToken
         ▼
-  Agent applies skill.content as guidance with its own tools
+  Agent applies skill.content as guidance for the whole task with its own tools
         │
         ▼
+  Only if usage.feedback.required is true:
   skilldesk feedback <feedbackToken> --outcome solved --rating 5 ...
         │
         └─ quality prior updated immediately; feedback stored for next training run
 ```
 
+## Cost control: only route when it is worth it
+
+A route call should be the exception for simple work, not a tax on every message. SkillDesk uses four layers:
+
+| Layer | Where | What it prevents | Default |
+| --- | --- | --- | --- |
+| **One route per task** | Agent contract | Re-routing every message, tool call or sub-step | Instruction in skill + AGENTS/SOUL block |
+| **Local gate** | `cli/gate.mjs` in the CLI | Network calls for greetings, simple shell/file ops, short factual questions, typo/rename edits, tiny vague requests | On, threshold 38 |
+| **Local route cache** | `~/.cache/skilldesk/routes.json` | Repeated API calls for the same task/context/filters | 6 hours (21,600s), up to 200 entries |
+| **Server dedupe cache** | Postgres `route_cache` | Duplicate direct API calls, retries and multi-agent repeats within the window; cache hits do not consume monthly quota | 15 minutes (900s) |
+
+### Local gate
+
+`skilldesk route` evaluates the task (and optional `--context`) locally in under 5 ms before touching the network. It skips with:
+
+```json
+{
+  "decision": "skipped",
+  "skipped": true,
+  "feedbackToken": null,
+  "gate": { "score": 8, "threshold": 38, "reason": "trivial_operation" },
+  "usage": { "next": "proceed_without_skill", "feedback": { "required": false } }
+}
+```
+
+Skipped tasks need no API key, do not create a route event and need no feedback. Agents should honor `decision: skipped` and
+proceed directly. The gate only skips clearly small tasks; explicit filters (`--category`, `--domain`, `--tag`, `--tool`,
+`--risk`), `--force`, `SKILLDESK_GATE=off` or `skilldesk config --gate off` bypass it. Tune with
+`SKILLDESK_GATE_THRESHOLD` or `skilldesk config --min-gate-score N` (5–95). Passing substantial `--context` raises the score, so
+short task titles with rich context still route.
+
+### Local cache and stats
+
+Identical normalized task + context + filters reuse the previous response with `cached: true`, `cache.source: "local"` and no
+network call. Flags: `--refresh` (force a new route), `--no-cache` (disable read/write), `--cache-ttl SECONDS`,
+`SKILLDESK_CACHE_TTL=0` (disable), `SKILLDESK_CACHE_DIR` (alternative directory). The cache stores only route results and a hash
+of the API key prefix — never the key itself. Feedback sent through the CLI marks cached entries, so later cached responses set
+`usage.feedback.required: false` and `usage.feedback.alreadySubmitted: true`.
+
+```bash
+skilldesk stats            # local skipped/cache/API-call counters
+skilldesk stats --json     # machine-readable; includes estimatedApiCallsAvoided
+skilldesk stats --reset
+```
+
+### Server dedupe
+
+Direct API callers get the same protection: `POST /api/v1/route` fingerprints workspace + normalized task/context/filters/topK/
+includeContent. A repeated request inside `ROUTE_CACHE_TTL_SECONDS` (default 900) returns the previous response with
+`cached: true`, `X-SkillDesk-Cache: hit`, the same `feedbackToken`, and does not insert a route event or decrement quota. Cache
+hits remain available even when the workspace is over quota. `feedback` is idempotent in the CLI: a `409` duplicate exits 0 with
+"already recorded". The maintenance cron prunes expired cache rows.
+
 The three portable pieces are:
 
-1. **CLI** — `cli/skilldesk.mjs` (zero dependencies, Node.js 20+), exposed as `skilldesk` via `~/.local/bin/skilldesk` or
-   `npm link`. Uses `SKILLDESK_URL` / `SKILLDESK_API_KEY` or `~/.config/skilldesk/config.json`.
+1. **CLI** — `cli/skilldesk.mjs` + `cli/gate.mjs` (zero dependencies, Node.js 20+), exposed as `skilldesk` via
+   `~/.local/bin/skilldesk` or `npm link`. Uses `SKILLDESK_URL` / `SKILLDESK_API_KEY` or `~/.config/skilldesk/config.json`.
+   Runs the local gate and cache before any network call.
 2. **Universal skill** — [`integrations/skilldesk-router/SKILL.md`](../integrations/skilldesk-router/SKILL.md). It contains the
-   full agent contract: when to route, how to interpret `routed` / `review` / `no_match`, how to apply the skill and how to report
-   outcome feedback.
+   full agent contract: route once per substantial task, skip trivial work, honor `skipped` / `cached`, interpret `routed` /
+   `review` / `no_match`, apply the skill and report outcome feedback only when required.
 3. **Instruction block** — [`integrations/agents-snippet.md`](../integrations/agents-snippet.md). A short, marker-delimited block
-   that makes agents call SkillDesk proactively on every non-trivial task.
+   that makes agents route substantial work once per task and stay quiet on trivial work.
 
 ## One-command installer
 
@@ -133,7 +194,9 @@ skilldesk config
 # URL: https://skilldesk.169.58.168.180.sslip.io
 # API key: sd_live_ab12... (from config)
 
+skilldesk route "hi" --print json          # decision: skipped, no network call
 skilldesk route "Our Godot 4 enemy stops chasing after losing sight of the player" --print json
+skilldesk stats --json                      # gate skips + cache hits vs API calls
 skilldesk feedback <feedbackToken> --outcome solved --rating 5 --accuracy 5 --would-reuse --note "tested"
 hermes skills list | grep skilldesk
 codex debug prompt-input "hello" | grep -i skilldesk   # optional offline prompt check
@@ -164,4 +227,8 @@ When testing a fresh deployment or key, verify:
 6. Legacy v1 feedback (`helpful` / `label`) still works.
 7. Error contract: missing key `401`, missing scope `403`, invalid payload `422`, unknown route/skill `404`, quota `429
    monthly_quota_exceeded`.
-8. CLI matches the API: `route --print json|slug|skill`, `feedback` v2 flags, `search`, `get`, `install`, `models`.
+8. CLI matches the API: `route --print json|slug|skill`, `feedback` v2 flags, `search`, `get`, `install`, `models`, `stats`.
+9. Gate and cache: `skilldesk route "hi" --print json` returns `decision: skipped` without network; running the same substantial
+   task twice sends one API request and the second response has `cached: true`; `stats` reports the avoided calls.
+10. Server dedupe: two identical `POST /api/v1/route` requests within the TTL return `cached: true` on the second and a stable
+    `X-SkillDesk-Quota-Used` header; duplicate feedback returns `409` while the CLI exits 0.

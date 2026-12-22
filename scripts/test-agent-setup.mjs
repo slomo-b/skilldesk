@@ -57,14 +57,14 @@ try {
   run(process.execPath, [path.join(root, "scripts", "sync-agent-assets.mjs"), "--check"], process.env);
   ok("embedded agent assets are in sync", true);
   const help = run(process.execPath, [cliPath, "setup", "--help"], process.env);
-  ok("setup help lists all harnesses", ["OpenCode", "Codex CLI", "Claude", "Cursor", "Hermes", "Gemini CLI", "Windsurf", "T3 Code"].every((name) => help.includes(name)));
+  ok("setup help lists all harnesses", ["OpenCode", "Codex CLI", "Claude", "Cursor", "Hermes", "Pi", "DeepSeek", "Gemini CLI", "Windsurf", "T3 Code"].every((name) => help.includes(name)));
 
   // -------------------------------------------------------------------------
   console.log("\nDetected harness install (dry run then real)\n");
   {
     const { dir, env } = makeHome("skilldesk-setup-detect-");
     tempDirs.push(dir);
-    for (const rel of [".config/opencode", ".codex", ".claude", ".cursor", ".hermes", ".gemini", ".codeium/windsurf"]) {
+    for (const rel of [".config/opencode", ".codex", ".claude", ".cursor", ".hermes", ".pi", ".dsh", ".gemini", ".codeium/windsurf"]) {
       mkdirSync(path.join(dir, rel), { recursive: true });
     }
     mkdirSync(path.join(dir, ".claude"), { recursive: true });
@@ -80,7 +80,7 @@ try {
     ok("dry run reports planned changes without writing", dry.includes("(dry run)") && !existsSync(path.join(dir, ".agents")) && !existsSync(env.SKILLDESK_CONFIG));
 
     const out = run(process.execPath, [cliPath, ...setupArgs], env);
-    ok("setup detects all present harnesses", ["OpenCode", "Codex CLI", "Claude Code", "Cursor", "Hermes", "Gemini CLI", "Windsurf"].every((label) => out.includes(label)) && !out.includes("not detected"), "all detected");
+    ok("setup detects all present harnesses", ["OpenCode", "Codex CLI", "Claude Code", "Cursor", "Hermes", "Pi", "DeepSeek Harness", "Gemini CLI", "Windsurf"].every((label) => out.includes(label)) && !out.includes("not detected"), "all detected");
 
     const skillFile = path.join(dir, ".agents", "skills", "skilldesk-router", "SKILL.md");
     ok("universal skill installed with standard frontmatter", existsSync(skillFile) && read(skillFile).startsWith("---\nname: skilldesk-router\n") && read(skillFile).includes("One route per task"));
@@ -88,13 +88,21 @@ try {
     const claudeSkill = path.join(dir, ".claude", "skills", "skilldesk-router", "SKILL.md");
     const cursorSkill = path.join(dir, ".cursor", "skills", "skilldesk-router", "SKILL.md");
     const hermesSkill = path.join(dir, ".hermes", "skills", "productivity", "skilldesk-router", "SKILL.md");
-    ok("Claude, Cursor and Hermes get their own skill dirs", [claudeSkill, cursorSkill, hermesSkill].every((f) => existsSync(f) && read(f).includes("SkillDesk Router Skill")));
+    const dshSkill = path.join(dir, ".dsh", "skills", "skilldesk-router", "SKILL.md");
+    ok(
+      "Claude, Cursor, Hermes and DeepSeek get their own skill dirs; Pi uses universal skill without duplicate",
+      [claudeSkill, cursorSkill, hermesSkill, dshSkill].every((f) => existsSync(f) && read(f).includes("SkillDesk Router Skill")) &&
+        !existsSync(path.join(dir, ".pi", "agent", "skills", "skilldesk-router")),
+      "no Pi collision",
+    );
 
     const instructionFiles = [
       ".config/opencode/AGENTS.md",
       ".codex/AGENTS.md",
       ".claude/CLAUDE.md",
       ".hermes/SOUL.md",
+      ".pi/agent/AGENTS.md",
+      ".dsh/AGENTS.md",
       ".gemini/GEMINI.md",
       ".codeium/windsurf/memories/global_rules.md",
       path.relative(dir, path.join(project, "AGENTS.md")),
@@ -133,6 +141,7 @@ try {
         !existsSync(claudeSkill) &&
         !existsSync(cursorSkill) &&
         !existsSync(hermesSkill) &&
+        !existsSync(dshSkill) &&
         !existsSync(cursorRule) &&
         read(path.join(dir, ".claude", "CLAUDE.md")).includes("existing claude note") &&
         !read(path.join(dir, ".claude", "CLAUDE.md")).includes("skilldesk:start") &&
@@ -167,6 +176,9 @@ try {
       ".cursor/skills/skilldesk-router/SKILL.md",
       ".hermes/SOUL.md",
       ".hermes/skills/productivity/skilldesk-router/SKILL.md",
+      ".pi/agent/AGENTS.md",
+      ".dsh/AGENTS.md",
+      ".dsh/skills/skilldesk-router/SKILL.md",
       ".gemini/GEMINI.md",
       ".codeium/windsurf/memories/global_rules.md",
     ];
@@ -175,15 +187,20 @@ try {
   {
     const { dir, env } = makeHome("skilldesk-setup-link-");
     tempDirs.push(dir);
-    run(process.execPath, [cliPath, "setup", "--targets", "claude,cursor", "--link", "--skip-cli"], env);
+    run(process.execPath, [cliPath, "setup", "--targets", "claude,cursor,pi,dsh", "--link", "--skip-cli"], env);
     const universal = path.join(dir, ".agents", "skills", "skilldesk-router");
     const claudeSkill = path.join(dir, ".claude", "skills", "skilldesk-router");
+    const dshSkill = path.join(dir, ".dsh", "skills", "skilldesk-router");
     ok(
-      "--link symlinks skill dirs to canonical asset",
+      "--link symlinks skill dirs to canonical asset (dsh alias works)",
       lstatSync(universal).isSymbolicLink() &&
         lstatSync(claudeSkill).isSymbolicLink() &&
+        lstatSync(dshSkill).isSymbolicLink() &&
         readlinkSync(universal) === path.join(dir, ".local", "share", "skilldesk", "agent", "skilldesk-router") &&
         existsSync(path.join(claudeSkill, "SKILL.md")) &&
+        existsSync(path.join(dir, ".pi", "agent", "AGENTS.md")) &&
+        !existsSync(path.join(dir, ".pi", "agent", "skills")) &&
+        existsSync(path.join(dir, ".dsh", "AGENTS.md")) &&
         !existsSync(path.join(dir, ".codex")),
       "targets subset respected",
     );
@@ -193,6 +210,27 @@ try {
     tempDirs.push(dir);
     run(process.execPath, [wrapperPath, "--targets", "codex", "--skip-cli"], env);
     ok("integrations/install.mjs wrapper delegates to setup", existsSync(path.join(dir, ".codex", "AGENTS.md")) && existsSync(path.join(dir, ".agents", "skills", "skilldesk-router", "SKILL.md")), "wrapper works");
+  }
+
+  {
+    const { dir, env } = makeHome("skilldesk-setup-env-");
+    tempDirs.push(dir);
+    const customPi = path.join(dir, "custom-pi-agent");
+    const customDsh = path.join(dir, "custom-dsh-home");
+    mkdirSync(customPi, { recursive: true });
+    mkdirSync(customDsh, { recursive: true });
+    run(process.execPath, [cliPath, "setup", "--skip-cli"], { ...env, PI_CODING_AGENT_DIR: customPi, DSH_HOME: customDsh });
+    ok(
+      "PI_CODING_AGENT_DIR and DSH_HOME overrides are detected and honored",
+      existsSync(path.join(dir, ".agents", "skills", "skilldesk-router", "SKILL.md")) &&
+        !existsSync(path.join(customPi, "skills")) &&
+        read(path.join(customPi, "AGENTS.md")).includes("<!-- skilldesk:start -->") &&
+        existsSync(path.join(customDsh, "skills", "skilldesk-router", "SKILL.md")) &&
+        read(path.join(customDsh, "AGENTS.md")).includes("<!-- skilldesk:start -->") &&
+        !existsSync(path.join(dir, ".pi")) &&
+        !existsSync(path.join(dir, ".dsh")),
+      "custom agent dirs used",
+    );
   }
 
   // -------------------------------------------------------------------------
@@ -206,7 +244,7 @@ try {
     const binDir = path.join(dir, ".local", "bin");
     const out = run(
       "sh",
-      [installSh, "--url", "https://example.test", "--key", "sd_live_install_sh", "--targets", "claude,cursor,gemini", "--project", project],
+      [installSh, "--url", "https://example.test", "--key", "sd_live_install_sh", "--targets", "claude,cursor,pi,deepseek,gemini", "--project", project],
       { ...env, SKILLDESK_SOURCE_DIR: root, SKILLDESK_INSTALL_DIR: installDir, SKILLDESK_BIN_DIR: binDir },
     );
     const standaloneCli = path.join(installDir, "skilldesk.mjs");
@@ -221,13 +259,15 @@ try {
       "standalone CLI writes skill/config for requested targets",
       existsSync(path.join(dir, ".claude", "skills", "skilldesk-router", "SKILL.md")) &&
         existsSync(path.join(dir, ".cursor", "rules", "skilldesk-router.mdc")) &&
+        existsSync(path.join(dir, ".pi", "agent", "AGENTS.md")) &&
+        existsSync(path.join(dir, ".dsh", "AGENTS.md")) &&
         existsSync(path.join(dir, ".gemini", "GEMINI.md")) &&
         existsSync(path.join(project, "AGENTS.md")) &&
         JSON.parse(read(env.SKILLDESK_CONFIG)).url === "https://example.test",
       "setup ran from downloaded CLI",
     );
     const version = run(process.execPath, [standaloneCli, "--version"], env).trim();
-    ok("standalone CLI runs without the repository", version === "2.1.0", version);
+    ok("standalone CLI runs without the repository", version === "2.2.0", version);
     const skipped = JSON.parse(run(process.execPath, [standaloneCli, "route", "hi", "--print", "json"], env));
     ok("standalone CLI still self-gates offline", skipped.decision === "skipped" && skipped.gate.reason === "greeting" && skipped.usage.next === "proceed_without_skill", "gate ok");
   }

@@ -13,7 +13,7 @@ import path from "node:path";
 import { runAgentSetup } from "./agent-setup.mjs";
 import { evaluateGate, GATE_VERSION } from "./gate.mjs";
 
-const VERSION = "2.1.0";
+const VERSION = "2.2.0";
 const CACHE_VERSION = 1;
 const DEFAULT_CACHE_TTL_SECONDS = 21600;
 const CONFIG_PATH = process.env.SKILLDESK_CONFIG || path.join(os.homedir(), ".config", "skilldesk", "config.json");

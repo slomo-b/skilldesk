@@ -1,4 +1,4 @@
-# Agent Integrations: OpenCode, Codex, Claude Code, Cursor, Hermes, Gemini CLI, Windsurf, T3 Code
+# Agent Integrations: OpenCode, Codex, Claude Code, Cursor, Hermes, Pi, DeepSeek Harness, Gemini CLI, Windsurf, T3 Code
 
 SkillDesk plugs into any agent that can run shell commands. A new user needs **one command**: it installs a standalone CLI,
 writes the SkillDesk skill and instruction block for every detected harness, and configures the local gate and cache. No
@@ -71,7 +71,7 @@ Re-run `skilldesk setup` after installing a new harness or updating the CLI; it 
 | --- | --- |
 | `--project DIR` | Also upsert the agent block into `DIR/AGENTS.md` (T3 Code or any project); repeatable |
 | `--copy` / `--link` | Copy skill files (default) or symlink target skill dirs to the canonical asset |
-| `--targets auto\|all\|LIST` | Detect installed harnesses (default), preinstall all, or select a comma-separated subset |
+| `--targets auto\|all\|LIST` | Detect installed harnesses (default), preinstall all, or select a comma-separated subset (`dsh` is accepted as an alias for `deepseek`) |
 | `--dry-run` | Print planned changes without writing |
 | `--remove` | Remove installed skill dirs, Cursor rule file and all marked instruction blocks |
 | `--skip-cli` | Do not create `~/.local/bin/skilldesk` |
@@ -83,12 +83,14 @@ The installer is idempotent and preserves existing instruction content. It never
 
 | Harness | Detection | Skill location | Instructions / rule |
 | --- | --- | --- | --- |
-| **Universal** | always | `~/.agents/skills/skilldesk-router/SKILL.md` | shared by skill-aware agents (OpenCode, Codex, Cursor, Gemini, …) |
+| **Universal** | always | `~/.agents/skills/skilldesk-router/SKILL.md` | shared by skill-aware agents (OpenCode, Codex, Cursor, Gemini, Pi, DeepSeek, …) |
 | **OpenCode** | `~/.config/opencode` | universal skill | `~/.config/opencode/AGENTS.md` marked block |
 | **Codex CLI** | `~/.codex` | universal skill | `~/.codex/AGENTS.md` marked block |
 | **Claude Code** | `~/.claude` | `~/.claude/skills/skilldesk-router/SKILL.md` | `~/.claude/CLAUDE.md` marked block |
 | **Cursor** | `~/.cursor` | `~/.cursor/skills/skilldesk-router/SKILL.md` | `~/.cursor/rules/skilldesk-router.mdc` (`alwaysApply: true`) |
 | **Hermes** | `~/.hermes` | `~/.hermes/skills/productivity/skilldesk-router/SKILL.md` | `~/.hermes/SOUL.md` marked block |
+| **Pi** | `~/.pi` (or `PI_CODING_AGENT_DIR`) | universal skill (`~/.agents/skills` alias) | `~/.pi/agent/AGENTS.md` marked block |
+| **DeepSeek Harness (`dsh`)** | `~/.dsh` (or `DSH_HOME`) | `~/.dsh/skills/skilldesk-router/SKILL.md` | `~/.dsh/AGENTS.md` marked block |
 | **Gemini CLI** | `~/.gemini` | universal skill (`~/.agents/skills` alias) | `~/.gemini/GEMINI.md` marked block |
 | **Windsurf** | `~/.codeium/windsurf` | — | `~/.codeium/windsurf/memories/global_rules.md` marked block |
 | **T3 Code** | `--project DIR` or global provider | inherits provider's global skill | `<project>/AGENTS.md` marked block via `--project` |
@@ -180,6 +182,23 @@ hits remain available even when the workspace is over quota. `feedback` is idemp
   every session. User Rules UI remains untouched.
 - Project rules can still be added in `.cursor/rules/*.mdc`; `AGENTS.md` works alongside them.
 
+### Pi
+
+- Agent directory: `~/.pi/agent` (override with `PI_CODING_AGENT_DIR`; `skilldesk setup` honors it for detection and target paths).
+- Skill: the universal `~/.agents/skills/skilldesk-router/SKILL.md` is discovered via Pi's `~/.agents/skills` support, so the installer
+  does not create a duplicate under `~/.pi/agent/skills` (which would cause a name-collision warning).
+- Instructions: marked block in `~/.pi/agent/AGENTS.md`. If an `AGENTS.override.md` exists in the agent directory, Pi uses that
+  instead — move or copy the block there, or remove the override.
+- Pi loads user skills at startup; run `/reload` in an active session or use `/skill:skilldesk-router` to force it.
+
+### DeepSeek Harness (`dsh`)
+
+- Harness home: `~/.dsh` (override with `DSH_HOME`; `skilldesk setup` honors it).
+- Skill: `~/.dsh/skills/skilldesk-router/SKILL.md`; DSH also discovers the shared `~/.agents/skills` root.
+- Instructions: marked block in `~/.dsh/AGENTS.md` (DSH's user-global instruction file; it also reads
+  `~/.agents/AGENTS.md`). Existing content is preserved.
+- `deepseek` and `dsh` are interchangeable target names in `--targets`.
+
 ### Gemini CLI
 
 - Context file: `~/.gemini/GEMINI.md` marked block.
@@ -199,7 +218,7 @@ hits remain available even when the workspace is over quota. `feedback` is idemp
 ### T3 Code
 
 - T3 Code injects project `AGENTS.md` instructions into threads; the current SkillDesk thread itself receives them.
-- Global skill/instructions come from the provider T3 Code uses (OpenCode, Codex, Claude, …). Add the project block with
+- Global skill/instructions come from the provider T3 Code uses (OpenCode, Codex, Claude, Pi, DeepSeek, …). Add the project block with
   `skilldesk setup --project /path/to/project` or `node integrations/install.mjs --project /path/to/project`.
 - No T3-specific plugin or MCP server is needed: the agent already has shell/tool access in T3 threads.
 

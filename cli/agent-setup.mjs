@@ -6,8 +6,8 @@
  * configure every supported harness without a repository clone.
  *
  * Supported harnesses:
- *   OpenCode, Codex CLI, Claude Code, Cursor, Hermes, Gemini CLI, Windsurf
- *   plus T3 Code / generic projects via --project DIR.
+ *   OpenCode, Codex CLI, Claude Code, Cursor, Hermes, Pi, DeepSeek Harness (dsh),
+ *   Gemini CLI, Windsurf, plus T3 Code / generic projects via --project DIR.
  */
 import {
   chmodSync,
@@ -63,6 +63,20 @@ export const HARNESSES = {
     skillRoots: [".hermes/skills/productivity"],
     blocks: [".hermes/SOUL.md"],
   },
+  pi: {
+    label: "Pi",
+    detect: [".pi"],
+    // Pi already discovers the universal ~/.agents/skills root; installing a
+    // second copy under ~/.pi/agent/skills would trigger a name-collision warning.
+    skillRoots: [],
+    blocks: [".pi/agent/AGENTS.md"],
+  },
+  deepseek: {
+    label: "DeepSeek Harness",
+    detect: [".dsh"],
+    skillRoots: [".dsh/skills"],
+    blocks: [".dsh/AGENTS.md"],
+  },
   gemini: {
     label: "Gemini CLI",
     detect: [".gemini"],
@@ -78,6 +92,45 @@ export const HARNESSES = {
 };
 
 const ALL_TARGETS = Object.keys(HARNESSES);
+
+function resolveEnvPath(value, home, cwd) {
+  let expanded = String(value);
+  if (expanded === "~") expanded = home;
+  else if (expanded.startsWith("~/")) expanded = path.join(home, expanded.slice(2));
+  return path.resolve(cwd, expanded);
+}
+
+/** Resolve harness paths, honoring documented environment overrides for Pi and DeepSeek Harness. */
+function resolveHarnessSpec(id, home, env, cwd) {
+  const def = HARNESSES[id];
+  if (id === "pi") {
+    const agentDir = env.PI_CODING_AGENT_DIR ? resolveEnvPath(env.PI_CODING_AGENT_DIR, home, cwd) : path.join(home, ".pi", "agent");
+    return {
+      label: def.label,
+      detectPaths: [agentDir, path.join(home, ".pi")],
+      skillRoots: [],
+      blocks: [path.join(agentDir, "AGENTS.md")],
+      cursorRules: [],
+    };
+  }
+  if (id === "deepseek") {
+    const dshHome = env.DSH_HOME ? resolveEnvPath(env.DSH_HOME, home, cwd) : path.join(home, ".dsh");
+    return {
+      label: def.label,
+      detectPaths: [dshHome, path.join(home, ".dsh")],
+      skillRoots: [path.join(dshHome, "skills")],
+      blocks: [path.join(dshHome, "AGENTS.md")],
+      cursorRules: [],
+    };
+  }
+  return {
+    label: def.label,
+    detectPaths: (def.detect ?? []).map((rel) => path.join(home, rel)),
+    skillRoots: (def.skillRoots ?? []).map((rel) => path.join(home, rel)),
+    blocks: (def.blocks ?? []).map((rel) => path.join(home, rel)),
+    cursorRules: (def.cursorRules ?? []).map((rel) => path.join(home, rel)),
+  };
+}
 const CURSOR_HEADER = `---
 description: SkillDesk routing — route substantial tasks once via the skilldesk CLI, skip trivial work locally.
 alwaysApply: true
@@ -151,6 +204,10 @@ What gets installed (auto-detected unless --targets is given):
   Claude     ~/.claude/skills/skilldesk-router/SKILL.md + ~/.claude/CLAUDE.md
   Cursor     ~/.cursor/skills/skilldesk-router/SKILL.md + ~/.cursor/rules/skilldesk-router.mdc
   Hermes     ~/.hermes/skills/productivity/skilldesk-router/SKILL.md + ~/.hermes/SOUL.md
+  Pi         ~/.pi/agent/AGENTS.md (skill via universal ~/.agents/skills alias;
+             honors PI_CODING_AGENT_DIR)
+  DeepSeek   ~/.dsh/skills/skilldesk-router/SKILL.md + ~/.dsh/AGENTS.md (alias: dsh)
+             (honors DSH_HOME)
   Gemini CLI ~/.gemini/GEMINI.md (skill via universal ~/.agents/skills alias)
   Windsurf   ~/.codeium/windsurf/memories/global_rules.md
   T3 Code    inherits global provider instructions; add --project DIR for project AGENTS.md
@@ -378,16 +435,29 @@ export function runAgentSetup(argv, options = {}) {
 
   const home = options.home ?? os.homedir();
   const cwd = options.cwd ?? process.cwd();
+  const env = options.env ?? process.env;
   const cliSource = options.cliSource ?? DEFAULT_CLI_SOURCE;
-  const configPath = options.configPath ?? process.env.SKILLDESK_CONFIG ?? path.join(home, ".config", "skilldesk", "config.json");
+  const configPath = options.configPath ?? env.SKILLDESK_CONFIG ?? path.join(home, ".config", "skilldesk", "config.json");
+  const specs = Object.fromEntries(ALL_TARGETS.map((id) => [id, resolveHarnessSpec(id, home, env, cwd)]));
 
-  const requested = args.targets === "auto" ? null : args.targets === "all" ? new Set(ALL_TARGETS) : new Set(args.targets.split(",").map((t) => t.trim()).filter(Boolean));
+  const requested =
+    args.targets === "auto"
+      ? null
+      : args.targets === "all"
+        ? new Set(ALL_TARGETS)
+        : new Set(
+            args.targets
+              .split(",")
+              .map((t) => t.trim())
+              .filter(Boolean)
+              .map((t) => (t === "dsh" ? "deepseek" : t)),
+          );
   for (const target of requested ?? []) {
     if (!ALL_TARGETS.includes(target)) {
       throw new Error(`Unknown target: ${target}. Supported: auto, all, ${ALL_TARGETS.join(", ")}`);
     }
   }
-  const enabled = (id) => (requested ? requested.has(id) : HARNESSES[id].detect.some((rel) => existsSync(path.join(home, rel))));
+  const enabled = (id) => (requested ? requested.has(id) : specs[id].detectPaths.some((p) => existsSync(p)));
   const activeTargets = ALL_TARGETS.filter(enabled);
 
   const assetRoot = path.join(home, ".local", "share", "skilldesk", "agent");
@@ -398,8 +468,8 @@ export function runAgentSetup(argv, options = {}) {
   const skillDestinations = new Map();
   skillDestinations.set(universalSkillDir, "universal");
   for (const target of activeTargets) {
-    for (const root of HARNESSES[target].skillRoots ?? []) {
-      const dest = path.join(home, root, SKILL_NAME);
+    for (const root of specs[target].skillRoots) {
+      const dest = path.join(root, SKILL_NAME);
       if (!skillDestinations.has(dest)) skillDestinations.set(dest, target);
     }
   }
@@ -410,8 +480,8 @@ export function runAgentSetup(argv, options = {}) {
       installSkillDir(dest, assetSkillDir, { link: !args.copy, dryRun: args.dryRun, remove: true, log, home });
     }
     for (const target of activeTargets) {
-      for (const rel of HARNESSES[target].blocks ?? []) removeBlock(path.join(home, rel), { dryRun: args.dryRun, log, home });
-      for (const rel of HARNESSES[target].cursorRules ?? []) removeCursorRule(path.join(home, rel), { dryRun: args.dryRun, log, home });
+      for (const file of specs[target].blocks) removeBlock(file, { dryRun: args.dryRun, log, home });
+      for (const file of specs[target].cursorRules) removeCursorRule(file, { dryRun: args.dryRun, log, home });
     }
     for (const project of args.projects) removeBlock(path.join(path.resolve(cwd, project), "AGENTS.md"), { dryRun: args.dryRun, log, home });
     if (!args.dryRun && existsSync(assetRoot)) rmSync(assetRoot, { recursive: true, force: true });
@@ -433,11 +503,11 @@ export function runAgentSetup(argv, options = {}) {
   }
 
   for (const target of activeTargets) {
-    for (const rel of HARNESSES[target].blocks ?? []) {
-      upsertBlock(path.join(home, rel), AGENTS_SNIPPET, { dryRun: args.dryRun, log, home });
+    for (const file of specs[target].blocks) {
+      upsertBlock(file, AGENTS_SNIPPET, { dryRun: args.dryRun, log, home });
     }
-    for (const rel of HARNESSES[target].cursorRules ?? []) {
-      upsertCursorRule(path.join(home, rel), { dryRun: args.dryRun, log, home });
+    for (const file of specs[target].cursorRules) {
+      upsertCursorRule(file, { dryRun: args.dryRun, log, home });
     }
   }
   for (const project of args.projects) {
@@ -445,20 +515,20 @@ export function runAgentSetup(argv, options = {}) {
   }
 
   console.log("\nInstalled targets:");
-  console.log(`  Universal:  ${displayPath(universalSkillDir, home)} (shared by OpenCode, Codex, Cursor, Gemini & other skill-aware agents)`);
+  console.log(`  Universal:        ${displayPath(universalSkillDir, home)} (shared by OpenCode, Codex, Cursor, Gemini, Pi, DeepSeek & other skill-aware agents)`);
   for (const target of ALL_TARGETS) {
-    const def = HARNESSES[target];
+    const spec = specs[target];
     if (enabled(target)) {
       const parts = [];
-      for (const root of def.skillRoots ?? []) parts.push(`skill ${displayPath(path.join(home, root, SKILL_NAME), home)}`);
-      for (const rel of def.blocks ?? []) parts.push(displayPath(path.join(home, rel), home));
-      for (const rel of def.cursorRules ?? []) parts.push(displayPath(path.join(home, rel), home));
-      console.log(`  ${def.label.padEnd(10)} ${parts.length > 0 ? parts.join(" + ") : "via universal skill"}`);
+      for (const root of spec.skillRoots) parts.push(`skill ${displayPath(path.join(root, SKILL_NAME), home)}`);
+      for (const file of spec.blocks) parts.push(displayPath(file, home));
+      for (const file of spec.cursorRules) parts.push(displayPath(file, home));
+      console.log(`  ${spec.label.padEnd(17)} ${parts.length > 0 ? parts.join(" + ") : "via universal skill"}`);
     } else {
-      console.log(`  ${def.label.padEnd(10)} not detected (use --all or --targets ${target} to preinstall)`);
+      console.log(`  ${spec.label.padEnd(17)} not detected (use --all or --targets ${target} to preinstall)`);
     }
   }
-  console.log(`  T3 Code   ${args.projects.length > 0 ? args.projects.map((p) => displayPath(path.join(path.resolve(cwd, p), "AGENTS.md"), home)).join(", ") : "uses global provider instructions; pass --project DIR for a project AGENTS.md"}`);
+  console.log(`  ${"T3 Code".padEnd(17)} ${args.projects.length > 0 ? args.projects.map((p) => displayPath(path.join(path.resolve(cwd, p), "AGENTS.md"), home)).join(", ") : "uses global provider instructions; pass --project DIR for a project AGENTS.md"}`);
 
   const configured = existsSync(configPath);
   console.log("\nVerify:");

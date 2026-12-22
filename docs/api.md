@@ -379,7 +379,7 @@ skilldesk config [--url <url>] [--key <api-key>] [--gate on|off] [--cache-ttl SE
 Human-readable `route` output includes the skill metadata, route ID and the exact next-step instructions plus a ready feedback
 command. `--print slug` writes only the slug (exit code 2 when there is no match), which is convenient in agent shell loops.
 
-### Agent integration (OpenCode, Codex, Claude Code, Cursor, Hermes, Gemini CLI, Windsurf, T3 Code)
+### Agent integration (OpenCode, Codex, Claude Code, Cursor, Hermes, Pi, DeepSeek Harness, Gemini CLI, Windsurf, T3 Code)
 
 `skilldesk setup` is self-contained: the portable skill and instruction block are embedded in `cli/agent-assets.mjs`, so a
 standalone CLI install (or the one-command `install.sh`) can configure every harness without a repository clone. It always writes
@@ -393,6 +393,8 @@ installs:
 | Claude Code | `~/.claude/skills/skilldesk-router/SKILL.md` | `~/.claude/CLAUDE.md` |
 | Cursor | `~/.cursor/skills/skilldesk-router/SKILL.md` | `~/.cursor/rules/skilldesk-router.mdc` (`alwaysApply: true`) |
 | Hermes | `~/.hermes/skills/productivity/skilldesk-router/SKILL.md` | `~/.hermes/SOUL.md` |
+| Pi | universal skill via `~/.agents/skills` alias (honors `PI_CODING_AGENT_DIR` for instructions) | `~/.pi/agent/AGENTS.md` |
+| DeepSeek Harness (`dsh`) | `~/.dsh/skills/skilldesk-router/SKILL.md` (honors `DSH_HOME`) | `~/.dsh/AGENTS.md` |
 | Gemini CLI | universal skill via `~/.agents/skills` alias | `~/.gemini/GEMINI.md` |
 | Windsurf | — | `~/.codeium/windsurf/memories/global_rules.md` |
 | T3 Code / projects | inherits provider global skill | `<project>/AGENTS.md` via `--project DIR` |
@@ -404,6 +406,7 @@ Every install is idempotent, preserves existing instruction content, and support
 ```bash
 curl -fsSL https://raw.githubusercontent.com/slomo-b/skilldesk/master/install.sh | sh -s -- --url https://skilldesk.dev --key sd_live_...
 skilldesk setup --all                                      # preinstall for every supported harness
+skilldesk setup --targets pi,deepseek                      # dsh is accepted as an alias for deepseek
 skilldesk setup --project /path/to/project                 # project AGENTS.md block for T3 Code
 skilldesk setup --dry-run                                  # preview changes
 skilldesk setup --remove                                   # remove skill dirs, Cursor rule and marked blocks

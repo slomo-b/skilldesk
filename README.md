@@ -31,7 +31,7 @@ intent classifier and a small listwise reranker decide on the server. The produc
 | **Multi-tenant SaaS** | Self-serve signup, workspaces, Free (1,000 routes/month, 3 keys), Pro (25,000, 10 keys, on request) and Team (100,000, 25 keys, on request) plans, monthly quotas, workspace-scoped keys, history and intel |
 | **Public website** | English marketing site with live routing demo, task-type library index, API handoff, feedback loop, model status, pricing and docs — neutral ink/paper design with one warm orange accent |
 | **CLI** | Dependency-free Node.js CLI: `route`, `search`, `get`, `install`, `feedback` (v2 flags), `ingest`, `models`, `train`, `stats`, `setup`, `config`; local gate skips trivial tasks without network and caches identical routes, with server-side dedupe as a second layer |
-| **One-command agent setup** | `install.sh` / `skilldesk setup` downloads the standalone CLI, embeds the skill and instruction block, and configures OpenCode, Codex, Claude Code, Cursor, Hermes, Gemini CLI, Windsurf and project `AGENTS.md` (T3 Code) idempotently |
+| **One-command agent setup** | `install.sh` / `skilldesk setup` downloads the standalone CLI, embeds the skill and instruction block, and configures OpenCode, Codex, Claude Code, Cursor, Hermes, Pi, DeepSeek Harness, Gemini CLI, Windsurf and project `AGENTS.md` (T3 Code) idempotently |
 | **Console** | Overview, Playground, Library, Feedback intel, Decision model, API keys, Activity/audit log, Settings |
 | **Operations** | Next.js standalone Docker image (non-root), Compose stack, `/api/health`, `/api/cron/maintenance` (retention + auto-retrain), audit log, scoped API keys, per-key rate limits |
 
@@ -138,7 +138,7 @@ Useful scripts:
 ## Install the CLI for every agent on your machine
 
 Requirements: Node.js 20+, `curl` or `wget`. One command downloads the standalone CLI and configures every detected harness
-(OpenCode, Codex, Claude Code, Cursor, Hermes, Gemini CLI, Windsurf; T3 Code via `--project DIR`):
+(OpenCode, Codex, Claude Code, Cursor, Hermes, Pi, DeepSeek Harness, Gemini CLI, Windsurf; T3 Code via `--project DIR`):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/slomo-b/skilldesk/master/install.sh | sh -s -- \
@@ -231,7 +231,7 @@ Local production credentials live in `~/.skilldesk/` (mode 600, not in Git).
 - [Decision model & optimization roadmap](docs/decision-model.md)
 - [Catalog, taxonomy & attribution](docs/catalog.md)
 - [Deployment on motherhost](docs/deployment-motherhost.md)
-- [Agent integrations: OpenCode, Codex, T3 Code, Hermes](docs/integrations.md)
+- [Agent integrations: OpenCode, Codex, Claude Code, Cursor, Hermes, Pi, DeepSeek Harness, Gemini CLI, Windsurf, T3 Code](docs/integrations.md)
 - [Test catalog: 5 demanding prompts built with and without SkillDesk](showcase/README.md)
 
 Skill content remains under its upstream license. SkillDesk mirrors only `SKILL.md` files from public repositories with pinned

@@ -251,7 +251,7 @@ skilldesk stats --json`}</Code>
 
             <h2 id="integrations">Agent integrations</h2>
             <p>
-              OpenCode, Codex, Claude Code, Cursor, Hermes, Gemini CLI, Windsurf and project-scoped agents (T3 Code) integrate with
+              OpenCode, Codex, Claude Code, Cursor, Hermes, Pi, DeepSeek Harness, Gemini CLI, Windsurf and project-scoped agents (T3 Code) integrate with
               one command, one embedded skill and one instruction block — no per-app SDK or proxy. <code>skilldesk setup</code>{" "}
               detects installed harnesses, writes the universal <code>~/.agents/skills/skilldesk-router/SKILL.md</code>, installs
               harness-specific skill directories and upserts marked instruction blocks or a Cursor <code>alwaysApply</code> rule.
@@ -287,6 +287,12 @@ skilldesk stats --json`}</Code>
               <li>
                 <strong>Hermes</strong> discovers <code>~/.hermes/skills/productivity/skilldesk-router/SKILL.md</code> and reads the
                 block appended to <code>~/.hermes/SOUL.md</code>.
+              </li>
+              <li>
+                <strong>Pi</strong> gets a block in <code>~/.pi/agent/AGENTS.md</code> (honors{" "}
+                <code>PI_CODING_AGENT_DIR</code>) and uses the universal skill alias;{" "}
+                <strong>DeepSeek Harness</strong> (<code>dsh</code>) gets <code>~/.dsh/skills/skilldesk-router/SKILL.md</code> and{" "}
+                <code>~/.dsh/AGENTS.md</code> (honors <code>DSH_HOME</code>).
               </li>
               <li>
                 <strong>Gemini CLI</strong> reads the block in <code>~/.gemini/GEMINI.md</code> and the universal skill alias;{" "}

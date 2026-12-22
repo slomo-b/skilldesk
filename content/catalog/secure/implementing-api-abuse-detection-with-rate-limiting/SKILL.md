@@ -1,5 +1,5 @@
 ---
-name: Implementing API Abuse Detection With Rate Limiting
+name: Implementing API Abuse Detection with Rate Limiting
 slug: implementing-api-abuse-detection-with-rate-limiting
 category: Secure & Comply
 domain: Security & Compliance

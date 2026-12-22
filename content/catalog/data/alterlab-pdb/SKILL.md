@@ -1,5 +1,5 @@
 ---
-name: Alterlab Pdb
+name: PDB Database
 slug: alterlab-pdb
 category: Data & Databases
 domain: Backend & Data

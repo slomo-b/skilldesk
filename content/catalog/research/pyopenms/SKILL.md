@@ -1,5 +1,5 @@
 ---
-name: Pyopenms
+name: PyOpenMS
 slug: pyopenms
 category: Research & Analyze
 domain: Science & Research

@@ -1,5 +1,5 @@
 ---
-name: Perf Profile
+name: Performance Profile
 slug: perf-profile
 category: Build & Implement
 domain: Game Development

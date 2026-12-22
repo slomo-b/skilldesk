@@ -1,5 +1,5 @@
 ---
-name: Continual Learning
+name: Continual Learning for AI Coding Agents
 slug: continual-learning
 category: Build & Implement
 domain: Software Engineering

@@ -1,5 +1,5 @@
 ---
-name: Statistical Power
+name: Statistical Power & Sample Size
 slug: statistical-power
 category: Research & Analyze
 domain: Science & Research

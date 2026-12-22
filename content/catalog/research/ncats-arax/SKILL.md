@@ -1,5 +1,5 @@
 ---
-name: Ncats Arax
+name: NCATS ARAX
 slug: ncats-arax
 category: Research & Analyze
 domain: Science & Research

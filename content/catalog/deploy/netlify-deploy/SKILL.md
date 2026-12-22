@@ -1,5 +1,5 @@
 ---
-name: Netlify Deploy
+name: Netlify Deployment Skill
 slug: netlify-deploy
 category: Deploy & Automate
 domain: DevOps & Cloud

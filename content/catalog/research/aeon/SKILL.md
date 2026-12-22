@@ -1,5 +1,5 @@
 ---
-name: Aeon
+name: Aeon Time Series Machine Learning
 slug: aeon
 category: Research & Analyze
 domain: Science & Research

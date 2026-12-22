@@ -1,5 +1,5 @@
 ---
-name: Game Docs
+name: Game docs
 slug: game-docs
 category: Write & Communicate
 domain: Game Development

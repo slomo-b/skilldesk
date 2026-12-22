@@ -1,5 +1,5 @@
 ---
-name: Roblox Characters
+name: Roblox characters
 slug: roblox-characters
 category: Build & Implement
 domain: Game Development

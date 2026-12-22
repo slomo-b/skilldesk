@@ -1,5 +1,5 @@
 ---
-name: Declarative Agent Developer
+name: M365 Agent Developer
 slug: declarative-agent-developer
 category: Build AI & Agents
 domain: AI & Agents

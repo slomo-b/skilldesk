@@ -1,5 +1,5 @@
 ---
-name: Dart Run Static Analysis
+name: Analyzing and Fixing Dart Code
 slug: dart-run-static-analysis
 category: Research & Analyze
 domain: Mobile & App Development

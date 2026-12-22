@@ -1,5 +1,5 @@
 ---
-name: Month End Close
+name: Month-End Close
 slug: month-end-close
 category: Plan & Architect
 domain: Product & Business

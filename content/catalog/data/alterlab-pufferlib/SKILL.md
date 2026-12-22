@@ -1,5 +1,5 @@
 ---
-name: Alterlab Pufferlib
+name: PufferLib - High-Performance Reinforcement Learning
 slug: alterlab-pufferlib
 category: Data & Databases
 domain: Backend & Data

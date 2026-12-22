@@ -1,5 +1,5 @@
 ---
-name: Configuring Multi Factor Authentication With Duo
+name: Configuring Multi-Factor Authentication with Duo
 slug: configuring-multi-factor-authentication-with-duo
 category: Secure & Comply
 domain: Security & Compliance

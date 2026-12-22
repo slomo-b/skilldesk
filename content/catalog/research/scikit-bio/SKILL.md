@@ -1,5 +1,5 @@
 ---
-name: Scikit Bio
+name: scikit-bio
 slug: scikit-bio
 category: Research & Analyze
 domain: Science & Research

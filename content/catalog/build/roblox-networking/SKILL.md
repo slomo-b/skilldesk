@@ -1,5 +1,5 @@
 ---
-name: Roblox Networking
+name: Roblox networking
 slug: roblox-networking
 category: Build & Implement
 domain: Game Development

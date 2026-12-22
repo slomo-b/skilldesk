@@ -1,5 +1,5 @@
 ---
-name: AI Behavior Trees Utility AI
+name: Behavior trees and Utility AI
 slug: ai-behavior-trees-utility-ai
 category: Build & Implement
 domain: Game Development

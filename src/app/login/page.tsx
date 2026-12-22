@@ -6,15 +6,30 @@ import { LoginForm } from "./login-form";
 import { SiteHeader } from "@/components/site-chrome";
 import { getSetupState } from "@/lib/setup";
 import { getCurrentUser } from "@/lib/auth";
+import { isGithubOAuthEnabled } from "@/lib/github-oauth";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Sign in" };
 
-export default async function LoginPage() {
+const OAUTH_ERRORS: Record<string, string> = {
+  github_not_configured: "GitHub sign-in is not configured on this deployment yet. Use email and password or contact the admin.",
+  github_denied: "GitHub sign-in was cancelled.",
+  github_state: "Your GitHub sign-in expired. Please try again.",
+  github_token: "GitHub sign-in could not be completed. Please try again.",
+  github_user: "Could not read your GitHub profile. Please try again.",
+  github_email_conflict: "This email is already linked to a different GitHub account.",
+  signup_disabled: "Self-serve signup is currently disabled. Sign in with an existing account or contact us.",
+  github_failed: "GitHub sign-in failed. Please try again.",
+};
+
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const user = await getCurrentUser();
   if (user) redirect("/console");
   const setup = await getSetupState();
   if (!setup.hasUsers && setup.open) redirect("/setup");
+  const params = await searchParams;
+  const initialError = params.error ? (OAUTH_ERRORS[params.error] ?? "Sign-in failed. Please try again.") : undefined;
+  const githubEnabled = isGithubOAuthEnabled();
 
   return (
     <div className="min-h-screen bg-paper">
@@ -51,7 +66,7 @@ export default async function LoginPage() {
                 : "Use the account you created for this workspace."}
             </p>
           </div>
-          <LoginForm />
+          <LoginForm githubEnabled={githubEnabled} initialError={initialError} />
           <p className="mt-6 border-t border-line pt-5 text-center text-xs leading-relaxed text-muted">
             No workspace yet?{" "}
             <Link href="/signup" className="font-semibold text-ink underline decoration-line-strong underline-offset-2 hover:text-brand-600">

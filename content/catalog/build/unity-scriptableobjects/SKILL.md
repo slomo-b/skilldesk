@@ -1,5 +1,5 @@
 ---
-name: Unity Scriptableobjects
+name: Unity ScriptableObject Architecture
 slug: unity-scriptableobjects
 category: Build & Implement
 domain: Game Development

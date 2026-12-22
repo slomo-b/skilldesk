@@ -1,5 +1,5 @@
 ---
-name: Pricing Strategist
+name: pricing-strategist
 slug: pricing-strategist
 category: Run & Sell
 domain: Product & Business

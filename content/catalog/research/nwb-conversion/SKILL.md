@@ -1,5 +1,5 @@
 ---
-name: Nwb Conversion
+name: Validated NWB conversion
 slug: nwb-conversion
 category: Research & Analyze
 domain: Science & Research

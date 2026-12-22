@@ -1,5 +1,5 @@
 ---
-name: PDF
+name: PDF Processing Guide
 slug: pdf
 category: Create Documents & Slides
 domain: Office & Productivity

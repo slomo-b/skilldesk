@@ -1,5 +1,5 @@
 ---
-name: Flutter Add Widget Test
+name: Writing Flutter Widget Tests
 slug: flutter-add-widget-test
 category: Test & QA
 domain: Mobile & App Development

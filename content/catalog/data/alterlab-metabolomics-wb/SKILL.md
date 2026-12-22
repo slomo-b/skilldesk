@@ -1,5 +1,5 @@
 ---
-name: Alterlab Metabolomics WB
+name: Metabolomics Workbench Database
 slug: alterlab-metabolomics-wb
 category: Data & Databases
 domain: Backend & Data

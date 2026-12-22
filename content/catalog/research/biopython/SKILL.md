@@ -1,5 +1,5 @@
 ---
-name: Biopython
+name: "Biopython: Computational Molecular Biology in Python"
 slug: biopython
 category: Research & Analyze
 domain: Science & Research

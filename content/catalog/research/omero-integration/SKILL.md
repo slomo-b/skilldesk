@@ -1,5 +1,5 @@
 ---
-name: Omero Integration
+name: OMERO Integration
 slug: omero-integration
 category: Research & Analyze
 domain: Science & Research

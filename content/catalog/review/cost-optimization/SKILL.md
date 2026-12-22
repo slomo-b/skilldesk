@@ -1,5 +1,5 @@
 ---
-name: Cost Optimization
+name: Azure Cost Optimization
 slug: cost-optimization
 category: Review & Improve
 domain: DevOps & Cloud

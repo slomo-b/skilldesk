@@ -1,5 +1,5 @@
 ---
-name: Sympy
+name: SymPy - Symbolic Mathematics in Python
 slug: sympy
 category: Research & Analyze
 domain: Science & Research

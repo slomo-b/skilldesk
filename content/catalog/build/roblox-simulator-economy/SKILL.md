@@ -1,5 +1,5 @@
 ---
-name: Roblox Simulator Economy
+name: Roblox simulator economy
 slug: roblox-simulator-economy
 category: Build & Implement
 domain: Game Development

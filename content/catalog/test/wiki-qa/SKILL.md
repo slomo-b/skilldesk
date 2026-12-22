@@ -1,5 +1,5 @@
 ---
-name: Wiki QA
+name: Wiki Q&A
 slug: wiki-qa
 category: Test & QA
 domain: Software Engineering

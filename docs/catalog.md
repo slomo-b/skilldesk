@@ -62,7 +62,9 @@ npm run catalog:sync
 2. Clones each repository sparsely / shallowly to a temporary directory (reused cache when available) and collects `SKILL.md`
    files.
 3. Parses YAML frontmatter and normalizes metadata:
-   - English name/summary/description, inferred task type + field from `taxonomy.ts`.
+   - Display title: uses the first Markdown `#` heading of the upstream `SKILL.md` (the title shown on GitHub), falling back to the
+     frontmatter name or directory name when no heading exists. The slug stays origin-free and stable.
+   - Summary/description and inferred task type + field from `taxonomy.ts`.
    - Clean origin-free slug derived from the skill name/path; duplicate slugs receive `-2`, `-3`, … and collisions within a source
      are skipped.
    - Source tags/categories are stripped; tags describe the work, technology and concepts, not the repository.

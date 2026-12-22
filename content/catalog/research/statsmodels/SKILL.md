@@ -1,5 +1,5 @@
 ---
-name: Statsmodels
+name: "Statsmodels: Statistical Modeling and Econometrics"
 slug: statsmodels
 category: Research & Analyze
 domain: Science & Research

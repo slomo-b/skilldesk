@@ -1,5 +1,5 @@
 ---
-name: Doubt Driven Development
+name: Doubt-Driven Development
 slug: doubt-driven-development
 category: Build & Implement
 domain: Software Engineering

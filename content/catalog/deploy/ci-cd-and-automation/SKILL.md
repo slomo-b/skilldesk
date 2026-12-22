@@ -1,5 +1,5 @@
 ---
-name: CI CD And Automation
+name: CI/CD and Automation
 slug: ci-cd-and-automation
 category: Deploy & Automate
 domain: Software Engineering

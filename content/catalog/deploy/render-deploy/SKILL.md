@@ -1,5 +1,5 @@
 ---
-name: Render Deploy
+name: Deploy to Render
 slug: render-deploy
 category: Deploy & Automate
 domain: DevOps & Cloud

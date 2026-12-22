@@ -1,5 +1,5 @@
 ---
-name: Testing For JSON Web Token Vulnerabilities
+name: Testing for JSON Web Token Vulnerabilities
 slug: testing-for-json-web-token-vulnerabilities
 category: Secure & Comply
 domain: Security & Compliance

@@ -1,5 +1,5 @@
 ---
-name: Flutter Add Integration Test
+name: Implementing Flutter Integration Tests
 slug: flutter-add-integration-test
 category: Build & Implement
 domain: Mobile & App Development

@@ -1,5 +1,5 @@
 ---
-name: Godot Export
+name: Godot Export & Builds (4.x)
 slug: godot-export
 category: Build & Implement
 domain: Game Development

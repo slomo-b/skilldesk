@@ -1,5 +1,5 @@
 ---
-name: Game UI UX
+name: Game UI/UX
 slug: game-ui-ux
 category: Design & UX
 domain: Game Development

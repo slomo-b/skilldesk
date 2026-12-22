@@ -1,5 +1,5 @@
 ---
-name: Performing Memory Forensics With Volatility3
+name: Performing Memory Forensics with Volatility 3
 slug: performing-memory-forensics-with-volatility3
 category: Secure & Comply
 domain: Security & Compliance

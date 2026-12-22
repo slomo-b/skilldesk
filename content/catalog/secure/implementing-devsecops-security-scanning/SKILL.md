@@ -1,5 +1,5 @@
 ---
-name: Implementing Devsecops Security Scanning
+name: Implementing DevSecOps Security Scanning
 slug: implementing-devsecops-security-scanning
 category: Secure & Comply
 domain: Security & Compliance

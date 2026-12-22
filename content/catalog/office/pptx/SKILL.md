@@ -1,5 +1,5 @@
 ---
-name: Pptx
+name: PPTX creation, editing, and analysis
 slug: pptx
 category: Create Documents & Slides
 domain: Office & Productivity

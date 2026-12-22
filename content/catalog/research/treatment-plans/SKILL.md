@@ -1,5 +1,5 @@
 ---
-name: Treatment Plans
+name: Treatment-Plan Documentation
 slug: treatment-plans
 category: Research & Analyze
 domain: Science & Research

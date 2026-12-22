@@ -1,5 +1,5 @@
 ---
-name: Continuous LLM Red Teaming With Promptfoo
+name: Continuous LLM Red Teaming with Promptfoo
 slug: continuous-llm-red-teaming-with-promptfoo
 category: Secure & Comply
 domain: Security & Compliance

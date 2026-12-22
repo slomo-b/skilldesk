@@ -1,5 +1,5 @@
 ---
-name: Airunway Aks Setup
+name: AI Runway AKS Setup
 slug: airunway-aks-setup
 category: Deploy & Automate
 domain: DevOps & Cloud

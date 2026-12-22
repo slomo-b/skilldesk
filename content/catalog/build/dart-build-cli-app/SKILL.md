@@ -1,5 +1,5 @@
 ---
-name: Dart Build CLI App
+name: Building Dart CLI Applications
 slug: dart-build-cli-app
 category: Build & Implement
 domain: Mobile & App Development

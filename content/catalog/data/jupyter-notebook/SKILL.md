@@ -1,5 +1,5 @@
 ---
-name: Jupyter Notebook
+name: Jupyter Notebook Skill
 slug: jupyter-notebook
 category: Data & Databases
 domain: AI & Agents

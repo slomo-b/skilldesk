@@ -562,7 +562,7 @@
   "skills": [
     {
       "slug": "13c-metabolic-flux",
-      "name": "13c Metabolic Flux",
+      "name": "Carbon-13 metabolic flux inference",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -576,7 +576,7 @@
     },
     {
       "slug": "ab-testing",
-      "name": "AB Testing",
+      "name": "A/B Test Setup",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -590,7 +590,7 @@
     },
     {
       "slug": "academy-guide",
-      "name": "Academy Guide",
+      "name": "Claude Academy guide",
       "taskType": "Write & Communicate",
       "taskTypeSlug": "write",
       "domain": "AI & Agents",
@@ -604,7 +604,7 @@
     },
     {
       "slug": "accelint-ac-to-playwright",
-      "name": "Accelint AC TO Playwright",
+      "name": "AC To Playwright",
       "taskType": "Test & QA",
       "taskTypeSlug": "test",
       "domain": "Software Engineering",
@@ -618,7 +618,7 @@
     },
     {
       "slug": "accelint-architecture-doc",
-      "name": "Accelint Architecture Doc",
+      "name": "Architecture Doc",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Software Engineering",
@@ -660,7 +660,7 @@
     },
     {
       "slug": "accelint-english-manager",
-      "name": "Accelint English Manager",
+      "name": "English Manager",
       "taskType": "Write & Communicate",
       "taskTypeSlug": "write",
       "domain": "Content & Communication",
@@ -674,7 +674,7 @@
     },
     {
       "slug": "accelint-eval-architect",
-      "name": "Accelint Eval Architect",
+      "name": "Eval Architect",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -688,7 +688,7 @@
     },
     {
       "slug": "accelint-nextjs-best-practices",
-      "name": "Accelint Next.js Best Practices",
+      "name": "Next.js Best Practices",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Web Development",
@@ -702,7 +702,7 @@
     },
     {
       "slug": "accelint-onboard-agents",
-      "name": "Accelint Onboard Agents",
+      "name": "Onboard Agents",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -716,7 +716,7 @@
     },
     {
       "slug": "accelint-onboard-openspec",
-      "name": "Accelint Onboard Openspec",
+      "name": "Onboard OpenSpec",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -730,7 +730,7 @@
     },
     {
       "slug": "accelint-persona-review",
-      "name": "Accelint Persona Review",
+      "name": "Persona-Based Design Review",
       "taskType": "Review & Improve",
       "taskTypeSlug": "review",
       "domain": "Web Development",
@@ -744,7 +744,7 @@
     },
     {
       "slug": "accelint-prompt-manager",
-      "name": "Accelint Prompt Manager",
+      "name": "Prompt Manager",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -758,7 +758,7 @@
     },
     {
       "slug": "accelint-qrspi-apply",
-      "name": "Accelint Qrspi Apply",
+      "name": "Accelint QRSPI Apply",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -772,7 +772,7 @@
     },
     {
       "slug": "accelint-qrspi-archive",
-      "name": "Accelint Qrspi Archive",
+      "name": "Accelint QRSPI Archive",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -786,7 +786,7 @@
     },
     {
       "slug": "accelint-qrspi-propose",
-      "name": "Accelint Qrspi Propose",
+      "name": "Accelint QRSPI",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -800,7 +800,7 @@
     },
     {
       "slug": "accelint-react-best-practices",
-      "name": "Accelint React Best Practices",
+      "name": "React Best Practices",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Web Development",
@@ -814,7 +814,7 @@
     },
     {
       "slug": "accelint-react-testing",
-      "name": "Accelint React Testing",
+      "name": "React Testing Best Practices",
       "taskType": "Test & QA",
       "taskTypeSlug": "test",
       "domain": "Web Development",
@@ -828,7 +828,7 @@
     },
     {
       "slug": "accelint-readme-writer",
-      "name": "Accelint Readme Writer",
+      "name": "README Writer",
       "taskType": "Write & Communicate",
       "taskTypeSlug": "write",
       "domain": "Content & Communication",
@@ -842,7 +842,7 @@
     },
     {
       "slug": "accelint-security-best-practices",
-      "name": "Accelint Security Best Practices",
+      "name": "Security Best Practices",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -856,7 +856,7 @@
     },
     {
       "slug": "accelint-skill-manager",
-      "name": "Accelint Skill Manager",
+      "name": "Skill Manager",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -870,7 +870,7 @@
     },
     {
       "slug": "accelint-skill-prose",
-      "name": "Accelint Skill Prose",
+      "name": "Skill Prose",
       "taskType": "Write & Communicate",
       "taskTypeSlug": "write",
       "domain": "Content & Communication",
@@ -884,7 +884,7 @@
     },
     {
       "slug": "accelint-tanstack-query-best-practices",
-      "name": "Accelint Tanstack Query Best Practices",
+      "name": "TanStack Query Best Practices",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Web Development",
@@ -898,7 +898,7 @@
     },
     {
       "slug": "accelint-ts-audit-all",
-      "name": "Accelint TS Audit All",
+      "name": "Audit All",
       "taskType": "Review & Improve",
       "taskTypeSlug": "review",
       "domain": "Software Engineering",
@@ -912,7 +912,7 @@
     },
     {
       "slug": "accelint-ts-best-practices",
-      "name": "Accelint TS Best Practices",
+      "name": "JavaScript and TypeScript Best Practices",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -926,7 +926,7 @@
     },
     {
       "slug": "accelint-ts-documentation",
-      "name": "Accelint TS Documentation",
+      "name": "Code Documentation Skill",
       "taskType": "Write & Communicate",
       "taskTypeSlug": "write",
       "domain": "Software Engineering",
@@ -940,7 +940,7 @@
     },
     {
       "slug": "accelint-ts-performance",
-      "name": "Accelint TS Performance",
+      "name": "TypeScript Performance Optimization",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Web Development",
@@ -954,7 +954,7 @@
     },
     {
       "slug": "accelint-ts-testing",
-      "name": "Accelint TS Testing",
+      "name": "Vitest Best Practices",
       "taskType": "Test & QA",
       "taskTypeSlug": "test",
       "domain": "Software Engineering",
@@ -982,7 +982,7 @@
     },
     {
       "slug": "ad-creative",
-      "name": "AD Creative",
+      "name": "Ad Creative",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -996,7 +996,7 @@
     },
     {
       "slug": "adaptyv",
-      "name": "Adaptyv",
+      "name": "Adaptyv Bio Foundry API",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -1010,7 +1010,7 @@
     },
     {
       "slug": "adopt",
-      "name": "Adopt",
+      "name": "Adopt — Brownfield Template Adoption",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -1024,7 +1024,7 @@
     },
     {
       "slug": "ads",
-      "name": "Ads",
+      "name": "Paid Ads",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -1038,7 +1038,7 @@
     },
     {
       "slug": "aeon",
-      "name": "Aeon",
+      "name": "Aeon Time Series Machine Learning",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -1052,7 +1052,7 @@
     },
     {
       "slug": "agents-sdk",
-      "name": "Agents SDK",
+      "name": "Cloudflare Agents SDK",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "DevOps & Cloud",
@@ -1080,7 +1080,7 @@
     },
     {
       "slug": "ai-behavior-trees-utility-ai",
-      "name": "AI Behavior Trees Utility AI",
+      "name": "Behavior trees and Utility AI",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -1108,7 +1108,7 @@
     },
     {
       "slug": "airunway-aks-setup",
-      "name": "Airunway Aks Setup",
+      "name": "AI Runway AKS Setup",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -1122,7 +1122,7 @@
     },
     {
       "slug": "aks-cost-optimization",
-      "name": "Aks Cost Optimization",
+      "name": "AKS Cost Optimization",
       "taskType": "Review & Improve",
       "taskTypeSlug": "review",
       "domain": "DevOps & Cloud",
@@ -1136,7 +1136,7 @@
     },
     {
       "slug": "aks-gpu-inference",
-      "name": "Aks Gpu Inference",
+      "name": "AKS GPU Inference Day-2",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -1150,7 +1150,7 @@
     },
     {
       "slug": "aks-known-issues",
-      "name": "Aks Known Issues",
+      "name": "AKS Known Issues",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -1164,7 +1164,7 @@
     },
     {
       "slug": "aks-network-capture",
-      "name": "Aks Network Capture",
+      "name": "AKS Network Capture",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -1178,7 +1178,7 @@
     },
     {
       "slug": "aks-troubleshooting",
-      "name": "Aks Troubleshooting",
+      "name": "AKS Troubleshooting",
       "taskType": "Debug & Fix",
       "taskTypeSlug": "debug",
       "domain": "DevOps & Cloud",
@@ -1206,7 +1206,7 @@
     },
     {
       "slug": "alphagenome",
-      "name": "Alphagenome",
+      "name": "AlphaGenome and the AlphaGenome Atlas",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -1220,7 +1220,7 @@
     },
     {
       "slug": "alterlab-alphafold-db",
-      "name": "Alterlab Alphafold DB",
+      "name": "AlphaFold Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1234,7 +1234,7 @@
     },
     {
       "slug": "alterlab-arxiv",
-      "name": "Alterlab Arxiv",
+      "name": "arXiv Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1248,7 +1248,7 @@
     },
     {
       "slug": "alterlab-bindingdb",
-      "name": "Alterlab Bindingdb",
+      "name": "BindingDB Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1262,7 +1262,7 @@
     },
     {
       "slug": "alterlab-biorxiv",
-      "name": "Alterlab Biorxiv",
+      "name": "bioRxiv Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1276,7 +1276,7 @@
     },
     {
       "slug": "alterlab-brenda",
-      "name": "Alterlab Brenda",
+      "name": "BRENDA Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1290,7 +1290,7 @@
     },
     {
       "slug": "alterlab-cbioportal",
-      "name": "Alterlab Cbioportal",
+      "name": "cBioPortal Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1304,7 +1304,7 @@
     },
     {
       "slug": "alterlab-chembl",
-      "name": "Alterlab Chembl",
+      "name": "ChEMBL Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1318,7 +1318,7 @@
     },
     {
       "slug": "alterlab-clinicaltrials",
-      "name": "Alterlab Clinicaltrials",
+      "name": "ClinicalTrials.gov Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1332,7 +1332,7 @@
     },
     {
       "slug": "alterlab-clinpgx",
-      "name": "Alterlab Clinpgx",
+      "name": "ClinPGx Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1346,7 +1346,7 @@
     },
     {
       "slug": "alterlab-clinvar",
-      "name": "Alterlab Clinvar",
+      "name": "ClinVar Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1360,7 +1360,7 @@
     },
     {
       "slug": "alterlab-cosmic",
-      "name": "Alterlab Cosmic",
+      "name": "COSMIC Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1374,7 +1374,7 @@
     },
     {
       "slug": "alterlab-dask",
-      "name": "Alterlab Dask",
+      "name": "Dask",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1388,7 +1388,7 @@
     },
     {
       "slug": "alterlab-datacommons",
-      "name": "Alterlab Datacommons",
+      "name": "Data Commons Client",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1402,7 +1402,7 @@
     },
     {
       "slug": "alterlab-depmap",
-      "name": "Alterlab Depmap",
+      "name": "DepMap — Cancer Dependency Map",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1416,7 +1416,7 @@
     },
     {
       "slug": "alterlab-drugbank",
-      "name": "Alterlab Drugbank",
+      "name": "DrugBank Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1430,7 +1430,7 @@
     },
     {
       "slug": "alterlab-eda",
-      "name": "Alterlab Eda",
+      "name": "Exploratory Data Analysis",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Backend & Data",
@@ -1444,7 +1444,7 @@
     },
     {
       "slug": "alterlab-ena",
-      "name": "Alterlab Ena",
+      "name": "ENA Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1458,7 +1458,7 @@
     },
     {
       "slug": "alterlab-ensembl",
-      "name": "Alterlab Ensembl",
+      "name": "Ensembl Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1472,7 +1472,7 @@
     },
     {
       "slug": "alterlab-fda",
-      "name": "Alterlab Fda",
+      "name": "FDA Database Access",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1486,7 +1486,7 @@
     },
     {
       "slug": "alterlab-figure-qa",
-      "name": "Alterlab Figure QA",
+      "name": "Figure QA (render-then-verify)",
       "taskType": "Test & QA",
       "taskTypeSlug": "test",
       "domain": "Backend & Data",
@@ -1500,7 +1500,7 @@
     },
     {
       "slug": "alterlab-gene-db",
-      "name": "Alterlab Gene DB",
+      "name": "Gene Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1514,7 +1514,7 @@
     },
     {
       "slug": "alterlab-generate-image",
-      "name": "Alterlab Generate Image",
+      "name": "Generate Image",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Backend & Data",
@@ -1528,7 +1528,7 @@
     },
     {
       "slug": "alterlab-geo",
-      "name": "Alterlab Geo",
+      "name": "GEO Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1542,7 +1542,7 @@
     },
     {
       "slug": "alterlab-gnomad",
-      "name": "Alterlab Gnomad",
+      "name": "gnomAD Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1556,7 +1556,7 @@
     },
     {
       "slug": "alterlab-gtex",
-      "name": "Alterlab Gtex",
+      "name": "GTEx Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1570,7 +1570,7 @@
     },
     {
       "slug": "alterlab-gwas",
-      "name": "Alterlab Gwas",
+      "name": "GWAS Catalog Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1584,7 +1584,7 @@
     },
     {
       "slug": "alterlab-hmdb",
-      "name": "Alterlab Hmdb",
+      "name": "HMDB Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1598,7 +1598,7 @@
     },
     {
       "slug": "alterlab-imaging-data-commons",
-      "name": "Alterlab Imaging Data Commons",
+      "name": "Imaging Data Commons",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1612,7 +1612,7 @@
     },
     {
       "slug": "alterlab-infographics",
-      "name": "Alterlab Infographics",
+      "name": "Infographics",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1626,7 +1626,7 @@
     },
     {
       "slug": "alterlab-interpro",
-      "name": "Alterlab Interpro",
+      "name": "InterPro Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1640,7 +1640,7 @@
     },
     {
       "slug": "alterlab-jaspar",
-      "name": "Alterlab Jaspar",
+      "name": "JASPAR Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1654,7 +1654,7 @@
     },
     {
       "slug": "alterlab-kegg",
-      "name": "Alterlab Kegg",
+      "name": "KEGG Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1668,7 +1668,7 @@
     },
     {
       "slug": "alterlab-matplotlib",
-      "name": "Alterlab Matplotlib",
+      "name": "Matplotlib",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1682,7 +1682,7 @@
     },
     {
       "slug": "alterlab-mermaid",
-      "name": "Alterlab Mermaid",
+      "name": "Markdown and Mermaid Writing",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1696,7 +1696,7 @@
     },
     {
       "slug": "alterlab-metabolomics-wb",
-      "name": "Alterlab Metabolomics WB",
+      "name": "Metabolomics Workbench Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1710,7 +1710,7 @@
     },
     {
       "slug": "alterlab-monarch",
-      "name": "Alterlab Monarch",
+      "name": "Monarch Initiative Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1724,7 +1724,7 @@
     },
     {
       "slug": "alterlab-networkx",
-      "name": "Alterlab Networkx",
+      "name": "NetworkX",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1738,7 +1738,7 @@
     },
     {
       "slug": "alterlab-opentargets",
-      "name": "Alterlab Opentargets",
+      "name": "Open Targets Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1752,7 +1752,7 @@
     },
     {
       "slug": "alterlab-pdb",
-      "name": "Alterlab Pdb",
+      "name": "PDB Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1766,7 +1766,7 @@
     },
     {
       "slug": "alterlab-plotly",
-      "name": "Alterlab Plotly",
+      "name": "Plotly",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1780,7 +1780,7 @@
     },
     {
       "slug": "alterlab-polars",
-      "name": "Alterlab Polars",
+      "name": "Polars",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1794,7 +1794,7 @@
     },
     {
       "slug": "alterlab-pubchem",
-      "name": "Alterlab Pubchem",
+      "name": "PubChem Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1808,7 +1808,7 @@
     },
     {
       "slug": "alterlab-pubmed",
-      "name": "Alterlab Pubmed",
+      "name": "PubMed Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1822,7 +1822,7 @@
     },
     {
       "slug": "alterlab-pufferlib",
-      "name": "Alterlab Pufferlib",
+      "name": "PufferLib - High-Performance Reinforcement Learning",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1836,7 +1836,7 @@
     },
     {
       "slug": "alterlab-pymc",
-      "name": "Alterlab Pymc",
+      "name": "PyMC Bayesian Modeling",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1850,7 +1850,7 @@
     },
     {
       "slug": "alterlab-pymoo",
-      "name": "Alterlab Pymoo",
+      "name": "Pymoo - Multi-Objective Optimization in Python",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1864,7 +1864,7 @@
     },
     {
       "slug": "alterlab-pytorch-lightning",
-      "name": "Alterlab Pytorch Lightning",
+      "name": "PyTorch Lightning",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1878,7 +1878,7 @@
     },
     {
       "slug": "alterlab-reactome",
-      "name": "Alterlab Reactome",
+      "name": "Reactome Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1892,7 +1892,7 @@
     },
     {
       "slug": "alterlab-scientific-schematics",
-      "name": "Alterlab Scientific Schematics",
+      "name": "Scientific Schematics and Diagrams",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1906,7 +1906,7 @@
     },
     {
       "slug": "alterlab-scientific-viz",
-      "name": "Alterlab Scientific Viz",
+      "name": "Scientific Visualization",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1920,7 +1920,7 @@
     },
     {
       "slug": "alterlab-scikit-learn",
-      "name": "Alterlab Scikit Learn",
+      "name": "Scikit-learn",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1934,7 +1934,7 @@
     },
     {
       "slug": "alterlab-scikit-survival",
-      "name": "Alterlab Scikit Survival",
+      "name": "scikit-survival: Survival Analysis in Python",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1948,7 +1948,7 @@
     },
     {
       "slug": "alterlab-seaborn",
-      "name": "Alterlab Seaborn",
+      "name": "Seaborn Statistical Visualization",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1962,7 +1962,7 @@
     },
     {
       "slug": "alterlab-shap",
-      "name": "Alterlab Shap",
+      "name": "SHAP (SHapley Additive exPlanations)",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1976,7 +1976,7 @@
     },
     {
       "slug": "alterlab-simpy",
-      "name": "Alterlab Simpy",
+      "name": "SimPy - Discrete-Event Simulation",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -1990,7 +1990,7 @@
     },
     {
       "slug": "alterlab-stable-baselines3",
-      "name": "Alterlab Stable Baselines3",
+      "name": "Stable Baselines3",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -2004,7 +2004,7 @@
     },
     {
       "slug": "alterlab-statistical-analysis",
-      "name": "Alterlab Statistical Analysis",
+      "name": "Statistical Analysis",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Backend & Data",
@@ -2018,7 +2018,7 @@
     },
     {
       "slug": "alterlab-statsmodels",
-      "name": "Alterlab Statsmodels",
+      "name": "Statsmodels: Statistical Modeling and Econometrics",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -2032,7 +2032,7 @@
     },
     {
       "slug": "alterlab-string-db",
-      "name": "Alterlab String DB",
+      "name": "STRING Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -2046,7 +2046,7 @@
     },
     {
       "slug": "alterlab-sympy",
-      "name": "Alterlab Sympy",
+      "name": "SymPy - Symbolic Mathematics in Python",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -2060,7 +2060,7 @@
     },
     {
       "slug": "alterlab-timesfm",
-      "name": "Alterlab Timesfm",
+      "name": "TimesFM Forecasting",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -2074,7 +2074,7 @@
     },
     {
       "slug": "alterlab-torch-geometric",
-      "name": "Alterlab Torch Geometric",
+      "name": "PyTorch Geometric (PyG)",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -2088,7 +2088,7 @@
     },
     {
       "slug": "alterlab-transformers",
-      "name": "Alterlab Transformers",
+      "name": "Transformers",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -2102,7 +2102,7 @@
     },
     {
       "slug": "alterlab-umap",
-      "name": "Alterlab Umap",
+      "name": "UMAP-Learn",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -2116,7 +2116,7 @@
     },
     {
       "slug": "alterlab-uniprot",
-      "name": "Alterlab Uniprot",
+      "name": "UniProt Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -2130,7 +2130,7 @@
     },
     {
       "slug": "alterlab-uspto",
-      "name": "Alterlab Uspto",
+      "name": "USPTO Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -2144,7 +2144,7 @@
     },
     {
       "slug": "alterlab-vaex",
-      "name": "Alterlab Vaex",
+      "name": "Vaex",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -2158,7 +2158,7 @@
     },
     {
       "slug": "alterlab-zarr",
-      "name": "Alterlab Zarr",
+      "name": "Zarr Python",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -2172,7 +2172,7 @@
     },
     {
       "slug": "alterlab-zinc-db",
-      "name": "Alterlab Zinc DB",
+      "name": "ZINC Database",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Backend & Data",
@@ -2200,7 +2200,7 @@
     },
     {
       "slug": "analytics",
-      "name": "Analytics",
+      "name": "Analytics Tracking",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -2214,7 +2214,7 @@
     },
     {
       "slug": "analyzing-sbom-for-supply-chain-vulnerabilities",
-      "name": "Analyzing Sbom For Supply Chain Vulnerabilities",
+      "name": "Analyzing SBOM for Supply Chain Vulnerabilities",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -2228,7 +2228,7 @@
     },
     {
       "slug": "anndata",
-      "name": "Anndata",
+      "name": "AnnData",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Science & Research",
@@ -2242,7 +2242,7 @@
     },
     {
       "slug": "api-and-interface-design",
-      "name": "API And Interface Design",
+      "name": "API and Interface Design",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -2256,7 +2256,7 @@
     },
     {
       "slug": "appinsights-instrumentation",
-      "name": "Appinsights Instrumentation",
+      "name": "AppInsights Instrumentation Guide",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -2270,7 +2270,7 @@
     },
     {
       "slug": "apple-hig-expert",
-      "name": "Apple Hig Expert",
+      "name": "Apple HIG Expert",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Product & Business",
@@ -2284,7 +2284,7 @@
     },
     {
       "slug": "applicationinsights-web-ts",
-      "name": "Applicationinsights Web TS",
+      "name": "Application Insights JavaScript SDK (Web) for TypeScript",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -2298,7 +2298,7 @@
     },
     {
       "slug": "arbor",
-      "name": "Arbor",
+      "name": "Arbor — Autonomous Optimization via Hypothesis Tree Refinement",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -2368,7 +2368,7 @@
     },
     {
       "slug": "artifacts",
-      "name": "Artifacts",
+      "name": "Cloudflare Artifacts",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -2396,7 +2396,7 @@
     },
     {
       "slug": "aso",
-      "name": "Aso",
+      "name": "ASO Audit",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -2410,7 +2410,7 @@
     },
     {
       "slug": "aspnet-core",
-      "name": "Aspnet Core",
+      "name": "ASP.NET Core",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -2424,7 +2424,7 @@
     },
     {
       "slug": "assess-observability-health",
-      "name": "Assess Observability Health",
+      "name": "Detect health issues",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -2480,7 +2480,7 @@
     },
     {
       "slug": "atlassian-admin",
-      "name": "Atlassian Admin",
+      "name": "Atlassian Administrator Expert",
       "taskType": "Run & Sell",
       "taskTypeSlug": "business",
       "domain": "Product & Business",
@@ -2494,7 +2494,7 @@
     },
     {
       "slug": "atlassian-templates",
-      "name": "Atlassian Templates",
+      "name": "Atlassian Template & Files Creator Expert",
       "taskType": "Create Documents & Slides",
       "taskTypeSlug": "office",
       "domain": "Product & Business",
@@ -2522,7 +2522,7 @@
     },
     {
       "slug": "audio-design",
-      "name": "Audio Design",
+      "name": "Audio design",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Game Development",
@@ -2578,7 +2578,7 @@
     },
     {
       "slug": "auditing-mcp-servers-for-tool-poisoning",
-      "name": "Auditing MCP Servers For Tool Poisoning",
+      "name": "Auditing MCP Servers for Tool Poisoning",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -2592,7 +2592,7 @@
     },
     {
       "slug": "auditing-terraform-infrastructure-for-security",
-      "name": "Auditing Terraform Infrastructure For Security",
+      "name": "Auditing Terraform Infrastructure for Security",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -2606,7 +2606,7 @@
     },
     {
       "slug": "autoskill",
-      "name": "Autoskill",
+      "name": "autoskill",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -2662,7 +2662,7 @@
     },
     {
       "slug": "azure-ai",
-      "name": "Azure AI",
+      "name": "Azure AI Services",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -2676,7 +2676,7 @@
     },
     {
       "slug": "azure-aigateway",
-      "name": "Azure Aigateway",
+      "name": "Azure AI Gateway",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -2704,7 +2704,7 @@
     },
     {
       "slug": "azure-app-onboard-prereq",
-      "name": "Azure App Onboard Prereq",
+      "name": "Azure App Onboard Prereq — Repository Evaluation",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -2718,7 +2718,7 @@
     },
     {
       "slug": "azure-appservice-deploy",
-      "name": "Azure Appservice Deploy",
+      "name": "Azure App Service — Code Deploy",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -2746,7 +2746,7 @@
     },
     {
       "slug": "azure-compliance",
-      "name": "Azure Compliance",
+      "name": "Azure Compliance & Security Auditing",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -2760,7 +2760,7 @@
     },
     {
       "slug": "azure-compute",
-      "name": "Azure Compute",
+      "name": "Azure Compute Skill",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -2816,7 +2816,7 @@
     },
     {
       "slug": "azure-kubernetes",
-      "name": "Azure Kubernetes",
+      "name": "Azure Kubernetes Service",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -2830,7 +2830,7 @@
     },
     {
       "slug": "azure-kusto",
-      "name": "Azure Kusto",
+      "name": "Azure Data Explorer (Kusto) Query & Analytics",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -2844,7 +2844,7 @@
     },
     {
       "slug": "azure-kusto-graph",
-      "name": "Azure Kusto Graph",
+      "name": "Kusto Graph Semantics",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -2858,7 +2858,7 @@
     },
     {
       "slug": "azure-kusto-irql",
-      "name": "Azure Kusto Irql",
+      "name": "IRQL -- Incident Response Query Language",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -2872,7 +2872,7 @@
     },
     {
       "slug": "azure-kusto-irql-graph",
-      "name": "Azure Kusto Irql Graph",
+      "name": "IRQL Graph Functions -- Query Results to Visualization",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -2900,7 +2900,7 @@
     },
     {
       "slug": "azure-local-multi-rack",
-      "name": "Azure Local Multi Rack",
+      "name": "Azure Local Multi-Rack",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -2914,7 +2914,7 @@
     },
     {
       "slug": "azure-messaging",
-      "name": "Azure Messaging",
+      "name": "Azure Messaging SDK Troubleshooting",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -2942,7 +2942,7 @@
     },
     {
       "slug": "azure-quotas",
-      "name": "Azure Quotas",
+      "name": "Azure Quotas - Service Limits & Capacity Management",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -2956,7 +2956,7 @@
     },
     {
       "slug": "azure-reliability",
-      "name": "Azure Reliability",
+      "name": "Azure Reliability Assessment & Configuration",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -2984,7 +2984,7 @@
     },
     {
       "slug": "azure-resource-visualizer",
-      "name": "Azure Resource Visualizer",
+      "name": "Azure Resource Visualizer - Architecture Diagram Generator",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -2998,7 +2998,7 @@
     },
     {
       "slug": "azure-search-nav",
-      "name": "Azure Search Nav",
+      "name": "Azure Portal Search Link Builder",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -3012,7 +3012,7 @@
     },
     {
       "slug": "azure-storage",
-      "name": "Azure Storage",
+      "name": "Azure Storage Services",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -3082,7 +3082,7 @@
     },
     {
       "slug": "banner-design",
-      "name": "Banner Design",
+      "name": "Banner Design - Multi-Format Creative Banner System",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Design & UX",
@@ -3096,7 +3096,7 @@
     },
     {
       "slug": "basin",
-      "name": "Basin",
+      "name": "Cloudflare Basin",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -3124,7 +3124,7 @@
     },
     {
       "slug": "bevy-ecs",
-      "name": "Bevy Ecs",
+      "name": "Bevy ECS",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -3138,7 +3138,7 @@
     },
     {
       "slug": "bgpt-paper-search",
-      "name": "Bgpt Paper Search",
+      "name": "BGPT Paper Search",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -3152,7 +3152,7 @@
     },
     {
       "slug": "bids",
-      "name": "Bids",
+      "name": "Brain Imaging Data Structure (BIDS)",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -3166,7 +3166,7 @@
     },
     {
       "slug": "biopython",
-      "name": "Biopython",
+      "name": "Biopython: Computational Molecular Biology in Python",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -3180,7 +3180,7 @@
     },
     {
       "slug": "bioservices",
-      "name": "Bioservices",
+      "name": "BioServices",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -3236,7 +3236,7 @@
     },
     {
       "slug": "brand-guidelines",
-      "name": "Brand Guidelines",
+      "name": "Anthropic Brand Styling",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Design & UX",
@@ -3250,7 +3250,7 @@
     },
     {
       "slug": "browser-testing-with-devtools",
-      "name": "Browser Testing With Devtools",
+      "name": "Browser Testing with DevTools",
       "taskType": "Test & QA",
       "taskTypeSlug": "test",
       "domain": "Web Development",
@@ -3292,7 +3292,7 @@
     },
     {
       "slug": "building-detection-rules-with-sigma",
-      "name": "Building Detection Rules With Sigma",
+      "name": "Building Detection Rules with Sigma",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -3306,7 +3306,7 @@
     },
     {
       "slug": "building-incident-response-playbook",
-      "name": "Building Incident Response Playbook",
+      "name": "Building Incident Response Playbooks",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -3320,7 +3320,7 @@
     },
     {
       "slug": "bulk-rnaseq",
-      "name": "Bulk Rnaseq",
+      "name": "Bulk RNA-seq",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -3348,7 +3348,7 @@
     },
     {
       "slug": "business-operations-skills",
-      "name": "Business Operations Skills",
+      "name": "Business Operations — Domain Orchestrator",
       "taskType": "Run & Sell",
       "taskTypeSlug": "business",
       "domain": "Product & Business",
@@ -3362,7 +3362,7 @@
     },
     {
       "slug": "camera-systems",
-      "name": "Camera Systems",
+      "name": "Camera systems",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -3376,7 +3376,7 @@
     },
     {
       "slug": "cantera",
-      "name": "Cantera",
+      "name": "Cantera: homogeneous ignition calculations",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -3404,7 +3404,7 @@
     },
     {
       "slug": "capacity-planner",
-      "name": "Capacity Planner",
+      "name": "capacity-planner",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Product & Business",
@@ -3418,7 +3418,7 @@
     },
     {
       "slug": "card-game",
-      "name": "Card Game",
+      "name": "Card game",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -3432,7 +3432,7 @@
     },
     {
       "slug": "cellprofiler",
-      "name": "Cellprofiler",
+      "name": "CellProfiler quantitative microscopy",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -3446,7 +3446,7 @@
     },
     {
       "slug": "cellxgene-census",
-      "name": "Cellxgene Census",
+      "name": "CZ CELLxGENE Census",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -3460,7 +3460,7 @@
     },
     {
       "slug": "cf-cli",
-      "name": "CF CLI",
+      "name": "Cloudflare CLI (cf)",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -3474,7 +3474,7 @@
     },
     {
       "slug": "changelog",
-      "name": "Changelog",
+      "name": "/changelog — old name of /write-changelog",
       "taskType": "Write & Communicate",
       "taskTypeSlug": "write",
       "domain": "Game Development",
@@ -3488,7 +3488,7 @@
     },
     {
       "slug": "channel-economics",
-      "name": "Channel Economics",
+      "name": "channel-economics",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Product & Business",
@@ -3502,7 +3502,7 @@
     },
     {
       "slug": "chatgpt-apps",
-      "name": "Chatgpt Apps",
+      "name": "ChatGPT Apps",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -3530,7 +3530,7 @@
     },
     {
       "slug": "ci-cd-and-automation",
-      "name": "CI CD And Automation",
+      "name": "CI/CD and Automation",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "Software Engineering",
@@ -3544,7 +3544,7 @@
     },
     {
       "slug": "cirq",
-      "name": "Cirq",
+      "name": "Cirq - Quantum Computing with Python",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -3572,7 +3572,7 @@
     },
     {
       "slug": "claude-api",
-      "name": "Claude API",
+      "name": "Building LLM-Powered Applications with Claude",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -3614,7 +3614,7 @@
     },
     {
       "slug": "clinical-decision-support",
-      "name": "Clinical Decision Support",
+      "name": "Clinical Decision-Support Research and Evaluation",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -3656,7 +3656,7 @@
     },
     {
       "slug": "cloudflare",
-      "name": "Cloudflare",
+      "name": "Discover and build with Cloudflare",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -3754,7 +3754,7 @@
     },
     {
       "slug": "cobrapy",
-      "name": "Cobrapy",
+      "name": "COBRApy - Constraint-Based Reconstruction and Analysis",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -3796,7 +3796,7 @@
     },
     {
       "slug": "code-review-and-quality",
-      "name": "Code Review And Quality",
+      "name": "Code Review and Quality",
       "taskType": "Review & Improve",
       "taskTypeSlug": "review",
       "domain": "Software Engineering",
@@ -3824,7 +3824,7 @@
     },
     {
       "slug": "code-to-prd",
-      "name": "Code TO PRD",
+      "name": "Code → PRD: Reverse-Engineer Any Codebase into Product Requirements",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Product & Business",
@@ -3852,7 +3852,7 @@
     },
     {
       "slug": "cold-email",
-      "name": "Cold Email",
+      "name": "Cold Email Writing",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -3866,7 +3866,7 @@
     },
     {
       "slug": "commercial-forecaster",
-      "name": "Commercial Forecaster",
+      "name": "commercial-forecaster",
       "taskType": "Run & Sell",
       "taskTypeSlug": "business",
       "domain": "Product & Business",
@@ -3880,7 +3880,7 @@
     },
     {
       "slug": "commercial-policy",
-      "name": "Commercial Policy",
+      "name": "commercial-policy",
       "taskType": "Run & Sell",
       "taskTypeSlug": "business",
       "domain": "Product & Business",
@@ -3894,7 +3894,7 @@
     },
     {
       "slug": "commercial-skills",
-      "name": "Commercial Skills",
+      "name": "Commercial — Domain Orchestrator",
       "taskType": "Run & Sell",
       "taskTypeSlug": "business",
       "domain": "Product & Business",
@@ -3950,7 +3950,7 @@
     },
     {
       "slug": "competitors",
-      "name": "Competitors",
+      "name": "Competitor & Alternative Pages",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -4006,7 +4006,7 @@
     },
     {
       "slug": "configuring-multi-factor-authentication-with-duo",
-      "name": "Configuring Multi Factor Authentication With Duo",
+      "name": "Configuring Multi-Factor Authentication with Duo",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -4020,7 +4020,7 @@
     },
     {
       "slug": "configuring-oauth2-authorization-flow",
-      "name": "Configuring Oauth2 Authorization Flow",
+      "name": "Configuring OAuth 2.0 Authorization Flow",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -4034,7 +4034,7 @@
     },
     {
       "slug": "confluence-expert",
-      "name": "Confluence Expert",
+      "name": "Atlassian Confluence Expert",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Product & Business",
@@ -4048,7 +4048,7 @@
     },
     {
       "slug": "connect-observability",
-      "name": "Connect Observability",
+      "name": "Connect your application",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -4090,7 +4090,7 @@
     },
     {
       "slug": "constraint-driven-development",
-      "name": "Constraint Driven Development",
+      "name": "Constraint-Driven Development",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -4146,7 +4146,7 @@
     },
     {
       "slug": "continual-learning",
-      "name": "Continual Learning",
+      "name": "Continual Learning for AI Coding Agents",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -4160,7 +4160,7 @@
     },
     {
       "slug": "continuous-llm-red-teaming-with-promptfoo",
-      "name": "Continuous LLM Red Teaming With Promptfoo",
+      "name": "Continuous LLM Red Teaming with Promptfoo",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -4188,7 +4188,7 @@
     },
     {
       "slug": "copilot-sdk",
-      "name": "Copilot SDK",
+      "name": "GitHub Copilot SDK",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -4230,7 +4230,7 @@
     },
     {
       "slug": "cost-analysis",
-      "name": "Cost Analysis",
+      "name": "Azure Cost Analysis",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "DevOps & Cloud",
@@ -4244,7 +4244,7 @@
     },
     {
       "slug": "cost-estimation",
-      "name": "Cost Estimation",
+      "name": "Azure Cost Estimation",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "DevOps & Cloud",
@@ -4272,7 +4272,7 @@
     },
     {
       "slug": "cost-optimization",
-      "name": "Cost Optimization",
+      "name": "Azure Cost Optimization",
       "taskType": "Review & Improve",
       "taskTypeSlug": "review",
       "domain": "DevOps & Cloud",
@@ -4370,7 +4370,7 @@
     },
     {
       "slug": "cro",
-      "name": "Cro",
+      "name": "Conversion Rate Optimization (CRO)",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -4412,7 +4412,7 @@
     },
     {
       "slug": "dart-add-unit-test",
-      "name": "Dart Add Unit Test",
+      "name": "Testing Dart and Flutter Applications",
       "taskType": "Test & QA",
       "taskTypeSlug": "test",
       "domain": "Mobile & App Development",
@@ -4426,7 +4426,7 @@
     },
     {
       "slug": "dart-build-cli-app",
-      "name": "Dart Build CLI App",
+      "name": "Building Dart CLI Applications",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -4440,7 +4440,7 @@
     },
     {
       "slug": "dart-collect-coverage",
-      "name": "Dart Collect Coverage",
+      "name": "Implementing Dart and Flutter Test Coverage",
       "taskType": "Test & QA",
       "taskTypeSlug": "test",
       "domain": "Mobile & App Development",
@@ -4454,7 +4454,7 @@
     },
     {
       "slug": "dart-fix-runtime-errors",
-      "name": "Dart Fix Runtime Errors",
+      "name": "Resolving Dart Static Analysis Errors",
       "taskType": "Debug & Fix",
       "taskTypeSlug": "debug",
       "domain": "Mobile & App Development",
@@ -4468,7 +4468,7 @@
     },
     {
       "slug": "dart-generate-test-mocks",
-      "name": "Dart Generate Test Mocks",
+      "name": "Testing and Mocking Dart Applications",
       "taskType": "Test & QA",
       "taskTypeSlug": "test",
       "domain": "Mobile & App Development",
@@ -4482,7 +4482,7 @@
     },
     {
       "slug": "dart-migrate-to-checks-package",
-      "name": "Dart Migrate TO Checks Package",
+      "name": "Migrating Dart Tests to Package Checks",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -4496,7 +4496,7 @@
     },
     {
       "slug": "dart-resolve-package-conflicts",
-      "name": "Dart Resolve Package Conflicts",
+      "name": "Managing Dart Dependencies",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -4510,7 +4510,7 @@
     },
     {
       "slug": "dart-run-static-analysis",
-      "name": "Dart Run Static Analysis",
+      "name": "Analyzing and Fixing Dart Code",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Mobile & App Development",
@@ -4524,7 +4524,7 @@
     },
     {
       "slug": "dart-setup-ffi-assets",
-      "name": "Dart Setup Ffi Assets",
+      "name": "Compiling C Code into Code Assets with Native Assets Hooks",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -4538,7 +4538,7 @@
     },
     {
       "slug": "dart-use-doc-examples",
-      "name": "Dart Use Doc Examples",
+      "name": "Using Examples in Dartdoc",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -4552,7 +4552,7 @@
     },
     {
       "slug": "dart-use-ffigen",
-      "name": "Dart Use Ffigen",
+      "name": "Generating FFI Bindings using package:ffigen",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -4566,7 +4566,7 @@
     },
     {
       "slug": "dart-use-path-package",
-      "name": "Dart Use Path Package",
+      "name": "Safe Cross-Platform Path Manipulation in Dart",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -4580,7 +4580,7 @@
     },
     {
       "slug": "dart-use-pattern-matching",
-      "name": "Dart Use Pattern Matching",
+      "name": "Implementing Dart Patterns",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -4594,7 +4594,7 @@
     },
     {
       "slug": "dart-use-primary-constructors",
-      "name": "Dart Use Primary Constructors",
+      "name": "Dart Primary Constructors & New Constructor Syntax Skill",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -4608,7 +4608,7 @@
     },
     {
       "slug": "dart-write-documentation",
-      "name": "Dart Write Documentation",
+      "name": "Writing Dart API Documentation",
       "taskType": "Write & Communicate",
       "taskTypeSlug": "write",
       "domain": "Mobile & App Development",
@@ -4650,7 +4650,7 @@
     },
     {
       "slug": "datalad",
-      "name": "Datalad",
+      "name": "DataLad",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -4664,7 +4664,7 @@
     },
     {
       "slug": "datamol",
-      "name": "Datamol",
+      "name": "Datamol Cheminformatics Skill",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -4678,7 +4678,7 @@
     },
     {
       "slug": "day-one-patch",
-      "name": "Day One Patch",
+      "name": "Day-One Patch",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -4692,7 +4692,7 @@
     },
     {
       "slug": "deal-desk",
-      "name": "Deal Desk",
+      "name": "deal-desk",
       "taskType": "Run & Sell",
       "taskTypeSlug": "business",
       "domain": "Product & Business",
@@ -4706,7 +4706,7 @@
     },
     {
       "slug": "debugging-and-error-recovery",
-      "name": "Debugging And Error Recovery",
+      "name": "Debugging and Error Recovery",
       "taskType": "Debug & Fix",
       "taskTypeSlug": "debug",
       "domain": "Software Engineering",
@@ -4720,7 +4720,7 @@
     },
     {
       "slug": "debugview",
-      "name": "Debugview",
+      "name": "Sysinternals DebugView CLI (DbgViewCli)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -4734,7 +4734,7 @@
     },
     {
       "slug": "declarative-agent-developer",
-      "name": "Declarative Agent Developer",
+      "name": "M365 Agent Developer",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -4748,7 +4748,7 @@
     },
     {
       "slug": "deepchem",
-      "name": "Deepchem",
+      "name": "DeepChem",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -4762,7 +4762,7 @@
     },
     {
       "slug": "deepspot-m",
-      "name": "Deepspot M",
+      "name": "DeepSpot-M",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -4776,7 +4776,7 @@
     },
     {
       "slug": "deeptools",
-      "name": "Deeptools",
+      "name": "deepTools: NGS Data Analysis Toolkit",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -4790,7 +4790,7 @@
     },
     {
       "slug": "defending-llms-with-guardrails",
-      "name": "Defending LLMs With Guardrails",
+      "name": "Defending LLMs with Guardrails",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -4846,7 +4846,7 @@
     },
     {
       "slug": "depmap",
-      "name": "Depmap",
+      "name": "DepMap — Cancer Dependency Map",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -4860,7 +4860,7 @@
     },
     {
       "slug": "deprecation-and-migration",
-      "name": "Deprecation And Migration",
+      "name": "Deprecation and Migration",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Software Engineering",
@@ -4944,7 +4944,7 @@
     },
     {
       "slug": "design-taste-frontend",
-      "name": "Design Taste Frontend",
+      "name": "Taste Skill 2.6",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Design & UX",
@@ -4972,7 +4972,7 @@
     },
     {
       "slug": "dhdna-profiler",
-      "name": "Dhdna Profiler",
+      "name": "DHDNA Profiler — Text Pattern Annotation",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -5014,7 +5014,7 @@
     },
     {
       "slug": "dialogue-systems",
-      "name": "Dialogue Systems",
+      "name": "Dialogue systems",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -5028,7 +5028,7 @@
     },
     {
       "slug": "diffdock",
-      "name": "Diffdock",
+      "name": "DiffDock: protein-small-molecule docking",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -5056,7 +5056,7 @@
     },
     {
       "slug": "discernment-nudge",
-      "name": "Discernment Nudge",
+      "name": "Discernment nudge",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -5098,7 +5098,7 @@
     },
     {
       "slug": "dnanexus-integration",
-      "name": "Dnanexus Integration",
+      "name": "DNAnexus Integration",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Science & Research",
@@ -5112,7 +5112,7 @@
     },
     {
       "slug": "doc-coauthoring",
-      "name": "Doc Coauthoring",
+      "name": "Doc Co-Authoring Workflow",
       "taskType": "Create Documents & Slides",
       "taskTypeSlug": "office",
       "domain": "Office & Productivity",
@@ -5126,7 +5126,7 @@
     },
     {
       "slug": "documentation-and-adrs",
-      "name": "Documentation And Adrs",
+      "name": "Documentation and ADRs",
       "taskType": "Write & Communicate",
       "taskTypeSlug": "write",
       "domain": "Content & Communication",
@@ -5140,7 +5140,7 @@
     },
     {
       "slug": "docx",
-      "name": "Docx",
+      "name": "DOCX creation, editing, and analysis",
       "taskType": "Create Documents & Slides",
       "taskTypeSlug": "office",
       "domain": "Office & Productivity",
@@ -5168,7 +5168,7 @@
     },
     {
       "slug": "doubt-driven-development",
-      "name": "Doubt Driven Development",
+      "name": "Doubt-Driven Development",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -5210,7 +5210,7 @@
     },
     {
       "slug": "eas-app-stores",
-      "name": "Eas App Stores",
+      "name": "App Store Deployment",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "Mobile & App Development",
@@ -5224,7 +5224,7 @@
     },
     {
       "slug": "eas-hosting",
-      "name": "Eas Hosting",
+      "name": "EAS Hosting",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "Mobile & App Development",
@@ -5238,7 +5238,7 @@
     },
     {
       "slug": "eas-observe",
-      "name": "Eas Observe",
+      "name": "EAS Observe",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "Mobile & App Development",
@@ -5252,7 +5252,7 @@
     },
     {
       "slug": "eas-simulator",
-      "name": "Eas Simulator",
+      "name": "Expo Simulators",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "Mobile & App Development",
@@ -5266,7 +5266,7 @@
     },
     {
       "slug": "eas-update",
-      "name": "Eas Update",
+      "name": "EAS Update",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "Mobile & App Development",
@@ -5280,7 +5280,7 @@
     },
     {
       "slug": "eas-update-insights",
-      "name": "Eas Update Insights",
+      "name": "EAS Update Insights",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "Mobile & App Development",
@@ -5294,7 +5294,7 @@
     },
     {
       "slug": "eas-workflows",
-      "name": "Eas Workflows",
+      "name": "EAS Workflows Skill",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "Mobile & App Development",
@@ -5308,7 +5308,7 @@
     },
     {
       "slug": "ebitengine-game",
-      "name": "Ebitengine Game",
+      "name": "Ebitengine game",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -5322,7 +5322,7 @@
     },
     {
       "slug": "emails",
-      "name": "Emails",
+      "name": "Email Sequence Design",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -5336,7 +5336,7 @@
     },
     {
       "slug": "entra-agent-id",
-      "name": "Entra Agent ID",
+      "name": "Microsoft Entra Agent ID",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -5364,7 +5364,7 @@
     },
     {
       "slug": "esm",
-      "name": "Esm",
+      "name": "ESM: protein generation, embeddings, and folding",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -5392,7 +5392,7 @@
     },
     {
       "slug": "etetoolkit",
-      "name": "Etetoolkit",
+      "name": "ETE Toolkit 4",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -5406,7 +5406,7 @@
     },
     {
       "slug": "events",
-      "name": "Events",
+      "name": "Event Marketing",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -5420,7 +5420,7 @@
     },
     {
       "slug": "exa-search",
-      "name": "Exa Search",
+      "name": "Exa Web Toolkit",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -5490,7 +5490,7 @@
     },
     {
       "slug": "expo-animation",
-      "name": "Expo Animation",
+      "name": "Building Animations in Expo",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Mobile & App Development",
@@ -5504,7 +5504,7 @@
     },
     {
       "slug": "expo-app-clip",
-      "name": "Expo App Clip",
+      "name": "Add an App Clip to an Expo App",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -5532,7 +5532,7 @@
     },
     {
       "slug": "expo-data-fetching",
-      "name": "Expo Data Fetching",
+      "name": "Expo Networking",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Mobile & App Development",
@@ -5546,7 +5546,7 @@
     },
     {
       "slug": "expo-design-system",
-      "name": "Expo Design System",
+      "name": "Expo Design Systems",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Mobile & App Development",
@@ -5602,7 +5602,7 @@
     },
     {
       "slug": "expo-module",
-      "name": "Expo Module",
+      "name": "Writing Expo Modules",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -5616,7 +5616,7 @@
     },
     {
       "slug": "expo-native-ui",
-      "name": "Expo Native UI",
+      "name": "Expo Native UI Guidelines",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Mobile & App Development",
@@ -5630,7 +5630,7 @@
     },
     {
       "slug": "expo-overview",
-      "name": "Expo Overview",
+      "name": "expo-overview — router & shared rules for Expo / EAS",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "Mobile & App Development",
@@ -5658,7 +5658,7 @@
     },
     {
       "slug": "expo-router",
-      "name": "Expo Router",
+      "name": "Expo Router Navigation",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -5672,7 +5672,7 @@
     },
     {
       "slug": "expo-ui",
-      "name": "Expo UI",
+      "name": "Expo UI (@expo/ui)",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Mobile & App Development",
@@ -5700,7 +5700,7 @@
     },
     {
       "slug": "expo-web-to-native",
-      "name": "Expo Web TO Native",
+      "name": "Web to Native",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -5714,7 +5714,7 @@
     },
     {
       "slug": "fictiv",
-      "name": "Fictiv",
+      "name": "Fictiv: quote, order and troubleshoot custom parts",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -5728,7 +5728,7 @@
     },
     {
       "slug": "finance-skills",
-      "name": "Finance Skills",
+      "name": "Finance Skills — Router",
       "taskType": "Run & Sell",
       "taskTypeSlug": "business",
       "domain": "Product & Business",
@@ -5742,7 +5742,7 @@
     },
     {
       "slug": "financial-analyst",
-      "name": "Financial Analyst",
+      "name": "Financial Analyst Skill",
       "taskType": "Run & Sell",
       "taskTypeSlug": "business",
       "domain": "Product & Business",
@@ -5756,7 +5756,7 @@
     },
     {
       "slug": "finishing-a-development-branch",
-      "name": "Finishing A Development Branch",
+      "name": "Finishing a Development Branch",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -5770,7 +5770,7 @@
     },
     {
       "slug": "flagship",
-      "name": "Flagship",
+      "name": "Cloudflare Flagship",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -5784,7 +5784,7 @@
     },
     {
       "slug": "flowio",
-      "name": "Flowio",
+      "name": "FlowIO",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -5798,7 +5798,7 @@
     },
     {
       "slug": "flowkit",
-      "name": "Flowkit",
+      "name": "FlowKit",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -5812,7 +5812,7 @@
     },
     {
       "slug": "fluidsim",
-      "name": "Fluidsim",
+      "name": "FluidSim",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -5826,7 +5826,7 @@
     },
     {
       "slug": "flutter-add-integration-test",
-      "name": "Flutter Add Integration Test",
+      "name": "Implementing Flutter Integration Tests",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -5840,7 +5840,7 @@
     },
     {
       "slug": "flutter-add-widget-preview",
-      "name": "Flutter Add Widget Preview",
+      "name": "Previewing Flutter Widgets",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -5854,7 +5854,7 @@
     },
     {
       "slug": "flutter-add-widget-test",
-      "name": "Flutter Add Widget Test",
+      "name": "Writing Flutter Widget Tests",
       "taskType": "Test & QA",
       "taskTypeSlug": "test",
       "domain": "Mobile & App Development",
@@ -5868,7 +5868,7 @@
     },
     {
       "slug": "flutter-apply-architecture-best-practices",
-      "name": "Flutter Apply Architecture Best Practices",
+      "name": "Architecting Flutter Applications",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Mobile & App Development",
@@ -5882,7 +5882,7 @@
     },
     {
       "slug": "flutter-build-responsive-layout",
-      "name": "Flutter Build Responsive Layout",
+      "name": "Implementing Adaptive Layouts",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -5896,7 +5896,7 @@
     },
     {
       "slug": "flutter-fix-layout-issues",
-      "name": "Flutter Fix Layout Issues",
+      "name": "Resolving Flutter Layout Errors",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -5910,7 +5910,7 @@
     },
     {
       "slug": "flutter-implement-json-serialization",
-      "name": "Flutter Implement JSON Serialization",
+      "name": "Serializing JSON Manually in Flutter",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -5924,7 +5924,7 @@
     },
     {
       "slug": "flutter-setup-declarative-routing",
-      "name": "Flutter Setup Declarative Routing",
+      "name": "Implementing Routing and Deep Linking",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -5938,7 +5938,7 @@
     },
     {
       "slug": "flutter-setup-localization",
-      "name": "Flutter Setup Localization",
+      "name": "Internationalizing Flutter Applications",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -5952,7 +5952,7 @@
     },
     {
       "slug": "flutter-use-http-package",
-      "name": "Flutter Use HTTP Package",
+      "name": "Implementing Flutter Networking",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Mobile & App Development",
@@ -5994,7 +5994,7 @@
     },
     {
       "slug": "fps-shooter",
-      "name": "Fps Shooter",
+      "name": "FPS shooter",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -6008,7 +6008,7 @@
     },
     {
       "slug": "frameworks-on-cloudflare",
-      "name": "Frameworks ON Cloudflare",
+      "name": "Build with frameworks on Cloudflare",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "Web Development",
@@ -6022,7 +6022,7 @@
     },
     {
       "slug": "free-tools",
-      "name": "Free Tools",
+      "name": "Free Tool Strategy (Engineering as Marketing)",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -6078,7 +6078,7 @@
     },
     {
       "slug": "game-ai",
-      "name": "Game AI",
+      "name": "Game AI architecture",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -6092,7 +6092,7 @@
     },
     {
       "slug": "game-docs",
-      "name": "Game Docs",
+      "name": "Game docs",
       "taskType": "Write & Communicate",
       "taskTypeSlug": "write",
       "domain": "Game Development",
@@ -6106,7 +6106,7 @@
     },
     {
       "slug": "game-feel",
-      "name": "Game Feel",
+      "name": "Game feel (juice)",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Game Development",
@@ -6148,7 +6148,7 @@
     },
     {
       "slug": "game-ui-ux",
-      "name": "Game UI UX",
+      "name": "Game UI/UX",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Game Development",
@@ -6176,7 +6176,7 @@
     },
     {
       "slug": "gate-check",
-      "name": "Gate Check",
+      "name": "Phase Gate Validation",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -6218,7 +6218,7 @@
     },
     {
       "slug": "generating-and-analyzing-sboms",
-      "name": "Generating And Analyzing Sboms",
+      "name": "Generating and Analyzing SBOMs",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -6260,7 +6260,7 @@
     },
     {
       "slug": "genomic-intelligence",
-      "name": "Genomic Intelligence",
+      "name": "Genomic Intelligence — DNA Sequence Models",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Science & Research",
@@ -6274,7 +6274,7 @@
     },
     {
       "slug": "geomaster",
-      "name": "Geomaster",
+      "name": "GeoMaster",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -6288,7 +6288,7 @@
     },
     {
       "slug": "geopandas",
-      "name": "Geopandas",
+      "name": "GeoPandas",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -6316,7 +6316,7 @@
     },
     {
       "slug": "gget",
-      "name": "Gget",
+      "name": "gget",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -6330,7 +6330,7 @@
     },
     {
       "slug": "gh-address-comments",
-      "name": "GH Address Comments",
+      "name": "PR Comment Handler",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -6344,7 +6344,7 @@
     },
     {
       "slug": "gh-fix-ci",
-      "name": "GH Fix CI",
+      "name": "Gh Pr Checks Plan Fix",
       "taskType": "Debug & Fix",
       "taskTypeSlug": "debug",
       "domain": "Software Engineering",
@@ -6372,7 +6372,7 @@
     },
     {
       "slug": "git-guardrails-claude-code",
-      "name": "Git Guardrails Claude Code",
+      "name": "Setup Git Guardrails",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "Software Engineering",
@@ -6386,7 +6386,7 @@
     },
     {
       "slug": "git-workflow-and-versioning",
-      "name": "Git Workflow And Versioning",
+      "name": "Git Workflow and Versioning",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -6428,7 +6428,7 @@
     },
     {
       "slug": "godot-2d-movement",
-      "name": "Godot 2D Movement",
+      "name": "Godot 2D Movement (4.x)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -6442,7 +6442,7 @@
     },
     {
       "slug": "godot-3d-essentials",
-      "name": "Godot 3D Essentials",
+      "name": "Godot 3D Essentials (4.x)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -6456,7 +6456,7 @@
     },
     {
       "slug": "godot-animation",
-      "name": "Godot Animation",
+      "name": "Godot Animation (4.x)",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Game Development",
@@ -6470,7 +6470,7 @@
     },
     {
       "slug": "godot-audio",
-      "name": "Godot Audio",
+      "name": "Godot Audio (4.x)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -6484,7 +6484,7 @@
     },
     {
       "slug": "godot-csharp",
-      "name": "Godot Csharp",
+      "name": "Godot C# / .NET (4.x)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -6498,7 +6498,7 @@
     },
     {
       "slug": "godot-export",
-      "name": "Godot Export",
+      "name": "Godot Export & Builds (4.x)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -6512,7 +6512,7 @@
     },
     {
       "slug": "godot-gdscript",
-      "name": "Godot GDScript",
+      "name": "Godot GDScript (4.x)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -6526,7 +6526,7 @@
     },
     {
       "slug": "godot-gdscript-headless-testing",
-      "name": "Godot GDScript Headless Testing",
+      "name": "Godot GDScript headless testing (4.x)",
       "taskType": "Test & QA",
       "taskTypeSlug": "test",
       "domain": "Game Development",
@@ -6540,7 +6540,7 @@
     },
     {
       "slug": "godot-multiplayer",
-      "name": "Godot Multiplayer",
+      "name": "Godot Multiplayer (4.x high-level)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -6554,7 +6554,7 @@
     },
     {
       "slug": "godot-nodes-scenes",
-      "name": "Godot Nodes Scenes",
+      "name": "Godot Nodes & Scenes (4.x)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -6568,7 +6568,7 @@
     },
     {
       "slug": "godot-physics",
-      "name": "Godot Physics",
+      "name": "Godot Physics (4.x, 2D + 3D)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -6582,7 +6582,7 @@
     },
     {
       "slug": "godot-resources",
-      "name": "Godot Resources",
+      "name": "Godot Resources (4.x)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -6596,7 +6596,7 @@
     },
     {
       "slug": "godot-shaders",
-      "name": "Godot Shaders",
+      "name": "Godot Shaders (4.x)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -6610,7 +6610,7 @@
     },
     {
       "slug": "godot-signals-groups",
-      "name": "Godot Signals Groups",
+      "name": "Godot Signals & Groups (4.x)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -6624,7 +6624,7 @@
     },
     {
       "slug": "godot-tilemap",
-      "name": "Godot Tilemap",
+      "name": "Godot TileMap (4.x TileMapLayer)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -6638,7 +6638,7 @@
     },
     {
       "slug": "godot-ui-control",
-      "name": "Godot UI Control",
+      "name": "Godot UI / Control nodes (4.x)",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Game Development",
@@ -6652,7 +6652,7 @@
     },
     {
       "slug": "golive",
-      "name": "Golive",
+      "name": "golive: ship this app to production, on the user's own accounts",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -6736,7 +6736,7 @@
     },
     {
       "slug": "hardening-docker-containers-for-production",
-      "name": "Hardening Docker Containers For Production",
+      "name": "Hardening Docker Containers for Production",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -6778,7 +6778,7 @@
     },
     {
       "slug": "help",
-      "name": "Help",
+      "name": "/help — old name of /next-step",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -6848,7 +6848,7 @@
     },
     {
       "slug": "hypogenic",
-      "name": "Hypogenic",
+      "name": "HypoGeniC",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -6862,7 +6862,7 @@
     },
     {
       "slug": "hypothesis-generation",
-      "name": "Hypothesis Generation",
+      "name": "Scientific Hypothesis Generation",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -6904,7 +6904,7 @@
     },
     {
       "slug": "imagegen",
-      "name": "Imagegen",
+      "name": "Image Generation Skill",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -6960,7 +6960,7 @@
     },
     {
       "slug": "implementing-api-abuse-detection-with-rate-limiting",
-      "name": "Implementing API Abuse Detection With Rate Limiting",
+      "name": "Implementing API Abuse Detection with Rate Limiting",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7002,7 +7002,7 @@
     },
     {
       "slug": "implementing-aws-config-rules-for-compliance",
-      "name": "Implementing AWS Config Rules For Compliance",
+      "name": "Implementing AWS Config Rules for Compliance",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7044,7 +7044,7 @@
     },
     {
       "slug": "implementing-conditional-access-policies-azure-ad",
-      "name": "Implementing Conditional Access Policies Azure AD",
+      "name": "Implementing Conditional Access Policies in Azure AD",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7058,7 +7058,7 @@
     },
     {
       "slug": "implementing-container-image-minimal-base-with-distroless",
-      "name": "Implementing Container Image Minimal Base With Distroless",
+      "name": "Implementing Container Image Minimal Base with Distroless",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7072,7 +7072,7 @@
     },
     {
       "slug": "implementing-devsecops-security-scanning",
-      "name": "Implementing Devsecops Security Scanning",
+      "name": "Implementing DevSecOps Security Scanning",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7086,7 +7086,7 @@
     },
     {
       "slug": "implementing-endpoint-detection-with-wazuh",
-      "name": "Implementing Endpoint Detection With Wazuh",
+      "name": "Implementing Endpoint Detection with Wazuh",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7100,7 +7100,7 @@
     },
     {
       "slug": "implementing-file-integrity-monitoring-with-aide",
-      "name": "Implementing File Integrity Monitoring With Aide",
+      "name": "Implementing File Integrity Monitoring with AIDE",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7128,7 +7128,7 @@
     },
     {
       "slug": "implementing-github-advanced-security-for-code-scanning",
-      "name": "Implementing GitHub Advanced Security For Code Scanning",
+      "name": "Implementing GitHub Advanced Security for Code Scanning",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7142,7 +7142,7 @@
     },
     {
       "slug": "implementing-hashicorp-vault-dynamic-secrets",
-      "name": "Implementing Hashicorp Vault Dynamic Secrets",
+      "name": "Implementing HashiCorp Vault Dynamic Secrets",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7156,7 +7156,7 @@
     },
     {
       "slug": "implementing-immutable-backup-with-restic",
-      "name": "Implementing Immutable Backup With Restic",
+      "name": "Implementing Immutable Backup with Restic",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7170,7 +7170,7 @@
     },
     {
       "slug": "implementing-infrastructure-as-code-security-scanning",
-      "name": "Implementing Infrastructure AS Code Security Scanning",
+      "name": "Implementing Infrastructure as Code Security Scanning",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7184,7 +7184,7 @@
     },
     {
       "slug": "implementing-iso-27001-information-security-management",
-      "name": "Implementing Iso 27001 Information Security Management",
+      "name": "Implementing ISO 27001 Information Security Management",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7198,7 +7198,7 @@
     },
     {
       "slug": "implementing-kubernetes-network-policy-with-calico",
-      "name": "Implementing Kubernetes Network Policy With Calico",
+      "name": "Implementing Kubernetes Network Policy with Calico",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7226,7 +7226,7 @@
     },
     {
       "slug": "implementing-llm-guardrails-for-security",
-      "name": "Implementing LLM Guardrails For Security",
+      "name": "Implementing LLM Guardrails for Security",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7240,7 +7240,7 @@
     },
     {
       "slug": "implementing-mtls-for-zero-trust-services",
-      "name": "Implementing Mtls For Zero Trust Services",
+      "name": "Implementing mTLS for Zero Trust Services",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7254,7 +7254,7 @@
     },
     {
       "slug": "implementing-passwordless-authentication-with-fido2",
-      "name": "Implementing Passwordless Authentication With Fido2",
+      "name": "Implementing Passwordless Authentication with FIDO2",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7268,7 +7268,7 @@
     },
     {
       "slug": "implementing-pci-dss-compliance-controls",
-      "name": "Implementing Pci Dss Compliance Controls",
+      "name": "Implementing PCI DSS Compliance Controls",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7282,7 +7282,7 @@
     },
     {
       "slug": "implementing-rbac-hardening-for-kubernetes",
-      "name": "Implementing RBAC Hardening For Kubernetes",
+      "name": "Implementing RBAC Hardening for Kubernetes",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7296,7 +7296,7 @@
     },
     {
       "slug": "implementing-secret-scanning-with-gitleaks",
-      "name": "Implementing Secret Scanning With Gitleaks",
+      "name": "Implementing Secret Scanning with Gitleaks",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7310,7 +7310,7 @@
     },
     {
       "slug": "implementing-secrets-management-with-vault",
-      "name": "Implementing Secrets Management With Vault",
+      "name": "Implementing Secrets Management with Vault",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7324,7 +7324,7 @@
     },
     {
       "slug": "implementing-supply-chain-security-with-in-toto",
-      "name": "Implementing Supply Chain Security With IN Toto",
+      "name": "Implementing Supply Chain Security with in-toto",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7338,7 +7338,7 @@
     },
     {
       "slug": "implementing-threat-modeling-with-mitre-attack",
-      "name": "Implementing Threat Modeling With Mitre Attack",
+      "name": "Implementing Threat Modeling with MITRE ATT&CK",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7352,7 +7352,7 @@
     },
     {
       "slug": "implementing-vulnerability-remediation-sla",
-      "name": "Implementing Vulnerability Remediation Sla",
+      "name": "Implementing Vulnerability Remediation SLA",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7366,7 +7366,7 @@
     },
     {
       "slug": "implementing-web-application-logging-with-modsecurity",
-      "name": "Implementing Web Application Logging With Modsecurity",
+      "name": "Implementing Web Application Logging with ModSecurity",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7380,7 +7380,7 @@
     },
     {
       "slug": "implementing-zero-trust-in-cloud",
-      "name": "Implementing Zero Trust IN Cloud",
+      "name": "Implementing Zero Trust in Cloud",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -7436,7 +7436,7 @@
     },
     {
       "slug": "influencer-marketing",
-      "name": "Influencer Marketing",
+      "name": "Influencer & Creator Marketing",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -7464,7 +7464,7 @@
     },
     {
       "slug": "input-systems",
-      "name": "Input Systems",
+      "name": "Input systems",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -7478,7 +7478,7 @@
     },
     {
       "slug": "install-atk",
-      "name": "Install Atk",
+      "name": "Install ATK",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -7506,7 +7506,7 @@
     },
     {
       "slug": "internal-comms-2",
-      "name": "Internal Comms",
+      "name": "internal-comms — Tactical Internal Change-Management Authoring",
       "taskType": "Write & Communicate",
       "taskTypeSlug": "write",
       "domain": "Product & Business",
@@ -7520,7 +7520,7 @@
     },
     {
       "slug": "interview-me",
-      "name": "Interview ME",
+      "name": "Interview Me",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -7548,7 +7548,7 @@
     },
     {
       "slug": "iso-standards-readiness",
-      "name": "Iso Standards Readiness",
+      "name": "ISO Standards Readiness Evidence Preparation",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -7562,7 +7562,7 @@
     },
     {
       "slug": "itch-publish",
-      "name": "Itch Publish",
+      "name": "itch.io Publish (butler)",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Game Development",
@@ -7576,7 +7576,7 @@
     },
     {
       "slug": "jira-expert",
-      "name": "Jira Expert",
+      "name": "Atlassian Jira Expert",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Product & Business",
@@ -7590,7 +7590,7 @@
     },
     {
       "slug": "json-canvas",
-      "name": "JSON Canvas",
+      "name": "JSON Canvas Skill",
       "taskType": "Create Documents & Slides",
       "taskTypeSlug": "office",
       "domain": "Office & Productivity",
@@ -7604,7 +7604,7 @@
     },
     {
       "slug": "jupyter-notebook",
-      "name": "Jupyter Notebook",
+      "name": "Jupyter Notebook Skill",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "AI & Agents",
@@ -7618,7 +7618,7 @@
     },
     {
       "slug": "k2",
-      "name": "K2",
+      "name": "Cloudflare K2",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -7646,7 +7646,7 @@
     },
     {
       "slug": "knowledge-ops",
-      "name": "Knowledge Ops",
+      "name": "knowledge-ops",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Product & Business",
@@ -7660,7 +7660,7 @@
     },
     {
       "slug": "kql",
-      "name": "KQL",
+      "name": "KQL Mastery",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -7674,7 +7674,7 @@
     },
     {
       "slug": "lab-hardware-cad",
-      "name": "Lab Hardware Cad",
+      "name": "Lab Hardware CAD",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -7688,7 +7688,7 @@
     },
     {
       "slug": "labarchive-integration",
-      "name": "Labarchive Integration",
+      "name": "LabArchives Integration",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Science & Research",
@@ -7702,7 +7702,7 @@
     },
     {
       "slug": "lamindb",
-      "name": "Lamindb",
+      "name": "LaminDB",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -7730,7 +7730,7 @@
     },
     {
       "slug": "latchbio-integration",
-      "name": "Latchbio Integration",
+      "name": "LatchBio Integration",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Science & Research",
@@ -7744,7 +7744,7 @@
     },
     {
       "slug": "latex-posters",
-      "name": "Latex Posters",
+      "name": "LaTeX Research Posters",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -7758,7 +7758,7 @@
     },
     {
       "slug": "launch",
-      "name": "Launch",
+      "name": "Launch Strategy",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -7800,7 +7800,7 @@
     },
     {
       "slug": "level-design",
-      "name": "Level Design",
+      "name": "Level design",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Game Development",
@@ -7842,7 +7842,7 @@
     },
     {
       "slug": "liteparse",
-      "name": "Liteparse",
+      "name": "LiteParse — Local Document Parsing",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -7870,7 +7870,7 @@
     },
     {
       "slug": "localize",
-      "name": "Localize",
+      "name": "Localization Pipeline",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -7898,7 +7898,7 @@
     },
     {
       "slug": "love2d-core",
-      "name": "Love2d Core",
+      "name": "LÖVE (Love2D) Core",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -7926,7 +7926,7 @@
     },
     {
       "slug": "mageck",
-      "name": "Mageck",
+      "name": "MAGeCK pooled-screen analysis",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -7968,7 +7968,7 @@
     },
     {
       "slug": "markdown-mermaid-writing",
-      "name": "Markdown Mermaid Writing",
+      "name": "Markdown and Mermaid Writing",
       "taskType": "Write & Communicate",
       "taskTypeSlug": "write",
       "domain": "Science & Research",
@@ -8010,7 +8010,7 @@
     },
     {
       "slug": "marketing-ideas",
-      "name": "Marketing Ideas",
+      "name": "Marketing Ideas for SaaS",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -8052,7 +8052,7 @@
     },
     {
       "slug": "marketing-psychology",
-      "name": "Marketing Psychology",
+      "name": "Marketing Psychology & Mental Models",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -8066,7 +8066,7 @@
     },
     {
       "slug": "markitdown",
-      "name": "Markitdown",
+      "name": "MarkItDown",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -8094,7 +8094,7 @@
     },
     {
       "slug": "matlab",
-      "name": "Matlab",
+      "name": "MATLAB and GNU Octave",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -8122,7 +8122,7 @@
     },
     {
       "slug": "mcp-builder",
-      "name": "MCP Builder",
+      "name": "MCP Server Development Guide",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -8136,7 +8136,7 @@
     },
     {
       "slug": "mcp-builder-2",
-      "name": "MCP Builder",
+      "name": "MCP Server Development Guide",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -8164,7 +8164,7 @@
     },
     {
       "slug": "meeting-analyzer",
-      "name": "Meeting Analyzer",
+      "name": "Meeting Insights Analyzer",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Product & Business",
@@ -8192,7 +8192,7 @@
     },
     {
       "slug": "microsoft-foundry",
-      "name": "Microsoft Foundry",
+      "name": "Microsoft Foundry Skill",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -8206,7 +8206,7 @@
     },
     {
       "slug": "migrate-to-codex",
-      "name": "Migrate TO Codex",
+      "name": "Migrate to Codex",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -8220,7 +8220,7 @@
     },
     {
       "slug": "migrate-to-shoehorn",
-      "name": "Migrate TO Shoehorn",
+      "name": "Migrate to Shoehorn",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -8276,7 +8276,7 @@
     },
     {
       "slug": "molfeat",
-      "name": "Molfeat",
+      "name": "Molfeat — Small-molecule featurization",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -8290,7 +8290,7 @@
     },
     {
       "slug": "month-end-close",
-      "name": "Month End Close",
+      "name": "Month-End Close",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Product & Business",
@@ -8304,7 +8304,7 @@
     },
     {
       "slug": "ncats-arax",
-      "name": "Ncats Arax",
+      "name": "NCATS ARAX",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -8318,7 +8318,7 @@
     },
     {
       "slug": "netlify-deploy",
-      "name": "Netlify Deploy",
+      "name": "Netlify Deployment Skill",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -8332,7 +8332,7 @@
     },
     {
       "slug": "networkx",
-      "name": "Networkx",
+      "name": "NetworkX",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -8346,7 +8346,7 @@
     },
     {
       "slug": "neurokit2",
-      "name": "Neurokit2",
+      "name": "NeuroKit2",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -8360,7 +8360,7 @@
     },
     {
       "slug": "neuropixels-analysis",
-      "name": "Neuropixels Analysis",
+      "name": "Neuropixels Data Analysis",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -8374,7 +8374,7 @@
     },
     {
       "slug": "next-step",
-      "name": "Next Step",
+      "name": "Next Step — What Do I Do Next?",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -8402,7 +8402,7 @@
     },
     {
       "slug": "nextjs-on-cloudflare",
-      "name": "Next.js ON Cloudflare",
+      "name": "Next.js on Cloudflare",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "Web Development",
@@ -8416,7 +8416,7 @@
     },
     {
       "slug": "nmrglue",
-      "name": "Nmrglue",
+      "name": "nmrglue: calibrated 1D FID processing",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -8430,7 +8430,7 @@
     },
     {
       "slug": "notion-knowledge-capture",
-      "name": "Notion Knowledge Capture",
+      "name": "Knowledge Capture",
       "taskType": "Create Documents & Slides",
       "taskTypeSlug": "office",
       "domain": "Product & Business",
@@ -8444,7 +8444,7 @@
     },
     {
       "slug": "notion-meeting-intelligence",
-      "name": "Notion Meeting Intelligence",
+      "name": "Meeting Intelligence",
       "taskType": "Create Documents & Slides",
       "taskTypeSlug": "office",
       "domain": "Product & Business",
@@ -8458,7 +8458,7 @@
     },
     {
       "slug": "notion-research-documentation",
-      "name": "Notion Research Documentation",
+      "name": "Research & Documentation",
       "taskType": "Create Documents & Slides",
       "taskTypeSlug": "office",
       "domain": "Product & Business",
@@ -8472,7 +8472,7 @@
     },
     {
       "slug": "notion-spec-to-implementation",
-      "name": "Notion Spec TO Implementation",
+      "name": "Spec to Implementation",
       "taskType": "Create Documents & Slides",
       "taskTypeSlug": "office",
       "domain": "Product & Business",
@@ -8486,7 +8486,7 @@
     },
     {
       "slug": "nwb-conversion",
-      "name": "Nwb Conversion",
+      "name": "Validated NWB conversion",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -8500,7 +8500,7 @@
     },
     {
       "slug": "observability-and-instrumentation",
-      "name": "Observability And Instrumentation",
+      "name": "Observability and Instrumentation",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "Software Engineering",
@@ -8514,7 +8514,7 @@
     },
     {
       "slug": "obsidian-bases",
-      "name": "Obsidian Bases",
+      "name": "Obsidian Bases Skill",
       "taskType": "Create Documents & Slides",
       "taskTypeSlug": "office",
       "domain": "Office & Productivity",
@@ -8556,7 +8556,7 @@
     },
     {
       "slug": "obsidian-markdown",
-      "name": "Obsidian Markdown",
+      "name": "Obsidian Flavored Markdown Skill",
       "taskType": "Create Documents & Slides",
       "taskTypeSlug": "office",
       "domain": "Office & Productivity",
@@ -8570,7 +8570,7 @@
     },
     {
       "slug": "offers",
-      "name": "Offers",
+      "name": "Offer Design",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -8584,7 +8584,7 @@
     },
     {
       "slug": "omero-integration",
-      "name": "Omero Integration",
+      "name": "OMERO Integration",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -8612,7 +8612,7 @@
     },
     {
       "slug": "onboarding",
-      "name": "Onboarding",
+      "name": "Onboarding CRO",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -8626,7 +8626,7 @@
     },
     {
       "slug": "onekgpd",
-      "name": "Onekgpd",
+      "name": "OneKGPd: Individual-Level Queries over the 1000 Genomes Project",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -8682,7 +8682,7 @@
     },
     {
       "slug": "openpiv",
-      "name": "Openpiv",
+      "name": "OpenPIV",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -8710,7 +8710,7 @@
     },
     {
       "slug": "optimize-for-gpu",
-      "name": "Optimize For Gpu",
+      "name": "GPU Optimization for Python with NVIDIA",
       "taskType": "Review & Improve",
       "taskTypeSlug": "review",
       "domain": "Science & Research",
@@ -8724,7 +8724,7 @@
     },
     {
       "slug": "pacsomatic",
-      "name": "Pacsomatic",
+      "name": "pacsomatic",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -8752,7 +8752,7 @@
     },
     {
       "slug": "paperclip",
-      "name": "Paperclip",
+      "name": "Paperclip CLI",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -8780,7 +8780,7 @@
     },
     {
       "slug": "parallel-web",
-      "name": "Parallel Web",
+      "name": "Parallel Web Toolkit",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -8794,7 +8794,7 @@
     },
     {
       "slug": "partnerships-architect",
-      "name": "Partnerships Architect",
+      "name": "partnerships-architect",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Product & Business",
@@ -8836,7 +8836,7 @@
     },
     {
       "slug": "pathml",
-      "name": "Pathml",
+      "name": "PathML",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -8878,7 +8878,7 @@
     },
     {
       "slug": "paywalls",
-      "name": "Paywalls",
+      "name": "Paywall and Upgrade Screen CRO",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -8892,7 +8892,7 @@
     },
     {
       "slug": "pdf",
-      "name": "PDF",
+      "name": "PDF Processing Guide",
       "taskType": "Create Documents & Slides",
       "taskTypeSlug": "office",
       "domain": "Office & Productivity",
@@ -8906,7 +8906,7 @@
     },
     {
       "slug": "pdf-2",
-      "name": "PDF",
+      "name": "PDF Skill",
       "taskType": "Create Documents & Slides",
       "taskTypeSlug": "office",
       "domain": "Office & Productivity",
@@ -8934,7 +8934,7 @@
     },
     {
       "slug": "pennylane",
-      "name": "Pennylane",
+      "name": "PennyLane",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -8948,7 +8948,7 @@
     },
     {
       "slug": "perf-profile",
-      "name": "Perf Profile",
+      "name": "Performance Profile",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -8976,7 +8976,7 @@
     },
     {
       "slug": "performance-optimization",
-      "name": "Performance Optimization",
+      "name": "Performance optimization",
       "taskType": "Review & Improve",
       "taskTypeSlug": "review",
       "domain": "Game Development",
@@ -9032,7 +9032,7 @@
     },
     {
       "slug": "performing-container-security-scanning-with-trivy",
-      "name": "Performing Container Security Scanning With Trivy",
+      "name": "Performing Container Security Scanning with Trivy",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -9060,7 +9060,7 @@
     },
     {
       "slug": "performing-memory-forensics-with-volatility3",
-      "name": "Performing Memory Forensics With Volatility3",
+      "name": "Performing Memory Forensics with Volatility 3",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -9074,7 +9074,7 @@
     },
     {
       "slug": "performing-network-forensics-with-wireshark",
-      "name": "Performing Network Forensics With Wireshark",
+      "name": "Performing Network Forensics with Wireshark",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -9116,7 +9116,7 @@
     },
     {
       "slug": "performing-threat-modeling-with-owasp-threat-dragon",
-      "name": "Performing Threat Modeling With Owasp Threat Dragon",
+      "name": "Performing Threat Modeling with OWASP Threat Dragon",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -9130,7 +9130,7 @@
     },
     {
       "slug": "phaser-arcade-physics",
-      "name": "Phaser Arcade Physics",
+      "name": "Phaser 4 Arcade Physics",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -9144,7 +9144,7 @@
     },
     {
       "slug": "phaser-core",
-      "name": "Phaser Core",
+      "name": "Phaser 4 core",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -9172,7 +9172,7 @@
     },
     {
       "slug": "physics-tuning",
-      "name": "Physics Tuning",
+      "name": "Physics tuning",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -9186,7 +9186,7 @@
     },
     {
       "slug": "pi-agent",
-      "name": "PI Agent",
+      "name": "Pi Agent",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "Science & Research",
@@ -9200,7 +9200,7 @@
     },
     {
       "slug": "pixijs-rendering",
-      "name": "Pixijs Rendering",
+      "name": "PixiJS 8 rendering for games",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -9214,7 +9214,7 @@
     },
     {
       "slug": "pkpd-modeling",
-      "name": "Pkpd Modeling",
+      "name": "Pharmacokinetic and Pharmacodynamic Modelling",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -9228,7 +9228,7 @@
     },
     {
       "slug": "planning-and-task-breakdown",
-      "name": "Planning And Task Breakdown",
+      "name": "Planning and Task Breakdown",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Software Engineering",
@@ -9270,7 +9270,7 @@
     },
     {
       "slug": "playwright",
-      "name": "Playwright",
+      "name": "Playwright CLI Skill",
       "taskType": "Test & QA",
       "taskTypeSlug": "test",
       "domain": "Web Development",
@@ -9284,7 +9284,7 @@
     },
     {
       "slug": "playwright-interactive",
-      "name": "Playwright Interactive",
+      "name": "Playwright Interactive Skill",
       "taskType": "Test & QA",
       "taskTypeSlug": "test",
       "domain": "Web Development",
@@ -9312,7 +9312,7 @@
     },
     {
       "slug": "pm-skills",
-      "name": "PM Skills",
+      "name": "Project Management — Domain Orchestrator & Delivery Loop",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Product & Business",
@@ -9326,7 +9326,7 @@
     },
     {
       "slug": "podcast-generation",
-      "name": "Podcast Generation",
+      "name": "Podcast Generation with GPT Realtime Mini",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -9354,7 +9354,7 @@
     },
     {
       "slug": "polars-bio",
-      "name": "Polars Bio",
+      "name": "polars-bio",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Science & Research",
@@ -9368,7 +9368,7 @@
     },
     {
       "slug": "popups",
-      "name": "Popups",
+      "name": "Popup CRO",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -9382,7 +9382,7 @@
     },
     {
       "slug": "pptx",
-      "name": "Pptx",
+      "name": "PPTX creation, editing, and analysis",
       "taskType": "Create Documents & Slides",
       "taskTypeSlug": "office",
       "domain": "Office & Productivity",
@@ -9396,7 +9396,7 @@
     },
     {
       "slug": "pptx-posters",
-      "name": "Pptx Posters",
+      "name": "PPTX posters",
       "taskType": "Create Documents & Slides",
       "taskTypeSlug": "office",
       "domain": "Science & Research",
@@ -9424,7 +9424,7 @@
     },
     {
       "slug": "pricing",
-      "name": "Pricing",
+      "name": "Pricing Strategy",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -9438,7 +9438,7 @@
     },
     {
       "slug": "pricing-strategist",
-      "name": "Pricing Strategist",
+      "name": "pricing-strategist",
       "taskType": "Run & Sell",
       "taskTypeSlug": "business",
       "domain": "Product & Business",
@@ -9452,7 +9452,7 @@
     },
     {
       "slug": "primekg",
-      "name": "Primekg",
+      "name": "PrimeKG Knowledge Graph",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -9466,7 +9466,7 @@
     },
     {
       "slug": "primer-design",
-      "name": "Primer Design",
+      "name": "Primer design and specificity",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -9480,7 +9480,7 @@
     },
     {
       "slug": "prioritizing-vulnerabilities-with-cvss-scoring",
-      "name": "Prioritizing Vulnerabilities With Cvss Scoring",
+      "name": "Prioritizing Vulnerabilities with CVSS Scoring",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -9494,7 +9494,7 @@
     },
     {
       "slug": "procedural-gen",
-      "name": "Procedural Gen",
+      "name": "Procedural generation",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -9508,7 +9508,7 @@
     },
     {
       "slug": "process-mapper",
-      "name": "Process Mapper",
+      "name": "process-mapper",
       "taskType": "Run & Sell",
       "taskTypeSlug": "business",
       "domain": "Product & Business",
@@ -9522,7 +9522,7 @@
     },
     {
       "slug": "procurement-optimizer",
-      "name": "Procurement Optimizer",
+      "name": "Procurement Optimizer — Spend Categorization + Supplier Rationalization",
       "taskType": "Run & Sell",
       "taskTypeSlug": "business",
       "domain": "Product & Business",
@@ -9578,7 +9578,7 @@
     },
     {
       "slug": "product-marketing",
-      "name": "Product Marketing",
+      "name": "Product Marketing Context",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -9592,7 +9592,7 @@
     },
     {
       "slug": "product-skills",
-      "name": "Product Skills",
+      "name": "Product Team — Domain Orchestrator & Discovery Loop",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Product & Business",
@@ -9648,7 +9648,7 @@
     },
     {
       "slug": "project-settings",
-      "name": "Project Settings",
+      "name": "/project-settings — view or change project config",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -9662,7 +9662,7 @@
     },
     {
       "slug": "project-stage-detect",
-      "name": "Project Stage Detect",
+      "name": "Project Stage Detection",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -9704,7 +9704,7 @@
     },
     {
       "slug": "protocolsio-integration",
-      "name": "Protocolsio Integration",
+      "name": "protocols.io Integration",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -9760,7 +9760,7 @@
     },
     {
       "slug": "public-relations",
-      "name": "Public Relations",
+      "name": "Public Relations & Earned Media",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -9774,7 +9774,7 @@
     },
     {
       "slug": "pufferlib",
-      "name": "Pufferlib",
+      "name": "PufferLib",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -9802,7 +9802,7 @@
     },
     {
       "slug": "pybamm",
-      "name": "Pybamm",
+      "name": "PyBaMM battery experiments",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -9816,7 +9816,7 @@
     },
     {
       "slug": "pycalphad",
-      "name": "Pycalphad",
+      "name": "pycalphad: TDB equilibrium calculations",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -9830,7 +9830,7 @@
     },
     {
       "slug": "pydeseq2",
-      "name": "Pydeseq2",
+      "name": "PyDESeq2",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -9844,7 +9844,7 @@
     },
     {
       "slug": "pydicom",
-      "name": "Pydicom",
+      "name": "pydicom",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -9858,7 +9858,7 @@
     },
     {
       "slug": "pygame-core",
-      "name": "Pygame Core",
+      "name": "pygame Core",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -9872,7 +9872,7 @@
     },
     {
       "slug": "pyhealth",
-      "name": "Pyhealth",
+      "name": "PyHealth",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -9886,7 +9886,7 @@
     },
     {
       "slug": "pylabrobot",
-      "name": "Pylabrobot",
+      "name": "PyLabRobot",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -9900,7 +9900,7 @@
     },
     {
       "slug": "pymatgen",
-      "name": "Pymatgen",
+      "name": "pymatgen",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -9914,7 +9914,7 @@
     },
     {
       "slug": "pymc",
-      "name": "Pymc",
+      "name": "PyMC Bayesian Modeling",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -9928,7 +9928,7 @@
     },
     {
       "slug": "pymoo",
-      "name": "Pymoo",
+      "name": "Pymoo - Multi-Objective Optimization in Python",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -9942,7 +9942,7 @@
     },
     {
       "slug": "pyopenms",
-      "name": "Pyopenms",
+      "name": "PyOpenMS",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -9956,7 +9956,7 @@
     },
     {
       "slug": "pysam",
-      "name": "Pysam",
+      "name": "pysam",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -9970,7 +9970,7 @@
     },
     {
       "slug": "pytdc",
-      "name": "Pytdc",
+      "name": "PyTDC (Therapeutics Data Commons)",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -9984,7 +9984,7 @@
     },
     {
       "slug": "pytorch-lightning",
-      "name": "Pytorch Lightning",
+      "name": "PyTorch Lightning",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -10026,7 +10026,7 @@
     },
     {
       "slug": "qiime2-amplicon",
-      "name": "Qiime2 Amplicon",
+      "name": "QIIME 2 paired-end 16S amplicons",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -10068,7 +10068,7 @@
     },
     {
       "slug": "qutip",
-      "name": "Qutip",
+      "name": "QuTiP 5",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -10082,7 +10082,7 @@
     },
     {
       "slug": "rdkit",
-      "name": "Rdkit",
+      "name": "RDKit Cheminformatics Toolkit",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -10096,7 +10096,7 @@
     },
     {
       "slug": "receiving-code-review",
-      "name": "Receiving Code Review",
+      "name": "Code Review Reception",
       "taskType": "Review & Improve",
       "taskTypeSlug": "review",
       "domain": "Software Engineering",
@@ -10110,7 +10110,7 @@
     },
     {
       "slug": "referrals",
-      "name": "Referrals",
+      "name": "Referral & Affiliate Programs",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -10152,7 +10152,7 @@
     },
     {
       "slug": "relion",
-      "name": "Relion",
+      "name": "RELION single-particle refinement",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -10166,7 +10166,7 @@
     },
     {
       "slug": "relsa-severity-assessment",
-      "name": "Relsa Severity Assessment",
+      "name": "RELSA severity assessment and exploratory score forecasting",
       "taskType": "Review & Improve",
       "taskTypeSlug": "review",
       "domain": "Science & Research",
@@ -10180,7 +10180,7 @@
     },
     {
       "slug": "render-deploy",
-      "name": "Render Deploy",
+      "name": "Deploy to Render",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -10222,7 +10222,7 @@
     },
     {
       "slug": "research-grants",
-      "name": "Research Grants",
+      "name": "Research Grant Writing",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -10292,7 +10292,7 @@
     },
     {
       "slug": "reverse-document",
-      "name": "Reverse Document",
+      "name": "Reverse Documentation",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -10320,7 +10320,7 @@
     },
     {
       "slug": "review-all-gdds",
-      "name": "Review All Gdds",
+      "name": "Review All GDDs",
       "taskType": "Review & Improve",
       "taskTypeSlug": "review",
       "domain": "Game Development",
@@ -10334,7 +10334,7 @@
     },
     {
       "slug": "revops",
-      "name": "Revops",
+      "name": "RevOps",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -10348,7 +10348,7 @@
     },
     {
       "slug": "rfp-responder",
-      "name": "Rfp Responder",
+      "name": "rfp-responder",
       "taskType": "Run & Sell",
       "taskTypeSlug": "business",
       "domain": "Product & Business",
@@ -10376,7 +10376,7 @@
     },
     {
       "slug": "roblox-characters",
-      "name": "Roblox Characters",
+      "name": "Roblox characters",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -10390,7 +10390,7 @@
     },
     {
       "slug": "roblox-datastores",
-      "name": "Roblox Datastores",
+      "name": "Roblox DataStores",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -10404,7 +10404,7 @@
     },
     {
       "slug": "roblox-luau",
-      "name": "Roblox Luau",
+      "name": "Roblox Luau scripting",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -10418,7 +10418,7 @@
     },
     {
       "slug": "roblox-networking",
-      "name": "Roblox Networking",
+      "name": "Roblox networking",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -10432,7 +10432,7 @@
     },
     {
       "slug": "roblox-physics",
-      "name": "Roblox Physics",
+      "name": "Roblox physics",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -10446,7 +10446,7 @@
     },
     {
       "slug": "roblox-simulator-economy",
-      "name": "Roblox Simulator Economy",
+      "name": "Roblox simulator economy",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -10460,7 +10460,7 @@
     },
     {
       "slug": "roblox-studio-workflow",
-      "name": "Roblox Studio Workflow",
+      "name": "Roblox Studio workflow",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -10502,7 +10502,7 @@
     },
     {
       "slug": "rowan",
-      "name": "Rowan",
+      "name": "Rowan: Cloud-Native Molecular-Modeling and Drug-Design Workflows",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -10516,7 +10516,7 @@
     },
     {
       "slug": "rpg",
-      "name": "Rpg",
+      "name": "RPG",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -10572,7 +10572,7 @@
     },
     {
       "slug": "sandbox-migrate-to-next",
-      "name": "Sandbox Migrate TO Next",
+      "name": "Migrate stable → Sandbox SDK 1.0 preview (@next)",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -10586,7 +10586,7 @@
     },
     {
       "slug": "sandbox-next",
-      "name": "Sandbox Next",
+      "name": "Sandbox SDK — @next (1.0 preview)",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -10600,7 +10600,7 @@
     },
     {
       "slug": "sandbox-stable",
-      "name": "Sandbox Stable",
+      "name": "Sandbox SDK — stable package",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -10614,7 +10614,7 @@
     },
     {
       "slug": "save-systems",
-      "name": "Save Systems",
+      "name": "Save systems",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -10642,7 +10642,7 @@
     },
     {
       "slug": "scanning-kubernetes-manifests-with-kubesec",
-      "name": "Scanning Kubernetes Manifests With Kubesec",
+      "name": "Scanning Kubernetes Manifests with Kubesec",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -10656,7 +10656,7 @@
     },
     {
       "slug": "scanpy",
-      "name": "Scanpy",
+      "name": "Scanpy: Single-Cell Analysis",
       "taskType": "Data & Databases",
       "taskTypeSlug": "data",
       "domain": "Science & Research",
@@ -10670,7 +10670,7 @@
     },
     {
       "slug": "schema",
-      "name": "Schema",
+      "name": "Schema Markup",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -10726,7 +10726,7 @@
     },
     {
       "slug": "scientific-schematics",
-      "name": "Scientific Schematics",
+      "name": "Scientific Schematics and Diagrams",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -10782,7 +10782,7 @@
     },
     {
       "slug": "scikit-bio",
-      "name": "Scikit Bio",
+      "name": "scikit-bio",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -10796,7 +10796,7 @@
     },
     {
       "slug": "scikit-learn",
-      "name": "Scikit Learn",
+      "name": "Scikit-learn",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -10810,7 +10810,7 @@
     },
     {
       "slug": "scikit-survival",
-      "name": "Scikit Survival",
+      "name": "scikit-survival",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -10838,7 +10838,7 @@
     },
     {
       "slug": "screenshot",
-      "name": "Screenshot",
+      "name": "Screenshot Capture",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Web Development",
@@ -10852,7 +10852,7 @@
     },
     {
       "slug": "scrum-master",
-      "name": "Scrum Master",
+      "name": "Scrum Master Expert",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Product & Business",
@@ -10866,7 +10866,7 @@
     },
     {
       "slug": "scvelo",
-      "name": "Scvelo",
+      "name": "scVelo RNA Velocity",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -10880,7 +10880,7 @@
     },
     {
       "slug": "scvi-tools",
-      "name": "Scvi Tools",
+      "name": "scvi-tools",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -10894,7 +10894,7 @@
     },
     {
       "slug": "seaborn",
-      "name": "Seaborn",
+      "name": "Seaborn Statistical Visualization",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -10936,7 +10936,7 @@
     },
     {
       "slug": "security-and-hardening",
-      "name": "Security And Hardening",
+      "name": "Security and Hardening",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Software Engineering",
@@ -11006,7 +11006,7 @@
     },
     {
       "slug": "security-threat-model",
-      "name": "Security Threat Model",
+      "name": "Threat Model Source Code Repo",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -11020,7 +11020,7 @@
     },
     {
       "slug": "senior-pm",
-      "name": "Senior PM",
+      "name": "Senior Project Management Expert",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Product & Business",
@@ -11034,7 +11034,7 @@
     },
     {
       "slug": "sentry",
-      "name": "Sentry",
+      "name": "Sentry (Read-only Observability)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -11062,7 +11062,7 @@
     },
     {
       "slug": "settings",
-      "name": "Settings",
+      "name": "/settings — old name of /project-settings",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -11076,7 +11076,7 @@
     },
     {
       "slug": "setup-engine",
-      "name": "Setup Engine",
+      "name": "Engine Setup",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -11090,7 +11090,7 @@
     },
     {
       "slug": "setup-matt-pocock-skills",
-      "name": "Setup Matt Pocock Skills",
+      "name": "Setup Matt Pocock's Skills",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -11118,7 +11118,7 @@
     },
     {
       "slug": "shader-programming",
-      "name": "Shader Programming",
+      "name": "Shader programming (cross-engine)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -11132,7 +11132,7 @@
     },
     {
       "slug": "shap",
-      "name": "Shap",
+      "name": "SHAP",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -11146,7 +11146,7 @@
     },
     {
       "slug": "shipping-and-launch",
-      "name": "Shipping And Launch",
+      "name": "Shipping and Launch",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Software Engineering",
@@ -11160,7 +11160,7 @@
     },
     {
       "slug": "signup",
-      "name": "Signup",
+      "name": "Signup Flow CRO",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -11174,7 +11174,7 @@
     },
     {
       "slug": "simpy",
-      "name": "Simpy",
+      "name": "SimPy",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -11286,7 +11286,7 @@
     },
     {
       "slug": "slack-gif-creator",
-      "name": "Slack Gif Creator",
+      "name": "Slack GIF Creator",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Design & UX",
@@ -11328,7 +11328,7 @@
     },
     {
       "slug": "sms",
-      "name": "Sms",
+      "name": "SMS Marketing",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -11356,7 +11356,7 @@
     },
     {
       "slug": "social",
-      "name": "Social",
+      "name": "Social Content",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Marketing & Growth",
@@ -11384,7 +11384,7 @@
     },
     {
       "slug": "source-driven-development",
-      "name": "Source Driven Development",
+      "name": "Source-Driven Development",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -11398,7 +11398,7 @@
     },
     {
       "slug": "spec-driven-development",
-      "name": "Spec Driven Development",
+      "name": "Spec-Driven Development",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Software Engineering",
@@ -11412,7 +11412,7 @@
     },
     {
       "slug": "spec-to-repo",
-      "name": "Spec TO Repo",
+      "name": "Spec to Repo",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Product & Business",
@@ -11426,7 +11426,7 @@
     },
     {
       "slug": "speech",
-      "name": "Speech",
+      "name": "Speech Generation Skill",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -11482,7 +11482,7 @@
     },
     {
       "slug": "start",
-      "name": "Start",
+      "name": "Guided Onboarding",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -11510,7 +11510,7 @@
     },
     {
       "slug": "statistical-power",
-      "name": "Statistical Power",
+      "name": "Statistical Power & Sample Size",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -11524,7 +11524,7 @@
     },
     {
       "slug": "statsmodels",
-      "name": "Statsmodels",
+      "name": "Statsmodels: Statistical Modeling and Econometrics",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -11538,7 +11538,7 @@
     },
     {
       "slug": "steam-publish",
-      "name": "Steam Publish",
+      "name": "Steam Publish (Steamworks + SteamPipe)",
       "taskType": "Market & Grow",
       "taskTypeSlug": "market",
       "domain": "Game Development",
@@ -11594,7 +11594,7 @@
     },
     {
       "slug": "subagent-driven-development",
-      "name": "Subagent Driven Development",
+      "name": "Subagent-Driven Development",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -11636,7 +11636,7 @@
     },
     {
       "slug": "survival-crafting",
-      "name": "Survival Crafting",
+      "name": "Survival crafting",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -11650,7 +11650,7 @@
     },
     {
       "slug": "sympy",
-      "name": "Sympy",
+      "name": "SymPy - Symbolic Mathematics in Python",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -11678,7 +11678,7 @@
     },
     {
       "slug": "tamarind",
-      "name": "Tamarind",
+      "name": "Tamarind Bio",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -11706,7 +11706,7 @@
     },
     {
       "slug": "tdd",
-      "name": "TDD",
+      "name": "Test-Driven Development",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -11762,7 +11762,7 @@
     },
     {
       "slug": "team-communications",
-      "name": "Team Communications",
+      "name": "Internal Comms",
       "taskType": "Plan & Architect",
       "taskTypeSlug": "plan",
       "domain": "Product & Business",
@@ -11874,7 +11874,7 @@
     },
     {
       "slug": "teams-app-developer",
-      "name": "Teams App Developer",
+      "name": "Microsoft 365 Agents Toolkit Skill",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "AI & Agents",
@@ -11902,7 +11902,7 @@
     },
     {
       "slug": "tellurium",
-      "name": "Tellurium",
+      "name": "Tellurium kinetic experiments",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -11916,7 +11916,7 @@
     },
     {
       "slug": "test-driven-development",
-      "name": "Test Driven Development",
+      "name": "Test-Driven Development",
       "taskType": "Test & QA",
       "taskTypeSlug": "test",
       "domain": "Software Engineering",
@@ -11930,7 +11930,7 @@
     },
     {
       "slug": "test-driven-development-2",
-      "name": "Test Driven Development",
+      "name": "Test-Driven Development (TDD)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -11958,7 +11958,7 @@
     },
     {
       "slug": "test-flakiness",
-      "name": "Test Flakiness",
+      "name": "Test Flakiness Detection",
       "taskType": "Test & QA",
       "taskTypeSlug": "test",
       "domain": "Game Development",
@@ -12000,7 +12000,7 @@
     },
     {
       "slug": "testing-api-for-mass-assignment-vulnerability",
-      "name": "Testing API For Mass Assignment Vulnerability",
+      "name": "Testing API for Mass Assignment Vulnerability",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -12014,7 +12014,7 @@
     },
     {
       "slug": "testing-api-security-with-owasp-top-10",
-      "name": "Testing API Security With Owasp Top 10",
+      "name": "Testing API Security with OWASP Top 10",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -12028,7 +12028,7 @@
     },
     {
       "slug": "testing-for-business-logic-vulnerabilities",
-      "name": "Testing For Business Logic Vulnerabilities",
+      "name": "Testing for Business Logic Vulnerabilities",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -12042,7 +12042,7 @@
     },
     {
       "slug": "testing-for-json-web-token-vulnerabilities",
-      "name": "Testing For JSON Web Token Vulnerabilities",
+      "name": "Testing for JSON Web Token Vulnerabilities",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -12056,7 +12056,7 @@
     },
     {
       "slug": "testing-for-open-redirect-vulnerabilities",
-      "name": "Testing For Open Redirect Vulnerabilities",
+      "name": "Testing for Open Redirect Vulnerabilities",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -12070,7 +12070,7 @@
     },
     {
       "slug": "testing-for-xss-vulnerabilities",
-      "name": "Testing For XSS Vulnerabilities",
+      "name": "Testing for XSS Vulnerabilities",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -12084,7 +12084,7 @@
     },
     {
       "slug": "testing-for-xxe-injection-vulnerabilities",
-      "name": "Testing For Xxe Injection Vulnerabilities",
+      "name": "Testing for XXE Injection Vulnerabilities",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -12098,7 +12098,7 @@
     },
     {
       "slug": "testing-websocket-api-security",
-      "name": "Testing Websocket API Security",
+      "name": "Testing WebSocket API Security",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -12112,7 +12112,7 @@
     },
     {
       "slug": "theme-factory",
-      "name": "Theme Factory",
+      "name": "Theme Factory Skill",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Design & UX",
@@ -12126,7 +12126,7 @@
     },
     {
       "slug": "threejs-gltf-loading",
-      "name": "Threejs Gltf Loading",
+      "name": "three.js glTF loading",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -12140,7 +12140,7 @@
     },
     {
       "slug": "threejs-materials-lighting",
-      "name": "Threejs Materials Lighting",
+      "name": "three.js materials and lighting",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -12154,7 +12154,7 @@
     },
     {
       "slug": "threejs-scene-setup",
-      "name": "Threejs Scene Setup",
+      "name": "three.js scene setup",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -12168,7 +12168,7 @@
     },
     {
       "slug": "tiledbvcf",
-      "name": "Tiledbvcf",
+      "name": "TileDB-VCF",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -12182,7 +12182,7 @@
     },
     {
       "slug": "timesfm-forecasting",
-      "name": "Timesfm Forecasting",
+      "name": "TimesFM Forecasting",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -12224,7 +12224,7 @@
     },
     {
       "slug": "to-tickets",
-      "name": "TO Tickets",
+      "name": "To Tickets",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -12238,7 +12238,7 @@
     },
     {
       "slug": "torch-geometric",
-      "name": "Torch Geometric",
+      "name": "PyTorch Geometric (PyG)",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -12252,7 +12252,7 @@
     },
     {
       "slug": "torchdrug",
-      "name": "Torchdrug",
+      "name": "TorchDrug",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -12266,7 +12266,7 @@
     },
     {
       "slug": "tower-defense",
-      "name": "Tower Defense",
+      "name": "Tower defense",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -12280,7 +12280,7 @@
     },
     {
       "slug": "transcribe",
-      "name": "Transcribe",
+      "name": "Audio Transcribe",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "AI & Agents",
@@ -12308,7 +12308,7 @@
     },
     {
       "slug": "treatment-plans",
-      "name": "Treatment Plans",
+      "name": "Treatment-Plan Documentation",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -12336,7 +12336,7 @@
     },
     {
       "slug": "triaging-vulnerabilities-with-ssvc-framework",
-      "name": "Triaging Vulnerabilities With Ssvc Framework",
+      "name": "Triaging Vulnerabilities with SSVC Framework",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -12350,7 +12350,7 @@
     },
     {
       "slug": "troubleshoot-observability",
-      "name": "Troubleshoot Observability",
+      "name": "Azure Observability skill plugin",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -12364,7 +12364,7 @@
     },
     {
       "slug": "turnstile-spin",
-      "name": "Turnstile Spin",
+      "name": "Turnstile Spin skill",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -12392,7 +12392,7 @@
     },
     {
       "slug": "ui-styling",
-      "name": "UI Styling",
+      "name": "UI Styling Skill",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Design & UX",
@@ -12406,7 +12406,7 @@
     },
     {
       "slug": "ui-ux-pro-max",
-      "name": "UI UX Pro Max",
+      "name": "UI/UX Pro Max - Design Intelligence",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Design & UX",
@@ -12420,7 +12420,7 @@
     },
     {
       "slug": "ui-widget-developer",
-      "name": "UI Widget Developer",
+      "name": "Copilot MCP Server Development",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "AI & Agents",
@@ -12434,7 +12434,7 @@
     },
     {
       "slug": "umap-learn",
-      "name": "Umap Learn",
+      "name": "UMAP-Learn",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -12448,7 +12448,7 @@
     },
     {
       "slug": "uncertainty-and-units",
-      "name": "Uncertainty And Units",
+      "name": "Uncertainty and units",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -12462,7 +12462,7 @@
     },
     {
       "slug": "unity-animation",
-      "name": "Unity Animation",
+      "name": "Unity Animation (Animator / Mecanim)",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Game Development",
@@ -12490,7 +12490,7 @@
     },
     {
       "slug": "unity-build-size",
-      "name": "Unity Build Size",
+      "name": "Unity build size",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -12504,7 +12504,7 @@
     },
     {
       "slug": "unity-csharp-scripting",
-      "name": "Unity Csharp Scripting",
+      "name": "Unity C# Scripting (MonoBehaviour)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -12532,7 +12532,7 @@
     },
     {
       "slug": "unity-navmesh",
-      "name": "Unity Navmesh",
+      "name": "Unity NavMesh (AI Navigation)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -12546,7 +12546,7 @@
     },
     {
       "slug": "unity-physics",
-      "name": "Unity Physics",
+      "name": "Unity Physics (3D PhysX and 2D)",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -12560,7 +12560,7 @@
     },
     {
       "slug": "unity-scriptableobjects",
-      "name": "Unity Scriptableobjects",
+      "name": "Unity ScriptableObject Architecture",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -12574,7 +12574,7 @@
     },
     {
       "slug": "unity-tilemap-2d",
-      "name": "Unity Tilemap 2D",
+      "name": "Unity 2D Tilemap",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -12588,7 +12588,7 @@
     },
     {
       "slug": "unreal-behavior-trees",
-      "name": "Unreal Behavior Trees",
+      "name": "Unreal Behavior Trees, EQS and StateTree",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -12616,7 +12616,7 @@
     },
     {
       "slug": "unreal-cpp-gameplay",
-      "name": "Unreal Cpp Gameplay",
+      "name": "Unreal C++ Gameplay",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -12658,7 +12658,7 @@
     },
     {
       "slug": "unreal-niagara",
-      "name": "Unreal Niagara",
+      "name": "Unreal Niagara VFX",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -12672,7 +12672,7 @@
     },
     {
       "slug": "unreal-packaging",
-      "name": "Unreal Packaging",
+      "name": "Unreal Packaging & Cooking",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -12700,7 +12700,7 @@
     },
     {
       "slug": "usfiscaldata",
-      "name": "Usfiscaldata",
+      "name": "U.S. Treasury Fiscal Data API",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -12770,7 +12770,7 @@
     },
     {
       "slug": "ux-researcher-designer",
-      "name": "UX Researcher Designer",
+      "name": "UX Researcher & Designer",
       "taskType": "Design & UX",
       "taskTypeSlug": "design",
       "domain": "Product & Business",
@@ -12812,7 +12812,7 @@
     },
     {
       "slug": "validating-backup-integrity-for-recovery",
-      "name": "Validating Backup Integrity For Recovery",
+      "name": "Validating Backup Integrity for Recovery",
       "taskType": "Secure & Comply",
       "taskTypeSlug": "secure",
       "domain": "Security & Compliance",
@@ -12826,7 +12826,7 @@
     },
     {
       "slug": "vendor-management",
-      "name": "Vendor Management",
+      "name": "Vendor Management — Operational Third-Party Performance",
       "taskType": "Run & Sell",
       "taskTypeSlug": "business",
       "domain": "Product & Business",
@@ -12882,7 +12882,7 @@
     },
     {
       "slug": "verify-observability-fix",
-      "name": "Verify Observability Fix",
+      "name": "Validate recovery",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -12924,7 +12924,7 @@
     },
     {
       "slug": "visual-novel",
-      "name": "Visual Novel",
+      "name": "Visual novel",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Game Development",
@@ -12966,7 +12966,7 @@
     },
     {
       "slug": "waypoint-bio",
-      "name": "Waypoint Bio",
+      "name": "Waypoint: Outpost Bio's Open Microbiome Foundation Models",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -12994,7 +12994,7 @@
     },
     {
       "slug": "web-game-playtest",
-      "name": "Web Game Playtest",
+      "name": "Browser game playtesting",
       "taskType": "Test & QA",
       "taskTypeSlug": "test",
       "domain": "Game Development",
@@ -13008,7 +13008,7 @@
     },
     {
       "slug": "web-perf",
-      "name": "Web Perf",
+      "name": "Web Performance Audit",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -13022,7 +13022,7 @@
     },
     {
       "slug": "webapp-testing",
-      "name": "Webapp Testing",
+      "name": "Web Application Testing",
       "taskType": "Test & QA",
       "taskTypeSlug": "test",
       "domain": "Web Development",
@@ -13036,7 +13036,7 @@
     },
     {
       "slug": "what-if-oracle",
-      "name": "What IF Oracle",
+      "name": "What-If Oracle — Research Scenario Planning",
       "taskType": "Research & Analyze",
       "taskTypeSlug": "research",
       "domain": "Science & Research",
@@ -13050,7 +13050,7 @@
     },
     {
       "slug": "wiki-ado-convert",
-      "name": "Wiki Ado Convert",
+      "name": "ADO Wiki Converter",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -13064,7 +13064,7 @@
     },
     {
       "slug": "wiki-agents-md",
-      "name": "Wiki Agents MD",
+      "name": "AGENTS.md Generator",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -13106,7 +13106,7 @@
     },
     {
       "slug": "wiki-llms-txt",
-      "name": "Wiki LLMs Txt",
+      "name": "llms.txt Generator",
       "taskType": "Build AI & Agents",
       "taskTypeSlug": "ai",
       "domain": "Software Engineering",
@@ -13120,7 +13120,7 @@
     },
     {
       "slug": "wiki-onboarding",
-      "name": "Wiki Onboarding",
+      "name": "Wiki Onboarding Guide Generator",
       "taskType": "Run & Sell",
       "taskTypeSlug": "business",
       "domain": "Software Engineering",
@@ -13148,7 +13148,7 @@
     },
     {
       "slug": "wiki-qa",
-      "name": "Wiki QA",
+      "name": "Wiki Q&A",
       "taskType": "Test & QA",
       "taskTypeSlug": "test",
       "domain": "Software Engineering",
@@ -13176,7 +13176,7 @@
     },
     {
       "slug": "wiki-vitepress",
-      "name": "Wiki Vitepress",
+      "name": "Wiki VitePress Packager",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -13190,7 +13190,7 @@
     },
     {
       "slug": "winui-app",
-      "name": "Winui App",
+      "name": "WinUI App",
       "taskType": "Build & Implement",
       "taskTypeSlug": "build",
       "domain": "Software Engineering",
@@ -13232,7 +13232,7 @@
     },
     {
       "slug": "workers-development",
-      "name": "Workers Development",
+      "name": "Workers development and debugging",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -13246,7 +13246,7 @@
     },
     {
       "slug": "workers-profiling",
-      "name": "Workers Profiling",
+      "name": "Workers profiling",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -13260,7 +13260,7 @@
     },
     {
       "slug": "wrangler",
-      "name": "Wrangler",
+      "name": "Wrangler CLI",
       "taskType": "Deploy & Automate",
       "taskTypeSlug": "deploy",
       "domain": "DevOps & Cloud",
@@ -13274,7 +13274,7 @@
     },
     {
       "slug": "write-changelog",
-      "name": "Write Changelog",
+      "name": "Changelog",
       "taskType": "Write & Communicate",
       "taskTypeSlug": "write",
       "domain": "Game Development",
@@ -13372,7 +13372,7 @@
     },
     {
       "slug": "xlsx",
-      "name": "Xlsx",
+      "name": "XLSX creation, editing, and analysis",
       "taskType": "Create Documents & Slides",
       "taskTypeSlug": "office",
       "domain": "Office & Productivity",

@@ -1,5 +1,5 @@
 ---
-name: Seaborn
+name: Seaborn Statistical Visualization
 slug: seaborn
 category: Research & Analyze
 domain: Science & Research

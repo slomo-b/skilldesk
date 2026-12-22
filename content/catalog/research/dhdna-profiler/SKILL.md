@@ -1,5 +1,5 @@
 ---
-name: Dhdna Profiler
+name: DHDNA Profiler — Text Pattern Annotation
 slug: dhdna-profiler
 category: Research & Analyze
 domain: Science & Research

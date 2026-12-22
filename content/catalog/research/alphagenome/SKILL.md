@@ -1,5 +1,5 @@
 ---
-name: Alphagenome
+name: AlphaGenome and the AlphaGenome Atlas
 slug: alphagenome
 category: Research & Analyze
 domain: Science & Research

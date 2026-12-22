@@ -1,5 +1,5 @@
 ---
-name: Testing Websocket API Security
+name: Testing WebSocket API Security
 slug: testing-websocket-api-security
 category: Secure & Comply
 domain: Security & Compliance

@@ -1,5 +1,5 @@
 ---
-name: Phaser Core
+name: Phaser 4 core
 slug: phaser-core
 category: Build & Implement
 domain: Game Development

@@ -1,5 +1,5 @@
 ---
-name: Godot Csharp
+name: Godot C# / .NET (4.x)
 slug: godot-csharp
 category: Build & Implement
 domain: Game Development

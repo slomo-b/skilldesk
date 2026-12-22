@@ -1,5 +1,5 @@
 ---
-name: Pricing
+name: Pricing Strategy
 slug: pricing
 category: Market & Grow
 domain: Marketing & Growth

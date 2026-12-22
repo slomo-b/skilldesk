@@ -1,5 +1,5 @@
 ---
-name: Accelint AC TO Playwright
+name: AC To Playwright
 slug: accelint-ac-to-playwright
 category: Test & QA
 domain: Software Engineering

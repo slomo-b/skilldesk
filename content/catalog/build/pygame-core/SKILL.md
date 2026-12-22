@@ -1,5 +1,5 @@
 ---
-name: Pygame Core
+name: pygame Core
 slug: pygame-core
 category: Build & Implement
 domain: Game Development

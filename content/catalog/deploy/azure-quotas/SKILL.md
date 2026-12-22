@@ -1,5 +1,5 @@
 ---
-name: Azure Quotas
+name: Azure Quotas - Service Limits & Capacity Management
 slug: azure-quotas
 category: Deploy & Automate
 domain: DevOps & Cloud

@@ -1,5 +1,5 @@
 ---
-name: Cost Analysis
+name: Azure Cost Analysis
 slug: cost-analysis
 category: Research & Analyze
 domain: DevOps & Cloud

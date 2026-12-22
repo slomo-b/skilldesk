@@ -1,5 +1,5 @@
 ---
-name: Depmap
+name: DepMap — Cancer Dependency Map
 slug: depmap
 category: Research & Analyze
 domain: Science & Research

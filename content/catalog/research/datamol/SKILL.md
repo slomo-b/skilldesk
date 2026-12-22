@@ -1,5 +1,5 @@
 ---
-name: Datamol
+name: Datamol Cheminformatics Skill
 slug: datamol
 category: Research & Analyze
 domain: Science & Research

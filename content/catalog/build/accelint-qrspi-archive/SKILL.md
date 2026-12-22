@@ -1,5 +1,5 @@
 ---
-name: Accelint Qrspi Archive
+name: Accelint QRSPI Archive
 slug: accelint-qrspi-archive
 category: Build & Implement
 domain: Software Engineering

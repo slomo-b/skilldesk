@@ -1,5 +1,5 @@
 ---
-name: Alterlab Pytorch Lightning
+name: PyTorch Lightning
 slug: alterlab-pytorch-lightning
 category: Data & Databases
 domain: Backend & Data

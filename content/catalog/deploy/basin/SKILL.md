@@ -1,5 +1,5 @@
 ---
-name: Basin
+name: Cloudflare Basin
 slug: basin
 category: Deploy & Automate
 domain: DevOps & Cloud

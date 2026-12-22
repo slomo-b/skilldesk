@@ -1,5 +1,5 @@
 ---
-name: AD Creative
+name: Ad Creative
 slug: ad-creative
 category: Market & Grow
 domain: Marketing & Growth

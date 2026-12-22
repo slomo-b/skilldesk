@@ -1,5 +1,5 @@
 ---
-name: UI Widget Developer
+name: Copilot MCP Server Development
 slug: ui-widget-developer
 category: Design & UX
 domain: AI & Agents

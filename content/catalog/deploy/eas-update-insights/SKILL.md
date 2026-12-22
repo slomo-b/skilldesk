@@ -1,5 +1,5 @@
 ---
-name: Eas Update Insights
+name: EAS Update Insights
 slug: eas-update-insights
 category: Deploy & Automate
 domain: Mobile & App Development

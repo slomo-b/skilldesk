@@ -1,5 +1,5 @@
 ---
-name: What IF Oracle
+name: What-If Oracle — Research Scenario Planning
 slug: what-if-oracle
 category: Research & Analyze
 domain: Science & Research

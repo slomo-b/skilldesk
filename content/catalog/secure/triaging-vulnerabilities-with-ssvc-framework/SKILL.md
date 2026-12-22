@@ -1,5 +1,5 @@
 ---
-name: Triaging Vulnerabilities With Ssvc Framework
+name: Triaging Vulnerabilities with SSVC Framework
 slug: triaging-vulnerabilities-with-ssvc-framework
 category: Secure & Comply
 domain: Security & Compliance

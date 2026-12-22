@@ -1,5 +1,5 @@
 ---
-name: Referrals
+name: Referral & Affiliate Programs
 slug: referrals
 category: Market & Grow
 domain: Marketing & Growth

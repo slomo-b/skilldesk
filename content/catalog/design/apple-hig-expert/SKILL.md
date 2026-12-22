@@ -1,5 +1,5 @@
 ---
-name: Apple Hig Expert
+name: Apple HIG Expert
 slug: apple-hig-expert
 category: Design & UX
 domain: Product & Business

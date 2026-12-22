@@ -1,5 +1,5 @@
 ---
-name: Labarchive Integration
+name: LabArchives Integration
 slug: labarchive-integration
 category: Build & Implement
 domain: Science & Research

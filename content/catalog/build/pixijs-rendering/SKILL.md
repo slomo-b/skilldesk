@@ -1,5 +1,5 @@
 ---
-name: Pixijs Rendering
+name: PixiJS 8 rendering for games
 slug: pixijs-rendering
 category: Build & Implement
 domain: Game Development

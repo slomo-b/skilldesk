@@ -1,5 +1,5 @@
 ---
-name: Banner Design
+name: Banner Design - Multi-Format Creative Banner System
 slug: banner-design
 category: Design & UX
 domain: Design & UX

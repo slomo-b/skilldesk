@@ -1,5 +1,5 @@
 ---
-name: Alterlab Pubmed
+name: PubMed Database
 slug: alterlab-pubmed
 category: Data & Databases
 domain: Backend & Data

@@ -1,5 +1,5 @@
 ---
-name: Love2d Core
+name: LÖVE (Love2D) Core
 slug: love2d-core
 category: Build & Implement
 domain: Game Development

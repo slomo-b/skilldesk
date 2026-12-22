@@ -1,5 +1,5 @@
 ---
-name: Cantera
+name: "Cantera: homogeneous ignition calculations"
 slug: cantera
 category: Research & Analyze
 domain: Science & Research

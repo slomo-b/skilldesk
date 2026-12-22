@@ -1,5 +1,5 @@
 ---
-name: Playwright Interactive
+name: Playwright Interactive Skill
 slug: playwright-interactive
 category: Test & QA
 domain: Web Development

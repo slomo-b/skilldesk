@@ -1,5 +1,5 @@
 ---
-name: Optimize For Gpu
+name: GPU Optimization for Python with NVIDIA
 slug: optimize-for-gpu
 category: Review & Improve
 domain: Science & Research

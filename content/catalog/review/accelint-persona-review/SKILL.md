@@ -1,5 +1,5 @@
 ---
-name: Accelint Persona Review
+name: Persona-Based Design Review
 slug: accelint-persona-review
 category: Review & Improve
 domain: Web Development

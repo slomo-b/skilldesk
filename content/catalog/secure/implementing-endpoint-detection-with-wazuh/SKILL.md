@@ -1,5 +1,5 @@
 ---
-name: Implementing Endpoint Detection With Wazuh
+name: Implementing Endpoint Detection with Wazuh
 slug: implementing-endpoint-detection-with-wazuh
 category: Secure & Comply
 domain: Security & Compliance

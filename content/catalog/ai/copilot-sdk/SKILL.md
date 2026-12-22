@@ -1,5 +1,5 @@
 ---
-name: Copilot SDK
+name: GitHub Copilot SDK
 slug: copilot-sdk
 category: Build AI & Agents
 domain: AI & Agents

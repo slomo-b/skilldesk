@@ -1,5 +1,5 @@
 ---
-name: Cirq
+name: Cirq - Quantum Computing with Python
 slug: cirq
 category: Research & Analyze
 domain: Science & Research

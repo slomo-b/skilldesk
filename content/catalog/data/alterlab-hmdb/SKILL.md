@@ -1,5 +1,5 @@
 ---
-name: Alterlab Hmdb
+name: HMDB Database
 slug: alterlab-hmdb
 category: Data & Databases
 domain: Backend & Data

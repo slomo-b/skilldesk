@@ -1,5 +1,5 @@
 ---
-name: Alterlab Monarch
+name: Monarch Initiative Database
 slug: alterlab-monarch
 category: Data & Databases
 domain: Backend & Data

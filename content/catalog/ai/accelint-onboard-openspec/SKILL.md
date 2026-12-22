@@ -1,5 +1,5 @@
 ---
-name: Accelint Onboard Openspec
+name: Onboard OpenSpec
 slug: accelint-onboard-openspec
 category: Build AI & Agents
 domain: AI & Agents

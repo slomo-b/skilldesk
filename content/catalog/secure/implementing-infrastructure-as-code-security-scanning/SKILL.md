@@ -1,5 +1,5 @@
 ---
-name: Implementing Infrastructure AS Code Security Scanning
+name: Implementing Infrastructure as Code Security Scanning
 slug: implementing-infrastructure-as-code-security-scanning
 category: Secure & Comply
 domain: Security & Compliance

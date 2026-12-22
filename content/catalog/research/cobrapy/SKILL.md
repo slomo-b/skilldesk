@@ -1,5 +1,5 @@
 ---
-name: Cobrapy
+name: COBRApy - Constraint-Based Reconstruction and Analysis
 slug: cobrapy
 category: Research & Analyze
 domain: Science & Research

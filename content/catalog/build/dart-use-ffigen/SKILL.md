@@ -1,5 +1,5 @@
 ---
-name: Dart Use Ffigen
+name: Generating FFI Bindings using package:ffigen
 slug: dart-use-ffigen
 category: Build & Implement
 domain: Mobile & App Development

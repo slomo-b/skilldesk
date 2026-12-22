@@ -1,5 +1,5 @@
 ---
-name: Expo Web TO Native
+name: Web to Native
 slug: expo-web-to-native
 category: Build & Implement
 domain: Mobile & App Development

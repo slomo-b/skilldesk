@@ -1,5 +1,5 @@
 ---
-name: Source Driven Development
+name: Source-Driven Development
 slug: source-driven-development
 category: Build & Implement
 domain: Software Engineering

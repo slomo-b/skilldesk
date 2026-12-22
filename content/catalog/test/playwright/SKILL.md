@@ -1,5 +1,5 @@
 ---
-name: Playwright
+name: Playwright CLI Skill
 slug: playwright
 category: Test & QA
 domain: Web Development

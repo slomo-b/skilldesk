@@ -1,5 +1,5 @@
 ---
-name: Sandbox Next
+name: Sandbox SDK — @next (1.0 preview)
 slug: sandbox-next
 category: Deploy & Automate
 domain: DevOps & Cloud

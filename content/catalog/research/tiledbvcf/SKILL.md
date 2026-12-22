@@ -1,5 +1,5 @@
 ---
-name: Tiledbvcf
+name: TileDB-VCF
 slug: tiledbvcf
 category: Research & Analyze
 domain: Science & Research

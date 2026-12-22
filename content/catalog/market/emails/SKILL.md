@@ -1,5 +1,5 @@
 ---
-name: Emails
+name: Email Sequence Design
 slug: emails
 category: Market & Grow
 domain: Marketing & Growth

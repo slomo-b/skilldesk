@@ -307,6 +307,11 @@ Scope: `manage` (platform admin). Starts a training run if none is active; retur
 - `POST /api/demo/route` — public, rate-limited live routing preview for the landing page. Body `{ task }` (6–500 chars).
   Returns decision, confidence, reason, top skill metadata (without full content), alternatives, signals, timings and warnings.
   Never writes route events or counts against a workspace.
+- `GET /api/v1/auth/me` — requires any valid API key. Returns the key name, prefix, scopes and rate limit plus workspace
+  name, slug and plan. Used by `skilldesk auth` to verify a pasted console key before saving it.
+- `GET /api/auth/github` → GitHub OAuth start; callback at `GET /api/auth/github/callback` (requires `GITHUB_CLIENT_ID` and
+  `GITHUB_CLIENT_SECRET`). New GitHub users receive a free workspace automatically; existing email accounts are linked by
+  verified email.
 - `GET /api/health` — database, library, model and migration health.
 - `POST /api/cron/maintenance` — requires `Authorization: Bearer $CRON_SECRET`. Prunes route events older than
   `ACTIVITY_RETENTION_DAYS` and expired `route_cache` rows, recomputes quality stats if needed, and triggers auto-retraining when
@@ -328,6 +333,8 @@ From a checkout use `node integrations/install.mjs ...` or `npm link`; the stand
 `~/.config/skilldesk/config.json`.
 
 ```bash
+skilldesk auth [--url https://skilldesk.dev] [--key sd_live_...]   # paste key from console (hidden)
+skilldesk logout                                              # clear stored API key
 skilldesk setup --url https://skilldesk.dev --key sd_live_... [--targets auto|all|LIST] [--project DIR]
 skilldesk config --url https://skilldesk.dev --key sd_live_...
 
@@ -359,6 +366,21 @@ skilldesk stats [--json] [--reset]
 skilldesk setup [--url URL --key KEY] [--targets auto|all|LIST] [--project DIR]
                [--copy|--link] [--dry-run] [--remove] [--skip-cli]
 skilldesk config [--url <url>] [--key <api-key>] [--gate on|off] [--cache-ttl SECONDS] [--min-gate-score 5-95]
+```
+
+### CLI auth
+
+`skilldesk auth` (alias `skilldesk login`) prompts for the SkillDesk URL (defaults to the configured URL or
+`https://skilldesk.dev`) and asks for an API key from the console using a hidden input. It validates the key against
+`GET /api/v1/auth/me` before saving it to `~/.config/skilldesk/config.json` (mode 600) and prints the key name, workspace and
+plan — never the full key. `--url` / `--key` skip the prompts for scripted setup. `skilldesk logout` removes the stored key
+from this machine without revoking it in the console.
+
+```bash
+skilldesk auth
+# SkillDesk URL [https://skilldesk.dev]:
+# Paste your API key from the SkillDesk console (hidden): ********
+# Authenticated as Default Agent · workspace SkillDesk (team plan)
 ```
 
 ### Local gate, cache and feedback idempotence

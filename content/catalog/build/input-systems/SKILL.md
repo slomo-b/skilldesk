@@ -1,5 +1,5 @@
 ---
-name: Input Systems
+name: Input systems
 slug: input-systems
 category: Build & Implement
 domain: Game Development

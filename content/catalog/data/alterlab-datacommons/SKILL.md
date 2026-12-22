@@ -1,5 +1,5 @@
 ---
-name: Alterlab Datacommons
+name: Data Commons Client
 slug: alterlab-datacommons
 category: Data & Databases
 domain: Backend & Data

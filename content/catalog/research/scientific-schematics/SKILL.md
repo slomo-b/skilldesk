@@ -1,5 +1,5 @@
 ---
-name: Scientific Schematics
+name: Scientific Schematics and Diagrams
 slug: scientific-schematics
 category: Research & Analyze
 domain: Science & Research

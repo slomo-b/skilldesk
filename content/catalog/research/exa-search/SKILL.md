@@ -1,5 +1,5 @@
 ---
-name: Exa Search
+name: Exa Web Toolkit
 slug: exa-search
 category: Research & Analyze
 domain: Science & Research

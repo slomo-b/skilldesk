@@ -1,5 +1,5 @@
 ---
-name: Alterlab Transformers
+name: Transformers
 slug: alterlab-transformers
 category: Data & Databases
 domain: Backend & Data

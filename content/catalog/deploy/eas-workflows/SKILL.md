@@ -1,5 +1,5 @@
 ---
-name: Eas Workflows
+name: EAS Workflows Skill
 slug: eas-workflows
 category: Deploy & Automate
 domain: Mobile & App Development

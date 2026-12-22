@@ -1,5 +1,5 @@
 ---
-name: Relion
+name: RELION single-particle refinement
 slug: relion
 category: Research & Analyze
 domain: Science & Research

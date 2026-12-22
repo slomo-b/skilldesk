@@ -1,5 +1,5 @@
 ---
-name: Godot 2D Movement
+name: Godot 2D Movement (4.x)
 slug: godot-2d-movement
 category: Build & Implement
 domain: Game Development

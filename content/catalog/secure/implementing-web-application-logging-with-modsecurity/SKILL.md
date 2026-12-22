@@ -1,5 +1,5 @@
 ---
-name: Implementing Web Application Logging With Modsecurity
+name: Implementing Web Application Logging with ModSecurity
 slug: implementing-web-application-logging-with-modsecurity
 category: Secure & Comply
 domain: Security & Compliance

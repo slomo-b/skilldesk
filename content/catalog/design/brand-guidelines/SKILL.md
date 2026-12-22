@@ -1,5 +1,5 @@
 ---
-name: Brand Guidelines
+name: Anthropic Brand Styling
 slug: brand-guidelines
 category: Design & UX
 domain: Design & UX

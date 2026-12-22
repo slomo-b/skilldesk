@@ -1,5 +1,5 @@
 ---
-name: Scvi Tools
+name: scvi-tools
 slug: scvi-tools
 category: Research & Analyze
 domain: Science & Research

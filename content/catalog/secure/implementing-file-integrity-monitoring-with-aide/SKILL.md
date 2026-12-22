@@ -1,5 +1,5 @@
 ---
-name: Implementing File Integrity Monitoring With Aide
+name: Implementing File Integrity Monitoring with AIDE
 slug: implementing-file-integrity-monitoring-with-aide
 category: Secure & Comply
 domain: Security & Compliance

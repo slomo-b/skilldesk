@@ -1,5 +1,5 @@
 ---
-name: Game Feel
+name: Game feel (juice)
 slug: game-feel
 category: Design & UX
 domain: Game Development

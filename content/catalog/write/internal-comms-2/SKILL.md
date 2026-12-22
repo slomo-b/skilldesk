@@ -1,5 +1,5 @@
 ---
-name: Internal Comms
+name: internal-comms — Tactical Internal Change-Management Authoring
 slug: internal-comms-2
 category: Write & Communicate
 domain: Product & Business

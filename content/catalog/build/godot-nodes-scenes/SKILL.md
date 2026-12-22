@@ -1,5 +1,5 @@
 ---
-name: Godot Nodes Scenes
+name: Godot Nodes & Scenes (4.x)
 slug: godot-nodes-scenes
 category: Build & Implement
 domain: Game Development

@@ -1,5 +1,5 @@
 ---
-name: Deal Desk
+name: deal-desk
 slug: deal-desk
 category: Run & Sell
 domain: Product & Business

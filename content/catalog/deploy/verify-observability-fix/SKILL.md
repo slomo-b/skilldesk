@@ -1,5 +1,5 @@
 ---
-name: Verify Observability Fix
+name: Validate recovery
 slug: verify-observability-fix
 category: Deploy & Automate
 domain: DevOps & Cloud

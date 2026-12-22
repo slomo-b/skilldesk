@@ -1,5 +1,5 @@
 ---
-name: Eas Update
+name: EAS Update
 slug: eas-update
 category: Deploy & Automate
 domain: Mobile & App Development

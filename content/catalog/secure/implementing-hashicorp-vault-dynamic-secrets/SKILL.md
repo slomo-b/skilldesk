@@ -1,5 +1,5 @@
 ---
-name: Implementing Hashicorp Vault Dynamic Secrets
+name: Implementing HashiCorp Vault Dynamic Secrets
 slug: implementing-hashicorp-vault-dynamic-secrets
 category: Secure & Comply
 domain: Security & Compliance

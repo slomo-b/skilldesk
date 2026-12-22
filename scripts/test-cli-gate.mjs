@@ -217,6 +217,17 @@ const server = http.createServer((req, res) => {
         warnings: [],
       });
     }
+    if (req.url === "/api/v1/auth/me" && req.method === "GET") {
+      const auth = req.headers.authorization ?? "";
+      if (auth === "Bearer sd_live_auth_good") {
+        return send(200, {
+          ok: true,
+          key: { name: "Console Key", prefix: "sd_live_auth", scopes: ["route", "search", "read"], rateLimitPerMin: 240 },
+          workspace: { name: "Demo workspace", slug: "demo", plan: "free" },
+        });
+      }
+      return send(401, { error: { code: "invalid_api_key", message: "The API key is invalid or has been revoked." } });
+    }
     if (req.url === "/api/v1/feedback" && req.method === "POST") {
       feedbackRequests += 1;
       if (feedbackRecorded) {
@@ -295,6 +306,34 @@ try {
 
   const cacheRaw = readFileSync(path.join(cacheDir, "routes.json"), "utf8");
   ok("local cache does not contain the API key", !cacheRaw.includes(apiKey), `${cacheRaw.length} bytes`);
+
+  // CLI auth: validate a pasted console key, save it, reject invalid keys, and logout.
+  const authUrl = `http://127.0.0.1:${port}`;
+  const authGood = await runCli(["auth", "--url", authUrl, "--key", "sd_live_auth_good"], mockEnv);
+  ok(
+    "skilldesk auth validates and saves a console key",
+    authGood.status === 0 &&
+      authGood.stdout.includes("Authenticated as Console Key") &&
+      authGood.stdout.includes("Demo workspace") &&
+      !authGood.stdout.includes("sd_live_auth_good") &&
+      JSON.parse(readFileSync(configPath, "utf8")).apiKey === "sd_live_auth_good" &&
+      JSON.parse(readFileSync(configPath, "utf8")).url === authUrl,
+    authGood.stdout.trim().split("\n")[0],
+  );
+  const authBad = await runCli(["auth", "--url", authUrl, "--key", "sd_live_wrong"], mockEnv);
+  ok(
+    "skilldesk auth rejects an invalid key and keeps the saved key",
+    authBad.status === 1 &&
+      authBad.stderr.includes("invalid or has been revoked") &&
+      JSON.parse(readFileSync(configPath, "utf8")).apiKey === "sd_live_auth_good",
+    authBad.stderr.trim(),
+  );
+  const logout = await runCli(["logout"], mockEnv);
+  ok(
+    "skilldesk logout removes the stored API key",
+    logout.status === 0 && logout.stdout.includes("Signed out") && !JSON.parse(readFileSync(configPath, "utf8")).apiKey,
+    logout.stdout.trim(),
+  );
 
   const resetOut = await runCli(["stats", "--reset", "--json"], mockEnv);
   const afterReset = JSON.parse((await runCli(["stats", "--json"], mockEnv)).stdout);

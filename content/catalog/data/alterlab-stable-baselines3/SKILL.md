@@ -1,5 +1,5 @@
 ---
-name: Alterlab Stable Baselines3
+name: Stable Baselines3
 slug: alterlab-stable-baselines3
 category: Data & Databases
 domain: Backend & Data

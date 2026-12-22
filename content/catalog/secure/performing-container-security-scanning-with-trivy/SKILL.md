@@ -1,5 +1,5 @@
 ---
-name: Performing Container Security Scanning With Trivy
+name: Performing Container Security Scanning with Trivy
 slug: performing-container-security-scanning-with-trivy
 category: Secure & Comply
 domain: Security & Compliance

@@ -1,5 +1,5 @@
 ---
-name: Implementing Pci Dss Compliance Controls
+name: Implementing PCI DSS Compliance Controls
 slug: implementing-pci-dss-compliance-controls
 category: Secure & Comply
 domain: Security & Compliance

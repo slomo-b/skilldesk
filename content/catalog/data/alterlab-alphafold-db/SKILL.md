@@ -1,5 +1,5 @@
 ---
-name: Alterlab Alphafold DB
+name: AlphaFold Database
 slug: alterlab-alphafold-db
 category: Data & Databases
 domain: Backend & Data

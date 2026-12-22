@@ -1,5 +1,5 @@
 ---
-name: Rpg
+name: RPG
 slug: rpg
 category: Build & Implement
 domain: Game Development

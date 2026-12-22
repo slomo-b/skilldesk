@@ -1,5 +1,5 @@
 ---
-name: Unreal Packaging
+name: Unreal Packaging & Cooking
 slug: unreal-packaging
 category: Build & Implement
 domain: Game Development

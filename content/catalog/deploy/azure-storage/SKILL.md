@@ -1,5 +1,5 @@
 ---
-name: Azure Storage
+name: Azure Storage Services
 slug: azure-storage
 category: Deploy & Automate
 domain: DevOps & Cloud

@@ -1,5 +1,5 @@
 ---
-name: Alterlab Gnomad
+name: gnomAD Database
 slug: alterlab-gnomad
 category: Data & Databases
 domain: Backend & Data

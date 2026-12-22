@@ -1,5 +1,5 @@
 ---
-name: Pysam
+name: pysam
 slug: pysam
 category: Research & Analyze
 domain: Science & Research

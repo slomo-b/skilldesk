@@ -1,5 +1,5 @@
 ---
-name: Alterlab Uspto
+name: USPTO Database
 slug: alterlab-uspto
 category: Data & Databases
 domain: Backend & Data

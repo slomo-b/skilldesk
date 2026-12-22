@@ -1,5 +1,5 @@
 ---
-name: Speech
+name: Speech Generation Skill
 slug: speech
 category: Build AI & Agents
 domain: AI & Agents

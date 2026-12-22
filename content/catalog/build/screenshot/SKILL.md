@@ -1,5 +1,5 @@
 ---
-name: Screenshot
+name: Screenshot Capture
 slug: screenshot
 category: Build & Implement
 domain: Web Development

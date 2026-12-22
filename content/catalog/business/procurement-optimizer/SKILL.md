@@ -1,5 +1,5 @@
 ---
-name: Procurement Optimizer
+name: Procurement Optimizer — Spend Categorization + Supplier Rationalization
 slug: procurement-optimizer
 category: Run & Sell
 domain: Product & Business

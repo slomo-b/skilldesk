@@ -1,5 +1,5 @@
 ---
-name: Podcast Generation
+name: Podcast Generation with GPT Realtime Mini
 slug: podcast-generation
 category: Build & Implement
 domain: Software Engineering

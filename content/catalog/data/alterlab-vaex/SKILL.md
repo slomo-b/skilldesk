@@ -1,5 +1,5 @@
 ---
-name: Alterlab Vaex
+name: Vaex
 slug: alterlab-vaex
 category: Data & Databases
 domain: Backend & Data

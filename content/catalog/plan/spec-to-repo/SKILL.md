@@ -1,5 +1,5 @@
 ---
-name: Spec TO Repo
+name: Spec to Repo
 slug: spec-to-repo
 category: Plan & Architect
 domain: Product & Business

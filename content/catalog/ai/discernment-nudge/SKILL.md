@@ -1,5 +1,5 @@
 ---
-name: Discernment Nudge
+name: Discernment nudge
 slug: discernment-nudge
 category: Build AI & Agents
 domain: AI & Agents

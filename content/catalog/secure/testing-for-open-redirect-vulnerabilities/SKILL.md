@@ -1,5 +1,5 @@
 ---
-name: Testing For Open Redirect Vulnerabilities
+name: Testing for Open Redirect Vulnerabilities
 slug: testing-for-open-redirect-vulnerabilities
 category: Secure & Comply
 domain: Security & Compliance

@@ -1,5 +1,5 @@
 ---
-name: Flagship
+name: Cloudflare Flagship
 slug: flagship
 category: Deploy & Automate
 domain: DevOps & Cloud

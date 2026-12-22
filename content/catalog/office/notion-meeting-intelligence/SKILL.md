@@ -1,5 +1,5 @@
 ---
-name: Notion Meeting Intelligence
+name: Meeting Intelligence
 slug: notion-meeting-intelligence
 category: Create Documents & Slides
 domain: Product & Business

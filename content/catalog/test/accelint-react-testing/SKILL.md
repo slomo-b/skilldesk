@@ -1,5 +1,5 @@
 ---
-name: Accelint React Testing
+name: React Testing Best Practices
 slug: accelint-react-testing
 category: Test & QA
 domain: Web Development

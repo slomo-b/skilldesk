@@ -1,5 +1,5 @@
 ---
-name: Vendor Management
+name: Vendor Management — Operational Third-Party Performance
 slug: vendor-management
 category: Run & Sell
 domain: Product & Business

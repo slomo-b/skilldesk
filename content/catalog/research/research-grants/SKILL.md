@@ -1,5 +1,5 @@
 ---
-name: Research Grants
+name: Research Grant Writing
 slug: research-grants
 category: Research & Analyze
 domain: Science & Research

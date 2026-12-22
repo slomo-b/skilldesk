@@ -1,5 +1,5 @@
 ---
-name: Alterlab Statsmodels
+name: "Statsmodels: Statistical Modeling and Econometrics"
 slug: alterlab-statsmodels
 category: Data & Databases
 domain: Backend & Data

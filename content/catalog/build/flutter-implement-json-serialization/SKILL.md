@@ -1,5 +1,5 @@
 ---
-name: Flutter Implement JSON Serialization
+name: Serializing JSON Manually in Flutter
 slug: flutter-implement-json-serialization
 category: Build & Implement
 domain: Mobile & App Development

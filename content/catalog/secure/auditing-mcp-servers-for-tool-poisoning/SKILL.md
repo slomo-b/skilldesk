@@ -1,5 +1,5 @@
 ---
-name: Auditing MCP Servers For Tool Poisoning
+name: Auditing MCP Servers for Tool Poisoning
 slug: auditing-mcp-servers-for-tool-poisoning
 category: Secure & Comply
 domain: Security & Compliance

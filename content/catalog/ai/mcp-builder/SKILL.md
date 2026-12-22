@@ -1,5 +1,5 @@
 ---
-name: MCP Builder
+name: MCP Server Development Guide
 slug: mcp-builder
 category: Build AI & Agents
 domain: AI & Agents

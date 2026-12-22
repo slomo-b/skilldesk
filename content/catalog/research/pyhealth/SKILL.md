@@ -1,5 +1,5 @@
 ---
-name: Pyhealth
+name: PyHealth
 slug: pyhealth
 category: Research & Analyze
 domain: Science & Research

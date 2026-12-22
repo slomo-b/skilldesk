@@ -1,5 +1,5 @@
 ---
-name: Accelint Skill Prose
+name: Skill Prose
 slug: accelint-skill-prose
 category: Write & Communicate
 domain: Content & Communication

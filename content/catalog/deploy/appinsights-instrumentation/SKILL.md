@@ -1,5 +1,5 @@
 ---
-name: Appinsights Instrumentation
+name: AppInsights Instrumentation Guide
 slug: appinsights-instrumentation
 category: Deploy & Automate
 domain: DevOps & Cloud

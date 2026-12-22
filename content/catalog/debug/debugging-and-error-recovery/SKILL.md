@@ -1,5 +1,5 @@
 ---
-name: Debugging And Error Recovery
+name: Debugging and Error Recovery
 slug: debugging-and-error-recovery
 category: Debug & Fix
 domain: Software Engineering

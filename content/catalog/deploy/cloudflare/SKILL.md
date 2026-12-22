@@ -1,5 +1,5 @@
 ---
-name: Cloudflare
+name: Discover and build with Cloudflare
 slug: cloudflare
 category: Deploy & Automate
 domain: DevOps & Cloud

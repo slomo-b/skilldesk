@@ -1,5 +1,5 @@
 ---
-name: Expo App Clip
+name: Add an App Clip to an Expo App
 slug: expo-app-clip
 category: Build & Implement
 domain: Mobile & App Development

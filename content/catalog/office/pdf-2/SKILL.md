@@ -1,5 +1,5 @@
 ---
-name: PDF
+name: PDF Skill
 slug: pdf-2
 category: Create Documents & Slides
 domain: Office & Productivity

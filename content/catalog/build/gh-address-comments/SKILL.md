@@ -1,5 +1,5 @@
 ---
-name: GH Address Comments
+name: PR Comment Handler
 slug: gh-address-comments
 category: Build & Implement
 domain: Software Engineering

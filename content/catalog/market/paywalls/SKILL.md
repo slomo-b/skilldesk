@@ -1,5 +1,5 @@
 ---
-name: Paywalls
+name: Paywall and Upgrade Screen CRO
 slug: paywalls
 category: Market & Grow
 domain: Marketing & Growth

@@ -1,5 +1,5 @@
 ---
-name: Azure App Onboard Prereq
+name: Azure App Onboard Prereq — Repository Evaluation
 slug: azure-app-onboard-prereq
 category: Deploy & Automate
 domain: DevOps & Cloud

@@ -1,5 +1,5 @@
 ---
-name: Claude API
+name: Building LLM-Powered Applications with Claude
 slug: claude-api
 category: Build AI & Agents
 domain: AI & Agents

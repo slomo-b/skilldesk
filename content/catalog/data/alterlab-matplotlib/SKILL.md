@@ -1,5 +1,5 @@
 ---
-name: Alterlab Matplotlib
+name: Matplotlib
 slug: alterlab-matplotlib
 category: Data & Databases
 domain: Backend & Data

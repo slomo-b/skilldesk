@@ -267,7 +267,7 @@ try {
       "setup ran from downloaded CLI",
     );
     const version = run(process.execPath, [standaloneCli, "--version"], env).trim();
-    ok("standalone CLI runs without the repository", version === "2.2.0", version);
+    ok("standalone CLI runs without the repository", version === "2.3.0", version);
     const skipped = JSON.parse(run(process.execPath, [standaloneCli, "route", "hi", "--print", "json"], env));
     ok("standalone CLI still self-gates offline", skipped.decision === "skipped" && skipped.gate.reason === "greeting" && skipped.usage.next === "proceed_without_skill", "gate ok");
   }

@@ -96,24 +96,22 @@ export default async function LandingPage() {
       <main>
         {/* 1 · Opening */}
         <section className="hero-wash relative overflow-hidden border-b border-line">
-          <div className="mx-auto w-full max-w-[1240px] px-5 pb-12 pt-14 sm:px-8 sm:pb-16 sm:pt-20 lg:pt-24">
-            <div className="grid items-end gap-10 lg:grid-cols-[1.08fr_0.92fr]">
-              <div>
+          <div className="mx-auto w-full max-w-[1240px] px-5 py-8 sm:px-8 sm:py-9 lg:py-6">
+            <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-12 xl:gap-16">
+              <div className="min-w-0">
                 <p className="inline-flex items-center gap-2 text-sm font-medium text-muted">
                   <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
                   Skill routing API for AI agents
                 </p>
-                <h1 className="mt-5 max-w-[14ch] text-balance text-[2.7rem] font-bold leading-[0.98] tracking-[-0.045em] text-ink sm:text-6xl lg:text-[4.5rem]">
+                <h1 className="mt-4 max-w-[13ch] text-balance text-[2.5rem] font-bold leading-[0.97] tracking-[-0.045em] text-ink sm:text-5xl lg:text-[3.4rem] xl:text-[4rem]">
                   The right playbook for every agent task.
                 </h1>
-              </div>
-              <div className="lg:pb-1.5">
-                <p className="max-w-xl text-lg leading-relaxed text-muted">
+                <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-muted sm:text-[1.05rem]">
                   SkillDesk takes a task in plain language, routes it to the skill that fits the work, and returns the full
                   instructions together with a usage contract. Your agent applies the skill, reports the outcome, and the
                   router learns from what actually helped.
                 </p>
-                <div className="mt-6 flex flex-wrap items-center gap-3">
+                <div className="mt-5 flex flex-wrap items-center gap-3">
                   <Link href="/signup" className="btn btn-primary px-5 py-3">
                     Start free <ArrowRight className="h-4 w-4" />
                   </Link>
@@ -123,17 +121,17 @@ export default async function LandingPage() {
                 </div>
                 <p className="mt-3 text-sm text-muted">1,000 routes free every month. No credit card.</p>
               </div>
-            </div>
 
-            <div className="mt-10 sm:mt-12">
-              <RouteDemo initial={demo} />
+              <div className="min-w-0">
+                <RouteDemo initial={demo} />
+              </div>
             </div>
           </div>
         </section>
 
         {/* 2 · Facts */}
         <section className="border-b border-line bg-white">
-          <div className="mx-auto grid w-full max-w-[1240px] grid-cols-2 gap-y-8 px-5 py-9 sm:px-8 lg:grid-cols-4">
+          <div className="mx-auto grid w-full max-w-[1240px] grid-cols-2 gap-y-8 px-5 py-7 sm:px-8 lg:grid-cols-4 lg:py-6">
             {[
               { value: formatNumber(stats.skills), label: "reviewed skills", note: `${stats.sources} open GitHub repositories` },
               { value: `${stats.taskTypes} / ${stats.domains}`, label: "task types / fields", note: "filed by what the work is" },

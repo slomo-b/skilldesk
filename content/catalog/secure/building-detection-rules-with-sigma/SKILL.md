@@ -1,5 +1,5 @@
 ---
-name: Building Detection Rules With Sigma
+name: Building Detection Rules with Sigma
 slug: building-detection-rules-with-sigma
 category: Secure & Comply
 domain: Security & Compliance

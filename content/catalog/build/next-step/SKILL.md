@@ -1,5 +1,5 @@
 ---
-name: Next Step
+name: Next Step — What Do I Do Next?
 slug: next-step
 category: Build & Implement
 domain: Game Development

@@ -1,5 +1,5 @@
 ---
-name: Social
+name: Social Content
 slug: social
 category: Market & Grow
 domain: Marketing & Growth

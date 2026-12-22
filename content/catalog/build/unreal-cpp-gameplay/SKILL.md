@@ -1,5 +1,5 @@
 ---
-name: Unreal Cpp Gameplay
+name: Unreal C++ Gameplay
 slug: unreal-cpp-gameplay
 category: Build & Implement
 domain: Game Development

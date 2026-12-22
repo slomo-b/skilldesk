@@ -1,5 +1,5 @@
 ---
-name: Schema
+name: Schema Markup
 slug: schema
 category: Market & Grow
 domain: Marketing & Growth

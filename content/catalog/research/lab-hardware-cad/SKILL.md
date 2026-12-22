@@ -1,5 +1,5 @@
 ---
-name: Lab Hardware Cad
+name: Lab Hardware CAD
 slug: lab-hardware-cad
 category: Research & Analyze
 domain: Science & Research

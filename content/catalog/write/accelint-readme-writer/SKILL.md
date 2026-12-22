@@ -1,5 +1,5 @@
 ---
-name: Accelint Readme Writer
+name: README Writer
 slug: accelint-readme-writer
 category: Write & Communicate
 domain: Content & Communication

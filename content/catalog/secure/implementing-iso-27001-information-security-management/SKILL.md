@@ -1,5 +1,5 @@
 ---
-name: Implementing Iso 27001 Information Security Management
+name: Implementing ISO 27001 Information Security Management
 slug: implementing-iso-27001-information-security-management
 category: Secure & Comply
 domain: Security & Compliance

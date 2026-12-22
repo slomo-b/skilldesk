@@ -1,5 +1,5 @@
 ---
-name: Transcribe
+name: Audio Transcribe
 slug: transcribe
 category: Build AI & Agents
 domain: AI & Agents

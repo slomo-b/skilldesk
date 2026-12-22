@@ -1,5 +1,5 @@
 ---
-name: Hardening Docker Containers For Production
+name: Hardening Docker Containers for Production
 slug: hardening-docker-containers-for-production
 category: Secure & Comply
 domain: Security & Compliance

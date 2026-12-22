@@ -1,5 +1,5 @@
 ---
-name: Godot GDScript
+name: Godot GDScript (4.x)
 slug: godot-gdscript
 category: Build & Implement
 domain: Game Development

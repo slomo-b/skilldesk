@@ -1,5 +1,5 @@
 ---
-name: Security And Hardening
+name: Security and Hardening
 slug: security-and-hardening
 category: Secure & Comply
 domain: Software Engineering

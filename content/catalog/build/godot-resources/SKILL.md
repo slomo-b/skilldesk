@@ -1,5 +1,5 @@
 ---
-name: Godot Resources
+name: Godot Resources (4.x)
 slug: godot-resources
 category: Build & Implement
 domain: Game Development

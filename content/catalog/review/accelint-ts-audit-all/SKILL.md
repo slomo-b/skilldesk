@@ -1,5 +1,5 @@
 ---
-name: Accelint TS Audit All
+name: Audit All
 slug: accelint-ts-audit-all
 category: Review & Improve
 domain: Software Engineering

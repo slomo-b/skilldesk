@@ -1,5 +1,5 @@
 ---
-name: Parallel Web
+name: Parallel Web Toolkit
 slug: parallel-web
 category: Research & Analyze
 domain: Science & Research

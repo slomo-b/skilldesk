@@ -1,5 +1,5 @@
 ---
-name: Azure AI
+name: Azure AI Services
 slug: azure-ai
 category: Build AI & Agents
 domain: AI & Agents

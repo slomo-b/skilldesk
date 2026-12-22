@@ -1,5 +1,5 @@
 ---
-name: Alterlab Plotly
+name: Plotly
 slug: alterlab-plotly
 category: Data & Databases
 domain: Backend & Data

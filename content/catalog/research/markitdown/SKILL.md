@@ -1,5 +1,5 @@
 ---
-name: Markitdown
+name: MarkItDown
 slug: markitdown
 category: Research & Analyze
 domain: Science & Research

@@ -1,5 +1,5 @@
 ---
-name: Accelint Security Best Practices
+name: Security Best Practices
 slug: accelint-security-best-practices
 category: Secure & Comply
 domain: Security & Compliance

@@ -1,5 +1,5 @@
 ---
-name: Dart Add Unit Test
+name: Testing Dart and Flutter Applications
 slug: dart-add-unit-test
 category: Test & QA
 domain: Mobile & App Development

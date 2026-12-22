@@ -1,5 +1,5 @@
 ---
-name: Help
+name: /help — old name of /next-step
 slug: help
 category: Build & Implement
 domain: Game Development

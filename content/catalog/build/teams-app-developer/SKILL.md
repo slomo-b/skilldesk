@@ -1,5 +1,5 @@
 ---
-name: Teams App Developer
+name: Microsoft 365 Agents Toolkit Skill
 slug: teams-app-developer
 category: Build & Implement
 domain: AI & Agents

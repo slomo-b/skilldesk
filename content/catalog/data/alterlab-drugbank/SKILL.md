@@ -1,5 +1,5 @@
 ---
-name: Alterlab Drugbank
+name: DrugBank Database
 slug: alterlab-drugbank
 category: Data & Databases
 domain: Backend & Data

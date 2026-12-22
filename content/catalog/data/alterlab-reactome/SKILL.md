@@ -1,5 +1,5 @@
 ---
-name: Alterlab Reactome
+name: Reactome Database
 slug: alterlab-reactome
 category: Data & Databases
 domain: Backend & Data

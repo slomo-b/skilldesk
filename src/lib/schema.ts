@@ -41,6 +41,10 @@ export const users = pgTable("users", {
   name: text("name").notNull(),
   passwordHash: text("password_hash").notNull(),
   role: userRoleEnum("role").notNull().default("admin"),
+  /** GitHub OAuth identity (nullable for email/password accounts). */
+  githubId: text("github_id").unique(),
+  githubLogin: text("github_login"),
+  avatarUrl: text("avatar_url"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
 });

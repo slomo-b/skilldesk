@@ -1,5 +1,5 @@
 ---
-name: Artifacts
+name: Cloudflare Artifacts
 slug: artifacts
 category: Deploy & Automate
 domain: DevOps & Cloud

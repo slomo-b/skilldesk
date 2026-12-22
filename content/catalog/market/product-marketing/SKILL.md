@@ -1,5 +1,5 @@
 ---
-name: Product Marketing
+name: Product Marketing Context
 slug: product-marketing
 category: Market & Grow
 domain: Marketing & Growth

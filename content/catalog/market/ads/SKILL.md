@@ -1,5 +1,5 @@
 ---
-name: Ads
+name: Paid Ads
 slug: ads
 category: Market & Grow
 domain: Marketing & Growth

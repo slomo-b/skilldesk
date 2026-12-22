@@ -1,5 +1,5 @@
 ---
-name: Alterlab Zarr
+name: Zarr Python
 slug: alterlab-zarr
 category: Data & Databases
 domain: Backend & Data

@@ -1,5 +1,5 @@
 ---
-name: Audio Design
+name: Audio design
 slug: audio-design
 category: Design & UX
 domain: Game Development

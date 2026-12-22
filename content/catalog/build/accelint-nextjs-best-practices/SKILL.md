@@ -1,5 +1,5 @@
 ---
-name: Accelint Next.js Best Practices
+name: Next.js Best Practices
 slug: accelint-nextjs-best-practices
 category: Build & Implement
 domain: Web Development

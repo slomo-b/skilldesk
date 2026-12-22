@@ -1,5 +1,5 @@
 ---
-name: Accelint TS Performance
+name: TypeScript Performance Optimization
 slug: accelint-ts-performance
 category: Build & Implement
 domain: Web Development

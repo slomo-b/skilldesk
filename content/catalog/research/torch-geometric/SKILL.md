@@ -1,5 +1,5 @@
 ---
-name: Torch Geometric
+name: PyTorch Geometric (PyG)
 slug: torch-geometric
 category: Research & Analyze
 domain: Science & Research

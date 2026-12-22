@@ -1,5 +1,5 @@
 ---
-name: Team Communications
+name: Internal Comms
 slug: team-communications
 category: Plan & Architect
 domain: Product & Business

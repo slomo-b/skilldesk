@@ -39,7 +39,7 @@ function authSecret(): string {
   throw new Error("AUTH_SECRET is not configured");
 }
 
-function secureCookiesEnabled(): boolean {
+export function secureCookiesEnabled(): boolean {
   if (process.env.COOKIE_SECURE) return process.env.COOKIE_SECURE === "true";
   const appUrl = process.env.APP_URL ?? "";
   if (appUrl.startsWith("https://")) return true;
@@ -79,7 +79,11 @@ function verifyJwt(token: string): SessionPayload | null {
   }
 }
 
-export async function createSession(user: Pick<User, "id" | "email" | "role">): Promise<void> {
+export function sessionCookieFor(user: Pick<User, "id" | "email" | "role">): {
+  name: string;
+  value: string;
+  options: { httpOnly: true; sameSite: "lax"; secure: boolean; path: string; maxAge: number };
+} {
   const now = Math.floor(Date.now() / 1000);
   const payload: SessionPayload = {
     sub: user.id,
@@ -88,14 +92,23 @@ export async function createSession(user: Pick<User, "id" | "email" | "role">): 
     iat: now,
     exp: now + SESSION_TTL_SECONDS,
   };
+  return {
+    name: sessionCookieName(),
+    value: signJwt(payload),
+    options: {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: secureCookiesEnabled(),
+      path: "/",
+      maxAge: SESSION_TTL_SECONDS,
+    },
+  };
+}
+
+export async function createSession(user: Pick<User, "id" | "email" | "role">): Promise<void> {
+  const cookie = sessionCookieFor(user);
   const store = await cookies();
-  store.set(sessionCookieName(), signJwt(payload), {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: secureCookiesEnabled(),
-    path: "/",
-    maxAge: SESSION_TTL_SECONDS,
-  });
+  store.set(cookie.name, cookie.value, cookie.options);
 }
 
 export async function destroySession(): Promise<void> {

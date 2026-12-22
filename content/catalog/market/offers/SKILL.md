@@ -1,5 +1,5 @@
 ---
-name: Offers
+name: Offer Design
 slug: offers
 category: Market & Grow
 domain: Marketing & Growth

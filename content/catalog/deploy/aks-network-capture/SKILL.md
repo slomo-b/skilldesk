@@ -1,5 +1,5 @@
 ---
-name: Aks Network Capture
+name: AKS Network Capture
 slug: aks-network-capture
 category: Deploy & Automate
 domain: DevOps & Cloud

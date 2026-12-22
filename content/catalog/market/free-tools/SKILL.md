@@ -1,5 +1,5 @@
 ---
-name: Free Tools
+name: Free Tool Strategy (Engineering as Marketing)
 slug: free-tools
 category: Market & Grow
 domain: Marketing & Growth

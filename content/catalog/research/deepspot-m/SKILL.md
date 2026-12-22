@@ -1,5 +1,5 @@
 ---
-name: Deepspot M
+name: DeepSpot-M
 slug: deepspot-m
 category: Research & Analyze
 domain: Science & Research

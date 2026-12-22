@@ -1,5 +1,5 @@
 ---
-name: Confluence Expert
+name: Atlassian Confluence Expert
 slug: confluence-expert
 category: Plan & Architect
 domain: Product & Business

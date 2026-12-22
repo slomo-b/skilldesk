@@ -1,5 +1,5 @@
 ---
-name: GH Fix CI
+name: Gh Pr Checks Plan Fix
 slug: gh-fix-ci
 category: Debug & Fix
 domain: Software Engineering

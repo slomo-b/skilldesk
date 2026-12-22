@@ -1,5 +1,5 @@
 ---
-name: Umap Learn
+name: UMAP-Learn
 slug: umap-learn
 category: Research & Analyze
 domain: Science & Research

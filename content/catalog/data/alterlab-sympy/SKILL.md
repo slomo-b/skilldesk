@@ -1,5 +1,5 @@
 ---
-name: Alterlab Sympy
+name: SymPy - Symbolic Mathematics in Python
 slug: alterlab-sympy
 category: Data & Databases
 domain: Backend & Data

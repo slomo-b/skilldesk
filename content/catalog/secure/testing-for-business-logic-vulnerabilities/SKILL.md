@@ -1,5 +1,5 @@
 ---
-name: Testing For Business Logic Vulnerabilities
+name: Testing for Business Logic Vulnerabilities
 slug: testing-for-business-logic-vulnerabilities
 category: Secure & Comply
 domain: Security & Compliance

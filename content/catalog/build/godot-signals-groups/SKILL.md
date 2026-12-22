@@ -1,5 +1,5 @@
 ---
-name: Godot Signals Groups
+name: Godot Signals & Groups (4.x)
 slug: godot-signals-groups
 category: Build & Implement
 domain: Game Development

@@ -1,5 +1,5 @@
 ---
-name: Alterlab Scikit Learn
+name: Scikit-learn
 slug: alterlab-scikit-learn
 category: Data & Databases
 domain: Backend & Data

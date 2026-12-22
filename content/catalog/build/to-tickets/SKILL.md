@@ -1,5 +1,5 @@
 ---
-name: TO Tickets
+name: To Tickets
 slug: to-tickets
 category: Build & Implement
 domain: Software Engineering

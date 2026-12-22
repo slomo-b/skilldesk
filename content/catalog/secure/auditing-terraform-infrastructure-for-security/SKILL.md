@@ -1,5 +1,5 @@
 ---
-name: Auditing Terraform Infrastructure For Security
+name: Auditing Terraform Infrastructure for Security
 slug: auditing-terraform-infrastructure-for-security
 category: Secure & Comply
 domain: Security & Compliance

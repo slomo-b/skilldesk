@@ -1,5 +1,5 @@
 ---
-name: Geopandas
+name: GeoPandas
 slug: geopandas
 category: Research & Analyze
 domain: Science & Research

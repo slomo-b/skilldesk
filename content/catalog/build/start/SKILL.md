@@ -1,5 +1,5 @@
 ---
-name: Start
+name: Guided Onboarding
 slug: start
 category: Build & Implement
 domain: Game Development

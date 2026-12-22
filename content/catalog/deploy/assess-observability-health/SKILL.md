@@ -1,5 +1,5 @@
 ---
-name: Assess Observability Health
+name: Detect health issues
 slug: assess-observability-health
 category: Deploy & Automate
 domain: DevOps & Cloud

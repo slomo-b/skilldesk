@@ -1,5 +1,5 @@
 ---
-name: Bioservices
+name: BioServices
 slug: bioservices
 category: Research & Analyze
 domain: Science & Research

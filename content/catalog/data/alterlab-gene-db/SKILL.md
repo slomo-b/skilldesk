@@ -1,5 +1,5 @@
 ---
-name: Alterlab Gene DB
+name: Gene Database
 slug: alterlab-gene-db
 category: Data & Databases
 domain: Backend & Data

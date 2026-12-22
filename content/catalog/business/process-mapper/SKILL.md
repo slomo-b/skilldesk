@@ -1,5 +1,5 @@
 ---
-name: Process Mapper
+name: process-mapper
 slug: process-mapper
 category: Run & Sell
 domain: Product & Business

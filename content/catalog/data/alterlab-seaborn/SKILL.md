@@ -1,5 +1,5 @@
 ---
-name: Alterlab Seaborn
+name: Seaborn Statistical Visualization
 slug: alterlab-seaborn
 category: Data & Databases
 domain: Backend & Data

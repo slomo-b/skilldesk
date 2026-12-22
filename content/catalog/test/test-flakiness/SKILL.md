@@ -1,5 +1,5 @@
 ---
-name: Test Flakiness
+name: Test Flakiness Detection
 slug: test-flakiness
 category: Test & QA
 domain: Game Development

@@ -1,5 +1,5 @@
 ---
-name: Pytdc
+name: PyTDC (Therapeutics Data Commons)
 slug: pytdc
 category: Research & Analyze
 domain: Science & Research

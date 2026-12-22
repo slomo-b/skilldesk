@@ -1,5 +1,5 @@
 ---
-name: Flutter Setup Localization
+name: Internationalizing Flutter Applications
 slug: flutter-setup-localization
 category: Build & Implement
 domain: Mobile & App Development

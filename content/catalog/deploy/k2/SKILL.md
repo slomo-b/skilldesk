@@ -1,5 +1,5 @@
 ---
-name: K2
+name: Cloudflare K2
 slug: k2
 category: Deploy & Automate
 domain: DevOps & Cloud

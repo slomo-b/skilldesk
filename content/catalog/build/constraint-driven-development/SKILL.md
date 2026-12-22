@@ -1,5 +1,5 @@
 ---
-name: Constraint Driven Development
+name: Constraint-Driven Development
 slug: constraint-driven-development
 category: Build & Implement
 domain: Software Engineering

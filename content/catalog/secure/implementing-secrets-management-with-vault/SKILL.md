@@ -1,5 +1,5 @@
 ---
-name: Implementing Secrets Management With Vault
+name: Implementing Secrets Management with Vault
 slug: implementing-secrets-management-with-vault
 category: Secure & Comply
 domain: Security & Compliance

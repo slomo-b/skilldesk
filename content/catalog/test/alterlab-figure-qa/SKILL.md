@@ -1,5 +1,5 @@
 ---
-name: Alterlab Figure QA
+name: Figure QA (render-then-verify)
 slug: alterlab-figure-qa
 category: Test & QA
 domain: Backend & Data

@@ -1,5 +1,5 @@
 ---
-name: Building Incident Response Playbook
+name: Building Incident Response Playbooks
 slug: building-incident-response-playbook
 category: Secure & Comply
 domain: Security & Compliance

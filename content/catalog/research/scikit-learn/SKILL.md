@@ -1,5 +1,5 @@
 ---
-name: Scikit Learn
+name: Scikit-learn
 slug: scikit-learn
 category: Research & Analyze
 domain: Science & Research

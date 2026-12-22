@@ -1,5 +1,5 @@
 ---
-name: Academy Guide
+name: Claude Academy guide
 slug: academy-guide
 category: Write & Communicate
 domain: AI & Agents

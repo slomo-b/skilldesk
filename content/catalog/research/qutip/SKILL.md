@@ -1,5 +1,5 @@
 ---
-name: Qutip
+name: QuTiP 5
 slug: qutip
 category: Research & Analyze
 domain: Science & Research

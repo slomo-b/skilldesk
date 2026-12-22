@@ -1,5 +1,5 @@
 ---
-name: Usfiscaldata
+name: U.S. Treasury Fiscal Data API
 slug: usfiscaldata
 category: Research & Analyze
 domain: Science & Research

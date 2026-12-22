@@ -172,6 +172,31 @@ function collapse(value: string): string {
   return value.replace(/\s+/g, " ").trim();
 }
 
+/** Display title as shown in the Markdown preview on GitHub: the first H1 outside code fences. */
+function githubTitleFromBody(body: string): string | null {
+  let inFence = false;
+  for (const line of body.split(/\r?\n/)) {
+    if (/^\s*`{3,}/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    const match = line.match(/^ {0,3}#(?!#)\s+(.+?)\s*#*\s*$/);
+    if (!match) continue;
+    const rawTitle = match[1].trim();
+    if (/^<[^>]+>$/.test(rawTitle)) return null;
+    const title = collapse(
+      rawTitle
+        .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+        .replace(/`([^`]+)`/g, "$1")
+        .replace(/[*_~]+/g, ""),
+    );
+    return title.length >= 2 ? title : null;
+  }
+  return null;
+}
+
 const TOOL_PATTERNS: Array<[string, RegExp]> = [
   ["React", /\breact(?:\.js|js)?\b/i],
   ["Next.js", /\bnext\.?js\b/i],
@@ -381,8 +406,10 @@ function processSource(source: SourceDef, reservedSlugs: Set<string>): { skills:
     }
     const originalDirName = path.posix.basename(path.posix.dirname(skillPath));
     const rawName = typeof data.name === "string" && data.name.trim() ? data.name.trim() : originalDirName;
-    const prettyName = /^[a-z0-9][a-z0-9_-]*$/.test(rawName) ? titleize(rawName) : rawName.replace(/\s+/g, " ").trim();
-    const name = truncate(prettyName, 100);
+    const fallbackName = /^[a-z0-9][a-z0-9_-]*$/.test(rawName) ? titleize(rawName) : rawName.replace(/\s+/g, " ").trim();
+    // Prefer the visible Markdown title from GitHub (first H1) over the frontmatter slug/name.
+    const githubTitle = githubTitleFromBody(body);
+    const name = truncate(githubTitle ?? fallbackName, 100);
     if (name.length < 2) {
       skipped.push({ path: skillPath, reason: "missing name" });
       continue;

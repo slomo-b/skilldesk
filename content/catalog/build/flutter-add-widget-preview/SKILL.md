@@ -1,5 +1,5 @@
 ---
-name: Flutter Add Widget Preview
+name: Previewing Flutter Widgets
 slug: flutter-add-widget-preview
 category: Build & Implement
 domain: Mobile & App Development

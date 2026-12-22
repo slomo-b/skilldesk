@@ -1,5 +1,5 @@
 ---
-name: AB Testing
+name: A/B Test Setup
 slug: ab-testing
 category: Market & Grow
 domain: Marketing & Growth

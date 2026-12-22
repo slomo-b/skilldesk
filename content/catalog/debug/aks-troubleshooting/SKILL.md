@@ -1,5 +1,5 @@
 ---
-name: Aks Troubleshooting
+name: AKS Troubleshooting
 slug: aks-troubleshooting
 category: Debug & Fix
 domain: DevOps & Cloud

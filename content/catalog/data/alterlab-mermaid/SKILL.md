@@ -1,5 +1,5 @@
 ---
-name: Alterlab Mermaid
+name: Markdown and Mermaid Writing
 slug: alterlab-mermaid
 category: Data & Databases
 domain: Backend & Data

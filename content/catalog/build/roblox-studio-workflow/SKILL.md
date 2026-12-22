@@ -1,5 +1,5 @@
 ---
-name: Roblox Studio Workflow
+name: Roblox Studio workflow
 slug: roblox-studio-workflow
 category: Build & Implement
 domain: Game Development

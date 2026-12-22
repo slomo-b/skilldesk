@@ -1,5 +1,5 @@
 ---
-name: Level Design
+name: Level design
 slug: level-design
 category: Design & UX
 domain: Game Development

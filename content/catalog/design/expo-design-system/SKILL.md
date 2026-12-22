@@ -1,5 +1,5 @@
 ---
-name: Expo Design System
+name: Expo Design Systems
 slug: expo-design-system
 category: Design & UX
 domain: Mobile & App Development

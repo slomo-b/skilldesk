@@ -1,5 +1,5 @@
 ---
-name: Latex Posters
+name: LaTeX Research Posters
 slug: latex-posters
 category: Research & Analyze
 domain: Science & Research

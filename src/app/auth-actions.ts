@@ -81,19 +81,26 @@ export async function setupAction(_prev: AuthFormState, formData: FormData): Pro
   redirect("/console");
 }
 
+function nameFromEmail(email: string): string {
+  const local = email.split("@")[0] ?? "Member";
+  const words = local.replace(/[._-]+/g, " ").split(/\s+/).filter(Boolean).slice(0, 2);
+  if (words.length === 0) return "Member";
+  return words.map((word) => `${word.charAt(0).toUpperCase()}${word.slice(1)}`).join(" ");
+}
+
 export async function signupAction(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
   if (process.env.SIGNUP_ENABLED === "false") {
     return { error: "Self-serve signup is currently disabled. Please contact us for access." };
   }
-  const name = String(formData.get("name") ?? "").trim();
+  const rawName = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
-  const workspaceName = String(formData.get("workspace") ?? "").trim() || "My workspace";
 
-  if (name.length < 2) return { error: "Enter your name (at least 2 characters)." };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Enter a valid email address." };
   if (password.length < 10) return { error: "Choose a password with at least 10 characters." };
-  if (workspaceName.length > 80) return { error: "The workspace name must be 80 characters or fewer." };
+  if (rawName.length > 80) return { error: "Your name must be 80 characters or fewer." };
+  const name = rawName.length >= 2 ? rawName : nameFromEmail(email);
+  const workspaceName = `${name.split(/\s+/)[0] || "My"}'s workspace`;
 
   const existing = await db.query.users.findFirst({ where: eq(users.email, email) });
   if (existing) return { error: "An account with this email already exists. Try signing in instead." };
@@ -114,7 +121,7 @@ export async function signupAction(_prev: AuthFormState, formData: FormData): Pr
     action: "account.signup",
     entity: "user",
     entityId: user.id,
-    metadata: { email: user.email, workspace: workspaceName },
+    metadata: { email: user.email, workspace: workspaceName, provider: "email" },
   });
   await createSession(user);
   redirect("/console");

@@ -1,5 +1,5 @@
 ---
-name: Alterlab Scientific Viz
+name: Scientific Visualization
 slug: alterlab-scientific-viz
 category: Data & Databases
 domain: Backend & Data

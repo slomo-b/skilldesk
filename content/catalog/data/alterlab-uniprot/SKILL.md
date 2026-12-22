@@ -1,5 +1,5 @@
 ---
-name: Alterlab Uniprot
+name: UniProt Database
 slug: alterlab-uniprot
 category: Data & Databases
 domain: Backend & Data

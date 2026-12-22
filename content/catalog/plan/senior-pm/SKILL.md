@@ -1,5 +1,5 @@
 ---
-name: Senior PM
+name: Senior Project Management Expert
 slug: senior-pm
 category: Plan & Architect
 domain: Product & Business

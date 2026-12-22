@@ -1,5 +1,5 @@
 ---
-name: Cold Email
+name: Cold Email Writing
 slug: cold-email
 category: Market & Grow
 domain: Marketing & Growth

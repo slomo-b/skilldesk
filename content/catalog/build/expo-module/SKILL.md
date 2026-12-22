@@ -1,5 +1,5 @@
 ---
-name: Expo Module
+name: Writing Expo Modules
 slug: expo-module
 category: Build & Implement
 domain: Mobile & App Development

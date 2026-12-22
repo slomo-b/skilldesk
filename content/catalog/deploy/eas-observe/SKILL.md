@@ -1,5 +1,5 @@
 ---
-name: Eas Observe
+name: EAS Observe
 slug: eas-observe
 category: Deploy & Automate
 domain: Mobile & App Development

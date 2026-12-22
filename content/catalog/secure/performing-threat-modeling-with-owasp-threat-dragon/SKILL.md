@@ -1,5 +1,5 @@
 ---
-name: Performing Threat Modeling With Owasp Threat Dragon
+name: Performing Threat Modeling with OWASP Threat Dragon
 slug: performing-threat-modeling-with-owasp-threat-dragon
 category: Secure & Comply
 domain: Security & Compliance

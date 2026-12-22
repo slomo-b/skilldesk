@@ -1,5 +1,5 @@
 ---
-name: Project Stage Detect
+name: Project Stage Detection
 slug: project-stage-detect
 category: Build & Implement
 domain: Game Development

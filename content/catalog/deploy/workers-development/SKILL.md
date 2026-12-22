@@ -1,5 +1,5 @@
 ---
-name: Workers Development
+name: Workers development and debugging
 slug: workers-development
 category: Deploy & Automate
 domain: DevOps & Cloud

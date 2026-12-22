@@ -1,5 +1,5 @@
 ---
-name: Adopt
+name: Adopt — Brownfield Template Adoption
 slug: adopt
 category: Build & Implement
 domain: Game Development

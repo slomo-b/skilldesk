@@ -1,5 +1,5 @@
 ---
-name: Sandbox Stable
+name: Sandbox SDK — stable package
 slug: sandbox-stable
 category: Deploy & Automate
 domain: DevOps & Cloud

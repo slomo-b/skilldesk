@@ -1,5 +1,5 @@
 ---
-name: Implementing AWS Config Rules For Compliance
+name: Implementing AWS Config Rules for Compliance
 slug: implementing-aws-config-rules-for-compliance
 category: Secure & Comply
 domain: Security & Compliance

@@ -1,5 +1,5 @@
 ---
-name: Alterlab Bindingdb
+name: BindingDB Database
 slug: alterlab-bindingdb
 category: Data & Databases
 domain: Backend & Data

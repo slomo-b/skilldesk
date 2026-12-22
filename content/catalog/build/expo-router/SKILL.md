@@ -1,5 +1,5 @@
 ---
-name: Expo Router
+name: Expo Router Navigation
 slug: expo-router
 category: Build & Implement
 domain: Mobile & App Development

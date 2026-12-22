@@ -1,5 +1,5 @@
 ---
-name: Fluidsim
+name: FluidSim
 slug: fluidsim
 category: Research & Analyze
 domain: Science & Research

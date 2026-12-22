@@ -1,5 +1,5 @@
 ---
-name: Camera Systems
+name: Camera systems
 slug: camera-systems
 category: Build & Implement
 domain: Game Development

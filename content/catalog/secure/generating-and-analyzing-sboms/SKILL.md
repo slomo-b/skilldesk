@@ -1,5 +1,5 @@
 ---
-name: Generating And Analyzing Sboms
+name: Generating and Analyzing SBOMs
 slug: generating-and-analyzing-sboms
 category: Secure & Comply
 domain: Security & Compliance

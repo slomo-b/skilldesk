@@ -1,5 +1,5 @@
 ---
-name: Tellurium
+name: Tellurium kinetic experiments
 slug: tellurium
 category: Research & Analyze
 domain: Science & Research

@@ -1,5 +1,5 @@
 ---
-name: Alterlab Fda
+name: FDA Database Access
 slug: alterlab-fda
 category: Data & Databases
 domain: Backend & Data

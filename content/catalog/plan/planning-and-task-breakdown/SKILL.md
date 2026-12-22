@@ -1,5 +1,5 @@
 ---
-name: Planning And Task Breakdown
+name: Planning and Task Breakdown
 slug: planning-and-task-breakdown
 category: Plan & Architect
 domain: Software Engineering

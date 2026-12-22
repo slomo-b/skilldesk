@@ -1,5 +1,5 @@
 ---
-name: Eas Simulator
+name: Expo Simulators
 slug: eas-simulator
 category: Deploy & Automate
 domain: Mobile & App Development

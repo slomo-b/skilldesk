@@ -1,5 +1,5 @@
 ---
-name: Alterlab Cosmic
+name: COSMIC Database
 slug: alterlab-cosmic
 category: Data & Databases
 domain: Backend & Data

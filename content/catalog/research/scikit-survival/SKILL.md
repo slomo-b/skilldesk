@@ -1,5 +1,5 @@
 ---
-name: Scikit Survival
+name: scikit-survival
 slug: scikit-survival
 category: Research & Analyze
 domain: Science & Research

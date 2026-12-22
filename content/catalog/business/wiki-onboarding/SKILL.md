@@ -1,5 +1,5 @@
 ---
-name: Wiki Onboarding
+name: Wiki Onboarding Guide Generator
 slug: wiki-onboarding
 category: Run & Sell
 domain: Software Engineering

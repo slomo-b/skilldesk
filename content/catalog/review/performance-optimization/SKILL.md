@@ -1,5 +1,5 @@
 ---
-name: Performance Optimization
+name: Performance optimization
 slug: performance-optimization
 category: Review & Improve
 domain: Game Development

@@ -1,5 +1,5 @@
 ---
-name: Bulk Rnaseq
+name: Bulk RNA-seq
 slug: bulk-rnaseq
 category: Research & Analyze
 domain: Science & Research

@@ -1,5 +1,5 @@
 ---
-name: Polars Bio
+name: polars-bio
 slug: polars-bio
 category: Data & Databases
 domain: Science & Research

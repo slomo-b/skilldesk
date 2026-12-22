@@ -1,5 +1,5 @@
 ---
-name: Sms
+name: SMS Marketing
 slug: sms
 category: Market & Grow
 domain: Marketing & Growth

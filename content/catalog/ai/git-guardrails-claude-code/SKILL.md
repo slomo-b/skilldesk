@@ -1,5 +1,5 @@
 ---
-name: Git Guardrails Claude Code
+name: Setup Git Guardrails
 slug: git-guardrails-claude-code
 category: Build AI & Agents
 domain: Software Engineering

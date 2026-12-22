@@ -1,5 +1,5 @@
 ---
-name: Pytorch Lightning
+name: PyTorch Lightning
 slug: pytorch-lightning
 category: Research & Analyze
 domain: Science & Research

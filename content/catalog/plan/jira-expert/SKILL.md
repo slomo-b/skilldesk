@@ -1,5 +1,5 @@
 ---
-name: Jira Expert
+name: Atlassian Jira Expert
 slug: jira-expert
 category: Plan & Architect
 domain: Product & Business

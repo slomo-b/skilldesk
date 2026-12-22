@@ -1,5 +1,5 @@
 ---
-name: JSON Canvas
+name: JSON Canvas Skill
 slug: json-canvas
 category: Create Documents & Slides
 domain: Office & Productivity

@@ -1,5 +1,5 @@
 ---
-name: Flowkit
+name: FlowKit
 slug: flowkit
 category: Research & Analyze
 domain: Science & Research

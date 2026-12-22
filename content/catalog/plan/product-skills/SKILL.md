@@ -1,5 +1,5 @@
 ---
-name: Product Skills
+name: Product Team — Domain Orchestrator & Discovery Loop
 slug: product-skills
 category: Plan & Architect
 domain: Product & Business

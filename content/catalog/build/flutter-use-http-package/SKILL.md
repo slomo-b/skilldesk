@@ -1,5 +1,5 @@
 ---
-name: Flutter Use HTTP Package
+name: Implementing Flutter Networking
 slug: flutter-use-http-package
 category: Build & Implement
 domain: Mobile & App Development

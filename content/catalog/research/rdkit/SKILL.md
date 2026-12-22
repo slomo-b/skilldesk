@@ -1,5 +1,5 @@
 ---
-name: Rdkit
+name: RDKit Cheminformatics Toolkit
 slug: rdkit
 category: Research & Analyze
 domain: Science & Research

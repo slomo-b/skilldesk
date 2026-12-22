@@ -1,5 +1,5 @@
 ---
-name: Godot GDScript Headless Testing
+name: Godot GDScript headless testing (4.x)
 slug: godot-gdscript-headless-testing
 category: Test & QA
 domain: Game Development

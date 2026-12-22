@@ -1,5 +1,5 @@
 ---
-name: Clinical Decision Support
+name: Clinical Decision-Support Research and Evaluation
 slug: clinical-decision-support
 category: Research & Analyze
 domain: Science & Research

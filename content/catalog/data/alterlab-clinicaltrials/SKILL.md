@@ -1,5 +1,5 @@
 ---
-name: Alterlab Clinicaltrials
+name: ClinicalTrials.gov Database
 slug: alterlab-clinicaltrials
 category: Data & Databases
 domain: Backend & Data

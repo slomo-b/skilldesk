@@ -1,5 +1,5 @@
 ---
-name: Influencer Marketing
+name: Influencer & Creator Marketing
 slug: influencer-marketing
 category: Market & Grow
 domain: Marketing & Growth

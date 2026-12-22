@@ -1,5 +1,5 @@
 ---
-name: Alterlab Dask
+name: Dask
 slug: alterlab-dask
 category: Data & Databases
 domain: Backend & Data

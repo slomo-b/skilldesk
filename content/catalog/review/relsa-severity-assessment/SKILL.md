@@ -1,5 +1,5 @@
 ---
-name: Relsa Severity Assessment
+name: RELSA severity assessment and exploratory score forecasting
 slug: relsa-severity-assessment
 category: Review & Improve
 domain: Science & Research

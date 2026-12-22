@@ -1,5 +1,5 @@
 ---
-name: Accelint English Manager
+name: English Manager
 slug: accelint-english-manager
 category: Write & Communicate
 domain: Content & Communication

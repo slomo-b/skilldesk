@@ -1,5 +1,5 @@
 ---
-name: Agents SDK
+name: Cloudflare Agents SDK
 slug: agents-sdk
 category: Build AI & Agents
 domain: DevOps & Cloud

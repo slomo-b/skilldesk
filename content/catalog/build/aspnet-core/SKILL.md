@@ -1,5 +1,5 @@
 ---
-name: Aspnet Core
+name: ASP.NET Core
 slug: aspnet-core
 category: Build & Implement
 domain: Software Engineering

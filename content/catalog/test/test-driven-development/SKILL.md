@@ -1,5 +1,5 @@
 ---
-name: Test Driven Development
+name: Test-Driven Development
 slug: test-driven-development
 category: Test & QA
 domain: Software Engineering

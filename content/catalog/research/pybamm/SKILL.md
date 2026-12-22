@@ -1,5 +1,5 @@
 ---
-name: Pybamm
+name: PyBaMM battery experiments
 slug: pybamm
 category: Research & Analyze
 domain: Science & Research

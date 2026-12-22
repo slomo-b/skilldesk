@@ -1,5 +1,5 @@
 ---
-name: Accelint React Best Practices
+name: React Best Practices
 slug: accelint-react-best-practices
 category: Build & Implement
 domain: Web Development

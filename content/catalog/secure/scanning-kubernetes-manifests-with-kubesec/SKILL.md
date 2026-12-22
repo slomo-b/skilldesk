@@ -1,5 +1,5 @@
 ---
-name: Scanning Kubernetes Manifests With Kubesec
+name: Scanning Kubernetes Manifests with Kubesec
 slug: scanning-kubernetes-manifests-with-kubesec
 category: Secure & Comply
 domain: Security & Compliance

@@ -1,5 +1,5 @@
 ---
-name: Torchdrug
+name: TorchDrug
 slug: torchdrug
 category: Research & Analyze
 domain: Science & Research

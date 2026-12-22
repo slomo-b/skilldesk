@@ -1,5 +1,5 @@
 ---
-name: Alterlab Geo
+name: GEO Database
 slug: alterlab-geo
 category: Data & Databases
 domain: Backend & Data

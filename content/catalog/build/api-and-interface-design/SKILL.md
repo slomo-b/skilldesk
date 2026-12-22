@@ -1,5 +1,5 @@
 ---
-name: API And Interface Design
+name: API and Interface Design
 slug: api-and-interface-design
 category: Build & Implement
 domain: Software Engineering

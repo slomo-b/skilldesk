@@ -1,5 +1,5 @@
 ---
-name: Obsidian Markdown
+name: Obsidian Flavored Markdown Skill
 slug: obsidian-markdown
 category: Create Documents & Slides
 domain: Office & Productivity

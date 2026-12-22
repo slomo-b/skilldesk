@@ -1,5 +1,5 @@
 ---
-name: Lamindb
+name: LaminDB
 slug: lamindb
 category: Research & Analyze
 domain: Science & Research

@@ -1,5 +1,5 @@
 ---
-name: Expo Native UI
+name: Expo Native UI Guidelines
 slug: expo-native-ui
 category: Design & UX
 domain: Mobile & App Development

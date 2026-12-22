@@ -1,5 +1,5 @@
 ---
-name: Defending LLMs With Guardrails
+name: Defending LLMs with Guardrails
 slug: defending-llms-with-guardrails
 category: Secure & Comply
 domain: Security & Compliance

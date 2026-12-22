@@ -1,5 +1,5 @@
 ---
-name: Pycalphad
+name: "pycalphad: TDB equilibrium calculations"
 slug: pycalphad
 category: Research & Analyze
 domain: Science & Research

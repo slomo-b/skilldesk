@@ -61,9 +61,10 @@ export default function DocsPage() {
           <div className="prose-skill mt-10 max-w-none">
             <h2 id="quickstart">Quickstart</h2>
             <p>
-              Create a free workspace, generate an API key in the console and store it in your agent&apos;s environment as{" "}
-              <code>SKILLDESK_API_KEY</code>. The public base URL is <code>https://skilldesk.dev</code> (the legacy sslip.io host
-              remains reachable as a fallback).
+              Create a free account with GitHub or email (a workspace is created automatically), generate an API key in the console
+              and store it in your agent&apos;s environment as <code>SKILLDESK_API_KEY</code>, or run{" "}
+              <code>skilldesk auth</code> to paste the key into the CLI. The public base URL is <code>https://skilldesk.dev</code>{" "}
+              (the legacy sslip.io host remains reachable as a fallback).
             </p>
             <Code>{`# 1. Route a task
 curl -sS https://skilldesk.dev/api/v1/route \\
@@ -225,8 +226,7 @@ curl -sS https://skilldesk.dev/api/v1/feedback \\
 curl -fsSL https://raw.githubusercontent.com/slomo-b/skilldesk/master/install.sh | sh -s -- \\
   --url https://skilldesk.dev --key sd_live_...
 
-skilldesk config --url https://skilldesk.dev --key sd_live_...
-
+skilldesk auth                                  # paste API key from the console (hidden)
 skilldesk route "Godot 4 enemy stops chasing after losing sight of the player"
 skilldesk route "hi" --print json        # decision: skipped, no API call
 skilldesk route "Audit our checkout form for WCAG 2.2 AA" --print slug

@@ -1,5 +1,5 @@
 ---
-name: Gget
+name: gget
 slug: gget
 category: Research & Analyze
 domain: Science & Research

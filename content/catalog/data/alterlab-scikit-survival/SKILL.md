@@ -1,5 +1,5 @@
 ---
-name: Alterlab Scikit Survival
+name: "scikit-survival: Survival Analysis in Python"
 slug: alterlab-scikit-survival
 category: Data & Databases
 domain: Backend & Data

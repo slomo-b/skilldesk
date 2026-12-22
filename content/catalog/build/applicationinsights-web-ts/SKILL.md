@@ -1,5 +1,5 @@
 ---
-name: Applicationinsights Web TS
+name: Application Insights JavaScript SDK (Web) for TypeScript
 slug: applicationinsights-web-ts
 category: Build & Implement
 domain: Software Engineering

@@ -1,5 +1,5 @@
 ---
-name: Unity Csharp Scripting
+name: Unity C# Scripting (MonoBehaviour)
 slug: unity-csharp-scripting
 category: Build & Implement
 domain: Game Development

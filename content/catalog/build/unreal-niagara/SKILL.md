@@ -1,5 +1,5 @@
 ---
-name: Unreal Niagara
+name: Unreal Niagara VFX
 slug: unreal-niagara
 category: Build & Implement
 domain: Game Development

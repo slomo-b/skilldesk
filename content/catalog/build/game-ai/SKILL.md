@@ -1,5 +1,5 @@
 ---
-name: Game AI
+name: Game AI architecture
 slug: game-ai
 category: Build & Implement
 domain: Game Development

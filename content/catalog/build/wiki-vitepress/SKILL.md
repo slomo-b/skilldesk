@@ -1,5 +1,5 @@
 ---
-name: Wiki Vitepress
+name: Wiki VitePress Packager
 slug: wiki-vitepress
 category: Build & Implement
 domain: Software Engineering

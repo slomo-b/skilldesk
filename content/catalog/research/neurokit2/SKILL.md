@@ -1,5 +1,5 @@
 ---
-name: Neurokit2
+name: NeuroKit2
 slug: neurokit2
 category: Research & Analyze
 domain: Science & Research

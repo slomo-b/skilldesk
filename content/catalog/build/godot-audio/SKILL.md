@@ -1,5 +1,5 @@
 ---
-name: Godot Audio
+name: Godot Audio (4.x)
 slug: godot-audio
 category: Build & Implement
 domain: Game Development

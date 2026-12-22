@@ -1,5 +1,5 @@
 ---
-name: Analyzing Sbom For Supply Chain Vulnerabilities
+name: Analyzing SBOM for Supply Chain Vulnerabilities
 slug: analyzing-sbom-for-supply-chain-vulnerabilities
 category: Secure & Comply
 domain: Security & Compliance

@@ -1,5 +1,5 @@
 ---
-name: Anndata
+name: AnnData
 slug: anndata
 category: Data & Databases
 domain: Science & Research

@@ -1,5 +1,5 @@
 ---
-name: Threejs Materials Lighting
+name: three.js materials and lighting
 slug: threejs-materials-lighting
 category: Build & Implement
 domain: Game Development

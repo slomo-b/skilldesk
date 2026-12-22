@@ -1,5 +1,5 @@
 ---
-name: Alterlab Pymoo
+name: Pymoo - Multi-Objective Optimization in Python
 slug: alterlab-pymoo
 category: Data & Databases
 domain: Backend & Data

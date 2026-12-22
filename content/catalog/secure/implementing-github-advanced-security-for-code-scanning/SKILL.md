@@ -1,5 +1,5 @@
 ---
-name: Implementing GitHub Advanced Security For Code Scanning
+name: Implementing GitHub Advanced Security for Code Scanning
 slug: implementing-github-advanced-security-for-code-scanning
 category: Secure & Comply
 domain: Security & Compliance

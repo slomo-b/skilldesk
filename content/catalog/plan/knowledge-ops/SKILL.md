@@ -1,5 +1,5 @@
 ---
-name: Knowledge Ops
+name: knowledge-ops
 slug: knowledge-ops
 category: Plan & Architect
 domain: Product & Business

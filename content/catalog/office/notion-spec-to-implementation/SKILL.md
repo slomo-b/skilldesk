@@ -1,5 +1,5 @@
 ---
-name: Notion Spec TO Implementation
+name: Spec to Implementation
 slug: notion-spec-to-implementation
 category: Create Documents & Slides
 domain: Product & Business

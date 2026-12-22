@@ -1,5 +1,5 @@
 ---
-name: Bevy Ecs
+name: Bevy ECS
 slug: bevy-ecs
 category: Build & Implement
 domain: Game Development

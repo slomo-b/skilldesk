@@ -1,5 +1,5 @@
 ---
-name: Fps Shooter
+name: FPS shooter
 slug: fps-shooter
 category: Build & Implement
 domain: Game Development

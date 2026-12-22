@@ -1,5 +1,5 @@
 ---
-name: Pydicom
+name: pydicom
 slug: pydicom
 category: Research & Analyze
 domain: Science & Research

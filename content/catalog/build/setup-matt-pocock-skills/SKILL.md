@@ -1,5 +1,5 @@
 ---
-name: Setup Matt Pocock Skills
+name: Setup Matt Pocock's Skills
 slug: setup-matt-pocock-skills
 category: Build & Implement
 domain: Software Engineering

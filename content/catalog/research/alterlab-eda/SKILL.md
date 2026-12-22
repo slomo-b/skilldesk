@@ -1,5 +1,5 @@
 ---
-name: Alterlab Eda
+name: Exploratory Data Analysis
 slug: alterlab-eda
 category: Research & Analyze
 domain: Backend & Data

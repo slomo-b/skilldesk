@@ -1,5 +1,5 @@
 ---
-name: Implementing RBAC Hardening For Kubernetes
+name: Implementing RBAC Hardening for Kubernetes
 slug: implementing-rbac-hardening-for-kubernetes
 category: Secure & Comply
 domain: Security & Compliance

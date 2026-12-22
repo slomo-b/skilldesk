@@ -1,5 +1,5 @@
 ---
-name: Cost Estimation
+name: Azure Cost Estimation
 slug: cost-estimation
 category: Plan & Architect
 domain: DevOps & Cloud

@@ -1,5 +1,5 @@
 ---
-name: Web Perf
+name: Web Performance Audit
 slug: web-perf
 category: Deploy & Automate
 domain: DevOps & Cloud

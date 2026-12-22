@@ -1,5 +1,5 @@
 ---
-name: Pacsomatic
+name: pacsomatic
 slug: pacsomatic
 category: Research & Analyze
 domain: Science & Research

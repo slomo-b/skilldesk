@@ -1,5 +1,5 @@
 ---
-name: Accelint Tanstack Query Best Practices
+name: TanStack Query Best Practices
 slug: accelint-tanstack-query-best-practices
 category: Build & Implement
 domain: Web Development

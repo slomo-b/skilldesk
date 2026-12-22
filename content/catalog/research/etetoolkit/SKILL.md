@@ -1,5 +1,5 @@
 ---
-name: Etetoolkit
+name: ETE Toolkit 4
 slug: etetoolkit
 category: Research & Analyze
 domain: Science & Research

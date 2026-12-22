@@ -1,5 +1,5 @@
 ---
-name: Project Settings
+name: /project-settings — view or change project config
 slug: project-settings
 category: Build & Implement
 domain: Game Development

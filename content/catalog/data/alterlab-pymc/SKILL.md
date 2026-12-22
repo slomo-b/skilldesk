@@ -1,5 +1,5 @@
 ---
-name: Alterlab Pymc
+name: PyMC Bayesian Modeling
 slug: alterlab-pymc
 category: Data & Databases
 domain: Backend & Data

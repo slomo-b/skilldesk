@@ -1,5 +1,5 @@
 ---
-name: Roblox Datastores
+name: Roblox DataStores
 slug: roblox-datastores
 category: Build & Implement
 domain: Game Development

@@ -1,5 +1,5 @@
 ---
-name: Aks Gpu Inference
+name: AKS GPU Inference Day-2
 slug: aks-gpu-inference
 category: Deploy & Automate
 domain: DevOps & Cloud

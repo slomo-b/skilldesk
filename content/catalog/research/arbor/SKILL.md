@@ -1,5 +1,5 @@
 ---
-name: Arbor
+name: Arbor — Autonomous Optimization via Hypothesis Tree Refinement
 slug: arbor
 category: Research & Analyze
 domain: Science & Research

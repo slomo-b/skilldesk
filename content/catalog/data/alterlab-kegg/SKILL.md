@@ -1,5 +1,5 @@
 ---
-name: Alterlab Kegg
+name: KEGG Database
 slug: alterlab-kegg
 category: Data & Databases
 domain: Backend & Data

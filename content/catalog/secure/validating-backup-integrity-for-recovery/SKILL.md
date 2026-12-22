@@ -1,5 +1,5 @@
 ---
-name: Validating Backup Integrity For Recovery
+name: Validating Backup Integrity for Recovery
 slug: validating-backup-integrity-for-recovery
 category: Secure & Comply
 domain: Security & Compliance

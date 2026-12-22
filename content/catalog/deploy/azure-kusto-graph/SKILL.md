@@ -1,5 +1,5 @@
 ---
-name: Azure Kusto Graph
+name: Kusto Graph Semantics
 slug: azure-kusto-graph
 category: Deploy & Automate
 domain: DevOps & Cloud

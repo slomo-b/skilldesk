@@ -1,5 +1,5 @@
 ---
-name: Azure Kusto Irql
+name: IRQL -- Incident Response Query Language
 slug: azure-kusto-irql
 category: Deploy & Automate
 domain: DevOps & Cloud

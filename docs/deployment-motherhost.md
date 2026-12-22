@@ -35,7 +35,9 @@ Configured in Coolify for the `skilldesk` application (see `.env.example` for de
 | `AUTH_SECRET` | Random 32+ bytes; rotating logs out all sessions |
 | `APP_URL` | Public base URL (`https://skilldesk.dev`; legacy sslip.io host stays reachable as fallback) |
 | `SETUP_MODE` / `SETUP_WINDOW_MINUTES` | First-run `/setup` window; set `false` on production after initial setup |
-| `SIGNUP_ENABLED` | `true` to allow self-serve workspaces; `false` to disable `POST` signup |
+| `SIGNUP_ENABLED` | `true` to allow self-serve workspaces (and new GitHub signups); `false` to disable new signups |
+| `GITHUB_CLIENT_ID` | GitHub OAuth App client ID; enables “Continue with GitHub” on `/login` and `/signup` |
+| `GITHUB_CLIENT_SECRET` | GitHub OAuth App client secret (stored only in Coolify env, never in Git) |
 | `CRON_SECRET` | Bearer secret for `/api/cron/maintenance` |
 | `ACTIVITY_RETENTION_DAYS` | Default 90 |
 | `AUTO_RETRAIN` / `AUTO_RETRAIN_FEEDBACK_THRESHOLD` | Nightly auto-retrain controls (default true / 25) |
@@ -104,6 +106,10 @@ Keep the sslip.io host as fallback until all clients have moved; it still serves
   `/signup` when `SIGNUP_ENABLED=true` and receive a free workspace, 3 API keys and 1,000 monthly routes.
 - **Upgrades:** Free is self-serve; Pro/Team are manual (request by email via the pricing/settings pages) and require updating the
   workspace `plan`, `monthly_route_limit` and `max_api_keys` fields in Postgres or via a future admin UI.
+- **GitHub OAuth:** create a GitHub OAuth App at <https://github.com/settings/developers> with homepage
+  `https://skilldesk.dev` and authorization callback URL `https://skilldesk.dev/api/auth/github/callback`, then add
+  `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` to the Coolify app env and redeploy. Existing email accounts are linked by
+  verified email on first GitHub sign-in; new GitHub users get a free workspace automatically.
 - **Security:** never commit `.env*` or print tokens/passwords; keep ~/.skilldesk files mode 600; revoke temporary Coolify tokens;
   close SSH tunnels; rotate API keys from `/console/keys` if leaked.
 

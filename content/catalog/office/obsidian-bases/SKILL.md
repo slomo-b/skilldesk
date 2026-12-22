@@ -1,5 +1,5 @@
 ---
-name: Obsidian Bases
+name: Obsidian Bases Skill
 slug: obsidian-bases
 category: Create Documents & Slides
 domain: Office & Productivity

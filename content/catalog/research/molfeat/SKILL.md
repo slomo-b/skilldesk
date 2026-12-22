@@ -1,5 +1,5 @@
 ---
-name: Molfeat
+name: Molfeat — Small-molecule featurization
 slug: molfeat
 category: Research & Analyze
 domain: Science & Research

@@ -1,5 +1,5 @@
 ---
-name: Hypogenic
+name: HypoGeniC
 slug: hypogenic
 category: Research & Analyze
 domain: Science & Research

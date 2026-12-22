@@ -1,5 +1,5 @@
 ---
-name: Gate Check
+name: Phase Gate Validation
 slug: gate-check
 category: Build & Implement
 domain: Game Development

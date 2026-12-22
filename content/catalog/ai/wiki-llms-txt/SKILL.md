@@ -1,5 +1,5 @@
 ---
-name: Wiki LLMs Txt
+name: llms.txt Generator
 slug: wiki-llms-txt
 category: Build AI & Agents
 domain: Software Engineering

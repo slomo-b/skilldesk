@@ -1,5 +1,5 @@
 ---
-name: Testing For XSS Vulnerabilities
+name: Testing for XSS Vulnerabilities
 slug: testing-for-xss-vulnerabilities
 category: Secure & Comply
 domain: Security & Compliance

@@ -1,5 +1,5 @@
 ---
-name: Uncertainty And Units
+name: Uncertainty and units
 slug: uncertainty-and-units
 category: Research & Analyze
 domain: Science & Research

@@ -1,5 +1,5 @@
 ---
-name: KQL
+name: KQL Mastery
 slug: kql
 category: Build & Implement
 domain: Software Engineering

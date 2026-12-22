@@ -1,5 +1,5 @@
 ---
-name: Godot Animation
+name: Godot Animation (4.x)
 slug: godot-animation
 category: Design & UX
 domain: Game Development

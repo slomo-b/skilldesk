@@ -1,5 +1,5 @@
 ---
-name: Alterlab Gtex
+name: GTEx Database
 slug: alterlab-gtex
 category: Data & Databases
 domain: Backend & Data

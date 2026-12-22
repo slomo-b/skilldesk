@@ -1,5 +1,5 @@
 ---
-name: Dart Use Doc Examples
+name: Using Examples in Dartdoc
 slug: dart-use-doc-examples
 category: Build & Implement
 domain: Mobile & App Development

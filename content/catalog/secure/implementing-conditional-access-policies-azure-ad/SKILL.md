@@ -1,5 +1,5 @@
 ---
-name: Implementing Conditional Access Policies Azure AD
+name: Implementing Conditional Access Policies in Azure AD
 slug: implementing-conditional-access-policies-azure-ad
 category: Secure & Comply
 domain: Security & Compliance

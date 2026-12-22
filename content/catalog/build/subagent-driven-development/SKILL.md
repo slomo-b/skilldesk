@@ -1,5 +1,5 @@
 ---
-name: Subagent Driven Development
+name: Subagent-Driven Development
 slug: subagent-driven-development
 category: Build & Implement
 domain: Software Engineering

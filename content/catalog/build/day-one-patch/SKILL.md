@@ -1,5 +1,5 @@
 ---
-name: Day One Patch
+name: Day-One Patch
 slug: day-one-patch
 category: Build & Implement
 domain: Game Development

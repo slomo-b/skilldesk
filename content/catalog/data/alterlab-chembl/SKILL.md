@@ -1,5 +1,5 @@
 ---
-name: Alterlab Chembl
+name: ChEMBL Database
 slug: alterlab-chembl
 category: Data & Databases
 domain: Backend & Data

@@ -1,5 +1,5 @@
 ---
-name: Workers Profiling
+name: Workers profiling
 slug: workers-profiling
 category: Deploy & Automate
 domain: DevOps & Cloud

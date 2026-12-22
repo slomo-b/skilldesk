@@ -1,5 +1,5 @@
 ---
-name: Dart Collect Coverage
+name: Implementing Dart and Flutter Test Coverage
 slug: dart-collect-coverage
 category: Test & QA
 domain: Mobile & App Development

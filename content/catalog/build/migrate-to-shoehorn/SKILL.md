@@ -1,5 +1,5 @@
 ---
-name: Migrate TO Shoehorn
+name: Migrate to Shoehorn
 slug: migrate-to-shoehorn
 category: Build & Implement
 domain: Software Engineering

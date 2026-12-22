@@ -1,5 +1,5 @@
 ---
-name: Aks Known Issues
+name: AKS Known Issues
 slug: aks-known-issues
 category: Deploy & Automate
 domain: DevOps & Cloud

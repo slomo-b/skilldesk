@@ -1,5 +1,5 @@
 ---
-name: Godot UI Control
+name: Godot UI / Control nodes (4.x)
 slug: godot-ui-control
 category: Design & UX
 domain: Game Development

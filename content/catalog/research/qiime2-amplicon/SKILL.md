@@ -1,5 +1,5 @@
 ---
-name: Qiime2 Amplicon
+name: QIIME 2 paired-end 16S amplicons
 slug: qiime2-amplicon
 category: Research & Analyze
 domain: Science & Research

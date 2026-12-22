@@ -1,5 +1,5 @@
 ---
-name: Marketing Ideas
+name: Marketing Ideas for SaaS
 slug: marketing-ideas
 category: Market & Grow
 domain: Marketing & Growth

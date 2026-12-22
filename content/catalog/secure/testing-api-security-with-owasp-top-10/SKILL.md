@@ -1,5 +1,5 @@
 ---
-name: Testing API Security With Owasp Top 10
+name: Testing API Security with OWASP Top 10
 slug: testing-api-security-with-owasp-top-10
 category: Secure & Comply
 domain: Security & Compliance

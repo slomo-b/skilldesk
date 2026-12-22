@@ -6,6 +6,7 @@
  * Config resolution: flags > env (SKILLDESK_URL, SKILLDESK_API_KEY) > ~/.config/skilldesk/config.json
  */
 import { createHash } from "node:crypto";
+import readline from "node:readline";
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -13,7 +14,7 @@ import path from "node:path";
 import { runAgentSetup } from "./agent-setup.mjs";
 import { evaluateGate, GATE_VERSION } from "./gate.mjs";
 
-const VERSION = "2.2.0";
+const VERSION = "2.3.0";
 const CACHE_VERSION = 1;
 const DEFAULT_CACHE_TTL_SECONDS = 21600;
 const CONFIG_PATH = process.env.SKILLDESK_CONFIG || path.join(os.homedir(), ".config", "skilldesk", "config.json");
@@ -783,6 +784,137 @@ async function cmdModels(argv) {
   console.log(c.dim(`  Trained: ${m.activatedAt ? new Date(m.activatedAt).toLocaleString("en-GB") : "-"}`));
 }
 
+function promptLine(question) {
+  return new Promise((resolve) => {
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+    rl.question(question, (answer) => {
+      rl.close();
+      resolve(answer);
+    });
+  });
+}
+
+function promptSecret(question) {
+  return new Promise((resolve, reject) => {
+    if (!process.stdin.isTTY) {
+      let data = "";
+      process.stdin.setEncoding("utf8");
+      process.stdin.on("data", (chunk) => {
+        data += chunk;
+        if (data.includes("\n")) {
+          process.stdin.pause();
+          resolve(data.split(/\r?\n/)[0].trim());
+        }
+      });
+      process.stdin.on("end", () => resolve(data.split(/\r?\n/)[0].trim()));
+      process.stdin.resume();
+      return;
+    }
+    process.stdout.write(question);
+    const stdin = process.stdin;
+    let value = "";
+    const finish = () => {
+      stdin.setRawMode(false);
+      stdin.pause();
+      stdin.removeListener("data", onData);
+      process.stdout.write("\n");
+    };
+    const onData = (chunk) => {
+      for (const char of String(chunk)) {
+        if (char === "\u0003") {
+          finish();
+          reject(new Error("Cancelled."));
+          return;
+        }
+        if (char === "\r" || char === "\n") {
+          finish();
+          resolve(value);
+          return;
+        }
+        if (char === "\u007f" || char === "\b") {
+          if (value.length > 0) {
+            value = value.slice(0, -1);
+            process.stdout.write("\b \b");
+          }
+          continue;
+        }
+        if (char >= " ") {
+          value += char;
+          process.stdout.write("*");
+        }
+      }
+    };
+    stdin.setRawMode(true);
+    stdin.resume();
+    stdin.setEncoding("utf8");
+    stdin.on("data", onData);
+  });
+}
+
+async function cmdAuth(argv) {
+  const { flags } = parseFlags(argv);
+  const config = readConfig();
+  const configuredUrl = (process.env.SKILLDESK_URL || config.url || "https://skilldesk.dev").replace(/\/+$/, "");
+  let url;
+  if (flags.url) {
+    url = String(flags.url).replace(/\/+$/, "");
+  } else if (process.stdin.isTTY) {
+    const answer = (await promptLine(`SkillDesk URL [${configuredUrl}]: `)).trim();
+    url = (answer || configuredUrl).replace(/\/+$/, "");
+  } else {
+    url = configuredUrl;
+  }
+  if (!/^https?:\/\//i.test(url)) fail("URL must start with http:// or https://");
+
+  let apiKey;
+  if (flags.key) {
+    apiKey = String(flags.key).trim();
+  } else if (process.stdin.isTTY) {
+    apiKey = (await promptSecret("Paste your API key from the SkillDesk console (hidden): ")).trim();
+  } else {
+    apiKey = (await promptSecret("API key: ")).trim();
+  }
+  if (!apiKey) fail("No API key entered.");
+
+  let response;
+  try {
+    response = await fetch(buildUrl(url, "/api/v1/auth/me"), {
+      headers: { Authorization: `Bearer ${apiKey}`, "x-skilldesk-client": "cli" },
+    });
+  } catch (error) {
+    fail(`Could not reach ${url}: ${error?.cause?.code || error?.message || error}`);
+  }
+  const text = await response.text();
+  let data = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = null;
+  }
+  if (!response.ok) {
+    fail(data?.error?.message || `Authentication failed (HTTP ${response.status}).`);
+  }
+  if (!data?.ok || !data?.key || !data?.workspace) fail("Unexpected response from SkillDesk.");
+
+  config.url = url;
+  config.apiKey = apiKey;
+  writeConfig(config);
+  console.log(c.green(`Authenticated as ${data.key.name} · workspace ${data.workspace.name} (${data.workspace.plan} plan)`));
+  console.log(c.dim(`Key ${data.key.prefix}… · scopes: ${(data.key.scopes || []).join(", ")} · saved to ${CONFIG_PATH}`));
+  console.log(c.dim('Try: skilldesk route "Audit our checkout form for WCAG 2.2 AA" --print slug'));
+}
+
+async function cmdLogout() {
+  const config = readConfig();
+  if (!config.apiKey) {
+    console.log(c.dim("No API key is stored. Already signed out."));
+    return;
+  }
+  delete config.apiKey;
+  writeConfig(config);
+  console.log(c.green("Signed out of SkillDesk. The API key remains valid in the console until you revoke it there."));
+}
+
 async function cmdConfig(argv) {
   const { flags } = parseFlags(argv);
   const changing =
@@ -874,6 +1006,9 @@ Usage:
   skilldesk stats [--json] [--reset]            local gate/cache savings
   skilldesk setup [--url URL --key KEY] [--targets auto|all|LIST] [--project DIR]
                          [--copy|--link] [--dry-run] [--remove]   install skill + instructions for all harnesses
+  skilldesk auth [--url <url>] [--key <api-key>]  sign in with an API key from the console (hidden prompt)
+  skilldesk login                               alias for auth
+  skilldesk logout                              remove the stored API key from this machine
   skilldesk config [--url <url>] [--key <api-key>] [--gate on|off] [--cache-ttl SECONDS] [--min-gate-score 5-95]
 
 Local gate and cache:
@@ -894,6 +1029,7 @@ Environment:
   SKILLDESK_GATE_THRESHOLD local gate threshold (default: 38)
 
 Examples:
+  skilldesk auth                                 paste your API key from the console
   skilldesk route "Godot 4 enemy stops reacting after losing sight" --slug
   skilldesk route "Audit our checkout form for WCAG 2.2 AA" --install .skills
   skilldesk route "list the files" --print json        # decision: skipped, no API call
@@ -917,6 +1053,9 @@ async function main() {
     case "train": return cmdTrain(rest);
     case "stats": return cmdStats(rest);
     case "setup": return runAgentSetup(rest);
+    case "auth":
+    case "login": return cmdAuth(rest);
+    case "logout": return cmdLogout();
     case "config": return cmdConfig(rest);
     default:
       console.error(`Unknown command: ${command}`);

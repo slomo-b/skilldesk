@@ -1,5 +1,5 @@
 ---
-name: Shader Programming
+name: Shader programming (cross-engine)
 slug: shader-programming
 category: Build & Implement
 domain: Game Development

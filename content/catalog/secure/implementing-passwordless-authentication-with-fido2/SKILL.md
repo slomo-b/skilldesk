@@ -1,5 +1,5 @@
 ---
-name: Implementing Passwordless Authentication With Fido2
+name: Implementing Passwordless Authentication with FIDO2
 slug: implementing-passwordless-authentication-with-fido2
 category: Secure & Comply
 domain: Security & Compliance

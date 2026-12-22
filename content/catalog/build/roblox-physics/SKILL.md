@@ -1,5 +1,5 @@
 ---
-name: Roblox Physics
+name: Roblox physics
 slug: roblox-physics
 category: Build & Implement
 domain: Game Development

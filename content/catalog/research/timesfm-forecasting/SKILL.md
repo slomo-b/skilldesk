@@ -1,5 +1,5 @@
 ---
-name: Timesfm Forecasting
+name: TimesFM Forecasting
 slug: timesfm-forecasting
 category: Research & Analyze
 domain: Science & Research

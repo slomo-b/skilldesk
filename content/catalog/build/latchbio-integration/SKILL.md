@@ -1,5 +1,5 @@
 ---
-name: Latchbio Integration
+name: LatchBio Integration
 slug: latchbio-integration
 category: Build & Implement
 domain: Science & Research

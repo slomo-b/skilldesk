@@ -1,5 +1,5 @@
 ---
-name: Popups
+name: Popup CRO
 slug: popups
 category: Market & Grow
 domain: Marketing & Growth

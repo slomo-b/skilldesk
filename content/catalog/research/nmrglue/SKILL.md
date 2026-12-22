@@ -1,5 +1,5 @@
 ---
-name: Nmrglue
+name: "nmrglue: calibrated 1D FID processing"
 slug: nmrglue
 category: Research & Analyze
 domain: Science & Research

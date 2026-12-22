@@ -1,5 +1,5 @@
 ---
-name: Unity Build Size
+name: Unity build size
 slug: unity-build-size
 category: Build & Implement
 domain: Game Development

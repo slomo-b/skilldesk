@@ -1,5 +1,5 @@
 ---
-name: CF CLI
+name: Cloudflare CLI (cf)
 slug: cf-cli
 category: Deploy & Automate
 domain: DevOps & Cloud

@@ -1,5 +1,5 @@
 ---
-name: Financial Analyst
+name: Financial Analyst Skill
 slug: financial-analyst
 category: Run & Sell
 domain: Product & Business

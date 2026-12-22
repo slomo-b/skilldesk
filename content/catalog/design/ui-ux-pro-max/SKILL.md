@@ -1,5 +1,5 @@
 ---
-name: UI UX Pro Max
+name: UI/UX Pro Max - Design Intelligence
 slug: ui-ux-pro-max
 category: Design & UX
 domain: Design & UX

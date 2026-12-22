@@ -1,5 +1,5 @@
 ---
-name: Scvelo
+name: scVelo RNA Velocity
 slug: scvelo
 category: Research & Analyze
 domain: Science & Research

@@ -1,5 +1,5 @@
 ---
-name: Implementing Container Image Minimal Base With Distroless
+name: Implementing Container Image Minimal Base with Distroless
 slug: implementing-container-image-minimal-base-with-distroless
 category: Secure & Comply
 domain: Security & Compliance

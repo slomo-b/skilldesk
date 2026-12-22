@@ -1,5 +1,5 @@
 ---
-name: Alterlab Infographics
+name: Infographics
 slug: alterlab-infographics
 category: Data & Databases
 domain: Backend & Data

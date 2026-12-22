@@ -1,5 +1,5 @@
 ---
-name: Alterlab Ena
+name: ENA Database
 slug: alterlab-ena
 category: Data & Databases
 domain: Backend & Data

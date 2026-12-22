@@ -1,5 +1,5 @@
 ---
-name: Pydeseq2
+name: PyDESeq2
 slug: pydeseq2
 category: Research & Analyze
 domain: Science & Research

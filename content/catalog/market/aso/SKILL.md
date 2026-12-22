@@ -1,5 +1,5 @@
 ---
-name: Aso
+name: ASO Audit
 slug: aso
 category: Market & Grow
 domain: Marketing & Growth

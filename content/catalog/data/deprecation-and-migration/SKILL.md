@@ -1,5 +1,5 @@
 ---
-name: Deprecation And Migration
+name: Deprecation and Migration
 slug: deprecation-and-migration
 category: Data & Databases
 domain: Software Engineering

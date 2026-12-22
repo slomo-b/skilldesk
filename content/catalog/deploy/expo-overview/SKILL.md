@@ -1,5 +1,5 @@
 ---
-name: Expo Overview
+name: expo-overview — router & shared rules for Expo / EAS
 slug: expo-overview
 category: Deploy & Automate
 domain: Mobile & App Development

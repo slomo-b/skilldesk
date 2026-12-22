@@ -1,5 +1,5 @@
 ---
-name: Rfp Responder
+name: rfp-responder
 slug: rfp-responder
 category: Run & Sell
 domain: Product & Business

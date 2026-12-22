@@ -1,5 +1,5 @@
 ---
-name: Code Review And Quality
+name: Code Review and Quality
 slug: code-review-and-quality
 category: Review & Improve
 domain: Software Engineering

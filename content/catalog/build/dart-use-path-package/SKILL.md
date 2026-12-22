@@ -1,5 +1,5 @@
 ---
-name: Dart Use Path Package
+name: Safe Cross-Platform Path Manipulation in Dart
 slug: dart-use-path-package
 category: Build & Implement
 domain: Mobile & App Development

@@ -1,5 +1,5 @@
 ---
-name: Commercial Policy
+name: commercial-policy
 slug: commercial-policy
 category: Run & Sell
 domain: Product & Business

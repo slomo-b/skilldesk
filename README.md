@@ -27,9 +27,9 @@ intent classifier and a small listwise reranker decide on the server. The produc
 | **Outcome feedback** | `POST /api/v1/feedback` v2 captures outcome, helpfulness, accuracy, actionability, completeness, clarity, would-reuse, failure mode, corrected skill, notes, improvement suggestions, agent metadata and execution metrics. Legacy v1 fields remain accepted |
 | **Feedback intel** | Per-workspace dashboard with solve rate, helpfulness distribution, quality dimensions, failure modes, outcomes by task type, strongest/weakest skills and recent reports |
 | **Decision model** | SkillRank: hashed linear intent classifier + **14-feature** listwise-trained reranker with Bayesian quality prior from outcome feedback, gated retrieval fallback, atomic activation, model history and validation metrics |
-| **Multi-tenant SaaS** | Self-serve signup, workspaces, Free (1,000 routes/month, 3 keys), Pro (25,000, 10 keys, on request) and Team (100,000, 25 keys, on request) plans, monthly quotas, workspace-scoped keys, history and intel |
+| **Multi-tenant SaaS** | Self-serve signup (email or GitHub OAuth, workspace created automatically), workspaces, Free (1,000 routes/month, 3 keys), Pro (25,000, 10 keys, on request) and Team (100,000, 25 keys, on request) plans, monthly quotas, workspace-scoped keys, history and intel |
 | **Public website** | English marketing site with live routing demo, task-type library index, API handoff, feedback loop, model status, pricing and docs — neutral ink/paper design with one warm orange accent |
-| **CLI** | Dependency-free Node.js CLI: `route`, `search`, `get`, `install`, `feedback` (v2 flags), `ingest`, `models`, `train`, `stats`, `setup`, `config`; local gate skips trivial tasks without network and caches identical routes, with server-side dedupe as a second layer |
+| **CLI** | Dependency-free Node.js CLI: `auth`/`login`/`logout`, `route`, `search`, `get`, `install`, `feedback` (v2 flags), `ingest`, `models`, `train`, `stats`, `setup`, `config`; local gate skips trivial tasks without network and caches identical routes, with server-side dedupe as a second layer |
 | **One-command agent setup** | `install.sh` / `skilldesk setup` downloads the standalone CLI, embeds the skill and instruction block, and configures OpenCode, Codex, Claude Code, Cursor, Hermes, Pi, DeepSeek Harness, Gemini CLI, Windsurf and project `AGENTS.md` (T3 Code) idempotently |
 | **Console** | Overview, Playground, Library, Feedback intel, Decision model, API keys, Activity/audit log, Settings |
 | **Operations** | Next.js standalone Docker image (non-root), Compose stack, `/api/health`, `/api/cron/maintenance` (retention + auto-retrain), audit log, scoped API keys, per-key rate limits |
@@ -175,8 +175,8 @@ sub-step.
 CLI:
 
 ```bash
-export SKILLDESK_URL=https://skilldesk.dev
-export SKILLDESK_API_KEY=sd_live_...
+skilldesk auth                                 # paste the API key from the console (hidden prompt)
+# or: export SKILLDESK_URL=https://skilldesk.dev && export SKILLDESK_API_KEY=sd_live_...
 
 node cli/skilldesk.mjs route "Audit our checkout form for WCAG 2.2 AA" --print slug
 node cli/skilldesk.mjs route "Plan a zero-downtime Postgres migration" --install .skills

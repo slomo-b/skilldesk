@@ -1,5 +1,5 @@
 ---
-name: Wiki Agents MD
+name: AGENTS.md Generator
 slug: wiki-agents-md
 category: Build & Implement
 domain: Software Engineering

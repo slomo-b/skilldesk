@@ -1,5 +1,5 @@
 ---
-name: Azure Compliance
+name: Azure Compliance & Security Auditing
 slug: azure-compliance
 category: Deploy & Automate
 domain: DevOps & Cloud

@@ -1,5 +1,5 @@
 ---
-name: 13c Metabolic Flux
+name: Carbon-13 metabolic flux inference
 slug: 13c-metabolic-flux
 category: Research & Analyze
 domain: Science & Research

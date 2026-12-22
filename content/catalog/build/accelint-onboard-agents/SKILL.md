@@ -1,5 +1,5 @@
 ---
-name: Accelint Onboard Agents
+name: Onboard Agents
 slug: accelint-onboard-agents
 category: Build & Implement
 domain: Software Engineering

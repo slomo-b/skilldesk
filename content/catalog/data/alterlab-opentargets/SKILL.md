@@ -1,5 +1,5 @@
 ---
-name: Alterlab Opentargets
+name: Open Targets Database
 slug: alterlab-opentargets
 category: Data & Databases
 domain: Backend & Data

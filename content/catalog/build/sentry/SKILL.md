@@ -1,5 +1,5 @@
 ---
-name: Sentry
+name: Sentry (Read-only Observability)
 slug: sentry
 category: Build & Implement
 domain: Software Engineering

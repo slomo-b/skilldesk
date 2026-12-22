@@ -1,5 +1,5 @@
 ---
-name: PI Agent
+name: Pi Agent
 slug: pi-agent
 category: Build AI & Agents
 domain: Science & Research

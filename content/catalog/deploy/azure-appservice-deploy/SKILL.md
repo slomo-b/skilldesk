@@ -1,5 +1,5 @@
 ---
-name: Azure Appservice Deploy
+name: Azure App Service — Code Deploy
 slug: azure-appservice-deploy
 category: Deploy & Automate
 domain: DevOps & Cloud

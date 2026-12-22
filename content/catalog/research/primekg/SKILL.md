@@ -1,5 +1,5 @@
 ---
-name: Primekg
+name: PrimeKG Knowledge Graph
 slug: primekg
 category: Research & Analyze
 domain: Science & Research

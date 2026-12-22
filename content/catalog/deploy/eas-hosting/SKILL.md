@@ -1,5 +1,5 @@
 ---
-name: Eas Hosting
+name: EAS Hosting
 slug: eas-hosting
 category: Deploy & Automate
 domain: Mobile & App Development

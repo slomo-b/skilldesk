@@ -1,5 +1,5 @@
 ---
-name: Finance Skills
+name: Finance Skills — Router
 slug: finance-skills
 category: Run & Sell
 domain: Product & Business

@@ -1,5 +1,5 @@
 ---
-name: Reverse Document
+name: Reverse Documentation
 slug: reverse-document
 category: Build & Implement
 domain: Game Development

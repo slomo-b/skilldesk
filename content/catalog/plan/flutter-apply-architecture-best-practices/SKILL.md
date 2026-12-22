@@ -1,5 +1,5 @@
 ---
-name: Flutter Apply Architecture Best Practices
+name: Architecting Flutter Applications
 slug: flutter-apply-architecture-best-practices
 category: Plan & Architect
 domain: Mobile & App Development

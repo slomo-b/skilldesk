@@ -1,5 +1,5 @@
 ---
-name: Alterlab Interpro
+name: InterPro Database
 slug: alterlab-interpro
 category: Data & Databases
 domain: Backend & Data

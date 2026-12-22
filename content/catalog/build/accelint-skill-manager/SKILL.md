@@ -1,5 +1,5 @@
 ---
-name: Accelint Skill Manager
+name: Skill Manager
 slug: accelint-skill-manager
 category: Build & Implement
 domain: Software Engineering

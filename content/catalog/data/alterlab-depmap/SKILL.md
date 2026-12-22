@@ -1,5 +1,5 @@
 ---
-name: Alterlab Depmap
+name: DepMap — Cancer Dependency Map
 slug: alterlab-depmap
 category: Data & Databases
 domain: Backend & Data

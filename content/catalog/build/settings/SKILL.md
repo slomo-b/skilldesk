@@ -1,5 +1,5 @@
 ---
-name: Settings
+name: /settings — old name of /project-settings
 slug: settings
 category: Build & Implement
 domain: Game Development

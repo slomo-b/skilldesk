@@ -1,5 +1,5 @@
 ---
-name: Alterlab Arxiv
+name: arXiv Database
 slug: alterlab-arxiv
 category: Data & Databases
 domain: Backend & Data

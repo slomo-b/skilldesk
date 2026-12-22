@@ -1,5 +1,5 @@
 ---
-name: UI Styling
+name: UI Styling Skill
 slug: ui-styling
 category: Design & UX
 domain: Design & UX

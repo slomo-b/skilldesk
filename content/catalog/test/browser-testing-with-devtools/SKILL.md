@@ -1,5 +1,5 @@
 ---
-name: Browser Testing With Devtools
+name: Browser Testing with DevTools
 slug: browser-testing-with-devtools
 category: Test & QA
 domain: Web Development

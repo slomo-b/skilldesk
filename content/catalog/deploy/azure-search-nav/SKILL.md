@@ -1,5 +1,5 @@
 ---
-name: Azure Search Nav
+name: Azure Portal Search Link Builder
 slug: azure-search-nav
 category: Deploy & Automate
 domain: DevOps & Cloud

@@ -1,5 +1,5 @@
 ---
-name: Deeptools
+name: "deepTools: NGS Data Analysis Toolkit"
 slug: deeptools
 category: Research & Analyze
 domain: Science & Research

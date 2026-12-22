@@ -1,5 +1,5 @@
 ---
-name: Azure Reliability
+name: Azure Reliability Assessment & Configuration
 slug: azure-reliability
 category: Deploy & Automate
 domain: DevOps & Cloud

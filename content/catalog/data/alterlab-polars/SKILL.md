@@ -1,5 +1,5 @@
 ---
-name: Alterlab Polars
+name: Polars
 slug: alterlab-polars
 category: Data & Databases
 domain: Backend & Data

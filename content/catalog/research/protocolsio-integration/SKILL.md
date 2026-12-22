@@ -1,5 +1,5 @@
 ---
-name: Protocolsio Integration
+name: protocols.io Integration
 slug: protocolsio-integration
 category: Research & Analyze
 domain: Science & Research

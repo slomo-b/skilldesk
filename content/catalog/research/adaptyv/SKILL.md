@@ -1,5 +1,5 @@
 ---
-name: Adaptyv
+name: Adaptyv Bio Foundry API
 slug: adaptyv
 category: Research & Analyze
 domain: Science & Research

@@ -1,5 +1,5 @@
 ---
-name: Tower Defense
+name: Tower defense
 slug: tower-defense
 category: Build & Implement
 domain: Game Development

@@ -1,5 +1,5 @@
 ---
-name: Imagegen
+name: Image Generation Skill
 slug: imagegen
 category: Build AI & Agents
 domain: AI & Agents

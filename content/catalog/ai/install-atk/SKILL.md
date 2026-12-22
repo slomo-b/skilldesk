@@ -1,5 +1,5 @@
 ---
-name: Install Atk
+name: Install ATK
 slug: install-atk
 category: Build AI & Agents
 domain: AI & Agents

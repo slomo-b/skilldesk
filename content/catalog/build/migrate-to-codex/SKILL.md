@@ -1,5 +1,5 @@
 ---
-name: Migrate TO Codex
+name: Migrate to Codex
 slug: migrate-to-codex
 category: Build & Implement
 domain: Software Engineering

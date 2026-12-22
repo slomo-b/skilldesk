@@ -1,5 +1,5 @@
 ---
-name: Slack Gif Creator
+name: Slack GIF Creator
 slug: slack-gif-creator
 category: Design & UX
 domain: Design & UX

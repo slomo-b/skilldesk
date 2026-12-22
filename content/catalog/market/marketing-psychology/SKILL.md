@@ -1,5 +1,5 @@
 ---
-name: Marketing Psychology
+name: Marketing Psychology & Mental Models
 slug: marketing-psychology
 category: Market & Grow
 domain: Marketing & Growth

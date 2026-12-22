@@ -1,5 +1,5 @@
 ---
-name: Alterlab Umap
+name: UMAP-Learn
 slug: alterlab-umap
 category: Data & Databases
 domain: Backend & Data

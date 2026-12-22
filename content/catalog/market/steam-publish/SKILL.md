@@ -1,5 +1,5 @@
 ---
-name: Steam Publish
+name: Steam Publish (Steamworks + SteamPipe)
 slug: steam-publish
 category: Market & Grow
 domain: Game Development

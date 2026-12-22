@@ -1,5 +1,5 @@
 ---
-name: Geomaster
+name: GeoMaster
 slug: geomaster
 category: Research & Analyze
 domain: Science & Research

@@ -1,5 +1,5 @@
 ---
-name: Threejs Scene Setup
+name: three.js scene setup
 slug: threejs-scene-setup
 category: Build & Implement
 domain: Game Development

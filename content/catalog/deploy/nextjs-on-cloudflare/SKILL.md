@@ -1,5 +1,5 @@
 ---
-name: Next.js ON Cloudflare
+name: Next.js on Cloudflare
 slug: nextjs-on-cloudflare
 category: Deploy & Automate
 domain: Web Development

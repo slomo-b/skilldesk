@@ -1,5 +1,5 @@
 ---
-name: Golive
+name: "golive: ship this app to production, on the user's own accounts"
 slug: golive
 category: Deploy & Automate
 domain: DevOps & Cloud

@@ -1,5 +1,5 @@
 ---
-name: Godot Shaders
+name: Godot Shaders (4.x)
 slug: godot-shaders
 category: Build & Implement
 domain: Game Development

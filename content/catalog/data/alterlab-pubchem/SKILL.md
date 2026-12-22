@@ -1,5 +1,5 @@
 ---
-name: Alterlab Pubchem
+name: PubChem Database
 slug: alterlab-pubchem
 category: Data & Databases
 domain: Backend & Data

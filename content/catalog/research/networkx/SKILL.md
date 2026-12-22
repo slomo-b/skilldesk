@@ -1,5 +1,5 @@
 ---
-name: Networkx
+name: NetworkX
 slug: networkx
 category: Research & Analyze
 domain: Science & Research

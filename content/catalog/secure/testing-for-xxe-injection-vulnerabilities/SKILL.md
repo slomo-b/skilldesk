@@ -1,5 +1,5 @@
 ---
-name: Testing For Xxe Injection Vulnerabilities
+name: Testing for XXE Injection Vulnerabilities
 slug: testing-for-xxe-injection-vulnerabilities
 category: Secure & Comply
 domain: Security & Compliance

@@ -1,5 +1,5 @@
 ---
-name: Pymc
+name: PyMC Bayesian Modeling
 slug: pymc
 category: Research & Analyze
 domain: Science & Research

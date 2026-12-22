@@ -1,5 +1,5 @@
 ---
-name: Alterlab Ensembl
+name: Ensembl Database
 slug: alterlab-ensembl
 category: Data & Databases
 domain: Backend & Data

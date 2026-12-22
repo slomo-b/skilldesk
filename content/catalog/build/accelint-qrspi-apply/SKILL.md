@@ -1,5 +1,5 @@
 ---
-name: Accelint Qrspi Apply
+name: Accelint QRSPI Apply
 slug: accelint-qrspi-apply
 category: Build & Implement
 domain: Software Engineering

@@ -1,5 +1,5 @@
 ---
-name: Business Operations Skills
+name: Business Operations — Domain Orchestrator
 slug: business-operations-skills
 category: Run & Sell
 domain: Product & Business

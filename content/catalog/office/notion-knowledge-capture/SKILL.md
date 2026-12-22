@@ -1,5 +1,5 @@
 ---
-name: Notion Knowledge Capture
+name: Knowledge Capture
 slug: notion-knowledge-capture
 category: Create Documents & Slides
 domain: Product & Business

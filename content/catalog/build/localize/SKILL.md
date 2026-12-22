@@ -1,5 +1,5 @@
 ---
-name: Localize
+name: Localization Pipeline
 slug: localize
 category: Build & Implement
 domain: Game Development

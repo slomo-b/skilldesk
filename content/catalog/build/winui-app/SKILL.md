@@ -1,5 +1,5 @@
 ---
-name: Winui App
+name: WinUI App
 slug: winui-app
 category: Build & Implement
 domain: Software Engineering

@@ -1,5 +1,5 @@
 ---
-name: Changelog
+name: /changelog — old name of /write-changelog
 slug: changelog
 category: Write & Communicate
 domain: Game Development

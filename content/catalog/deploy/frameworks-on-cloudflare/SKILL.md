@@ -1,5 +1,5 @@
 ---
-name: Frameworks ON Cloudflare
+name: Build with frameworks on Cloudflare
 slug: frameworks-on-cloudflare
 category: Deploy & Automate
 domain: Web Development

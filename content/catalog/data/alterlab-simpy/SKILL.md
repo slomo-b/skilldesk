@@ -1,5 +1,5 @@
 ---
-name: Alterlab Simpy
+name: SimPy - Discrete-Event Simulation
 slug: alterlab-simpy
 category: Data & Databases
 domain: Backend & Data

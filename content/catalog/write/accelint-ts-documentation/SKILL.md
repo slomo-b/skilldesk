@@ -1,5 +1,5 @@
 ---
-name: Accelint TS Documentation
+name: Code Documentation Skill
 slug: accelint-ts-documentation
 category: Write & Communicate
 domain: Software Engineering

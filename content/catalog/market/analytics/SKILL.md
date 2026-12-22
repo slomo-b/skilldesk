@@ -1,5 +1,5 @@
 ---
-name: Analytics
+name: Analytics Tracking
 slug: analytics
 category: Market & Grow
 domain: Marketing & Growth

@@ -1,5 +1,5 @@
 ---
-name: PM Skills
+name: Project Management — Domain Orchestrator & Delivery Loop
 slug: pm-skills
 category: Plan & Architect
 domain: Product & Business

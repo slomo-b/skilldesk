@@ -1,5 +1,5 @@
 ---
-name: Procedural Gen
+name: Procedural generation
 slug: procedural-gen
 category: Build & Implement
 domain: Game Development

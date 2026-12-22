@@ -1,5 +1,5 @@
 ---
-name: Expo UI
+name: Expo UI (@expo/ui)
 slug: expo-ui
 category: Design & UX
 domain: Mobile & App Development

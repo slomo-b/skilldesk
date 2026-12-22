@@ -1,5 +1,5 @@
 ---
-name: Atlassian Templates
+name: Atlassian Template & Files Creator Expert
 slug: atlassian-templates
 category: Create Documents & Slides
 domain: Product & Business

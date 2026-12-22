@@ -1,5 +1,5 @@
 ---
-name: Webapp Testing
+name: Web Application Testing
 slug: webapp-testing
 category: Test & QA
 domain: Web Development

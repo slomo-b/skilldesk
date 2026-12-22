@@ -1,5 +1,5 @@
 ---
-name: Unity Physics
+name: Unity Physics (3D PhysX and 2D)
 slug: unity-physics
 category: Build & Implement
 domain: Game Development

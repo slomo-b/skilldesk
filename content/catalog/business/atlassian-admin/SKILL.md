@@ -1,5 +1,5 @@
 ---
-name: Atlassian Admin
+name: Atlassian Administrator Expert
 slug: atlassian-admin
 category: Run & Sell
 domain: Product & Business

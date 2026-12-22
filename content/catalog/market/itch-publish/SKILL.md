@@ -1,5 +1,5 @@
 ---
-name: Itch Publish
+name: itch.io Publish (butler)
 slug: itch-publish
 category: Market & Grow
 domain: Game Development

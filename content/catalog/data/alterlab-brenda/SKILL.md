@@ -1,5 +1,5 @@
 ---
-name: Alterlab Brenda
+name: BRENDA Database
 slug: alterlab-brenda
 category: Data & Databases
 domain: Backend & Data

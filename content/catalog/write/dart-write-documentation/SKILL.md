@@ -1,5 +1,5 @@
 ---
-name: Dart Write Documentation
+name: Writing Dart API Documentation
 slug: dart-write-documentation
 category: Write & Communicate
 domain: Mobile & App Development

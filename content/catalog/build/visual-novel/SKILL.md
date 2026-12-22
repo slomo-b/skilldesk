@@ -1,5 +1,5 @@
 ---
-name: Visual Novel
+name: Visual novel
 slug: visual-novel
 category: Build & Implement
 domain: Game Development

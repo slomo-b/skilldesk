@@ -1,5 +1,5 @@
 ---
-name: Pathml
+name: PathML
 slug: pathml
 category: Research & Analyze
 domain: Science & Research

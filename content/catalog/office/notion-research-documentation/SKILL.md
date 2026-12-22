@@ -1,5 +1,5 @@
 ---
-name: Notion Research Documentation
+name: Research & Documentation
 slug: notion-research-documentation
 category: Create Documents & Slides
 domain: Product & Business

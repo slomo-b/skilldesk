@@ -1,5 +1,5 @@
 ---
-name: Flowio
+name: FlowIO
 slug: flowio
 category: Research & Analyze
 domain: Science & Research

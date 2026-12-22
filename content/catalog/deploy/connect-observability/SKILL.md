@@ -1,5 +1,5 @@
 ---
-name: Connect Observability
+name: Connect your application
 slug: connect-observability
 category: Deploy & Automate
 domain: DevOps & Cloud

@@ -1,5 +1,5 @@
 ---
-name: Unity Tilemap 2D
+name: Unity 2D Tilemap
 slug: unity-tilemap-2d
 category: Build & Implement
 domain: Game Development

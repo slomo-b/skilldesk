@@ -1,5 +1,5 @@
 ---
-name: Rowan
+name: "Rowan: Cloud-Native Molecular-Modeling and Drug-Design Workflows"
 slug: rowan
 category: Research & Analyze
 domain: Science & Research

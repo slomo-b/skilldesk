@@ -1,5 +1,5 @@
 ---
-name: Alterlab Cbioportal
+name: cBioPortal Database
 slug: alterlab-cbioportal
 category: Data & Databases
 domain: Backend & Data

@@ -1,5 +1,5 @@
 ---
-name: Openpiv
+name: OpenPIV
 slug: openpiv
 category: Research & Analyze
 domain: Science & Research

@@ -1,5 +1,5 @@
 ---
-name: Web Game Playtest
+name: Browser game playtesting
 slug: web-game-playtest
 category: Test & QA
 domain: Game Development

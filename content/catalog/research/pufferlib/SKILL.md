@@ -1,5 +1,5 @@
 ---
-name: Pufferlib
+name: PufferLib
 slug: pufferlib
 category: Research & Analyze
 domain: Science & Research

@@ -1,5 +1,5 @@
 ---
-name: Waypoint Bio
+name: "Waypoint: Outpost Bio's Open Microbiome Foundation Models"
 slug: waypoint-bio
 category: Research & Analyze
 domain: Science & Research

@@ -1,5 +1,5 @@
 ---
-name: Alterlab Statistical Analysis
+name: Statistical Analysis
 slug: alterlab-statistical-analysis
 category: Research & Analyze
 domain: Backend & Data

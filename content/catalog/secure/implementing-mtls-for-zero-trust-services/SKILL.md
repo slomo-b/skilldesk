@@ -1,5 +1,5 @@
 ---
-name: Implementing Mtls For Zero Trust Services
+name: Implementing mTLS for Zero Trust Services
 slug: implementing-mtls-for-zero-trust-services
 category: Secure & Comply
 domain: Security & Compliance

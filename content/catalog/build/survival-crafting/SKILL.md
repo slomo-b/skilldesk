@@ -1,5 +1,5 @@
 ---
-name: Survival Crafting
+name: Survival crafting
 slug: survival-crafting
 category: Build & Implement
 domain: Game Development

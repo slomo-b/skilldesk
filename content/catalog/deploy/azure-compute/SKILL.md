@@ -1,5 +1,5 @@
 ---
-name: Azure Compute
+name: Azure Compute Skill
 slug: azure-compute
 category: Deploy & Automate
 domain: DevOps & Cloud

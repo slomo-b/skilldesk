@@ -1,5 +1,5 @@
 ---
-name: Alterlab Imaging Data Commons
+name: Imaging Data Commons
 slug: alterlab-imaging-data-commons
 category: Data & Databases
 domain: Backend & Data

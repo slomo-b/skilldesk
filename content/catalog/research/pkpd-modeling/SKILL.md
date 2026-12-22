@@ -1,5 +1,5 @@
 ---
-name: Pkpd Modeling
+name: Pharmacokinetic and Pharmacodynamic Modelling
 slug: pkpd-modeling
 category: Research & Analyze
 domain: Science & Research

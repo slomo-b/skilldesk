@@ -1,5 +1,5 @@
 ---
-name: Primer Design
+name: Primer design and specificity
 slug: primer-design
 category: Research & Analyze
 domain: Science & Research

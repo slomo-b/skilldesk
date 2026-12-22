@@ -1,5 +1,5 @@
 ---
-name: Azure Aigateway
+name: Azure AI Gateway
 slug: azure-aigateway
 category: Build AI & Agents
 domain: AI & Agents

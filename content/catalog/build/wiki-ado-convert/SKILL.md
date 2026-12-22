@@ -1,5 +1,5 @@
 ---
-name: Wiki Ado Convert
+name: ADO Wiki Converter
 slug: wiki-ado-convert
 category: Build & Implement
 domain: Software Engineering

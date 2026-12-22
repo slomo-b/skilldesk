@@ -1,5 +1,5 @@
 ---
-name: Expo Data Fetching
+name: Expo Networking
 slug: expo-data-fetching
 category: Data & Databases
 domain: Mobile & App Development

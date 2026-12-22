@@ -1,5 +1,5 @@
 ---
-name: Dart Use Primary Constructors
+name: Dart Primary Constructors & New Constructor Syntax Skill
 slug: dart-use-primary-constructors
 category: Build & Implement
 domain: Mobile & App Development

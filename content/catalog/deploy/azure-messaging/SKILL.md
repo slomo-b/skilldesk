@@ -1,5 +1,5 @@
 ---
-name: Azure Messaging
+name: Azure Messaging SDK Troubleshooting
 slug: azure-messaging
 category: Deploy & Automate
 domain: DevOps & Cloud

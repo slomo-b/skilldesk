@@ -1,5 +1,5 @@
 ---
-name: Flutter Fix Layout Issues
+name: Resolving Flutter Layout Errors
 slug: flutter-fix-layout-issues
 category: Build & Implement
 domain: Mobile & App Development

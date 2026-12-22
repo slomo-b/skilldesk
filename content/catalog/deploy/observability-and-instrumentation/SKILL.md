@@ -1,5 +1,5 @@
 ---
-name: Observability And Instrumentation
+name: Observability and Instrumentation
 slug: observability-and-instrumentation
 category: Deploy & Automate
 domain: Software Engineering

@@ -1,5 +1,5 @@
 ---
-name: Capacity Planner
+name: capacity-planner
 slug: capacity-planner
 category: Plan & Architect
 domain: Product & Business

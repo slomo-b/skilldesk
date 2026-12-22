@@ -1,5 +1,5 @@
 ---
-name: Channel Economics
+name: channel-economics
 slug: channel-economics
 category: Plan & Architect
 domain: Product & Business

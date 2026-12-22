@@ -1,5 +1,5 @@
 ---
-name: Godot 3D Essentials
+name: Godot 3D Essentials (4.x)
 slug: godot-3d-essentials
 category: Build & Implement
 domain: Game Development

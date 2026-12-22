@@ -1,5 +1,5 @@
 ---
-name: Eas App Stores
+name: App Store Deployment
 slug: eas-app-stores
 category: Deploy & Automate
 domain: Mobile & App Development

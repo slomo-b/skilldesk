@@ -1,5 +1,5 @@
 ---
-name: Competitors
+name: Competitor & Alternative Pages
 slug: competitors
 category: Market & Grow
 domain: Marketing & Growth

@@ -1,5 +1,5 @@
 ---
-name: Chatgpt Apps
+name: ChatGPT Apps
 slug: chatgpt-apps
 category: Build AI & Agents
 domain: AI & Agents

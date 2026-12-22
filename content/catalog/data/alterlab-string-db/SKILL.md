@@ -1,5 +1,5 @@
 ---
-name: Alterlab String DB
+name: STRING Database
 slug: alterlab-string-db
 category: Data & Databases
 domain: Backend & Data

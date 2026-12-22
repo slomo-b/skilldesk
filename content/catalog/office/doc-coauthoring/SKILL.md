@@ -1,5 +1,5 @@
 ---
-name: Doc Coauthoring
+name: Doc Co-Authoring Workflow
 slug: doc-coauthoring
 category: Create Documents & Slides
 domain: Office & Productivity

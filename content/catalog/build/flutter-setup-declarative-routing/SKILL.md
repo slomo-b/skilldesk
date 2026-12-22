@@ -1,5 +1,5 @@
 ---
-name: Flutter Setup Declarative Routing
+name: Implementing Routing and Deep Linking
 slug: flutter-setup-declarative-routing
 category: Build & Implement
 domain: Mobile & App Development

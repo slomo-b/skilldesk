@@ -1,5 +1,5 @@
 ---
-name: Threejs Gltf Loading
+name: three.js glTF loading
 slug: threejs-gltf-loading
 category: Build & Implement
 domain: Game Development

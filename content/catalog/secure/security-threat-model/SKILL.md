@@ -1,5 +1,5 @@
 ---
-name: Security Threat Model
+name: Threat Model Source Code Repo
 slug: security-threat-model
 category: Secure & Comply
 domain: Security & Compliance

@@ -1,5 +1,5 @@
 ---
-name: Dart Use Pattern Matching
+name: Implementing Dart Patterns
 slug: dart-use-pattern-matching
 category: Build & Implement
 domain: Mobile & App Development

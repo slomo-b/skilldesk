@@ -1,5 +1,5 @@
 ---
-name: Godot Physics
+name: Godot Physics (4.x, 2D + 3D)
 slug: godot-physics
 category: Build & Implement
 domain: Game Development

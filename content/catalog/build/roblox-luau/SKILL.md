@@ -1,5 +1,5 @@
 ---
-name: Roblox Luau
+name: Roblox Luau scripting
 slug: roblox-luau
 category: Build & Implement
 domain: Game Development

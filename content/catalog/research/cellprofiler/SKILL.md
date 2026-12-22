@@ -1,5 +1,5 @@
 ---
-name: Cellprofiler
+name: CellProfiler quantitative microscopy
 slug: cellprofiler
 category: Research & Analyze
 domain: Science & Research

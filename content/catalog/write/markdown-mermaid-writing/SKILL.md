@@ -1,5 +1,5 @@
 ---
-name: Markdown Mermaid Writing
+name: Markdown and Mermaid Writing
 slug: markdown-mermaid-writing
 category: Write & Communicate
 domain: Science & Research

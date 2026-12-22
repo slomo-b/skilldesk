@@ -1,5 +1,5 @@
 ---
-name: Paperclip
+name: Paperclip CLI
 slug: paperclip
 category: Research & Analyze
 domain: Science & Research

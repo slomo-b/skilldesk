@@ -1,5 +1,5 @@
 ---
-name: Dart Setup Ffi Assets
+name: Compiling C Code into Code Assets with Native Assets Hooks
 slug: dart-setup-ffi-assets
 category: Build & Implement
 domain: Mobile & App Development

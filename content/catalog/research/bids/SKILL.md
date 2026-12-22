@@ -1,5 +1,5 @@
 ---
-name: Bids
+name: Brain Imaging Data Structure (BIDS)
 slug: bids
 category: Research & Analyze
 domain: Science & Research

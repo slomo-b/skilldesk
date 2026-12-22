@@ -1,5 +1,5 @@
 ---
-name: Pylabrobot
+name: PyLabRobot
 slug: pylabrobot
 category: Research & Analyze
 domain: Science & Research

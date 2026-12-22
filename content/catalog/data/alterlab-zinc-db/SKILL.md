@@ -1,5 +1,5 @@
 ---
-name: Alterlab Zinc DB
+name: ZINC Database
 slug: alterlab-zinc-db
 category: Data & Databases
 domain: Backend & Data

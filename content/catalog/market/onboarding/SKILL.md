@@ -1,5 +1,5 @@
 ---
-name: Onboarding
+name: Onboarding CRO
 slug: onboarding
 category: Market & Grow
 domain: Marketing & Growth

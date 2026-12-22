@@ -1,5 +1,5 @@
 ---
-name: Dart Generate Test Mocks
+name: Testing and Mocking Dart Applications
 slug: dart-generate-test-mocks
 category: Test & QA
 domain: Mobile & App Development

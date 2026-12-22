@@ -1,5 +1,5 @@
 ---
-name: Unreal Behavior Trees
+name: Unreal Behavior Trees, EQS and StateTree
 slug: unreal-behavior-trees
 category: Build & Implement
 domain: Game Development

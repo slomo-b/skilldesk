@@ -1,5 +1,5 @@
 ---
-name: Spec Driven Development
+name: Spec-Driven Development
 slug: spec-driven-development
 category: Plan & Architect
 domain: Software Engineering

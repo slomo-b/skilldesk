@@ -1,5 +1,5 @@
 ---
-name: Alterlab Torch Geometric
+name: PyTorch Geometric (PyG)
 slug: alterlab-torch-geometric
 category: Data & Databases
 domain: Backend & Data

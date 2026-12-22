@@ -1,5 +1,5 @@
 ---
-name: Setup Engine
+name: Engine Setup
 slug: setup-engine
 category: Build & Implement
 domain: Game Development

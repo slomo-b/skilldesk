@@ -1,5 +1,5 @@
 ---
-name: Onekgpd
+name: "OneKGPd: Individual-Level Queries over the 1000 Genomes Project"
 slug: onekgpd
 category: Research & Analyze
 domain: Science & Research

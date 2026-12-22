@@ -1,5 +1,5 @@
 ---
-name: Public Relations
+name: Public Relations & Earned Media
 slug: public-relations
 category: Market & Grow
 domain: Marketing & Growth

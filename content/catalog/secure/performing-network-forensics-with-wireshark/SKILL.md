@@ -1,5 +1,5 @@
 ---
-name: Performing Network Forensics With Wireshark
+name: Performing Network Forensics with Wireshark
 slug: performing-network-forensics-with-wireshark
 category: Secure & Comply
 domain: Security & Compliance

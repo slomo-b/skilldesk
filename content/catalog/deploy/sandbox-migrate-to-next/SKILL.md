@@ -1,5 +1,5 @@
 ---
-name: Sandbox Migrate TO Next
+name: Migrate stable → Sandbox SDK 1.0 preview (@next)
 slug: sandbox-migrate-to-next
 category: Deploy & Automate
 domain: DevOps & Cloud

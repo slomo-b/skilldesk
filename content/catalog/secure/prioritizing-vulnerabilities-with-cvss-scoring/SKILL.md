@@ -1,5 +1,5 @@
 ---
-name: Prioritizing Vulnerabilities With Cvss Scoring
+name: Prioritizing Vulnerabilities with CVSS Scoring
 slug: prioritizing-vulnerabilities-with-cvss-scoring
 category: Secure & Comply
 domain: Security & Compliance

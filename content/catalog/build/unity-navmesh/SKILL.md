@@ -1,5 +1,5 @@
 ---
-name: Unity Navmesh
+name: Unity NavMesh (AI Navigation)
 slug: unity-navmesh
 category: Build & Implement
 domain: Game Development

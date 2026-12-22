@@ -1,5 +1,5 @@
 ---
-name: Git Workflow And Versioning
+name: Git Workflow and Versioning
 slug: git-workflow-and-versioning
 category: Build & Implement
 domain: Software Engineering

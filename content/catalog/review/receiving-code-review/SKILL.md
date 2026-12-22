@@ -1,5 +1,5 @@
 ---
-name: Receiving Code Review
+name: Code Review Reception
 slug: receiving-code-review
 category: Review & Improve
 domain: Software Engineering

@@ -1,5 +1,5 @@
 ---
-name: Godot Multiplayer
+name: Godot Multiplayer (4.x high-level)
 slug: godot-multiplayer
 category: Build & Implement
 domain: Game Development

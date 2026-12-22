@@ -1,5 +1,5 @@
 ---
-name: Review All Gdds
+name: Review All GDDs
 slug: review-all-gdds
 category: Review & Improve
 domain: Game Development

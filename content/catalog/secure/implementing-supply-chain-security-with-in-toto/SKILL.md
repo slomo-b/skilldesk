@@ -1,5 +1,5 @@
 ---
-name: Implementing Supply Chain Security With IN Toto
+name: Implementing Supply Chain Security with in-toto
 slug: implementing-supply-chain-security-with-in-toto
 category: Secure & Comply
 domain: Security & Compliance

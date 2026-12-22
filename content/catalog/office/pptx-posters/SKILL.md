@@ -1,5 +1,5 @@
 ---
-name: Pptx Posters
+name: PPTX posters
 slug: pptx-posters
 category: Create Documents & Slides
 domain: Science & Research

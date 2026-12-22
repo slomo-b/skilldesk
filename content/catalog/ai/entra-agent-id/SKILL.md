@@ -1,5 +1,5 @@
 ---
-name: Entra Agent ID
+name: Microsoft Entra Agent ID
 slug: entra-agent-id
 category: Build AI & Agents
 domain: AI & Agents

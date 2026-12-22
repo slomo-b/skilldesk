@@ -1,5 +1,5 @@
 ---
-name: Bgpt Paper Search
+name: BGPT Paper Search
 slug: bgpt-paper-search
 category: Research & Analyze
 domain: Science & Research

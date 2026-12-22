@@ -1,5 +1,5 @@
 ---
-name: Alterlab Jaspar
+name: JASPAR Database
 slug: alterlab-jaspar
 category: Data & Databases
 domain: Backend & Data

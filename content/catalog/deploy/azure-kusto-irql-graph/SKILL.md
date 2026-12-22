@@ -1,5 +1,5 @@
 ---
-name: Azure Kusto Irql Graph
+name: IRQL Graph Functions -- Query Results to Visualization
 slug: azure-kusto-irql-graph
 category: Deploy & Automate
 domain: DevOps & Cloud

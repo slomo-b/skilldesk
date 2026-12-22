@@ -1,5 +1,5 @@
 ---
-name: Esm
+name: "ESM: protein generation, embeddings, and folding"
 slug: esm
 category: Research & Analyze
 domain: Science & Research

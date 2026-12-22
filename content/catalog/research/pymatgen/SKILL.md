@@ -1,5 +1,5 @@
 ---
-name: Pymatgen
+name: pymatgen
 slug: pymatgen
 category: Research & Analyze
 domain: Science & Research

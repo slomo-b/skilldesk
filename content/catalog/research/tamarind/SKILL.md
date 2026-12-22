@@ -1,5 +1,5 @@
 ---
-name: Tamarind
+name: Tamarind Bio
 slug: tamarind
 category: Research & Analyze
 domain: Science & Research

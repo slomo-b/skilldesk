@@ -1,5 +1,5 @@
 ---
-name: Events
+name: Event Marketing
 slug: events
 category: Market & Grow
 domain: Marketing & Growth

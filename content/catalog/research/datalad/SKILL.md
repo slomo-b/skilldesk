@@ -1,5 +1,5 @@
 ---
-name: Datalad
+name: DataLad
 slug: datalad
 category: Research & Analyze
 domain: Science & Research

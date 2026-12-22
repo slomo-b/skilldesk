@@ -1,5 +1,5 @@
 ---
-name: Alterlab Scientific Schematics
+name: Scientific Schematics and Diagrams
 slug: alterlab-scientific-schematics
 category: Data & Databases
 domain: Backend & Data

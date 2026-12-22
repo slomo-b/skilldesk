@@ -1,5 +1,5 @@
 ---
-name: Alterlab Clinpgx
+name: ClinPGx Database
 slug: alterlab-clinpgx
 category: Data & Databases
 domain: Backend & Data

@@ -1,5 +1,5 @@
 ---
-name: Turnstile Spin
+name: Turnstile Spin skill
 slug: turnstile-spin
 category: Deploy & Automate
 domain: DevOps & Cloud

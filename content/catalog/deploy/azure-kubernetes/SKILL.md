@@ -1,5 +1,5 @@
 ---
-name: Azure Kubernetes
+name: Azure Kubernetes Service
 slug: azure-kubernetes
 category: Deploy & Automate
 domain: DevOps & Cloud

@@ -1,5 +1,5 @@
 ---
-name: Implementing Threat Modeling With Mitre Attack
+name: Implementing Threat Modeling with MITRE ATT&CK
 slug: implementing-threat-modeling-with-mitre-attack
 category: Secure & Comply
 domain: Security & Compliance

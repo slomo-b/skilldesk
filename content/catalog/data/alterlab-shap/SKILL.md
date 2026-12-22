@@ -1,5 +1,5 @@
 ---
-name: Alterlab Shap
+name: SHAP (SHapley Additive exPlanations)
 slug: alterlab-shap
 category: Data & Databases
 domain: Backend & Data

@@ -1,5 +1,5 @@
 ---
-name: Code TO PRD
+name: "Code → PRD: Reverse-Engineer Any Codebase into Product Requirements"
 slug: code-to-prd
 category: Plan & Architect
 domain: Product & Business

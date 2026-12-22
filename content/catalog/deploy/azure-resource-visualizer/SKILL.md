@@ -1,5 +1,5 @@
 ---
-name: Azure Resource Visualizer
+name: Azure Resource Visualizer - Architecture Diagram Generator
 slug: azure-resource-visualizer
 category: Deploy & Automate
 domain: DevOps & Cloud

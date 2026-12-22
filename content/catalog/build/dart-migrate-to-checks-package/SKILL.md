@@ -1,5 +1,5 @@
 ---
-name: Dart Migrate TO Checks Package
+name: Migrating Dart Tests to Package Checks
 slug: dart-migrate-to-checks-package
 category: Build & Implement
 domain: Mobile & App Development

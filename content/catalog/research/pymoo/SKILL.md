@@ -1,5 +1,5 @@
 ---
-name: Pymoo
+name: Pymoo - Multi-Objective Optimization in Python
 slug: pymoo
 category: Research & Analyze
 domain: Science & Research

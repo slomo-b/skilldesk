@@ -1,5 +1,5 @@
 ---
-name: Design Taste Frontend
+name: Taste Skill 2.6
 slug: design-taste-frontend
 category: Design & UX
 domain: Design & UX

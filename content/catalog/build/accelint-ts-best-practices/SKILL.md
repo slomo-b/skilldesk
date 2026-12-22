@@ -1,5 +1,5 @@
 ---
-name: Accelint TS Best Practices
+name: JavaScript and TypeScript Best Practices
 slug: accelint-ts-best-practices
 category: Build & Implement
 domain: Software Engineering

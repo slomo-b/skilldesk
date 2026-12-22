@@ -1,5 +1,5 @@
 ---
-name: Documentation And Adrs
+name: Documentation and ADRs
 slug: documentation-and-adrs
 category: Write & Communicate
 domain: Content & Communication

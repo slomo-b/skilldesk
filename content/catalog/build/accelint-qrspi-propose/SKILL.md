@@ -1,5 +1,5 @@
 ---
-name: Accelint Qrspi Propose
+name: Accelint QRSPI
 slug: accelint-qrspi-propose
 category: Build & Implement
 domain: Software Engineering

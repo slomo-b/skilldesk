@@ -1,5 +1,5 @@
 ---
-name: Wrangler
+name: Wrangler CLI
 slug: wrangler
 category: Deploy & Automate
 domain: DevOps & Cloud

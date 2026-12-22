@@ -1,5 +1,5 @@
 ---
-name: Shipping And Launch
+name: Shipping and Launch
 slug: shipping-and-launch
 category: Market & Grow
 domain: Software Engineering

@@ -1,5 +1,5 @@
 ---
-name: Shap
+name: SHAP
 slug: shap
 category: Research & Analyze
 domain: Science & Research

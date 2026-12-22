@@ -1,5 +1,5 @@
 ---
-name: Simpy
+name: SimPy
 slug: simpy
 category: Research & Analyze
 domain: Science & Research

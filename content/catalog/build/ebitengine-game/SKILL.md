@@ -1,5 +1,5 @@
 ---
-name: Ebitengine Game
+name: Ebitengine game
 slug: ebitengine-game
 category: Build & Implement
 domain: Game Development

@@ -1,5 +1,5 @@
 ---
-name: Physics Tuning
+name: Physics tuning
 slug: physics-tuning
 category: Build & Implement
 domain: Game Development

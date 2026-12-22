@@ -1,5 +1,5 @@
 ---
-name: Cro
+name: Conversion Rate Optimization (CRO)
 slug: cro
 category: Market & Grow
 domain: Marketing & Growth

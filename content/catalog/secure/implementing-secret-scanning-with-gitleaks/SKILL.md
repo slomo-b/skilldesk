@@ -1,5 +1,5 @@
 ---
-name: Implementing Secret Scanning With Gitleaks
+name: Implementing Secret Scanning with Gitleaks
 slug: implementing-secret-scanning-with-gitleaks
 category: Secure & Comply
 domain: Security & Compliance

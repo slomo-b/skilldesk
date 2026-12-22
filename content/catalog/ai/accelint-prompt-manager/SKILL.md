@@ -1,5 +1,5 @@
 ---
-name: Accelint Prompt Manager
+name: Prompt Manager
 slug: accelint-prompt-manager
 category: Build AI & Agents
 domain: AI & Agents

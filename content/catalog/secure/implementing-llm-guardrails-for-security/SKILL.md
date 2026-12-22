@@ -1,5 +1,5 @@
 ---
-name: Implementing LLM Guardrails For Security
+name: Implementing LLM Guardrails for Security
 slug: implementing-llm-guardrails-for-security
 category: Secure & Comply
 domain: Security & Compliance

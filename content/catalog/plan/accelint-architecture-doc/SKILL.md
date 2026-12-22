@@ -1,5 +1,5 @@
 ---
-name: Accelint Architecture Doc
+name: Architecture Doc
 slug: accelint-architecture-doc
 category: Plan & Architect
 domain: Software Engineering

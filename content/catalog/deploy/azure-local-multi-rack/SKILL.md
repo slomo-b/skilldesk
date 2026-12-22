@@ -1,5 +1,5 @@
 ---
-name: Azure Local Multi Rack
+name: Azure Local Multi-Rack
 slug: azure-local-multi-rack
 category: Deploy & Automate
 domain: DevOps & Cloud

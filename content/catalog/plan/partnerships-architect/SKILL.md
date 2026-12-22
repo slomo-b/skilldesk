@@ -1,5 +1,5 @@
 ---
-name: Partnerships Architect
+name: partnerships-architect
 slug: partnerships-architect
 category: Plan & Architect
 domain: Product & Business

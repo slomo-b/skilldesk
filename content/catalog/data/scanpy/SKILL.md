@@ -1,5 +1,5 @@
 ---
-name: Scanpy
+name: "Scanpy: Single-Cell Analysis"
 slug: scanpy
 category: Data & Databases
 domain: Science & Research

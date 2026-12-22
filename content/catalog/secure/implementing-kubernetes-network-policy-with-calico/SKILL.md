@@ -1,5 +1,5 @@
 ---
-name: Implementing Kubernetes Network Policy With Calico
+name: Implementing Kubernetes Network Policy with Calico
 slug: implementing-kubernetes-network-policy-with-calico
 category: Secure & Comply
 domain: Security & Compliance

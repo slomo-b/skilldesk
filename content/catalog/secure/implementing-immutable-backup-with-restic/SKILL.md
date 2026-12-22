@@ -1,5 +1,5 @@
 ---
-name: Implementing Immutable Backup With Restic
+name: Implementing Immutable Backup with Restic
 slug: implementing-immutable-backup-with-restic
 category: Secure & Comply
 domain: Security & Compliance

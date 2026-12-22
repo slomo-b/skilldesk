@@ -1,5 +1,5 @@
 ---
-name: Dart Fix Runtime Errors
+name: Resolving Dart Static Analysis Errors
 slug: dart-fix-runtime-errors
 category: Debug & Fix
 domain: Mobile & App Development

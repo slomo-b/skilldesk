@@ -1,5 +1,5 @@
 ---
-name: Configuring Oauth2 Authorization Flow
+name: Configuring OAuth 2.0 Authorization Flow
 slug: configuring-oauth2-authorization-flow
 category: Secure & Comply
 domain: Security & Compliance

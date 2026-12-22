@@ -1,5 +1,5 @@
 ---
-name: Alterlab Biorxiv
+name: bioRxiv Database
 slug: alterlab-biorxiv
 category: Data & Databases
 domain: Backend & Data

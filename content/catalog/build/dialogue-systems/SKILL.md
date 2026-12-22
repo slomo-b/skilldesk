@@ -1,5 +1,5 @@
 ---
-name: Dialogue Systems
+name: Dialogue systems
 slug: dialogue-systems
 category: Build & Implement
 domain: Game Development

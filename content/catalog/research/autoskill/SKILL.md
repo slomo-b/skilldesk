@@ -1,5 +1,5 @@
 ---
-name: Autoskill
+name: autoskill
 slug: autoskill
 category: Research & Analyze
 domain: Science & Research

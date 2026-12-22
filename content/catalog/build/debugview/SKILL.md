@@ -1,5 +1,5 @@
 ---
-name: Debugview
+name: Sysinternals DebugView CLI (DbgViewCli)
 slug: debugview
 category: Build & Implement
 domain: Software Engineering

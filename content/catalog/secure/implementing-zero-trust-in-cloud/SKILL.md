@@ -1,5 +1,5 @@
 ---
-name: Implementing Zero Trust IN Cloud
+name: Implementing Zero Trust in Cloud
 slug: implementing-zero-trust-in-cloud
 category: Secure & Comply
 domain: Security & Compliance

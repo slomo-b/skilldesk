@@ -1,5 +1,5 @@
 ---
-name: Card Game
+name: Card game
 slug: card-game
 category: Build & Implement
 domain: Game Development

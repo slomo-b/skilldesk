@@ -1,5 +1,5 @@
 ---
-name: Finishing A Development Branch
+name: Finishing a Development Branch
 slug: finishing-a-development-branch
 category: Build & Implement
 domain: Software Engineering

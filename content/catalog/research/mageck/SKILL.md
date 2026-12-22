@@ -1,5 +1,5 @@
 ---
-name: Mageck
+name: MAGeCK pooled-screen analysis
 slug: mageck
 category: Research & Analyze
 domain: Science & Research

@@ -1,5 +1,5 @@
 ---
-name: Alterlab Timesfm
+name: TimesFM Forecasting
 slug: alterlab-timesfm
 category: Data & Databases
 domain: Backend & Data

@@ -5,21 +5,34 @@ import { ArrowLeft, Check } from "lucide-react";
 import { SignupForm } from "./signup-form";
 import { SiteHeader } from "@/components/site-chrome";
 import { getCurrentUser } from "@/lib/auth";
+import { isGithubOAuthEnabled } from "@/lib/github-oauth";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Start free" };
 
-export default async function SignupPage() {
+const SIGNUP_ERRORS: Record<string, string> = {
+  github_not_configured: "GitHub sign-up is not configured on this deployment yet. Use email and password instead.",
+  github_denied: "GitHub sign-up was cancelled.",
+  github_state: "Your GitHub sign-up expired. Please try again.",
+  github_email_conflict: "This email is already linked to a different GitHub account.",
+  signup_disabled: "Self-serve signup is currently disabled. Please contact us for access.",
+  github_failed: "GitHub sign-up failed. Please try again.",
+};
+
+export default async function SignupPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const user = await getCurrentUser();
   if (user) redirect("/console");
   const signupEnabled = process.env.SIGNUP_ENABLED !== "false";
+  const params = await searchParams;
+  const initialError = params.error ? (SIGNUP_ERRORS[params.error] ?? "Sign-up failed. Please try again.") : undefined;
+  const githubEnabled = isGithubOAuthEnabled();
 
   return (
     <div className="min-h-screen bg-paper">
       <SiteHeader />
       <main className="mx-auto grid w-full max-w-[1240px] items-start gap-12 px-5 py-12 sm:px-8 sm:py-20 lg:grid-cols-[1fr_440px] lg:gap-20">
         <div className="hidden lg:block">
-          <p className="text-sm font-medium text-brand-600">Free workspace</p>
+          <p className="text-sm font-medium text-brand-600">Free account</p>
           <h1 className="mt-4 max-w-xl text-balance text-5xl font-bold leading-[1.02] tracking-[-0.04em] text-ink">
             Give your agents the right skill from the first call.
           </h1>
@@ -29,6 +42,7 @@ export default async function SignupPage() {
           </p>
           <ul className="mt-8 space-y-3 text-sm text-ink/80">
             {[
+              "One-click GitHub signup or email — no workspace setup",
               "1,000 skill routes per month",
               "3 workspace API keys",
               "Full library with task-type and field filters",
@@ -45,13 +59,14 @@ export default async function SignupPage() {
         <div className="card mx-auto w-full max-w-md p-7 sm:p-9">
           <div className="mb-7">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-600">Get started</p>
-            <h2 className="mt-1.5 text-2xl font-bold tracking-[-0.03em] text-ink">Create your free workspace</h2>
+            <h2 className="mt-1.5 text-2xl font-bold tracking-[-0.03em] text-ink">Create your free account</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              You get an API key in the console right after signup and can send your first route in a minute.
+              Sign up with GitHub in one click or use email. A workspace is created automatically and you get an API key in the
+              console right after signup.
             </p>
           </div>
           {signupEnabled ? (
-            <SignupForm />
+            <SignupForm githubEnabled={githubEnabled && signupEnabled} initialError={initialError} />
           ) : (
             <div className="rounded-xl border border-[#ecd9b7] bg-amber-soft px-4 py-4 text-sm leading-relaxed text-amber-ink">
               Self-serve signup is currently disabled. Write to{" "}

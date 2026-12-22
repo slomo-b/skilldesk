@@ -1,5 +1,5 @@
 ---
-name: Theme Factory
+name: Theme Factory Skill
 slug: theme-factory
 category: Design & UX
 domain: Design & UX

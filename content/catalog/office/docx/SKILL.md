@@ -1,5 +1,5 @@
 ---
-name: Docx
+name: DOCX creation, editing, and analysis
 slug: docx
 category: Create Documents & Slides
 domain: Office & Productivity

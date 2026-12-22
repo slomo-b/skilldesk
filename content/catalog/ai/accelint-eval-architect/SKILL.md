@@ -1,5 +1,5 @@
 ---
-name: Accelint Eval Architect
+name: Eval Architect
 slug: accelint-eval-architect
 category: Build AI & Agents
 domain: AI & Agents

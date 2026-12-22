@@ -1,5 +1,5 @@
 ---
-name: Azure Kusto
+name: Azure Data Explorer (Kusto) Query & Analytics
 slug: azure-kusto
 category: Deploy & Automate
 domain: DevOps & Cloud

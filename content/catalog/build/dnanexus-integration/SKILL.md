@@ -1,5 +1,5 @@
 ---
-name: Dnanexus Integration
+name: DNAnexus Integration
 slug: dnanexus-integration
 category: Build & Implement
 domain: Science & Research

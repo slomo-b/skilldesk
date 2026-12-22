@@ -1,5 +1,5 @@
 ---
-name: Matlab
+name: MATLAB and GNU Octave
 slug: matlab
 category: Research & Analyze
 domain: Science & Research

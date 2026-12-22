@@ -1,5 +1,5 @@
 ---
-name: Aks Cost Optimization
+name: AKS Cost Optimization
 slug: aks-cost-optimization
 category: Review & Improve
 domain: DevOps & Cloud

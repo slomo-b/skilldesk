@@ -1,5 +1,5 @@
 ---
-name: Accelint TS Testing
+name: Vitest Best Practices
 slug: accelint-ts-testing
 category: Test & QA
 domain: Software Engineering

@@ -1,5 +1,5 @@
 ---
-name: Unity Animation
+name: Unity Animation (Animator / Mecanim)
 slug: unity-animation
 category: Design & UX
 domain: Game Development

@@ -1,5 +1,5 @@
 ---
-name: Deepchem
+name: DeepChem
 slug: deepchem
 category: Research & Analyze
 domain: Science & Research

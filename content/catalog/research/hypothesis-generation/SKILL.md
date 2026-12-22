@@ -1,5 +1,5 @@
 ---
-name: Hypothesis Generation
+name: Scientific Hypothesis Generation
 slug: hypothesis-generation
 category: Research & Analyze
 domain: Science & Research

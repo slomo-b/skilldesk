@@ -1,5 +1,5 @@
 ---
-name: UX Researcher Designer
+name: UX Researcher & Designer
 slug: ux-researcher-designer
 category: Design & UX
 domain: Product & Business

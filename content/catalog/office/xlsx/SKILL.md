@@ -1,5 +1,5 @@
 ---
-name: Xlsx
+name: XLSX creation, editing, and analysis
 slug: xlsx
 category: Create Documents & Slides
 domain: Office & Productivity

@@ -1,5 +1,5 @@
 ---
-name: Test Driven Development
+name: Test-Driven Development (TDD)
 slug: test-driven-development-2
 category: Build & Implement
 domain: Software Engineering

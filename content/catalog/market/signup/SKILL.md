@@ -1,5 +1,5 @@
 ---
-name: Signup
+name: Signup Flow CRO
 slug: signup
 category: Market & Grow
 domain: Marketing & Growth

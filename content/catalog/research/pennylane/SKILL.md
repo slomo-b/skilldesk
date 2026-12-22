@@ -1,5 +1,5 @@
 ---
-name: Pennylane
+name: PennyLane
 slug: pennylane
 category: Research & Analyze
 domain: Science & Research

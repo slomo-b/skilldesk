@@ -1,5 +1,5 @@
 ---
-name: Alterlab Generate Image
+name: Generate Image
 slug: alterlab-generate-image
 category: Build & Implement
 domain: Backend & Data

@@ -1,5 +1,5 @@
 ---
-name: Alterlab Gwas
+name: GWAS Catalog Database
 slug: alterlab-gwas
 category: Data & Databases
 domain: Backend & Data

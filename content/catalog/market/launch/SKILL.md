@@ -1,5 +1,5 @@
 ---
-name: Launch
+name: Launch Strategy
 slug: launch
 category: Market & Grow
 domain: Marketing & Growth

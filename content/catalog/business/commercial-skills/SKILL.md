@@ -1,5 +1,5 @@
 ---
-name: Commercial Skills
+name: Commercial — Domain Orchestrator
 slug: commercial-skills
 category: Run & Sell
 domain: Product & Business

@@ -1,5 +1,5 @@
 ---
-name: Godot Tilemap
+name: Godot TileMap (4.x TileMapLayer)
 slug: godot-tilemap
 category: Build & Implement
 domain: Game Development

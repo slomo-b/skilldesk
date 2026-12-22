@@ -1,5 +1,5 @@
 ---
-name: Diffdock
+name: "DiffDock: protein-small-molecule docking"
 slug: diffdock
 category: Research & Analyze
 domain: Science & Research

@@ -1,5 +1,5 @@
 ---
-name: Flutter Build Responsive Layout
+name: Implementing Adaptive Layouts
 slug: flutter-build-responsive-layout
 category: Build & Implement
 domain: Mobile & App Development

@@ -1,5 +1,5 @@
 ---
-name: Phaser Arcade Physics
+name: Phaser 4 Arcade Physics
 slug: phaser-arcade-physics
 category: Build & Implement
 domain: Game Development

@@ -1,5 +1,5 @@
 ---
-name: Meeting Analyzer
+name: Meeting Insights Analyzer
 slug: meeting-analyzer
 category: Plan & Architect
 domain: Product & Business

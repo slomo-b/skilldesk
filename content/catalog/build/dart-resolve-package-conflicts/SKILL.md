@@ -1,5 +1,5 @@
 ---
-name: Dart Resolve Package Conflicts
+name: Managing Dart Dependencies
 slug: dart-resolve-package-conflicts
 category: Build & Implement
 domain: Mobile & App Development

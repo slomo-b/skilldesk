@@ -1,5 +1,5 @@
 ---
-name: Microsoft Foundry
+name: Microsoft Foundry Skill
 slug: microsoft-foundry
 category: Build AI & Agents
 domain: AI & Agents

@@ -1,5 +1,5 @@
 ---
-name: Commercial Forecaster
+name: commercial-forecaster
 slug: commercial-forecaster
 category: Run & Sell
 domain: Product & Business

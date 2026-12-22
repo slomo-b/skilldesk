@@ -1,5 +1,5 @@
 ---
-name: Alterlab Networkx
+name: NetworkX
 slug: alterlab-networkx
 category: Data & Databases
 domain: Backend & Data

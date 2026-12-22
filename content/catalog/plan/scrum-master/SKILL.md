@@ -1,5 +1,5 @@
 ---
-name: Scrum Master
+name: Scrum Master Expert
 slug: scrum-master
 category: Plan & Architect
 domain: Product & Business

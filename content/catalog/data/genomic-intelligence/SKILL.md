@@ -1,5 +1,5 @@
 ---
-name: Genomic Intelligence
+name: Genomic Intelligence — DNA Sequence Models
 slug: genomic-intelligence
 category: Data & Databases
 domain: Science & Research

@@ -1,5 +1,5 @@
 ---
-name: Liteparse
+name: LiteParse — Local Document Parsing
 slug: liteparse
 category: Research & Analyze
 domain: Science & Research

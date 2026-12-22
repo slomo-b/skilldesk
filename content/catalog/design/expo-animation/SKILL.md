@@ -1,5 +1,5 @@
 ---
-name: Expo Animation
+name: Building Animations in Expo
 slug: expo-animation
 category: Design & UX
 domain: Mobile & App Development

@@ -1,5 +1,5 @@
 ---
-name: Alterlab Clinvar
+name: ClinVar Database
 slug: alterlab-clinvar
 category: Data & Databases
 domain: Backend & Data

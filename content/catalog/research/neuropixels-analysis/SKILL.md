@@ -1,5 +1,5 @@
 ---
-name: Neuropixels Analysis
+name: Neuropixels Data Analysis
 slug: neuropixels-analysis
 category: Research & Analyze
 domain: Science & Research

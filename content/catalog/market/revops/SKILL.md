@@ -1,5 +1,5 @@
 ---
-name: Revops
+name: RevOps
 slug: revops
 category: Market & Grow
 domain: Marketing & Growth

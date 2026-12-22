@@ -1,5 +1,5 @@
 ---
-name: Iso Standards Readiness
+name: ISO Standards Readiness Evidence Preparation
 slug: iso-standards-readiness
 category: Research & Analyze
 domain: Science & Research

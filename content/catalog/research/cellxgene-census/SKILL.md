@@ -1,5 +1,5 @@
 ---
-name: Cellxgene Census
+name: CZ CELLxGENE Census
 slug: cellxgene-census
 category: Research & Analyze
 domain: Science & Research

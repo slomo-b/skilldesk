@@ -1,5 +1,5 @@
 ---
-name: Troubleshoot Observability
+name: Azure Observability skill plugin
 slug: troubleshoot-observability
 category: Deploy & Automate
 domain: DevOps & Cloud

@@ -16,12 +16,11 @@ domain switch procedures. Never commit secrets or print them in logs or chat.
 - **Backups:** daily at `0 3 * * *` to Contabo S3.
 - **Scheduled task:** `skilldesk-maintenance`, cron `30 3 * * *`, calls `/api/cron/maintenance` with `CRON_SECRET` for retention
   cleanup and auto-retraining.
-- **Production URL:** <https://skilldesk.dev> (configured in Coolify and `APP_URL`; TLS completes once DNS points here).
-- **Domains in Coolify:** `https://skilldesk.dev`, `https://www.skilldesk.dev` (redirect `non-www`) and legacy
+- **Production URL:** <https://skilldesk.dev> (Let's Encrypt certificate valid, auto-renewed by Traefik).
+- **Domains in Coolify:** `https://skilldesk.dev`, `https://www.skilldesk.dev` (307 redirect to apex) and legacy
   `https://skilldesk.169.58.168.180.sslip.io` as fallback.
-- **DNS:** `skilldesk.dev` uses Infomaniak nameservers (`ns11.infomaniak.ch`, `ns12.infomaniak.ch`). The zone still has the
-  parking A record `128.65.195.180`. Required records: `skilldesk.dev A 169.58.168.180` and
-  `www.skilldesk.dev CNAME skilldesk.dev` (or the same A record).
+- **DNS:** `skilldesk.dev` uses Infomaniak nameservers (`ns11.infomaniak.ch`, `ns12.infomaniak.ch`), with
+  `skilldesk.dev A 169.58.168.180` and `www.skilldesk.dev A 169.58.168.180` (TTL 300).
 
 Local production notes and credentials are stored on the developer laptop in `~/.skilldesk/` with mode 600:
 `admin-credentials.txt`, `api-keys.txt`, `deployment-secrets.json`, `deploy-state.json`, `README.txt`. Do not print these values.
@@ -80,28 +79,17 @@ archived automatically because their source is `github` and they are no longer i
 Coolify's GitHub webhook auto-deploy was unreliable ("No matching application or invalid signature") and was removed; use the manual
 API deploy above. Keep the health check host as `127.0.0.1`.
 
-## skilldesk.dev switch status
-
-Already done in Coolify and the repository:
+## skilldesk.dev switch (completed)
 
 1. App domains set to `https://skilldesk.dev`, `https://www.skilldesk.dev` (redirect `non-www`) and the legacy sslip.io host.
-2. `APP_URL` (production + preview) set to `https://skilldesk.dev`; route responses now advertise
+2. `APP_URL` (production + preview) set to `https://skilldesk.dev`; route responses advertise
    `https://skilldesk.dev/api/v1/feedback`.
-3. Repository docs, install commands and local CLI config point to `https://skilldesk.dev`.
+3. Infomaniak DNS points `skilldesk.dev` and `www.skilldesk.dev` to `169.58.168.180` (TTL 300).
+4. Let's Encrypt certificates issued for both apex and `www`; HTTP redirects to HTTPS and `www` redirects to the apex.
+5. Repository docs, install commands and local CLI config point to `https://skilldesk.dev`.
+6. Production smoke test against `https://skilldesk.dev`: 24/24 checks passed.
 
-Remaining external step — Infomaniak DNS:
-
-```text
-skilldesk.dev      A      169.58.168.180   TTL 300
-www.skilldesk.dev  CNAME  skilldesk.dev   TTL 300
-```
-
-After the records propagate:
-
-1. Wait for Traefik to issue the Let's Encrypt certificate (restart/redeploy the app if needed).
-2. Verify `https://skilldesk.dev/api/health` and TLS certificate, `www` → apex redirect, login/session cookies, CLI
-   routing/feedback and the landing demo.
-3. Run the production smoke test against `https://skilldesk.dev`. Keep the sslip.io host as fallback until clients have moved.
+Keep the sslip.io host as fallback until all clients have moved; it still serves the same app with `APP_URL=https://skilldesk.dev`.
 
 ## Operational tasks
 

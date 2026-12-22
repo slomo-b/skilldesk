@@ -10,10 +10,9 @@ No third-party model call per route: hybrid search (Postgres full-text + trigram
 intent classifier and a small listwise reranker decide on the server. The product is a multi-tenant SaaS running on the
 **motherhost VPS** (Coolify/Docker, own Postgres database, health check, scheduled maintenance and S3 backups).
 
-> **Production URL:** <https://skilldesk.dev> (Coolify domains and `APP_URL` are configured; legacy
-> `https://skilldesk.169.58.168.180.sslip.io` remains as fallback). DNS at Infomaniak still needs the A record
-> `skilldesk.dev → 169.58.168.180`; until then the domain resolves to a parking page. Coolify project `SkillDesk`, app
-> `skilldesk`, database `skilldesk-db`, daily S3 backup at 03:00 UTC, maintenance cron at 30 3 * * *.
+> **Production URL:** <https://skilldesk.dev> (Let's Encrypt TLS; `www.skilldesk.dev` redirects to the apex; legacy
+> `https://skilldesk.169.58.168.180.sslip.io` remains as fallback). Coolify project `SkillDesk`, app `skilldesk`, database
+> `skilldesk-db`, daily S3 backup at 03:00 UTC, maintenance cron at 30 3 * * *.
 
 ---
 

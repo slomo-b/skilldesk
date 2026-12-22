@@ -16,10 +16,12 @@ domain switch procedures. Never commit secrets or print them in logs or chat.
 - **Backups:** daily at `0 3 * * *` to Contabo S3.
 - **Scheduled task:** `skilldesk-maintenance`, cron `30 3 * * *`, calls `/api/cron/maintenance` with `CRON_SECRET` for retention
   cleanup and auto-retraining.
-- **Current URL:** <https://skilldesk.169.58.168.180.sslip.io>.
-- **Target domain:** `skilldesk.dev`. As of the last check it resolves to `128.65.195.180` and serves a hosting
-  “under construction” page. To switch production, point the DNS A record `skilldesk.dev → 169.58.168.180` (and optionally
-  `www`) and add the domain in Coolify as described below.
+- **Production URL:** <https://skilldesk.dev> (configured in Coolify and `APP_URL`; TLS completes once DNS points here).
+- **Domains in Coolify:** `https://skilldesk.dev`, `https://www.skilldesk.dev` (redirect `non-www`) and legacy
+  `https://skilldesk.169.58.168.180.sslip.io` as fallback.
+- **DNS:** `skilldesk.dev` uses Infomaniak nameservers (`ns11.infomaniak.ch`, `ns12.infomaniak.ch`). The zone still has the
+  parking A record `128.65.195.180`. Required records: `skilldesk.dev A 169.58.168.180` and
+  `www.skilldesk.dev CNAME skilldesk.dev` (or the same A record).
 
 Local production notes and credentials are stored on the developer laptop in `~/.skilldesk/` with mode 600:
 `admin-credentials.txt`, `api-keys.txt`, `deployment-secrets.json`, `deploy-state.json`, `README.txt`. Do not print these values.
@@ -32,7 +34,7 @@ Configured in Coolify for the `skilldesk` application (see `.env.example` for de
 | --- | --- |
 | `DATABASE_URL` | Internal Postgres connection URL for `skilldesk-db` |
 | `AUTH_SECRET` | Random 32+ bytes; rotating logs out all sessions |
-| `APP_URL` | Public base URL (`https://skilldesk.dev` after switch, currently the sslip.io URL) |
+| `APP_URL` | Public base URL (`https://skilldesk.dev`; legacy sslip.io host stays reachable as fallback) |
 | `SETUP_MODE` / `SETUP_WINDOW_MINUTES` | First-run `/setup` window; set `false` on production after initial setup |
 | `SIGNUP_ENABLED` | `true` to allow self-serve workspaces; `false` to disable `POST` signup |
 | `CRON_SECRET` | Bearer secret for `/api/cron/maintenance` |
@@ -78,17 +80,28 @@ archived automatically because their source is `github` and they are no longer i
 Coolify's GitHub webhook auto-deploy was unreliable ("No matching application or invalid signature") and was removed; use the manual
 API deploy above. Keep the health check host as `127.0.0.1`.
 
-## Switching to skilldesk.dev
+## skilldesk.dev switch status
 
-Once DNS resolves to `169.58.168.180`:
+Already done in Coolify and the repository:
 
-1. In Coolify → app `skilldesk` → Domains, add `https://skilldesk.dev` (and optionally `https://www.skilldesk.dev`) alongside or
-   replacing the sslip.io domain. Let Traefik issue the Let's Encrypt certificate.
-2. Update the `APP_URL` environment variable to `https://skilldesk.dev` and redeploy/restart so snippets, metadata, secure cookie
-   behavior and feedback URLs use the new domain.
-3. Verify `https://skilldesk.dev/api/health`, TLS certificate, redirects, login/session cookies, CLI routing/feedback and the
-   landing demo against the new domain.
-4. Keep the old sslip.io host as a redirect or remove it once clients have moved.
+1. App domains set to `https://skilldesk.dev`, `https://www.skilldesk.dev` (redirect `non-www`) and the legacy sslip.io host.
+2. `APP_URL` (production + preview) set to `https://skilldesk.dev`; route responses now advertise
+   `https://skilldesk.dev/api/v1/feedback`.
+3. Repository docs, install commands and local CLI config point to `https://skilldesk.dev`.
+
+Remaining external step — Infomaniak DNS:
+
+```text
+skilldesk.dev      A      169.58.168.180   TTL 300
+www.skilldesk.dev  CNAME  skilldesk.dev   TTL 300
+```
+
+After the records propagate:
+
+1. Wait for Traefik to issue the Let's Encrypt certificate (restart/redeploy the app if needed).
+2. Verify `https://skilldesk.dev/api/health` and TLS certificate, `www` → apex redirect, login/session cookies, CLI
+   routing/feedback and the landing demo.
+3. Run the production smoke test against `https://skilldesk.dev`. Keep the sslip.io host as fallback until clients have moved.
 
 ## Operational tasks
 

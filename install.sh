@@ -2,7 +2,7 @@
 # One-command SkillDesk install: downloads the standalone CLI and configures
 # the skill + instructions for every detected agent harness on this machine.
 #
-#   curl -fsSL https://raw.githubusercontent.com/slomo-b/skilldesk/master/install.sh | sh -s -- --url https://skilldesk.169.58.168.180.sslip.io --key sd_live_...
+#   curl -fsSL https://raw.githubusercontent.com/slomo-b/skilldesk/master/install.sh | sh -s -- --url https://skilldesk.dev --key sd_live_...
 #
 # Optional:
 #   SKILLDESK_SOURCE_DIR=/path/to/skilldesk   copy CLI files from a local checkout

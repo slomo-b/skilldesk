@@ -532,7 +532,7 @@ export function runAgentSetup(argv, options = {}) {
 
   const configured = existsSync(configPath);
   console.log("\nVerify:");
-  console.log(`  ${configured ? "skilldesk config" : "skilldesk config --url https://skilldesk.169.58.168.180.sslip.io --key sd_live_..."}`);
+  console.log(`  ${configured ? "skilldesk config" : "skilldesk config --url https://skilldesk.dev --key sd_live_..."}`);
   console.log('  skilldesk route "hi" --print json        # local skip, no API call');
   console.log('  skilldesk route "Our Godot 4 enemy stops chasing after losing sight of the player" --print slug');
   console.log("  skilldesk stats --json");

@@ -1,6 +1,6 @@
 # SkillDesk API & CLI Reference
 
-Base URL: `https://skilldesk.dev` (current deployment host: `https://skilldesk.169.58.168.180.sslip.io`).
+Base URL: `https://skilldesk.dev` (legacy fallback host: `https://skilldesk.169.58.168.180.sslip.io`).
 All requests and responses are JSON. API keys use the prefix `sd_live_...` and are sent as
 `Authorization: Bearer sd_live_...` (or `X-API-Key`).
 

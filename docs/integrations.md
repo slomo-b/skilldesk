@@ -37,7 +37,7 @@ Requirements: Node.js 20+, `curl` or `wget`. From a shell:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/slomo-b/skilldesk/master/install.sh | sh -s -- \
-  --url https://skilldesk.169.58.168.180.sslip.io \
+  --url https://skilldesk.dev \
   --key sd_live_...
 ```
 
@@ -52,9 +52,9 @@ That command:
 The same command works from a checkout:
 
 ```bash
-node integrations/install.mjs --url https://skilldesk.169.58.168.180.sslip.io --key sd_live_...
+node integrations/install.mjs --url https://skilldesk.dev --key sd_live_...
 # or, after linking the CLI yourself:
-skilldesk setup --url https://skilldesk.169.58.168.180.sslip.io --key sd_live_...
+skilldesk setup --url https://skilldesk.dev --key sd_live_...
 ```
 
 If a harness will be installed later, preinstall for all supported targets now:

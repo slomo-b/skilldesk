@@ -19,6 +19,7 @@ import { TrainModelButton } from "./train-model-button";
 import { TrainingAutoRefresh } from "@/components/training-auto-refresh";
 import { cn } from "@/lib/cn";
 import { formatBytes, formatDateTime, formatNumber, formatPercent, formatRelative, truncateText } from "@/lib/format";
+import { getModelAutomationStatus } from "@/lib/model/scheduler";
 import { getModelsPageData } from "@/lib/queries";
 import type { ModelMetrics } from "@/lib/model/types";
 import { requireWorkspace } from "@/lib/workspaces";
@@ -29,22 +30,53 @@ export const metadata = { title: "Decision model" };
 function runBadge(status: string) {
   if (status === "succeeded") return "badge badge-mint";
   if (status === "running") return "badge badge-brand";
+  if (status === "queued") return "badge badge-sky";
+  if (status === "rejected") return "badge badge-amber";
   return "badge badge-rose";
+}
+
+function runLabel(status: string): string {
+  if (status === "succeeded") return "Succeeded";
+  if (status === "running") return "Running";
+  if (status === "queued") return "Queued";
+  if (status === "rejected") return "Gate rejected";
+  return "Failed";
+}
+
+function modelStatusBadge(status: string): string {
+  if (status === "active") return "badge badge-mint";
+  if (status === "candidate") return "badge badge-sky";
+  if (status === "rejected") return "badge badge-amber";
+  return "badge badge-neutral";
+}
+
+function modelStatusLabel(status: string): string {
+  if (status === "active") return "Active";
+  if (status === "candidate") return "Candidate";
+  if (status === "rejected") return "Rejected";
+  return "Archived";
 }
 
 function triggerLabel(trigger: string): string {
   if (trigger === "seed") return "Seed";
   if (trigger === "cli") return "CLI";
-  if (trigger === "cron") return "Auto-retrain";
+  if (trigger === "cron" || trigger === "cron_force") return "Auto-retrain";
   if (trigger === "api") return "API";
-  if (trigger === "feedback") return "Feedback";
+  if (trigger === "feedback" || trigger === "feedback_threshold") return "Feedback";
+  if (trigger === "skill_change") return "Skill change";
+  if (trigger === "max_age") return "Max age";
+  if (trigger === "full_refresh") return "Scheduled refresh";
+  if (trigger === "initial") return "Initial";
   return "Manual";
 }
 
 export default async function ModelsPage() {
   const { user, workspace } = await requireWorkspace();
   const platformAdmin = user.role === "admin" && workspace.isPlatform;
-  const data = await getModelsPageData(workspace.id, platformAdmin);
+  const [data, automation] = await Promise.all([
+    getModelsPageData(workspace.id, platformAdmin),
+    platformAdmin ? getModelAutomationStatus() : Promise.resolve(null),
+  ]);
   const { activeModel, models, runs, runningTraining, stale } = data;
   const metrics = activeModel?.metrics as Partial<ModelMetrics> | undefined;
   const autoRetrainEnabled = process.env.AUTO_RETRAIN !== "false";
@@ -207,6 +239,56 @@ export default async function ModelsPage() {
             </p>
           )}
 
+          {automation && (
+            <div className="mt-4 rounded-xl border border-line bg-paper/45 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">Automation</p>
+                <span className={cn("badge", automation.config.enabled ? "badge-mint" : "badge-neutral")}>
+                  {automation.config.enabled ? "Auto-retrain on" : "Auto-retrain off"}
+                </span>
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-muted">{automation.evaluation.reason}</p>
+              <dl className="mt-3 grid grid-cols-2 gap-2 text-[0.72rem]">
+                <div>
+                  <dt className="font-bold uppercase tracking-wider text-muted">Feedback</dt>
+                  <dd className="mt-0.5 font-mono text-[0.72rem] font-bold text-ink">
+                    {automation.evaluation.details.feedbackSinceActive} / {automation.evaluation.details.feedbackThreshold}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-bold uppercase tracking-wider text-muted">Corrections</dt>
+                  <dd className="mt-0.5 font-mono text-[0.72rem] font-bold text-ink">
+                    {automation.evaluation.details.correctionsSinceActive} / {automation.evaluation.details.correctionThreshold}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-bold uppercase tracking-wider text-muted">Library revision</dt>
+                  <dd className="mt-0.5 font-mono text-[0.72rem] font-bold text-ink">
+                    {automation.evaluation.details.modelRevision ?? "—"} → {automation.evaluation.details.libraryRevision}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-bold uppercase tracking-wider text-muted">Model age</dt>
+                  <dd className="mt-0.5 font-mono text-[0.72rem] font-bold text-ink">
+                    {automation.evaluation.details.modelAgeHours !== null ? `${automation.evaluation.details.modelAgeHours}h` : "—"}
+                  </dd>
+                </div>
+              </dl>
+              <p className="mt-3 border-t border-line pt-2.5 text-[0.68rem] leading-relaxed text-muted">
+                Checked every scheduler tick (<span className="code-inline">/api/cron/model</span>)
+                {automation.state.lastCheckAt ? ` · last ${formatRelative(new Date(automation.state.lastCheckAt))}` : ""}
+                {automation.state.lastSuccessAt ? ` · last success ${formatRelative(new Date(automation.state.lastSuccessAt))}` : ""}.
+                Gate tolerances: Top-1 ≥ active − {automation.config.gateTop1Tolerance}, MRR ≥ active − {automation.config.gateMrrTolerance}, LogLoss
+                ≤ active + {automation.config.gateLogLossTolerance}.
+              </p>
+              {automation.lastRejected && (
+                <p className="mt-2 rounded-lg border border-amber-border bg-amber-soft px-2.5 py-2 text-[0.68rem] leading-relaxed text-amber-ink">
+                  Last rejected candidate: <span className="font-mono">{automation.lastRejected.version}</span> ({formatRelative(new Date(automation.lastRejected.createdAt))}).
+                </p>
+              )}
+            </div>
+          )}
+
           <ul className="mt-4 space-y-2 text-[0.8rem] leading-relaxed text-muted">
             <li className="flex gap-2">
               <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mint-600" />
@@ -214,7 +296,7 @@ export default async function ModelsPage() {
             </li>
             <li className="flex gap-2">
               <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mint-600" />
-              Auto-retrain: {autoRetrainEnabled ? `after ${autoRetrainThreshold} new feedback events (cron)` : "disabled (AUTO_RETRAIN=false)"}.
+              Auto-retrain: {autoRetrainEnabled ? `skill changes after ${automation?.config.skillDebounceMinutes ?? 5} min debounce, ${automation?.config.feedbackThreshold ?? autoRetrainThreshold} new feedback or ${automation?.config.correctionThreshold ?? 5} corrections; model age ${automation?.config.maxAgeHours ?? 24}h / refresh ${automation?.config.fullRefreshDays ?? 7}d.` : "disabled (AUTO_RETRAIN=false / MODEL_AUTO_TRAIN=false)"}.
             </li>
             {latestSucceeded && (
               <li className="flex gap-2">
@@ -274,10 +356,13 @@ export default async function ModelsPage() {
                       return (
                         <tr key={run.id} className="border-b border-line/70 last:border-0 hover:bg-paper/60">
                           <td className="px-5 py-3 sm:px-6">
-                            <span className={runBadge(run.status)}>{run.status === "succeeded" ? "Succeeded" : run.status === "running" ? "Running" : "Failed"}</span>
+                            <span className={runBadge(run.status)}>{runLabel(run.status)}</span>
                             {run.error && <p className="mt-1 max-w-[220px] text-[0.68rem] leading-snug text-rose-ink" title={run.error}>{truncateText(run.error, 70)}</p>}
                           </td>
-                          <td className="whitespace-nowrap px-3 py-3 text-xs font-semibold text-muted">{triggerLabel(run.trigger)}</td>
+                          <td className="px-3 py-3 text-xs font-semibold text-muted">
+                            <span className="whitespace-nowrap">{triggerLabel(run.trigger)}</span>
+                            {run.reason && <p className="mt-0.5 max-w-[260px] text-[0.66rem] font-normal leading-snug text-muted" title={run.reason}>{truncateText(run.reason, 90)}</p>}
+                          </td>
                           <td className="whitespace-nowrap px-3 py-3 font-mono text-[0.72rem] text-muted">{run.stage}</td>
                           <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{formatNumber(run.skillCount)}</td>
                           <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{formatNumber(run.exampleCount)}</td>
@@ -327,9 +412,7 @@ export default async function ModelsPage() {
                         <tr key={model.id} className="border-b border-line/70 last:border-0 hover:bg-paper/60">
                           <td className="whitespace-nowrap px-5 py-3 font-mono text-xs font-bold sm:px-6">{model.version}</td>
                           <td className="px-3 py-3">
-                            <span className={model.status === "active" ? "badge badge-mint" : "badge badge-neutral"}>
-                              {model.status === "active" ? "Active" : "Archived"}
-                            </span>
+                            <span className={modelStatusBadge(model.status)}>{modelStatusLabel(model.status)}</span>
                           </td>
                           <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{formatNumber(model.classCount)}</td>
                           <td className="px-3 py-3 text-right font-mono text-xs tabular-nums">{formatNumber(model.feedbackExamples)}</td>
@@ -350,8 +433,9 @@ export default async function ModelsPage() {
 
       <p className="text-xs leading-relaxed text-muted">
         Tip: training can also run via CLI (<span className="code-inline">npm run train</span>), through{" "}
-        <span className="code-inline">POST /api/v1/models/train</span> (scope <span className="code-inline">manage</span>) or the nightly
-        maintenance cron (<span className="code-inline">/api/cron/maintenance</span>).{" "}
+        <span className="code-inline">POST /api/v1/models/train</span> (scope <span className="code-inline">manage</span>), the model
+        scheduler (<span className="code-inline">/api/cron/model</span>) or the nightly maintenance cron
+        (<span className="code-inline">/api/cron/maintenance</span>).{" "}
         <Link href="/console/keys" className="font-semibold text-brand-700 hover:underline">
           Manage API keys
         </Link>

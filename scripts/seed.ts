@@ -94,7 +94,7 @@ async function main(): Promise<void> {
       });
       const m = trained.metrics;
       console.log(
-        `Model ${trained.version} active: ${trained.skillCount} classes, ${m.train.examples} training examples, ` +
+        `Model ${trained.version} ${trained.activated ? "active" : "rejected"}: ${trained.skillCount} classes, ${m.train.examples} training examples, ` +
           `Top-1 ${(m.validation.top1 * 100).toFixed(1)}%, Top-3 ${(m.validation.top3 * 100).toFixed(1)}%, MRR ${m.validation.mrr.toFixed(3)}, ` +
           `${(trained.durationMs / 1000).toFixed(1)}s.`,
       );

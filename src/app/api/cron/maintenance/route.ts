@@ -1,6 +1,6 @@
 import { client, setAppState } from "@/lib/db";
 import { apiError, apiJson } from "@/lib/http";
-import { TrainingInProgressError, trainDecisionModel } from "@/lib/model/trainer";
+import { getAutoRetrainConfig, runSchedulerCheck } from "@/lib/model/scheduler";
 import { getActiveModelSummary } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
@@ -22,47 +22,47 @@ async function runMaintenance() {
   const expiredCache = await client`DELETE FROM route_cache WHERE expires_at < now()`;
   const prunedCache = Number(expiredCache.count ?? 0);
 
+  // The daily maintenance task also runs one scheduler check, so libraries or
+  // feedback that arrive overnight are picked up even if the frequent model
+  // cron is not configured yet.
+  const config = getAutoRetrainConfig();
+  const scheduled = await runSchedulerCheck();
+  const feedbackSinceActive = scheduled.evaluation.details.feedbackSinceActive;
+  const retrain = scheduled.ran
+    ? {
+        ran: true,
+        reason: scheduled.reason,
+        version: scheduled.version,
+        activated: scheduled.activated,
+        gate: scheduled.gate,
+      }
+    : {
+        ran: false,
+        reason: scheduled.reason,
+        skipped: scheduled.skipped ?? false,
+        busy: scheduled.busy ?? false,
+        failed: scheduled.failed ?? false,
+        error: scheduled.error,
+      };
+
+  await setAppState("last_maintenance", {
+    at: new Date().toISOString(),
+    prunedEvents,
+    prunedCache,
+    retentionDays,
+    feedbackSinceActive,
+    autoRetrain: config,
+    retrain,
+  });
   const activeModel = await getActiveModelSummary();
-  const thresholdRaw = Number(process.env.AUTO_RETRAIN_FEEDBACK_THRESHOLD ?? 25);
-  const threshold = Number.isFinite(thresholdRaw) ? Math.max(1, Math.trunc(thresholdRaw)) : 25;
-  const autoRetrainEnabled = process.env.AUTO_RETRAIN !== "false";
-
-  let feedbackSinceActive = 0;
-  if (activeModel) {
-    const since = activeModel.activatedAt ?? activeModel.createdAt;
-    const rows = await client<Array<{ count: number }>>`
-      SELECT count(*)::int AS count FROM skill_feedback WHERE created_at > ${since.toISOString()}::timestamptz
-    `;
-    feedbackSinceActive = rows[0]?.count ?? 0;
-  }
-
-  let retrain: { ran: boolean; reason: string; version?: string; error?: string } = { ran: false, reason: "auto-retrain disabled" };
-  if (!autoRetrainEnabled) {
-    retrain = { ran: false, reason: "AUTO_RETRAIN=false" };
-  } else if (!activeModel) {
-    retrain = { ran: false, reason: "no active model yet" };
-  } else if (feedbackSinceActive < threshold) {
-    retrain = { ran: false, reason: `only ${feedbackSinceActive}/${threshold} new feedback events since last training` };
-  } else {
-    try {
-      const trained = await trainDecisionModel({ trigger: "cron" });
-      retrain = { ran: true, reason: `${feedbackSinceActive} new feedback events`, version: trained.version };
-    } catch (error) {
-      retrain = { ran: false, reason: "training failed or already running", error: error instanceof TrainingInProgressError ? "training_in_progress" : "training_failed" };
-      console.error("cron auto-retrain failed", error instanceof Error ? error.message : error);
-    }
-  }
-
-  await setAppState("last_maintenance", { at: new Date().toISOString(), prunedEvents, prunedCache, retentionDays, feedbackSinceActive, autoRetrain: retrain });
-  const latestModel = retrain.ran ? await getActiveModelSummary() : activeModel;
   return apiJson({
     ok: true,
     prunedEvents,
     prunedCache,
     retentionDays,
-    activeModel: latestModel ? { version: latestModel.version, skillCount: latestModel.skillCount } : null,
+    activeModel: activeModel ? { version: activeModel.version, skillCount: activeModel.skillCount } : null,
     feedbackSinceActive,
-    autoRetrainThreshold: threshold,
+    autoRetrainThreshold: config.feedbackThreshold,
     autoRetrain: retrain,
     tookMs: Date.now() - started,
   });

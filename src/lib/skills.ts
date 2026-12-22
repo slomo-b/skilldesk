@@ -5,6 +5,7 @@ import YAML from "yaml";
 import { z } from "zod";
 
 import { bumpLibraryRevision, db } from "./db";
+import { markModelDirty } from "./model/scheduler";
 import { auditLogs, skills, type SkillRow } from "./schema";
 import { buildSearchText, sha256Hex, slugify } from "./text";
 
@@ -300,7 +301,10 @@ export async function upsertSkill(
     .values(values)
     .onConflictDoUpdate({ target: skills.slug, set: values })
     .returning();
-  if (options.bumpRevision !== false) await bumpLibraryRevision();
+  if (options.bumpRevision !== false) {
+    await bumpLibraryRevision();
+    await markModelDirty(existing ? "skill_updated" : "skill_created", { skillSlug: row.slug });
+  }
   if (options.audit !== false) {
     await db.insert(auditLogs).values({
       userId: options.userId ?? null,
@@ -321,6 +325,7 @@ export async function setSkillStatus(
   const [row] = await db.update(skills).set({ status, updatedAt: new Date() }).where(eq(skills.slug, slug)).returning();
   if (!row) return null;
   await bumpLibraryRevision();
+  await markModelDirty("skill_status_changed", { skillSlug: slug });
   await db.insert(auditLogs).values({
     userId: userId ?? null,
     action: `skill.${status === "active" ? "restore" : status}`,
@@ -402,7 +407,10 @@ export async function importCuratedCatalog(options: { userId?: string | null; au
       archivedMissing = stale.length;
     }
   }
-  if (result.imported > 0 || archivedMissing > 0) await bumpLibraryRevision();
+  if (result.imported > 0 || archivedMissing > 0) {
+    const nextRevision = await bumpLibraryRevision();
+    await markModelDirty("catalog_import", { lastSkillChangeRevision: nextRevision });
+  }
   if (options.audit !== false) {
     await db.insert(auditLogs).values({
       userId: options.userId ?? null,

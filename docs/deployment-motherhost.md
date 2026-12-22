@@ -15,7 +15,10 @@ domain switch procedures. Never commit secrets or print them in logs or chat.
 - **Health check:** `GET http://127.0.0.1:3000/api/health` — must use `127.0.0.1`, not `localhost` (Alpine wget/IPv6 issue).
 - **Backups:** daily at `0 3 * * *` to Contabo S3.
 - **Scheduled task:** `skilldesk-maintenance`, cron `30 3 * * *`, calls `/api/cron/maintenance` with `CRON_SECRET` for retention
-  cleanup and auto-retraining.
+  cleanup and one scheduler check.
+- **Model scheduler task:** `skilldesk-model`, cron `*/10 * * * *`, calls `/api/cron/model` with `CRON_SECRET`; checks
+  library revision, feedback/correction thresholds and model age, runs a single-flight training attempt when eligible, and only
+  activates candidates that pass the quality gate.
 - **Production URL:** <https://skilldesk.dev> (Let's Encrypt certificate valid, auto-renewed by Traefik).
 - **Domains in Coolify:** `https://skilldesk.dev`, `https://www.skilldesk.dev` (307 redirect to apex) and legacy
   `https://skilldesk.169.58.168.180.sslip.io` as fallback.
@@ -40,7 +43,12 @@ Configured in Coolify for the `skilldesk` application (see `.env.example` for de
 | `GITHUB_CLIENT_SECRET` | GitHub OAuth App client secret (stored only in Coolify env, never in Git) |
 | `CRON_SECRET` | Bearer secret for `/api/cron/maintenance` |
 | `ACTIVITY_RETENTION_DAYS` | Default 90 |
-| `AUTO_RETRAIN` / `AUTO_RETRAIN_FEEDBACK_THRESHOLD` | Nightly auto-retrain controls (default true / 25) |
+| `MODEL_AUTO_TRAIN` / `AUTO_RETRAIN` | Enable automatic model scheduling (both must be `true`) |
+| `MODEL_FEEDBACK_THRESHOLD` / `MODEL_CORRECTION_THRESHOLD` | New feedback / corrections since active model required to retrain (default 25 / 5) |
+| `MODEL_SKILL_DEBOUNCE_MIN` / `MODEL_MIN_INTERVAL_MIN` | Wait for skill changes to settle (default 5 min); minimum gap between training attempts (default 30 min) |
+| `MODEL_MAX_AGE_HOURS` / `MODEL_MAX_AGE_MIN_FEEDBACK` / `MODEL_FULL_REFRESH_DAYS` | Age-based triggers (default 24 h with 5 feedback; full refresh 7 days) |
+| `MODEL_REJECTION_COOLDOWN_MIN` | Cooldown before retrying a candidate rejected by the gate for the same library revision (default 180 min) |
+| `MODEL_GATE_TOP1_TOLERANCE` / `MODEL_GATE_MRR_TOLERANCE` / `MODEL_GATE_LOGLOSS_TOLERANCE` | Quality gate tolerances against active validation metrics (default 0.02 / 0.02 / 0.10) |
 | `DATABASE_POOL_MAX` | Pool size per app instance (default 10) |
 
 `Dockerfile` runs `node scripts/migrate.mjs` before starting the server, so schema migrations apply automatically on deploy. The
@@ -97,8 +105,10 @@ Keep the sslip.io host as fallback until all clients have moved; it still serves
 
 - **Backups:** daily S3 upload at 03:00 UTC. Periodically verify backup age/size; restore procedure depends on the Contabo S3 bucket
   configured in Coolify.
-- **Maintenance cron:** `30 3 * * *` hits `/api/cron/maintenance`; it prunes route events older than the retention window and triggers
-  auto-retraining when enough feedback accumulated. Check the Coolify scheduled task execution logs after each rollout.
+- **Maintenance cron:** `30 3 * * *` hits `/api/cron/maintenance`; it prunes route events/expired route cache and runs the
+  model scheduler once.
+- **Model scheduler cron:** `*/10 * * * *` hits `/api/cron/model`; lightweight trigger evaluation, Postgres advisory lock,
+  candidate training + quality gate. `?force=1` forces a training attempt. Check the scheduled task logs after each rollout.
 - **Admin tasks:** create users/keys from CLI inside the app container:
   `npm run user:create -- --email … --password … --name … [--role admin]`,
   `npm run key:create -- --name "Ops" --scopes route,search,read [--workspace skilldesk]`.

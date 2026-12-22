@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { asc, desc, eq, inArray } from "drizzle-orm";
 
-import { db, getLibraryRevision } from "../db";
+import { client, db, getLibraryRevision } from "../db";
 import {
   prepareSkill,
   scorePreparedSkill,
@@ -11,7 +11,7 @@ import {
   type PreparedSkill,
   type SkillDoc,
 } from "../search-core";
-import { models, routeEvents, skillFeedback, skills, trainingRuns } from "../schema";
+import { models, routeEvents, skillFeedback, skills, trainingRuns, type ModelRow } from "../schema";
 import { analyzeQuery, hash32, normalizeText, stemToken, truncate, type QueryAnalysis } from "../text";
 import { mulberry32, softmaxFromLogits, trainLinearSoftmax, type ClassifierExample, type LinearClassifier } from "./classifier";
 import {
@@ -24,6 +24,7 @@ import {
 } from "./compiled";
 import { extractSparseFeatures, type SparseFeature } from "./features";
 import { rankerLogits, trainRanker, type RankerSample } from "./ranker";
+import { getAutoRetrainConfig } from "./config";
 import {
   MODEL_KIND,
   RANKER_HIDDEN,
@@ -31,6 +32,8 @@ import {
   TEXT_DIM,
   type ModelArtifact,
   type ModelClass,
+  type ModelGateCheck,
+  type ModelGateResult,
   type ModelMetrics,
   type ScoreThresholds,
   type ValidationMetrics,
@@ -414,7 +417,7 @@ async function updateRun(
     exampleCount: number;
     feedbackExamples: number;
     metrics: Record<string, unknown>;
-    status: "running" | "succeeded" | "failed";
+    status: "queued" | "running" | "succeeded" | "failed" | "rejected";
     error: string | null;
     modelId: string | null;
     finishedAt: Date | null;
@@ -425,6 +428,7 @@ async function updateRun(
 
 export interface TrainDecisionModelOptions {
   trigger?: string;
+  reason?: string;
   onProgress?: (stage: string) => void;
 }
 
@@ -436,6 +440,100 @@ export interface TrainDecisionModelResult {
   durationMs: number;
   feedbackExamples: number;
   skillCount: number;
+  /** True when the candidate passed the gate and is now serving traffic. */
+  activated: boolean;
+  status: "activated" | "rejected";
+  gate: ModelGateResult;
+}
+
+function evaluateModelGate(input: {
+  candidateClasses: ModelClass[];
+  activeSkills: string[];
+  candidateMetrics: ModelMetrics;
+  active: ModelRow | null;
+}): ModelGateResult {
+  const config = getAutoRetrainConfig();
+  const checks: ModelGateCheck[] = [];
+  const evaluatedAt = new Date().toISOString();
+
+  const classSlugs = new Set(input.candidateClasses.map((item) => item.slug));
+  const missing = input.activeSkills.filter((slug) => !classSlugs.has(slug));
+  checks.push({
+    name: "skill_coverage",
+    passed: missing.length === 0,
+    candidate: input.candidateClasses.length,
+    active: input.activeSkills.length,
+    tolerance: null,
+    message:
+      missing.length === 0
+        ? `All ${input.activeSkills.length} active skills are represented in the candidate classes.`
+        : `Candidate is missing ${missing.length} active skill classes (${missing.slice(0, 3).join(", ")}${missing.length > 3 ? "…" : ""}).`,
+  });
+
+  if (!input.active) {
+    return {
+      passed: missing.length === 0,
+      activeVersion: null,
+      evaluatedAt,
+      checks,
+      reasons: missing.length === 0 ? [] : checks.filter((check) => !check.passed).map((check) => check.message),
+    };
+  }
+
+  const activeMetrics = (input.active.metrics ?? {}) as Partial<ModelMetrics>;
+  const activeValidation = activeMetrics.validation;
+  const candidateValidation = input.candidateMetrics.validation;
+  const canCompare =
+    Boolean(activeValidation && activeValidation.examples > 0) &&
+    Boolean(candidateValidation && candidateValidation.examples > 0);
+
+  if (canCompare && activeValidation && candidateValidation) {
+    const top1Passed = candidateValidation.top1 >= activeValidation.top1 - config.gateTop1Tolerance;
+    checks.push({
+      name: "validation_top1",
+      passed: top1Passed,
+      candidate: round(candidateValidation.top1, 4),
+      active: round(activeValidation.top1, 4),
+      tolerance: `>= active - ${config.gateTop1Tolerance}`,
+      message: `Top-1 ${top1Passed ? "passed" : "failed"}: candidate ${(candidateValidation.top1 * 100).toFixed(1)}% vs active ${(activeValidation.top1 * 100).toFixed(1)}%.`,
+    });
+    const mrrPassed = candidateValidation.mrr >= activeValidation.mrr - config.gateMrrTolerance;
+    checks.push({
+      name: "validation_mrr",
+      passed: mrrPassed,
+      candidate: round(candidateValidation.mrr, 4),
+      active: round(activeValidation.mrr, 4),
+      tolerance: `>= active - ${config.gateMrrTolerance}`,
+      message: `MRR ${mrrPassed ? "passed" : "failed"}: candidate ${candidateValidation.mrr.toFixed(3)} vs active ${activeValidation.mrr.toFixed(3)}.`,
+    });
+    const logLossPassed = candidateValidation.logLoss <= activeValidation.logLoss + config.gateLogLossTolerance;
+    checks.push({
+      name: "validation_logloss",
+      passed: logLossPassed,
+      candidate: round(candidateValidation.logLoss, 4),
+      active: round(activeValidation.logLoss, 4),
+      tolerance: `<= active + ${config.gateLogLossTolerance}`,
+      message: `LogLoss ${logLossPassed ? "passed" : "failed"}: candidate ${candidateValidation.logLoss.toFixed(3)} vs active ${activeValidation.logLoss.toFixed(3)}.`,
+    });
+  } else {
+    checks.push({
+      name: "validation_metrics",
+      passed: true,
+      candidate: candidateValidation?.examples ?? 0,
+      active: activeValidation?.examples ?? 0,
+      tolerance: null,
+      message: "Validation metric comparison skipped because the active model has no comparable holdout metrics.",
+    });
+  }
+
+  const reasons = checks.filter((check) => !check.passed).map((check) => check.message);
+  return {
+    passed: reasons.length === 0,
+    activeVersion: input.active.version,
+    evaluatedAt,
+    checks,
+    reasons,
+  };
 }
 
 /**
@@ -446,9 +544,37 @@ export interface TrainDecisionModelResult {
 export async function trainDecisionModel(options: TrainDecisionModelOptions = {}): Promise<TrainDecisionModelResult> {
   if (trainingLock.running) throw new TrainingInProgressError();
   trainingLock.running = true;
+  let lockConn: Awaited<ReturnType<typeof client.reserve>> | null = null;
+  let locked = false;
+  try {
+    lockConn = await client.reserve();
+    const lockRows = await lockConn`SELECT pg_try_advisory_lock(hashtext('skilldesk_model_training')) AS locked`;
+    locked = Boolean(lockRows[0]?.locked);
+    if (!locked) throw new TrainingInProgressError();
+  } catch (error) {
+    if (lockConn) lockConn.release();
+    trainingLock.running = false;
+    throw error;
+  }
   const started = performance.now();
   const trigger = options.trigger ?? "manual";
-  const [run] = await db.insert(trainingRuns).values({ status: "running", trigger, stage: "loading" }).returning();
+  const reason = options.reason ?? null;
+  let run;
+  try {
+    const inserted = await db.insert(trainingRuns).values({ status: "running", trigger, reason, stage: "loading" }).returning();
+    run = inserted[0];
+  } catch (error) {
+    if (lockConn) {
+      try {
+        if (locked) await lockConn`SELECT pg_advisory_unlock(hashtext('skilldesk_model_training'))`;
+      } catch {
+        // ignore unlock failure on a broken connection
+      }
+      lockConn.release();
+    }
+    trainingLock.running = false;
+    throw error;
+  }
   const runId = run.id;
   const progress = async (stage: string) => {
     options.onProgress?.(stage);
@@ -670,7 +796,18 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
       temperature,
     };
 
-    // --- 4. Persist + atomically activate ----------------------------------
+    // --- 4. Quality gate against the active model --------------------------
+    await progress("evaluating_gate");
+    const activeModel = await db.query.models.findFirst({ where: eq(models.status, "active") });
+    const gate = evaluateModelGate({
+      candidateClasses: classes,
+      activeSkills: docs.map((doc) => doc.slug),
+      candidateMetrics: metrics,
+      active: activeModel ?? null,
+    });
+    metrics.gate = gate;
+
+    // --- 5. Persist candidate + atomically activate only when gate passes ----
     await progress("saving");
     const stamp = new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
     const version = `v${stamp}-${randomBytes(2).toString("hex")}`;
@@ -699,6 +836,36 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
     const finishedAt = new Date();
 
     const { modelId, modelRow } = await db.transaction(async (tx) => {
+      if (!gate.passed) {
+        const [inserted] = await tx
+          .insert(models)
+          .values({
+            version,
+            kind: MODEL_KIND,
+            status: "rejected",
+            artifact,
+            skillCount: classCount,
+            classCount,
+            feedbackExamples: feedbackCount,
+            sizeBytes,
+            metrics: metrics as unknown as Record<string, unknown>,
+            libraryRevision: revision,
+            activatedAt: null,
+          })
+          .returning();
+        await tx
+          .update(trainingRuns)
+          .set({
+            status: "rejected",
+            stage: "rejected_gate",
+            modelId: inserted.id,
+            metrics: metrics as unknown as Record<string, unknown>,
+            error: truncate(`Quality gate failed: ${gate.reasons.join(" ")}`, 600),
+            finishedAt,
+          })
+          .where(eq(trainingRuns.id, runId));
+        return { modelId: inserted.id, modelRow: inserted };
+      }
       await tx.update(models).set({ status: "archived" }).where(eq(models.status, "active"));
       const [inserted] = await tx
         .insert(models)
@@ -737,6 +904,9 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
       durationMs: Math.round(performance.now() - started),
       feedbackExamples: feedbackCount,
       skillCount: classCount,
+      activated: gate.passed,
+      status: gate.passed ? "activated" : "rejected",
+      gate,
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown training error";
@@ -745,6 +915,14 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
     );
     throw error;
   } finally {
+    if (lockConn) {
+      try {
+        if (locked) await lockConn`SELECT pg_advisory_unlock(hashtext('skilldesk_model_training'))`;
+      } catch {
+        // the connection may already be gone; Postgres releases session locks on close
+      }
+      lockConn.release();
+    }
     trainingLock.running = false;
   }
 }

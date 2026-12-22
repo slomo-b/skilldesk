@@ -32,6 +32,23 @@ export interface ValidationMetrics {
   logLoss: number;
 }
 
+export interface ModelGateCheck {
+  name: string;
+  passed: boolean;
+  candidate: number | string | null;
+  active: number | string | null;
+  tolerance: string | null;
+  message: string;
+}
+
+export interface ModelGateResult {
+  passed: boolean;
+  activeVersion: string | null;
+  evaluatedAt: string;
+  checks: ModelGateCheck[];
+  reasons: string[];
+}
+
 export interface ModelMetrics {
   validation: ValidationMetrics;
   classifierValidation: ValidationMetrics;
@@ -42,6 +59,8 @@ export interface ModelMetrics {
   };
   averageCandidates: number;
   temperature: number;
+  /** Quality gate comparison against the previously active model (auto-training). */
+  gate?: ModelGateResult;
 }
 
 export interface ScoreThresholds {

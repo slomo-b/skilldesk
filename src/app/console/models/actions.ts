@@ -28,7 +28,7 @@ export async function startTrainingAction(_prev: StartTrainingState, _formData: 
   if (isTrainingRunning()) {
     return { error: "A training run is already in progress. Wait until it finishes." };
   }
-  void trainDecisionModel({ trigger: "manual" }).catch((error) => {
+  void trainDecisionModel({ trigger: "manual", reason: "manual via console" }).catch((error) => {
     console.error("background training failed", error instanceof Error ? error.message : error);
   });
   // Give the trainer a moment to insert its training_runs row so the UI can show live progress.

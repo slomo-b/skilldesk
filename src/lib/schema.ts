@@ -30,8 +30,8 @@ export const riskLevelEnum = pgEnum("risk_level", ["low", "medium", "high"]);
 export const routeDecisionEnum = pgEnum("route_decision", ["routed", "review", "no_match"]);
 export const routeFeedbackEnum = pgEnum("route_feedback", ["helpful", "not_helpful", "wrong_skill"]);
 export const routeSourceEnum = pgEnum("route_source", ["api", "cli", "playground"]);
-export const trainingStatusEnum = pgEnum("training_status", ["running", "succeeded", "failed"]);
-export const modelStatusEnum = pgEnum("model_status", ["active", "archived"]);
+export const trainingStatusEnum = pgEnum("training_status", ["running", "succeeded", "failed", "queued", "rejected"]);
+export const modelStatusEnum = pgEnum("model_status", ["active", "archived", "candidate", "rejected"]);
 export const workspaceRoleEnum = pgEnum("workspace_role", ["owner", "admin", "member"]);
 export const feedbackOutcomeEnum = pgEnum("feedback_outcome", ["solved", "partially_solved", "not_solved", "abandoned"]);
 
@@ -179,6 +179,7 @@ export const trainingRuns = pgTable("training_runs", {
   id: uuid("id").primaryKey().defaultRandom(),
   status: trainingStatusEnum("status").notNull().default("running"),
   trigger: text("trigger").notNull().default("manual"),
+  reason: text("reason"),
   stage: text("stage").notNull().default("queued"),
   skillCount: integer("skill_count").notNull().default(0),
   exampleCount: integer("example_count").notNull().default(0),

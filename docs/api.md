@@ -297,8 +297,10 @@ size, metrics and activation timestamps.
 
 ### POST /api/v1/models/train
 
-Scope: `manage` (platform admin). Starts a training run if none is active; returns `202` with the run ID. Use the console or
-`GET /api/v1/models` to observe activation.
+Scope: `manage` (platform admin). Trains a candidate model (Postgres advisory lock, single-flight). Returns `200` with
+`active: true` when the candidate passed the quality gate and was activated, or `active: false, rejected: true, gate: {...}`
+when rejected; the previous active model stays in service. Use the console or `GET /api/v1/models` to observe model status
+(`active` / `candidate` / `rejected` / `archived`).
 
 ---
 
@@ -313,9 +315,15 @@ Scope: `manage` (platform admin). Starts a training run if none is active; retur
   `GITHUB_CLIENT_SECRET`). New GitHub users receive a free workspace automatically; existing email accounts are linked by
   verified email.
 - `GET /api/health` — database, library, model and migration health.
+- `POST /api/cron/model` — requires `Authorization: Bearer $CRON_SECRET`. Runs the model scheduler: checks skill/library
+  revision changes (after `MODEL_SKILL_DEBOUNCE_MIN`), new feedback (`MODEL_FEEDBACK_THRESHOLD`) and corrections
+  (`MODEL_CORRECTION_THRESHOLD`), model age (`MODEL_MAX_AGE_HOURS` / `MODEL_FULL_REFRESH_DAYS`) and cooldowns
+  (`MODEL_MIN_INTERVAL_MIN`, `MODEL_REJECTION_COOLDOWN_MIN`). Eligible runs train a candidate; candidates are activated only after
+  passing the quality gate against the active model, otherwise stored with status `rejected` and the active model stays live.
+  `?force=1` bypasses trigger evaluation.
 - `POST /api/cron/maintenance` — requires `Authorization: Bearer $CRON_SECRET`. Prunes route events older than
-  `ACTIVITY_RETENTION_DAYS` and expired `route_cache` rows, recomputes quality stats if needed, and triggers auto-retraining when
-  feedback events since the active model exceed `AUTO_RETRAIN_FEEDBACK_THRESHOLD` (unless `AUTO_RETRAIN=false`).
+  `ACTIVITY_RETENTION_DAYS` and expired `route_cache` rows, then runs one model scheduler check. A single-flight Postgres
+  advisory lock prevents overlapping training runs across cron, API, CLI and console.
 
 ---
 

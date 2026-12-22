@@ -70,10 +70,34 @@ calibrated confidence to one of three decisions: `routed`, `review` or `no_match
   the retrieval pipeline.
 - Splits synthetic data into train/validation, calibrates temperature, evaluates Top-1, Top-3, MRR, log loss and classifier
   validation metrics.
-- Activates the new model atomically and archives the previous version in `models`; every run is logged in `training_runs` with
-  stage, counts, metrics, duration and error.
-- Training runs are single-flight (`isTrainingRunning` lock) and can be triggered by seed, CLI (`npm run train`), the console button,
-  `POST /api/v1/models/train` or the maintenance cron when enough new feedback arrived.
+- Evaluates a **quality gate** against the currently active model before activation: all active skills must be covered, and
+  validation Top-1/MRR/LogLoss may not regress beyond configured tolerances (`MODEL_GATE_*`). Rejected candidates are stored
+  with status `rejected`; the active model stays in service.
+- Activates a passing model atomically and archives the previous version in `models`; every run is logged in `training_runs` with
+  trigger, reason, stage, counts, metrics, duration and error.
+- Training runs are single-flight across processes via Postgres advisory lock `skilldesk_model_training` plus the in-memory fast
+  lock. Runs can be triggered by seed, CLI (`npm run train`), the console button, `POST /api/v1/models/train`, the model cron
+  (`/api/cron/model`, every 10 minutes) or the daily maintenance cron.
+
+## Continuous automatic training
+
+`src/lib/model/scheduler.ts` evaluates triggers on every `/api/cron/model` tick and stores state in `app_state`
+(`model_dirty`, `model_scheduler_state`). Import, skill create/update/status changes and feedback mark the model state dirty.
+
+| Trigger | Default | Behaviour |
+| --- | --- | --- |
+| Initial model | no active model | Train immediately |
+| Skill/library change | `library_revision` differs | Wait `MODEL_SKILL_DEBOUNCE_MIN` (5 min), then retrain new/changed/archived metadata |
+| Feedback threshold | ≥ 25 new feedback events | Retrain after cooldown |
+| Corrections | ≥ 5 corrections | Retrain after cooldown |
+| Model age | ≥ 24 h with ≥ 5 new feedback | Retrain after cooldown |
+| Full refresh | model ≥ 7 days old | Retrain even without feedback |
+| Rejected candidate | same revision | Wait `MODEL_REJECTION_COOLDOWN_MIN` (180 min) before retrying |
+| Manual | console / API / CLI / `?force=1` | Immediate attempt (still single-flight + gate) |
+
+Automatic triggers respect `MODEL_MIN_INTERVAL_MIN` (30 min) between attempts. If the gate rejects a candidate, the active model
+continues serving traffic and the console shows the rejected version and reason. The scheduled task runs every 10 minutes in
+Coolify; the daily maintenance task also performs one scheduler check.
 
 ## Feedback → model loop
 

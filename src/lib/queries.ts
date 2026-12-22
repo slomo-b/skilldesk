@@ -91,7 +91,7 @@ export interface ModelSummary {
   id: string;
   version: string;
   kind: string;
-  status: "active" | "archived";
+  status: "active" | "archived" | "candidate" | "rejected";
   skillCount: number;
   classCount: number;
   feedbackExamples: number;
@@ -104,8 +104,9 @@ export interface ModelSummary {
 
 export interface TrainingRunSummary {
   id: string;
-  status: "running" | "succeeded" | "failed";
+  status: "queued" | "running" | "succeeded" | "failed" | "rejected";
   trigger: string;
+  reason: string | null;
   stage: string;
   skillCount: number;
   exampleCount: number;
@@ -175,6 +176,7 @@ function mapRunRow(row: Record<string, unknown>): TrainingRunSummary {
     id: String(row.id),
     status: row.status as TrainingRunSummary["status"],
     trigger: String(row.trigger),
+    reason: row.reason ? String(row.reason) : null,
     stage: String(row.stage),
     skillCount: Number(row.skill_count ?? 0),
     exampleCount: Number(row.example_count ?? 0),
@@ -197,7 +199,7 @@ export async function getActiveModelSummary(): Promise<ModelSummary | null> {
 
 export async function getRunningTraining(): Promise<TrainingRunSummary | null> {
   const rows = await client<Array<Record<string, unknown>>>`
-    SELECT id, status, trigger, stage, skill_count, example_count, feedback_examples, metrics, error, model_id, started_at, finished_at
+    SELECT id, status, trigger, reason, stage, skill_count, example_count, feedback_examples, metrics, error, model_id, started_at, finished_at
     FROM training_runs WHERE status = 'running' ORDER BY started_at DESC LIMIT 1
   `;
   return rows[0] ? mapRunRow(rows[0]) : null;
@@ -344,7 +346,7 @@ export async function getModelsPageData(workspaceId: string, includePlatformHist
       : Promise.resolve([] as Array<Record<string, unknown>>),
     includePlatformHistory
       ? client<Array<Record<string, unknown>>>`
-          SELECT id, status, trigger, stage, skill_count, example_count, feedback_examples, metrics, error, model_id, started_at, finished_at
+          SELECT id, status, trigger, reason, stage, skill_count, example_count, feedback_examples, metrics, error, model_id, started_at, finished_at
           FROM training_runs ORDER BY started_at DESC LIMIT 12
         `
       : Promise.resolve([] as Array<Record<string, unknown>>),

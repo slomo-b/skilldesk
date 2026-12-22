@@ -20,7 +20,8 @@ async function main(): Promise<void> {
       },
     });
     const m = trained.metrics;
-    console.log(`\nModel ${trained.version} is active.`);
+    console.log(`\nCandidate ${trained.version} was ${trained.activated ? "activated" : "rejected by the quality gate"}.`);
+    if (!trained.activated) console.log(`  Gate: ${trained.gate.reasons.join(" ")}`);
     console.log(`  Classes:         ${trained.skillCount}`);
     console.log(`  Training data:   ${m.train.examples} examples (${trained.feedbackExamples} feedback examples)`);
     console.log(`  Validation:      Top-1 ${(m.validation.top1 * 100).toFixed(1)}% · Top-3 ${(m.validation.top3 * 100).toFixed(1)}% · MRR ${m.validation.mrr.toFixed(3)} · LogLoss ${m.validation.logLoss.toFixed(3)}`);

@@ -19,8 +19,11 @@ export async function POST(request: Request) {
   void touchApiKey(auth.key.id).catch(() => undefined);
   try {
     const trigger = new URL(request.url).searchParams.get("trigger") === "feedback" ? "feedback" : "api";
-    const trained = await trainDecisionModel({ trigger });
-    return apiJson({ ok: true, ...trained, active: true }, { headers: rateLimitHeaders(limitResult) });
+    const trained = await trainDecisionModel({ trigger, reason: "manual via API" });
+    return apiJson(
+      { ok: true, ...trained, active: trained.activated, rejected: !trained.activated },
+      { headers: rateLimitHeaders(limitResult) },
+    );
   } catch (error) {
     if (error instanceof TrainingInProgressError) return apiError(409, "training_in_progress", "A training run is already in progress.");
     console.error("api training failed", error instanceof Error ? error.message : error);

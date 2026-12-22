@@ -6,6 +6,7 @@ import { getAppUrl } from "./http";
 import { softmaxFromLogits } from "./model/classifier";
 import { predictClasses, rankCandidates, type ClassifierPrediction, type CompiledModel } from "./model/compiled";
 import { extractSparseFeatures } from "./model/features";
+import { markModelDirty } from "./model/scheduler";
 import { getActiveModel } from "./model/store";
 import { TEXT_DIM, type ScoreThresholds } from "./model/types";
 import {
@@ -788,6 +789,8 @@ export async function submitRouteFeedback(input: RouteFeedbackInput): Promise<Fe
     });
 
     if (!result) return { ok: false, code: "duplicate", message: "Feedback has already been recorded for this route ID." };
+
+    void markModelDirty("feedback").catch(() => undefined);
 
     return {
       ok: true,

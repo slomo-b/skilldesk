@@ -141,9 +141,9 @@ export default async function LandingPage() {
                 note: model ? `${formatNumber(model.classCount)} classes · MRR ${(model.metrics.validation?.mrr ?? 0).toFixed(3)}` : "Trains after the first import",
               },
               {
-                value: stats.feedbackCount > 0 ? `${stats.avgHelpfulness.toFixed(1)}/5` : "0%",
+                value: stats.feedbackCount > 0 ? `${stats.avgHelpfulness.toFixed(1)}/5` : "0",
                 label: stats.feedbackCount > 0 ? "average helpfulness" : "LLM calls per route",
-                note: stats.feedbackCount > 0 ? `${formatNumber(stats.feedbackCount)} outcome reports` : "deterministic local routing",
+                note: stats.feedbackCount > 0 ? `${formatNumber(stats.feedbackCount)} outcome reports` : "deterministic server-side routing",
               },
             ].map((item, index) => (
               <div key={item.label} className={index > 0 ? "lg:border-l lg:border-line lg:pl-7" : ""}>
@@ -375,8 +375,9 @@ export default async function LandingPage() {
                   outcome feedback. When the classifier is uncertain, a gated ensemble hands the decision back to retrieval.
                 </p>
                 <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-muted">
-                  No external model call is needed per route. Training runs on the same server in about a minute and the new
-                  model is activated atomically, with every version and validation run kept in the console.
+                  No external model call is needed per route. The model is trained and served on SkillDesk&apos;s servers; training
+                  takes about a minute and the new model is activated atomically, with every version and validation run kept in the
+                  console.
                 </p>
                 <Link href="/docs#model" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:text-brand-600">
                   How the model works <ArrowUpRight className="h-4 w-4" />

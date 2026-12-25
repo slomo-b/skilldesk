@@ -42,7 +42,7 @@ const FAQ = [
   {
     question: "Can I use my own models or keys?",
     answer:
-      "SkillDesk does not call an external LLM for routing, so there are no per-route model fees and your task text is never sent to a third-party model provider. The decision model runs on the SkillDesk server.",
+      "SkillDesk does not call an external LLM for routing, so there are no per-route model fees and your task text is never sent to a third-party model provider. The decision model runs on SkillDesk&apos;s servers.",
   },
   {
     question: "What license applies to skills?",

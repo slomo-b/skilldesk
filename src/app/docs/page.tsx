@@ -313,7 +313,7 @@ skilldesk stats --json`}</Code>
 
             <h2 id="model">Decision model</h2>
             <p>
-              SkillRank is trained on the server with no external inference calls. It combines two components:
+              SkillRank is trained and served on SkillDesk&apos;s servers with no external inference calls. It combines two components:
             </p>
             <ul>
               <li>

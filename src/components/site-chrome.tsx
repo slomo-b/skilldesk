@@ -90,7 +90,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex w-full max-w-[1240px] flex-col justify-between gap-2 px-5 py-5 text-xs text-muted sm:flex-row sm:px-8">
-          <span>© {new Date().getFullYear()} SkillDesk. Operated on motherhost infrastructure in the EU.</span>
+          <span>© {new Date().getFullYear()} SkillDesk. All rights reserved.</span>
           <span>Skill content remains under its upstream license.</span>
         </div>
       </div>

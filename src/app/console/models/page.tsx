@@ -91,9 +91,9 @@ export default async function ModelsPage() {
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-600">Decision model</p>
           <h1 className="mt-1 text-3xl font-bold tracking-[-0.035em] sm:text-4xl">SkillRank</h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-            A small model trained on the server: a hashed linear intent classifier plus a listwise-trained reranker that scores
-            candidates from hybrid search, task type, domain and outcome quality signals. It is shared across workspaces; training
-            is managed by the platform admin.
+            A small model trained and served on SkillDesk&apos;s servers: a hashed linear intent classifier plus a listwise-trained
+            reranker that scores candidates from hybrid search, task type, domain and outcome quality signals. It is shared across
+            workspaces; training is managed by the platform admin.
           </p>
         </div>
         {activeModel && (

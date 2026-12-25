@@ -6,7 +6,7 @@
 instructions together with a machine-readable usage contract, and collects rich outcome feedback so the routing model learns from
 what actually helped.
 
-No third-party model call per route: hybrid search (Postgres full-text + trigrams + concept expansion), a locally trained **SkillRank**
+No third-party model call per route: hybrid search (Postgres full-text + trigrams + concept expansion), a server-trained **SkillRank**
 intent classifier and a small listwise reranker decide on the server. The product is a multi-tenant SaaS running on the
 **motherhost VPS** (Coolify/Docker, own Postgres database, health check, scheduled maintenance and S3 backups).
 

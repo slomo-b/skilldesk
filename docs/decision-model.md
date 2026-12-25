@@ -1,6 +1,6 @@
 # Decision Model: SkillRank
 
-SkillRank is the routing model trained and served entirely on the SkillDesk server. It needs no external LLM inference per
+SkillRank is the routing model trained and served on SkillDesk's servers. It needs no external LLM inference per
 route. A route combines hybrid retrieval, a hashed linear intent classifier and a small listwise-trained reranker, then maps the
 calibrated confidence to one of three decisions: `routed`, `review` or `no_match`.
 

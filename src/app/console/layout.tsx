@@ -65,7 +65,7 @@ export default async function ConsoleLayout({ children }: { children: React.Reac
             </form>
           </div>
         </div>
-        <p className="mt-4 px-1 text-center text-[0.65rem] text-muted">SkillDesk · running on motherhost</p>
+        <p className="mt-4 px-1 text-center text-[0.65rem] text-muted">SkillDesk</p>
       </aside>
 
       <div className="min-w-0">

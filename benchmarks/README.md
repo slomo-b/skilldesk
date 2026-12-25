@@ -93,6 +93,24 @@ Precomputing all 918 skill embeddings took about 6 minutes on CPU once and is
 cached; production would need to benchmark this inside the VPS container and
 persist skill vectors so only new/changed skills are re-embedded.
 
+## Production validation (2026-12-25)
+
+Deployed container (2 workers, 918 persisted vectors, q8 ONNX, margin guard
+`EMBEDDING_MIN_MARGIN=0.02`), evaluated with the same 107 tasks against the
+production database/model:
+
+| Mode | Top-1 | MRR | Hit@10 | Misses |
+|---|---:|---:|---:|---:|
+| SkillRank only (`EMBEDDING_FALLBACK=false`) | 84.1% | 0.887 | 95.3% | 17 |
+| SkillRank + embedding fallback (deployed) | **87.9%** | **0.910** | **96.3%** | **13** |
+
+Production container after warm-up: 2 workers, ~1.2 GiB / 2 GiB memory, health
+p50 ~4–13 ms; observed route timings on the VPS were ~210 ms (routed) and
+~230–400 ms (review with fallback), with embedding work only on review routes.
+The margin guard (`best_similarity - current_top_similarity >= 0.02`) corrects
+low-confidence routes without swapping near-ties; it keeps the same benchmark
+Top-1 as an unconditional fallback while avoiding spurious swaps.
+
 ## Findings
 
 1. **Embedding-only is not a replacement for SkillRank.** It ties current
@@ -110,6 +128,7 @@ persist skill vectors so only new/changed skills are re-embedded.
    measurement in the production container; the runtime currently assumes zero
    model downloads and minimal memory.
 
-Recommended next step: persist skill embeddings in Postgres or object storage,
-re-embed only changed skills, and test embedding fallback / candidate fusion
-behind a flag in the production container before making it default.
+Implemented next step: skill embeddings are persisted in the `skill_embeddings`
+table, `npm run embeddings:sync` re-embeds only new/changed skills (reusing the
+verified cache for bootstrap), and the review fallback is enabled by default in
+production (`EMBEDDING_FALLBACK=false` disables it).

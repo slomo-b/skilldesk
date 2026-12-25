@@ -40,6 +40,31 @@ if (workerCount === 1) {
     console.log(`[server] worker ${worker.process.pid} online (${workerCount} workers)`);
   });
 
+  // Actively prewarm every worker (compiled decision model + prepared skill
+  // index) once the first worker accepts connections, so the first real user
+  // request does not pay the cold-start cost. /api/health triggers the warm in
+  // the background on whichever worker handles the connection.
+  const port = process.env.PORT || "3000";
+  void (async () => {
+    for (let attempt = 0; attempt < 40; attempt += 1) {
+      try {
+        const res = await fetch(`http://127.0.0.1:${port}/api/health`);
+        if (res.ok) break;
+      } catch {
+        // port not listening yet
+      }
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
+    for (let i = 0; i < workerCount * 3; i += 1) {
+      try {
+        await fetch(`http://127.0.0.1:${port}/api/health`);
+      } catch {
+        // ignore warm-up failures; real requests still warm lazily
+      }
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+  })();
+
   cluster.on("exit", (worker, code, signal) => {
     if (shuttingDown) {
       if (Object.keys(cluster.workers ?? {}).length === 0) process.exit(0);

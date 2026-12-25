@@ -62,24 +62,24 @@
     },
     "latency": {
       "routeTotalMs": {
-        "p50": 194.57,
-        "p95": 797.19,
-        "mean": 301.54514018691594
+        "p50": 831.81,
+        "p95": 1212.14,
+        "mean": 944.8529906542054
       },
       "routeRetrievalMs": {
-        "p50": 174.42,
-        "p95": 635.88,
-        "mean": 246.5645794392524
+        "p50": 500.67,
+        "p95": 825.39,
+        "mean": 604.5367289719628
       },
       "routeDecisionMs": {
-        "p50": 12.83,
-        "p95": 154.54,
-        "mean": 28.52214953271028
+        "p50": 312.95,
+        "p95": 398.03,
+        "mean": 322.50046728971967
       },
       "searchTookMs": {
-        "p50": 147.8,
-        "p95": 402.5,
-        "mean": 181.17757009345792
+        "p50": 482.3,
+        "p95": 728.4,
+        "mean": 507.02616822429894
       }
     },
     "byCategory": {
@@ -393,7 +393,7 @@
         "mrrRank": null
       }
     ],
-    "generatedAt": "2026-12-25T16:01:19.207Z"
+    "generatedAt": "2026-12-25T16:14:22.189Z"
   },
   "rows": [
     {
@@ -436,11 +436,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 1532.85,
-        "decisionMs": 154.54,
-        "totalMs": 4503.37
+        "retrievalMs": 8569.22,
+        "decisionMs": 391.37,
+        "totalMs": 10861.72
       },
-      "searchTookMs": 511.1,
+      "searchTookMs": 437.2,
       "candidatesEvaluated": 43,
       "candidatesScored": 101
     },
@@ -484,11 +484,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 193.46,
-        "decisionMs": 16.16,
-        "totalMs": 209.77
+        "retrievalMs": 500.67,
+        "decisionMs": 318.54,
+        "totalMs": 819.27
       },
-      "searchTookMs": 198,
+      "searchTookMs": 406.9,
       "candidatesEvaluated": 42,
       "candidatesScored": 99
     },
@@ -532,11 +532,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 481.27,
-        "decisionMs": 38.43,
-        "totalMs": 519.75
+        "retrievalMs": 418.2,
+        "decisionMs": 303.61,
+        "totalMs": 721.85
       },
-      "searchTookMs": 164.6,
+      "searchTookMs": 450.7,
       "candidatesEvaluated": 49,
       "candidatesScored": 95
     },
@@ -580,11 +580,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 154.93,
-        "decisionMs": 16.67,
-        "totalMs": 171.7
+        "retrievalMs": 412.66,
+        "decisionMs": 332.1,
+        "totalMs": 744.84
       },
-      "searchTookMs": 132.7,
+      "searchTookMs": 447.8,
       "candidatesEvaluated": 46,
       "candidatesScored": 96
     },
@@ -628,11 +628,11 @@
         "mrr": 0.5
       },
       "routeTimings": {
-        "retrievalMs": 174.42,
-        "decisionMs": 32.69,
-        "totalMs": 207.17
+        "retrievalMs": 510.79,
+        "decisionMs": 256.39,
+        "totalMs": 767.22
       },
-      "searchTookMs": 508.8,
+      "searchTookMs": 636.2,
       "candidatesEvaluated": 37,
       "candidatesScored": 89
     },
@@ -676,11 +676,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 319.29,
-        "decisionMs": 24.66,
-        "totalMs": 344.05
+        "retrievalMs": 468.97,
+        "decisionMs": 318.51,
+        "totalMs": 787.55
       },
-      "searchTookMs": 224.5,
+      "searchTookMs": 536.2,
       "candidatesEvaluated": 45,
       "candidatesScored": 96
     },
@@ -724,11 +724,11 @@
         "mrr": 0.3333333333333333
       },
       "routeTimings": {
-        "retrievalMs": 172.94,
-        "decisionMs": 8.2,
-        "totalMs": 182.04
+        "retrievalMs": 551.09,
+        "decisionMs": 273.68,
+        "totalMs": 825.42
       },
-      "searchTookMs": 141.9,
+      "searchTookMs": 457.7,
       "candidatesEvaluated": 42,
       "candidatesScored": 95
     },
@@ -772,11 +772,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 156.39,
-        "decisionMs": 9.28,
-        "totalMs": 165.72
+        "retrievalMs": 535.35,
+        "decisionMs": 296.43,
+        "totalMs": 831.81
       },
-      "searchTookMs": 115.8,
+      "searchTookMs": 568,
       "candidatesEvaluated": 46,
       "candidatesScored": 100
     },
@@ -820,11 +820,11 @@
         "mrr": 0.5
       },
       "routeTimings": {
-        "retrievalMs": 170.55,
-        "decisionMs": 6.58,
-        "totalMs": 177.52
+        "retrievalMs": 761.13,
+        "decisionMs": 186.99,
+        "totalMs": 948.29
       },
-      "searchTookMs": 162.4,
+      "searchTookMs": 579.3,
       "candidatesEvaluated": 39,
       "candidatesScored": 102
     },
@@ -870,11 +870,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 151.12,
-        "decisionMs": 8.69,
-        "totalMs": 159.92
+        "retrievalMs": 591.19,
+        "decisionMs": 339.37,
+        "totalMs": 930.67
       },
-      "searchTookMs": 156.2,
+      "searchTookMs": 670.6,
       "candidatesEvaluated": 40,
       "candidatesScored": 100
     },
@@ -919,11 +919,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 282.94,
-        "decisionMs": 11.44,
-        "totalMs": 294.45
+        "retrievalMs": 647.32,
+        "decisionMs": 347.86,
+        "totalMs": 995.24
       },
-      "searchTookMs": 171.7,
+      "searchTookMs": 632.3,
       "candidatesEvaluated": 42,
       "candidatesScored": 100
     },
@@ -968,11 +968,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 193.1,
-        "decisionMs": 8.83,
-        "totalMs": 202.02
+        "retrievalMs": 789.02,
+        "decisionMs": 290.57,
+        "totalMs": 1079.64
       },
-      "searchTookMs": 140.6,
+      "searchTookMs": 616.2,
       "candidatesEvaluated": 40,
       "candidatesScored": 95
     },
@@ -1016,11 +1016,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 152.17,
-        "decisionMs": 18.44,
-        "totalMs": 170.64
+        "retrievalMs": 761.16,
+        "decisionMs": 254.68,
+        "totalMs": 1015.86
       },
-      "searchTookMs": 199.8,
+      "searchTookMs": 613.8,
       "candidatesEvaluated": 39,
       "candidatesScored": 101
     },
@@ -1064,11 +1064,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 165.73,
-        "decisionMs": 11.91,
-        "totalMs": 177.72
+        "retrievalMs": 579.89,
+        "decisionMs": 261.85,
+        "totalMs": 841.79
       },
-      "searchTookMs": 147.8,
+      "searchTookMs": 536.3,
       "candidatesEvaluated": 43,
       "candidatesScored": 102
     },
@@ -1111,11 +1111,11 @@
         "mrr": 0.25
       },
       "routeTimings": {
-        "retrievalMs": 90.66,
-        "decisionMs": 17.78,
-        "totalMs": 108.49
+        "retrievalMs": 323.84,
+        "decisionMs": 384.03,
+        "totalMs": 707.89
       },
-      "searchTookMs": 82.4,
+      "searchTookMs": 466.3,
       "candidatesEvaluated": 51,
       "candidatesScored": 49
     },
@@ -1159,11 +1159,11 @@
         "mrr": 0
       },
       "routeTimings": {
-        "retrievalMs": 171.75,
-        "decisionMs": 9.43,
-        "totalMs": 181.55
+        "retrievalMs": 581.31,
+        "decisionMs": 299.76,
+        "totalMs": 881.25
       },
-      "searchTookMs": 127,
+      "searchTookMs": 580.8,
       "candidatesEvaluated": 48,
       "candidatesScored": 108
     },
@@ -1207,11 +1207,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 217.9,
-        "decisionMs": 10.53,
-        "totalMs": 228.47
+        "retrievalMs": 545.79,
+        "decisionMs": 364.49,
+        "totalMs": 910.3
       },
-      "searchTookMs": 175.2,
+      "searchTookMs": 601.2,
       "candidatesEvaluated": 44,
       "candidatesScored": 102
     },
@@ -1256,11 +1256,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 227.99,
-        "decisionMs": 53.46,
-        "totalMs": 281.5
+        "retrievalMs": 607.18,
+        "decisionMs": 311.46,
+        "totalMs": 918.65
       },
-      "searchTookMs": 270.9,
+      "searchTookMs": 520.1,
       "candidatesEvaluated": 39,
       "candidatesScored": 101
     },
@@ -1304,11 +1304,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 230.4,
-        "decisionMs": 10.92,
-        "totalMs": 241.35
+        "retrievalMs": 471.25,
+        "decisionMs": 362.07,
+        "totalMs": 833.34
       },
-      "searchTookMs": 190.9,
+      "searchTookMs": 546,
       "candidatesEvaluated": 39,
       "candidatesScored": 94
     },
@@ -1352,11 +1352,11 @@
         "mrr": 0
       },
       "routeTimings": {
-        "retrievalMs": 547.06,
-        "decisionMs": 16.83,
-        "totalMs": 564.21
+        "retrievalMs": 569.73,
+        "decisionMs": 352.05,
+        "totalMs": 921.95
       },
-      "searchTookMs": 190,
+      "searchTookMs": 518.7,
       "candidatesEvaluated": 46,
       "candidatesScored": 101
     },
@@ -1400,11 +1400,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 277.07,
-        "decisionMs": 14.31,
-        "totalMs": 291.45
+        "retrievalMs": 643.83,
+        "decisionMs": 384.81,
+        "totalMs": 1028.67
       },
-      "searchTookMs": 203.8,
+      "searchTookMs": 646.9,
       "candidatesEvaluated": 44,
       "candidatesScored": 104
     },
@@ -1448,11 +1448,11 @@
         "mrr": 0.5
       },
       "routeTimings": {
-        "retrievalMs": 374.66,
-        "decisionMs": 26.53,
-        "totalMs": 401.6
+        "retrievalMs": 732.01,
+        "decisionMs": 339.05,
+        "totalMs": 1071.25
       },
-      "searchTookMs": 195.1,
+      "searchTookMs": 616.8,
       "candidatesEvaluated": 44,
       "candidatesScored": 96
     },
@@ -1496,11 +1496,11 @@
         "mrr": 0.3333333333333333
       },
       "routeTimings": {
-        "retrievalMs": 289.88,
-        "decisionMs": 57.54,
-        "totalMs": 347.93
+        "retrievalMs": 763.59,
+        "decisionMs": 291.68,
+        "totalMs": 1055.48
       },
-      "searchTookMs": 259.2,
+      "searchTookMs": 650.6,
       "candidatesEvaluated": 40,
       "candidatesScored": 99
     },
@@ -1546,11 +1546,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 422.57,
-        "decisionMs": 12.83,
-        "totalMs": 435.47
+        "retrievalMs": 762.72,
+        "decisionMs": 233.96,
+        "totalMs": 996.71
       },
-      "searchTookMs": 271.6,
+      "searchTookMs": 805.9,
       "candidatesEvaluated": 39,
       "candidatesScored": 102
     },
@@ -1594,11 +1594,11 @@
         "mrr": 0.5
       },
       "routeTimings": {
-        "retrievalMs": 186.9,
-        "decisionMs": 23.45,
-        "totalMs": 210.39
+        "retrievalMs": 875.52,
+        "decisionMs": 354.24,
+        "totalMs": 1229.77
       },
-      "searchTookMs": 325.1,
+      "searchTookMs": 850,
       "candidatesEvaluated": 45,
       "candidatesScored": 104
     },
@@ -1642,11 +1642,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 583.2,
-        "decisionMs": 175.79,
-        "totalMs": 759.08
+        "retrievalMs": 869.21,
+        "decisionMs": 416.52,
+        "totalMs": 1285.77
       },
-      "searchTookMs": 291.9,
+      "searchTookMs": 833.6,
       "candidatesEvaluated": 45,
       "candidatesScored": 102
     },
@@ -1691,11 +1691,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 185.78,
-        "decisionMs": 27.6,
-        "totalMs": 213.41
+        "retrievalMs": 738.22,
+        "decisionMs": 344.01,
+        "totalMs": 1082.25
       },
-      "searchTookMs": 325.9,
+      "searchTookMs": 687.7,
       "candidatesEvaluated": 44,
       "candidatesScored": 97
     },
@@ -1739,11 +1739,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 485.09,
-        "decisionMs": 53.72,
-        "totalMs": 538.89
+        "retrievalMs": 745.08,
+        "decisionMs": 335.36,
+        "totalMs": 1080.46
       },
-      "searchTookMs": 555.2,
+      "searchTookMs": 939.8,
       "candidatesEvaluated": 45,
       "candidatesScored": 99
     },
@@ -1788,11 +1788,11 @@
         "mrr": 0.5
       },
       "routeTimings": {
-        "retrievalMs": 469.66,
-        "decisionMs": 279.28,
-        "totalMs": 749.03
+        "retrievalMs": 918.48,
+        "decisionMs": 293.64,
+        "totalMs": 1212.14
       },
-      "searchTookMs": 384.6,
+      "searchTookMs": 725,
       "candidatesEvaluated": 41,
       "candidatesScored": 100
     },
@@ -1837,11 +1837,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 397.69,
-        "decisionMs": 33.49,
-        "totalMs": 433.07
+        "retrievalMs": 724.81,
+        "decisionMs": 351.66,
+        "totalMs": 1076.61
       },
-      "searchTookMs": 355.7,
+      "searchTookMs": 615.8,
       "candidatesEvaluated": 46,
       "candidatesScored": 99
     },
@@ -1885,11 +1885,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 283.35,
-        "decisionMs": 11.9,
-        "totalMs": 295.29
+        "retrievalMs": 604.15,
+        "decisionMs": 340.28,
+        "totalMs": 944.45
       },
-      "searchTookMs": 286.6,
+      "searchTookMs": 578.8,
       "candidatesEvaluated": 38,
       "candidatesScored": 102
     },
@@ -1934,11 +1934,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 398.37,
-        "decisionMs": 164.37,
-        "totalMs": 562.86
+        "retrievalMs": 528.64,
+        "decisionMs": 343.87,
+        "totalMs": 872.56
       },
-      "searchTookMs": 402.5,
+      "searchTookMs": 512.1,
       "candidatesEvaluated": 48,
       "candidatesScored": 102
     },
@@ -1961,8 +1961,8 @@
         "aeon",
         "alterlab-transformers",
         "alterlab-datacommons",
-        "copywriting",
         "alterlab-statsmodels",
+        "copywriting",
         "statsmodels",
         "relsa-severity-assessment",
         "neurokit2"
@@ -1983,11 +1983,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 389.94,
-        "decisionMs": 31.38,
-        "totalMs": 421.37
+        "retrievalMs": 534.08,
+        "decisionMs": 333.98,
+        "totalMs": 868.08
       },
-      "searchTookMs": 392.3,
+      "searchTookMs": 457.5,
       "candidatesEvaluated": 43,
       "candidatesScored": 98
     },
@@ -2031,11 +2031,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 635.88,
-        "decisionMs": 287.21,
-        "totalMs": 927.31
+        "retrievalMs": 475.28,
+        "decisionMs": 282.9,
+        "totalMs": 758.21
       },
-      "searchTookMs": 399.4,
+      "searchTookMs": 556.6,
       "candidatesEvaluated": 43,
       "candidatesScored": 102
     },
@@ -2079,11 +2079,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 337.58,
-        "decisionMs": 37.37,
-        "totalMs": 375
+        "retrievalMs": 482.67,
+        "decisionMs": 281.08,
+        "totalMs": 763.77
       },
-      "searchTookMs": 496.5,
+      "searchTookMs": 409.3,
       "candidatesEvaluated": 42,
       "candidatesScored": 99
     },
@@ -2127,11 +2127,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 1066.1,
-        "decisionMs": 10.95,
-        "totalMs": 1077.09
+        "retrievalMs": 426.58,
+        "decisionMs": 252.01,
+        "totalMs": 678.6
       },
-      "searchTookMs": 267.7,
+      "searchTookMs": 427.3,
       "candidatesEvaluated": 39,
       "candidatesScored": 93
     },
@@ -2175,11 +2175,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 639.58,
-        "decisionMs": 157.52,
-        "totalMs": 797.19
+        "retrievalMs": 463.24,
+        "decisionMs": 285.25,
+        "totalMs": 748.54
       },
-      "searchTookMs": 268,
+      "searchTookMs": 390.6,
       "candidatesEvaluated": 39,
       "candidatesScored": 103
     },
@@ -2224,11 +2224,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 964.59,
-        "decisionMs": 111.45,
-        "totalMs": 1076.08
+        "retrievalMs": 440.39,
+        "decisionMs": 332.6,
+        "totalMs": 773.01
       },
-      "searchTookMs": 505.3,
+      "searchTookMs": 415.2,
       "candidatesEvaluated": 45,
       "candidatesScored": 88
     },
@@ -2273,11 +2273,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 859.64,
-        "decisionMs": 66.49,
-        "totalMs": 926.17
+        "retrievalMs": 521.67,
+        "decisionMs": 295.2,
+        "totalMs": 816.89
       },
-      "searchTookMs": 235.2,
+      "searchTookMs": 424.9,
       "candidatesEvaluated": 40,
       "candidatesScored": 103
     },
@@ -2324,11 +2324,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 270.93,
-        "decisionMs": 8.87,
-        "totalMs": 279.82
+        "retrievalMs": 363.44,
+        "decisionMs": 380,
+        "totalMs": 743.46
       },
-      "searchTookMs": 172.7,
+      "searchTookMs": 404.6,
       "candidatesEvaluated": 36,
       "candidatesScored": 92
     },
@@ -2372,11 +2372,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 255.88,
-        "decisionMs": 14.35,
-        "totalMs": 270.3
+        "retrievalMs": 444.8,
+        "decisionMs": 290.43,
+        "totalMs": 735.26
       },
-      "searchTookMs": 231.4,
+      "searchTookMs": 412,
       "candidatesEvaluated": 39,
       "candidatesScored": 100
     },
@@ -2420,11 +2420,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 196.52,
-        "decisionMs": 36.57,
-        "totalMs": 233.13
+        "retrievalMs": 421.33,
+        "decisionMs": 308.54,
+        "totalMs": 729.88
       },
-      "searchTookMs": 155.2,
+      "searchTookMs": 422.7,
       "candidatesEvaluated": 45,
       "candidatesScored": 99
     },
@@ -2468,11 +2468,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 142.18,
-        "decisionMs": 8.42,
-        "totalMs": 150.63
+        "retrievalMs": 448.58,
+        "decisionMs": 312.56,
+        "totalMs": 761.15
       },
-      "searchTookMs": 156.4,
+      "searchTookMs": 518.9,
       "candidatesEvaluated": 40,
       "candidatesScored": 100
     },
@@ -2516,11 +2516,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 215.13,
-        "decisionMs": 36.57,
-        "totalMs": 251.73
+        "retrievalMs": 362.86,
+        "decisionMs": 306.8,
+        "totalMs": 669.68
       },
-      "searchTookMs": 171.8,
+      "searchTookMs": 436.3,
       "candidatesEvaluated": 43,
       "candidatesScored": 100
     },
@@ -2563,11 +2563,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 166.76,
-        "decisionMs": 8.98,
-        "totalMs": 175.77
+        "retrievalMs": 426.43,
+        "decisionMs": 288.82,
+        "totalMs": 715.26
       },
-      "searchTookMs": 90.4,
+      "searchTookMs": 618.4,
       "candidatesEvaluated": 44,
       "candidatesScored": 99
     },
@@ -2611,11 +2611,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 173.21,
-        "decisionMs": 14.25,
-        "totalMs": 187.5
+        "retrievalMs": 520.92,
+        "decisionMs": 368.75,
+        "totalMs": 889.68
       },
-      "searchTookMs": 103.1,
+      "searchTookMs": 498.8,
       "candidatesEvaluated": 43,
       "candidatesScored": 98
     },
@@ -2659,11 +2659,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 121.02,
-        "decisionMs": 16.74,
-        "totalMs": 137.8
+        "retrievalMs": 375.92,
+        "decisionMs": 285.44,
+        "totalMs": 661.39
       },
-      "searchTookMs": 100.4,
+      "searchTookMs": 432.1,
       "candidatesEvaluated": 41,
       "candidatesScored": 88
     },
@@ -2707,11 +2707,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 124.32,
-        "decisionMs": 8.39,
-        "totalMs": 132.75
+        "retrievalMs": 439.57,
+        "decisionMs": 343.87,
+        "totalMs": 783.46
       },
-      "searchTookMs": 191,
+      "searchTookMs": 463.1,
       "candidatesEvaluated": 41,
       "candidatesScored": 95
     },
@@ -2755,11 +2755,11 @@
         "mrr": 0.5
       },
       "routeTimings": {
-        "retrievalMs": 311.73,
-        "decisionMs": 11.14,
-        "totalMs": 322.9
+        "retrievalMs": 485.25,
+        "decisionMs": 295.44,
+        "totalMs": 780.71
       },
-      "searchTookMs": 166.5,
+      "searchTookMs": 483.6,
       "candidatesEvaluated": 40,
       "candidatesScored": 99
     },
@@ -2803,11 +2803,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 211.89,
-        "decisionMs": 66,
-        "totalMs": 277.99
+        "retrievalMs": 560.27,
+        "decisionMs": 339.83,
+        "totalMs": 900.11
       },
-      "searchTookMs": 175.4,
+      "searchTookMs": 462.9,
       "candidatesEvaluated": 47,
       "candidatesScored": 95
     },
@@ -2851,11 +2851,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 255.04,
-        "decisionMs": 10.76,
-        "totalMs": 265.84
+        "retrievalMs": 548.72,
+        "decisionMs": 304.68,
+        "totalMs": 853.42
       },
-      "searchTookMs": 111.4,
+      "searchTookMs": 496.4,
       "candidatesEvaluated": 40,
       "candidatesScored": 94
     },
@@ -2899,11 +2899,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 154.09,
-        "decisionMs": 13.1,
-        "totalMs": 167.23
+        "retrievalMs": 506.5,
+        "decisionMs": 296.23,
+        "totalMs": 802.75
       },
-      "searchTookMs": 93,
+      "searchTookMs": 476.3,
       "candidatesEvaluated": 41,
       "candidatesScored": 97
     },
@@ -2947,11 +2947,11 @@
         "mrr": 0.16666666666666666
       },
       "routeTimings": {
-        "retrievalMs": 203.87,
-        "decisionMs": 7.81,
-        "totalMs": 211.72
+        "retrievalMs": 521.12,
+        "decisionMs": 229.93,
+        "totalMs": 751.07
       },
-      "searchTookMs": 154.8,
+      "searchTookMs": 728.4,
       "candidatesEvaluated": 35,
       "candidatesScored": 96
     },
@@ -2996,11 +2996,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 109.61,
-        "decisionMs": 8.01,
-        "totalMs": 117.73
+        "retrievalMs": 528.58,
+        "decisionMs": 312.95,
+        "totalMs": 841.55
       },
-      "searchTookMs": 191,
+      "searchTookMs": 524.1,
       "candidatesEvaluated": 37,
       "candidatesScored": 93
     },
@@ -3044,11 +3044,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 163.64,
-        "decisionMs": 7.11,
-        "totalMs": 170.79
+        "retrievalMs": 608.14,
+        "decisionMs": 399.67,
+        "totalMs": 1007.85
       },
-      "searchTookMs": 90.7,
+      "searchTookMs": 502.8,
       "candidatesEvaluated": 44,
       "candidatesScored": 106
     },
@@ -3092,11 +3092,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 79.44,
-        "decisionMs": 6.62,
-        "totalMs": 86.08
+        "retrievalMs": 461.37,
+        "decisionMs": 391.24,
+        "totalMs": 852.63
       },
-      "searchTookMs": 70.3,
+      "searchTookMs": 491.3,
       "candidatesEvaluated": 46,
       "candidatesScored": 103
     },
@@ -3140,11 +3140,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 219.54,
-        "decisionMs": 19.43,
-        "totalMs": 239.09
+        "retrievalMs": 524.54,
+        "decisionMs": 381.21,
+        "totalMs": 905.81
       },
-      "searchTookMs": 183.5,
+      "searchTookMs": 514.3,
       "candidatesEvaluated": 47,
       "candidatesScored": 100
     },
@@ -3189,11 +3189,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 109.36,
-        "decisionMs": 20.12,
-        "totalMs": 129.67
+        "retrievalMs": 460.48,
+        "decisionMs": 376.01,
+        "totalMs": 836.63
       },
-      "searchTookMs": 120.1,
+      "searchTookMs": 491,
       "candidatesEvaluated": 47,
       "candidatesScored": 98
     },
@@ -3237,11 +3237,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 266.01,
-        "decisionMs": 27.02,
-        "totalMs": 293.1
+        "retrievalMs": 476.72,
+        "decisionMs": 388.58,
+        "totalMs": 865.33
       },
-      "searchTookMs": 272.2,
+      "searchTookMs": 485,
       "candidatesEvaluated": 45,
       "candidatesScored": 100
     },
@@ -3285,11 +3285,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 308.53,
-        "decisionMs": 17.77,
-        "totalMs": 326.33
+        "retrievalMs": 488.54,
+        "decisionMs": 365.94,
+        "totalMs": 854.49
       },
-      "searchTookMs": 210.4,
+      "searchTookMs": 438.7,
       "candidatesEvaluated": 40,
       "candidatesScored": 99
     },
@@ -3333,11 +3333,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 132.88,
-        "decisionMs": 5.55,
-        "totalMs": 138.45
+        "retrievalMs": 414.92,
+        "decisionMs": 262.26,
+        "totalMs": 677.2
       },
-      "searchTookMs": 87.1,
+      "searchTookMs": 430.2,
       "candidatesEvaluated": 39,
       "candidatesScored": 102
     },
@@ -3381,11 +3381,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 115.45,
-        "decisionMs": 6.14,
-        "totalMs": 121.61
+        "retrievalMs": 450.24,
+        "decisionMs": 295.57,
+        "totalMs": 745.82
       },
-      "searchTookMs": 88.1,
+      "searchTookMs": 404.8,
       "candidatesEvaluated": 41,
       "candidatesScored": 93
     },
@@ -3429,11 +3429,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 122.48,
-        "decisionMs": 7.01,
-        "totalMs": 129.5
+        "retrievalMs": 436.56,
+        "decisionMs": 307.42,
+        "totalMs": 743.99
       },
-      "searchTookMs": 136.6,
+      "searchTookMs": 404.4,
       "candidatesEvaluated": 44,
       "candidatesScored": 93
     },
@@ -3478,11 +3478,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 104.38,
-        "decisionMs": 3.99,
-        "totalMs": 108.4
+        "retrievalMs": 422.42,
+        "decisionMs": 129.04,
+        "totalMs": 551.47
       },
-      "searchTookMs": 104.1,
+      "searchTookMs": 423,
       "candidatesEvaluated": 38,
       "candidatesScored": 101
     },
@@ -3526,11 +3526,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 115.97,
-        "decisionMs": 6.71,
-        "totalMs": 122.7
+        "retrievalMs": 482.5,
+        "decisionMs": 296.82,
+        "totalMs": 779.33
       },
-      "searchTookMs": 88.6,
+      "searchTookMs": 456.5,
       "candidatesEvaluated": 45,
       "candidatesScored": 100
     },
@@ -3574,11 +3574,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 136.56,
-        "decisionMs": 9.5,
-        "totalMs": 146.11
+        "retrievalMs": 393.01,
+        "decisionMs": 282.81,
+        "totalMs": 675.84
       },
-      "searchTookMs": 203,
+      "searchTookMs": 372.7,
       "candidatesEvaluated": 39,
       "candidatesScored": 100
     },
@@ -3622,11 +3622,11 @@
         "mrr": 0.5
       },
       "routeTimings": {
-        "retrievalMs": 264.52,
-        "decisionMs": 33.39,
-        "totalMs": 298.27
+        "retrievalMs": 414.89,
+        "decisionMs": 296.16,
+        "totalMs": 711.19
       },
-      "searchTookMs": 121.3,
+      "searchTookMs": 469,
       "candidatesEvaluated": 48,
       "candidatesScored": 103
     },
@@ -3671,11 +3671,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 115.64,
-        "decisionMs": 6.94,
-        "totalMs": 122.75
+        "retrievalMs": 392.66,
+        "decisionMs": 346.55,
+        "totalMs": 739.39
       },
-      "searchTookMs": 89.3,
+      "searchTookMs": 381,
       "candidatesEvaluated": 42,
       "candidatesScored": 97
     },
@@ -3720,11 +3720,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 123.22,
-        "decisionMs": 5.38,
-        "totalMs": 128.62
+        "retrievalMs": 507.8,
+        "decisionMs": 363.6,
+        "totalMs": 871.41
       },
-      "searchTookMs": 88.8,
+      "searchTookMs": 381,
       "candidatesEvaluated": 39,
       "candidatesScored": 93
     },
@@ -3768,11 +3768,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 105.51,
-        "decisionMs": 14.42,
-        "totalMs": 119.96
+        "retrievalMs": 398.45,
+        "decisionMs": 287.38,
+        "totalMs": 685.89
       },
-      "searchTookMs": 87.9,
+      "searchTookMs": 392.4,
       "candidatesEvaluated": 38,
       "candidatesScored": 101
     },
@@ -3816,11 +3816,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 110.06,
-        "decisionMs": 5.94,
-        "totalMs": 116.02
+        "retrievalMs": 377.48,
+        "decisionMs": 274.18,
+        "totalMs": 651.68
       },
-      "searchTookMs": 90.5,
+      "searchTookMs": 382.7,
       "candidatesEvaluated": 41,
       "candidatesScored": 103
     },
@@ -3864,11 +3864,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 119.56,
-        "decisionMs": 5.64,
-        "totalMs": 125.22
+        "retrievalMs": 422.96,
+        "decisionMs": 365.74,
+        "totalMs": 788.72
       },
-      "searchTookMs": 88.7,
+      "searchTookMs": 357.7,
       "candidatesEvaluated": 40,
       "candidatesScored": 98
     },
@@ -3913,11 +3913,11 @@
         "mrr": 0.3333333333333333
       },
       "routeTimings": {
-        "retrievalMs": 113.05,
-        "decisionMs": 16.21,
-        "totalMs": 129.46
+        "retrievalMs": 322.24,
+        "decisionMs": 345.18,
+        "totalMs": 667.56
       },
-      "searchTookMs": 87.6,
+      "searchTookMs": 320.4,
       "candidatesEvaluated": 49,
       "candidatesScored": 98
     },
@@ -3961,11 +3961,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 110.07,
-        "decisionMs": 5.2,
-        "totalMs": 115.3
+        "retrievalMs": 336.24,
+        "decisionMs": 278.55,
+        "totalMs": 614.82
       },
-      "searchTookMs": 119.3,
+      "searchTookMs": 332.5,
       "candidatesEvaluated": 41,
       "candidatesScored": 100
     },
@@ -4010,11 +4010,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 196,
-        "decisionMs": 8.03,
-        "totalMs": 204.24
+        "retrievalMs": 342.88,
+        "decisionMs": 244.66,
+        "totalMs": 587.68
       },
-      "searchTookMs": 127.5,
+      "searchTookMs": 344.1,
       "candidatesEvaluated": 41,
       "candidatesScored": 99
     },
@@ -4058,11 +4058,11 @@
         "mrr": 0
       },
       "routeTimings": {
-        "retrievalMs": 123.27,
-        "decisionMs": 10.63,
-        "totalMs": 133.94
+        "retrievalMs": 423.89,
+        "decisionMs": 308.75,
+        "totalMs": 732.67
       },
-      "searchTookMs": 121.7,
+      "searchTookMs": 384.7,
       "candidatesEvaluated": 48,
       "candidatesScored": 97
     },
@@ -4107,11 +4107,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 128.22,
-        "decisionMs": 9.43,
-        "totalMs": 137.68
+        "retrievalMs": 375.92,
+        "decisionMs": 343.16,
+        "totalMs": 719.09
       },
-      "searchTookMs": 111,
+      "searchTookMs": 343.1,
       "candidatesEvaluated": 47,
       "candidatesScored": 98
     },
@@ -4156,11 +4156,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 160.71,
-        "decisionMs": 23.73,
-        "totalMs": 184.47
+        "retrievalMs": 405.73,
+        "decisionMs": 199.07,
+        "totalMs": 604.81
       },
-      "searchTookMs": 134.5,
+      "searchTookMs": 479.6,
       "candidatesEvaluated": 39,
       "candidatesScored": 97
     },
@@ -4204,11 +4204,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 139.15,
-        "decisionMs": 10.24,
-        "totalMs": 149.44
+        "retrievalMs": 496.43,
+        "decisionMs": 275.36,
+        "totalMs": 771.82
       },
-      "searchTookMs": 104.1,
+      "searchTookMs": 415,
       "candidatesEvaluated": 36,
       "candidatesScored": 93
     },
@@ -4252,11 +4252,11 @@
         "mrr": 0.5
       },
       "routeTimings": {
-        "retrievalMs": 172.09,
-        "decisionMs": 22.3,
-        "totalMs": 194.57
+        "retrievalMs": 467.83,
+        "decisionMs": 340.2,
+        "totalMs": 808.16
       },
-      "searchTookMs": 113.1,
+      "searchTookMs": 468.7,
       "candidatesEvaluated": 45,
       "candidatesScored": 98
     },
@@ -4300,11 +4300,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 178.32,
-        "decisionMs": 12.1,
-        "totalMs": 190.45
+        "retrievalMs": 569.07,
+        "decisionMs": 326.79,
+        "totalMs": 895.87
       },
-      "searchTookMs": 126.8,
+      "searchTookMs": 563.6,
       "candidatesEvaluated": 41,
       "candidatesScored": 101
     },
@@ -4348,11 +4348,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 57.07,
-        "decisionMs": 7.29,
-        "totalMs": 64.38
+        "retrievalMs": 536.75,
+        "decisionMs": 531.54,
+        "totalMs": 1068.3
       },
-      "searchTookMs": 49.2,
+      "searchTookMs": 426.9,
       "candidatesEvaluated": 44,
       "candidatesScored": 77
     },
@@ -4396,11 +4396,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 218.67,
-        "decisionMs": 7.38,
-        "totalMs": 226.07
+        "retrievalMs": 536.05,
+        "decisionMs": 340.96,
+        "totalMs": 877.03
       },
-      "searchTookMs": 93,
+      "searchTookMs": 619.4,
       "candidatesEvaluated": 39,
       "candidatesScored": 97
     },
@@ -4414,7 +4414,7 @@
         "flutter-fix-layout-issues"
       ],
       "decision": "routed",
-      "confidence": 0.673,
+      "confidence": 0.6729,
       "topSlug": "flutter-fix-layout-issues",
       "rankedSlugs": [
         "flutter-fix-layout-issues",
@@ -4444,11 +4444,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 137.35,
-        "decisionMs": 6.69,
-        "totalMs": 144.05
+        "retrievalMs": 686.37,
+        "decisionMs": 315.45,
+        "totalMs": 1001.83
       },
-      "searchTookMs": 142.9,
+      "searchTookMs": 749.5,
       "candidatesEvaluated": 43,
       "candidatesScored": 95
     },
@@ -4492,11 +4492,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 191.83,
-        "decisionMs": 41.58,
-        "totalMs": 233.48
+        "retrievalMs": 592.19,
+        "decisionMs": 309.31,
+        "totalMs": 901.55
       },
-      "searchTookMs": 141.4,
+      "searchTookMs": 525.8,
       "candidatesEvaluated": 37,
       "candidatesScored": 90
     },
@@ -4540,11 +4540,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 113.59,
-        "decisionMs": 7.69,
-        "totalMs": 121.32
+        "retrievalMs": 556.68,
+        "decisionMs": 293.36,
+        "totalMs": 850.05
       },
-      "searchTookMs": 95.3,
+      "searchTookMs": 554.3,
       "candidatesEvaluated": 42,
       "candidatesScored": 97
     },
@@ -4588,11 +4588,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 131,
-        "decisionMs": 5.69,
-        "totalMs": 136.71
+        "retrievalMs": 469.62,
+        "decisionMs": 295.38,
+        "totalMs": 765.03
       },
-      "searchTookMs": 91.6,
+      "searchTookMs": 491.9,
       "candidatesEvaluated": 39,
       "candidatesScored": 99
     },
@@ -4636,11 +4636,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 117.97,
-        "decisionMs": 5.52,
-        "totalMs": 123.5
+        "retrievalMs": 478.56,
+        "decisionMs": 288.33,
+        "totalMs": 766.91
       },
-      "searchTookMs": 117.3,
+      "searchTookMs": 568.9,
       "candidatesEvaluated": 40,
       "candidatesScored": 105
     },
@@ -4684,11 +4684,11 @@
         "mrr": 0.5
       },
       "routeTimings": {
-        "retrievalMs": 144.54,
-        "decisionMs": 18.34,
-        "totalMs": 162.91
+        "retrievalMs": 849.91,
+        "decisionMs": 504.05,
+        "totalMs": 1353.98
       },
-      "searchTookMs": 113.9,
+      "searchTookMs": 538.4,
       "candidatesEvaluated": 40,
       "candidatesScored": 96
     },
@@ -4732,11 +4732,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 114.05,
-        "decisionMs": 15.91,
-        "totalMs": 129.97
+        "retrievalMs": 498.63,
+        "decisionMs": 317.7,
+        "totalMs": 816.34
       },
-      "searchTookMs": 87.7,
+      "searchTookMs": 500.9,
       "candidatesEvaluated": 42,
       "candidatesScored": 96
     },
@@ -4781,11 +4781,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 106.28,
-        "decisionMs": 5.83,
-        "totalMs": 112.13
+        "retrievalMs": 506.45,
+        "decisionMs": 398.03,
+        "totalMs": 904.49
       },
-      "searchTookMs": 89.4,
+      "searchTookMs": 548.1,
       "candidatesEvaluated": 39,
       "candidatesScored": 94
     },
@@ -4829,11 +4829,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 115.84,
-        "decisionMs": 4.72,
-        "totalMs": 120.59
+        "retrievalMs": 480.63,
+        "decisionMs": 247.94,
+        "totalMs": 728.58
       },
-      "searchTookMs": 82.8,
+      "searchTookMs": 473,
       "candidatesEvaluated": 36,
       "candidatesScored": 97
     },
@@ -4877,11 +4877,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 116.38,
-        "decisionMs": 20.89,
-        "totalMs": 137.3
+        "retrievalMs": 686.57,
+        "decisionMs": 294.16,
+        "totalMs": 980.74
       },
-      "searchTookMs": 109.6,
+      "searchTookMs": 490.8,
       "candidatesEvaluated": 40,
       "candidatesScored": 99
     },
@@ -4925,11 +4925,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 138.94,
-        "decisionMs": 10.89,
-        "totalMs": 149.88
+        "retrievalMs": 472.22,
+        "decisionMs": 322.95,
+        "totalMs": 795.2
       },
-      "searchTookMs": 210.2,
+      "searchTookMs": 479,
       "candidatesEvaluated": 47,
       "candidatesScored": 103
     },
@@ -4973,11 +4973,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 162.46,
-        "decisionMs": 9.09,
-        "totalMs": 171.57
+        "retrievalMs": 755.32,
+        "decisionMs": 659.63,
+        "totalMs": 1414.97
       },
-      "searchTookMs": 118.7,
+      "searchTookMs": 600,
       "candidatesEvaluated": 47,
       "candidatesScored": 98
     },
@@ -5021,11 +5021,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 160.5,
-        "decisionMs": 18.9,
-        "totalMs": 179.42
+        "retrievalMs": 490.72,
+        "decisionMs": 315.35,
+        "totalMs": 806.09
       },
-      "searchTookMs": 132.1,
+      "searchTookMs": 482.3,
       "candidatesEvaluated": 39,
       "candidatesScored": 105
     },
@@ -5069,11 +5069,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 204.58,
-        "decisionMs": 12.24,
-        "totalMs": 216.84
+        "retrievalMs": 530.75,
+        "decisionMs": 362.51,
+        "totalMs": 893.28
       },
-      "searchTookMs": 180.3,
+      "searchTookMs": 437.1,
       "candidatesEvaluated": 45,
       "candidatesScored": 105
     },
@@ -5117,11 +5117,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 222.58,
-        "decisionMs": 9.49,
-        "totalMs": 232.09
+        "retrievalMs": 512.17,
+        "decisionMs": 304.27,
+        "totalMs": 816.46
       },
-      "searchTookMs": 144.3,
+      "searchTookMs": 420.1,
       "candidatesEvaluated": 41,
       "candidatesScored": 93
     },
@@ -5165,11 +5165,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 154.49,
-        "decisionMs": 71.33,
-        "totalMs": 225.87
+        "retrievalMs": 507.25,
+        "decisionMs": 340.5,
+        "totalMs": 847.77
       },
-      "searchTookMs": 252.9,
+      "searchTookMs": 432.8,
       "candidatesEvaluated": 42,
       "candidatesScored": 99
     },
@@ -5213,11 +5213,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 558.31,
-        "decisionMs": 14.19,
-        "totalMs": 572.55
+        "retrievalMs": 825.39,
+        "decisionMs": 261.58,
+        "totalMs": 1087
       },
-      "searchTookMs": 181.1,
+      "searchTookMs": 497.5,
       "candidatesEvaluated": 37,
       "candidatesScored": 93
     },
@@ -5261,11 +5261,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 186.8,
-        "decisionMs": 14.53,
-        "totalMs": 201.4
+        "retrievalMs": 518.18,
+        "decisionMs": 316.26,
+        "totalMs": 834.47
       },
-      "searchTookMs": 163.1,
+      "searchTookMs": 552.9,
       "candidatesEvaluated": 43,
       "candidatesScored": 100
     },
@@ -5309,11 +5309,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 186.79,
-        "decisionMs": 18.25,
-        "totalMs": 205.1
+        "retrievalMs": 539.29,
+        "decisionMs": 312.83,
+        "totalMs": 852.14
       },
-      "searchTookMs": 169,
+      "searchTookMs": 474.4,
       "candidatesEvaluated": 40,
       "candidatesScored": 96
     },
@@ -5359,11 +5359,11 @@
         "mrr": 0
       },
       "routeTimings": {
-        "retrievalMs": 221.81,
-        "decisionMs": 13.92,
-        "totalMs": 236.07
+        "retrievalMs": 474.33,
+        "decisionMs": 314.24,
+        "totalMs": 788.73
       },
-      "searchTookMs": 214.5,
+      "searchTookMs": 446.1,
       "candidatesEvaluated": 39,
       "candidatesScored": 103
     },
@@ -5407,11 +5407,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 181.77,
-        "decisionMs": 11.02,
-        "totalMs": 192.81
+        "retrievalMs": 499.91,
+        "decisionMs": 382.77,
+        "totalMs": 882.69
       },
-      "searchTookMs": 129,
+      "searchTookMs": 464.2,
       "candidatesEvaluated": 44,
       "candidatesScored": 95
     },
@@ -5455,11 +5455,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 187.24,
-        "decisionMs": 23.13,
-        "totalMs": 210.4
+        "retrievalMs": 494.32,
+        "decisionMs": 312.94,
+        "totalMs": 807.28
       },
-      "searchTookMs": 129.8,
+      "searchTookMs": 454.6,
       "candidatesEvaluated": 43,
       "candidatesScored": 101
     },
@@ -5503,11 +5503,11 @@
         "mrr": 1
       },
       "routeTimings": {
-        "retrievalMs": 157.35,
-        "decisionMs": 6.36,
-        "totalMs": 163.76
+        "retrievalMs": 438.64,
+        "decisionMs": 298.51,
+        "totalMs": 737.18
       },
-      "searchTookMs": 97.9,
+      "searchTookMs": 425.2,
       "candidatesEvaluated": 42,
       "candidatesScored": 99
     },
@@ -5553,11 +5553,11 @@
         "mrr": 0
       },
       "routeTimings": {
-        "retrievalMs": 113.96,
-        "decisionMs": 5.84,
-        "totalMs": 120.01
+        "retrievalMs": 474.4,
+        "decisionMs": 392.92,
+        "totalMs": 867.43
       },
-      "searchTookMs": 83.8,
+      "searchTookMs": 422.2,
       "candidatesEvaluated": 43,
       "candidatesScored": 101
     }

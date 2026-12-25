@@ -296,6 +296,11 @@ async function ensurePreparedCacheWarm(): Promise<void> {
   else void run;
 }
 
+/** Fire-and-forget warm trigger for health checks / worker startup. */
+export function warmPreparedCacheInBackground(): void {
+  void ensurePreparedCacheWarm();
+}
+
 /**
  * Preparing a skill tokenises its fields and builds trigram sets. That work is
  * cached per skill content hash; only the small mutable stats (route count,

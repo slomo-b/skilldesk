@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 import { pingDatabase } from "@/lib/db";
 import { getActiveModelSummary } from "@/lib/queries";
-import { countActiveSkills } from "@/lib/search";
+import { countActiveSkills, warmPreparedCacheInBackground } from "@/lib/search";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +11,8 @@ export async function GET() {
   try {
     const dbOk = await pingDatabase();
     if (!dbOk) throw new Error("database unreachable");
+    // Warm the prepared-skill cache in each worker as soon as health checks run.
+    warmPreparedCacheInBackground();
     const [skills, model] = await Promise.all([countActiveSkills(), getActiveModelSummary()]);
     return NextResponse.json(
       {

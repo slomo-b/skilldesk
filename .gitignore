@@ -31,3 +31,6 @@ playwright-report/
 
 # next.js generated agent instructions
 /AGENTS.md
+
+# local benchmark caches
+/.cache/

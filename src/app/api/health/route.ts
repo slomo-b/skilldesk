@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { pingDatabase } from "@/lib/db";
+import { warmEmbeddingRuntime } from "@/lib/embeddings";
 import { getActiveModel } from "@/lib/model/store";
 import { getActiveModelSummary } from "@/lib/queries";
 import { countActiveSkills, warmPreparedCacheInBackground } from "@/lib/search";
@@ -16,6 +17,7 @@ export async function GET() {
     // as soon as health checks / the server launcher hit the endpoint.
     warmPreparedCacheInBackground();
     void getActiveModel().catch(() => undefined);
+    warmEmbeddingRuntime();
     const [skills, model] = await Promise.all([countActiveSkills(), getActiveModelSummary()]);
     return NextResponse.json(
       {

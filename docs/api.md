@@ -15,9 +15,9 @@ All requests and responses are JSON. API keys use the prefix `sd_live_...` and a
 | `manage` | `POST /api/v1/models/train` (platform admin keys only) |
 
 Keys belong to a workspace. Rate limits are **fixed by the workspace plan and apply per key**; they cannot be chosen per key:
-Free **60**, Pro **600**, Team **1,500** requests/minute per key. The limit always follows the current workspace plan, so legacy
+Free **60**, Starter **120**, Pro **600**, Team **1,500** requests/minute per key. The limit always follows the current workspace plan, so legacy
 keys and plan upgrades/downgrades take effect immediately. Responses carry `X-RateLimit-Limit`, `X-RateLimit-Remaining` and
-`X-RateLimit-Reset`. Each new `POST /api/v1/route` counts once against the workspace's monthly route quota (Free 1,000, Pro
+`X-RateLimit-Reset`. Each new `POST /api/v1/route` counts once against the workspace's monthly route quota (Free 1,000, Starter 3,000, Pro
 25,000, Team 100,000; resets at 00:00 UTC on the first of each month). A route
 served from the server dedupe cache (`X-SkillDesk-Cache: hit`, `cached: true`) does **not** consume quota and is still allowed
 when the quota is exhausted. Search, reads, feedback and model status do not consume route quota.

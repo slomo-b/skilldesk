@@ -1,4 +1,4 @@
-export type PlanId = "free" | "pro" | "team";
+export type PlanId = "free" | "starter" | "pro" | "team";
 
 export interface PlanDef {
   id: PlanId;
@@ -32,6 +32,27 @@ export const PLANS: Record<PlanId, PlanDef> = {
     features: [
       "1,000 skill routes per month",
       "3 API keys · 60 requests/min per key",
+      "Full catalog with 900+ reviewed skills",
+      "Task-type and field filters",
+      "Structured outcome feedback",
+      "Playground and routing history",
+    ],
+  },
+  starter: {
+    id: "starter",
+    name: "Starter",
+    priceMonthly: 4,
+    priceLabel: "CHF 4",
+    tagline: "For side projects and solo agents that need more than a demo.",
+    routesPerMonth: 3000,
+    maxApiKeys: 5,
+    rateLimitPerMin: 120,
+    support: "Community & docs",
+    selfServe: false,
+    ctaLabel: "Request Starter",
+    features: [
+      "3,000 skill routes per month",
+      "5 API keys · 120 requests/min per key",
       "Full catalog with 900+ reviewed skills",
       "Task-type and field filters",
       "Structured outcome feedback",
@@ -82,7 +103,7 @@ export const PLANS: Record<PlanId, PlanDef> = {
 export const PLAN_LIST: PlanDef[] = [PLANS.free, PLANS.pro, PLANS.team];
 
 export function getPlan(planId: string | null | undefined): PlanDef {
-  if (planId === "pro" || planId === "team") return PLANS[planId];
+  if (planId === "starter" || planId === "pro" || planId === "team") return PLANS[planId];
   return PLANS.free;
 }
 

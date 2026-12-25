@@ -4,12 +4,13 @@ import { ArrowRight } from "lucide-react";
 import { PricingTable } from "@/components/pricing-table";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { formatNumber } from "@/lib/format";
+import { PLAN_LIST } from "@/lib/plans";
 import { getPublicStats } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Pricing",
-  description: "Free, Pro and Team plans for SkillDesk skill routing. Start with 1,000 routes per month free.",
+  description: "Free, Starter, Pro and Team plans for SkillDesk skill routing. Start with 1,000 routes per month free.",
 };
 
 const FAQ = [
@@ -24,14 +25,14 @@ const FAQ = [
       "Quotas reset at 00:00 UTC on the first day of each month. Usage and remaining routes are shown in the console sidebar and on the settings page.",
   },
   {
-    question: "How do Pro and Team activation work?",
+    question: "How do Starter, Pro and Team activation work?",
     answer:
-      "Free is activated instantly. Pro and Team are activated manually after a short email exchange — no card is charged on this website and no payment provider is integrated yet. We raise your workspace limits once the plan is confirmed.",
+      "Free is activated instantly. Starter, Pro and Team are activated manually after a short email exchange — no card is charged on this website and no payment provider is integrated yet. We raise your workspace limits once the plan is confirmed.",
   },
   {
     question: "Can I choose per-key rate limits?",
     answer:
-      "No. Rate limits are fixed by the workspace plan so capacity and pricing stay predictable and fair: Free 60, Pro 600 and Team 1,500 requests per minute per key. Upgrading the workspace plan raises the limit for all keys immediately.",
+      "No. Rate limits are fixed by the workspace plan so capacity and pricing stay predictable and fair: Free 60, Starter 120, Pro 600 and Team 1,500 requests per minute per key. Upgrading the workspace plan raises the limit for all keys immediately.",
   },
   {
     question: "What happens when I reach my limit?",
@@ -87,31 +88,31 @@ export default async function PricingPage() {
               </p>
             </div>
             <div className="overflow-x-auto rounded-xl border border-line">
-              <table className="w-full min-w-[520px] text-left text-sm">
+              <table className="w-full min-w-[640px] text-left text-sm">
                 <thead>
                   <tr className="border-b border-line bg-paper/60 text-[0.7rem] font-bold uppercase tracking-[0.1em] text-muted">
                     <th className="px-4 py-3 font-bold">Included</th>
-                    <th className="px-4 py-3 text-right font-bold">Free</th>
-                    <th className="px-4 py-3 text-right font-bold">Pro</th>
-                    <th className="px-4 py-3 text-right font-bold">Team</th>
+                    {PLAN_LIST.map((plan) => (
+                      <th key={plan.id} className="px-4 py-3 text-right font-bold">{plan.name}</th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {[
-                    ["Routes per month", "1,000", "25,000", "100,000"],
-                    ["Active API keys", "3", "10", "25"],
-                    ["Full skill library", "Yes", "Yes", "Yes"],
-                    ["Task-type & field filters", "Yes", "Yes", "Yes"],
-                    ["Outcome feedback & intel", "Yes", "Yes", "Yes"],
-                    ["Playground & activity log", "Yes", "Yes", "Yes"],
-                    ["Rate limit per key (fixed by plan)", "60/min", "600/min", "1,500/min"],
-                    ["Support", "Docs", "Priority email", "Priority + onboarding"],
-                  ].map((row) => (
-                    <tr key={row[0]} className="border-b border-line/70 last:border-0">
-                      <td className="px-4 py-3 font-medium text-ink">{row[0]}</td>
-                      <td className="px-4 py-3 text-right text-muted">{row[1]}</td>
-                      <td className="px-4 py-3 text-right text-muted">{row[2]}</td>
-                      <td className="px-4 py-3 text-right text-muted">{row[3]}</td>
+                  {([
+                    ["Routes per month", (plan) => formatNumber(plan.routesPerMonth)],
+                    ["Active API keys", (plan) => String(plan.maxApiKeys)],
+                    ["Rate limit per key (fixed by plan)", (plan) => `${formatNumber(plan.rateLimitPerMin)}/min`],
+                    ["Full skill library", () => "Yes"],
+                    ["Task-type & field filters", () => "Yes"],
+                    ["Outcome feedback & intel", () => "Yes"],
+                    ["Playground & activity log", () => "Yes"],
+                    ["Support", (plan) => plan.support.replace("Community & docs", "Docs").replace("Priority e-mail support & onboarding", "Priority + onboarding").replace("Priority e-mail support", "Priority email")],
+                  ] as Array<[string, (plan: (typeof PLAN_LIST)[number]) => string]>).map(([label, value]) => (
+                    <tr key={label} className="border-b border-line/70 last:border-0">
+                      <td className="px-4 py-3 font-medium text-ink">{label}</td>
+                      {PLAN_LIST.map((plan) => (
+                        <td key={plan.id} className="px-4 py-3 text-right text-muted">{value(plan)}</td>
+                      ))}
                     </tr>
                   ))}
                 </tbody>

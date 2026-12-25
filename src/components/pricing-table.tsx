@@ -6,7 +6,7 @@ import { PLAN_LIST, contactMailto, formatLimit } from "@/lib/plans";
 export function PricingTable({ showFootnote = true }: { showFootnote?: boolean }) {
   return (
     <div>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {PLAN_LIST.map((plan) => {
           const featured = plan.id === "free";
           return (

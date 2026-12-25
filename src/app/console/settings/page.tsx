@@ -13,7 +13,8 @@ export default async function SettingsPage() {
   const { user, workspace, membershipRole } = await requireWorkspace();
   const usage = await getWorkspaceUsage(workspace.id);
   const currentPlan = getPlan(workspace.plan);
-  const nextPlan = currentPlan.id === "free" ? PLAN_LIST[1] : undefined;
+  const currentPlanIndex = PLAN_LIST.findIndex((plan) => plan.id === currentPlan.id);
+  const nextPlan = currentPlanIndex >= 0 ? PLAN_LIST[currentPlanIndex + 1] : undefined;
 
   return (
     <div className="space-y-6">

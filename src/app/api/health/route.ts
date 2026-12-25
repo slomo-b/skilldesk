@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { pingDatabase } from "@/lib/db";
-import { warmEmbeddingRuntime } from "@/lib/embeddings";
+import { getActiveModel } from "@/lib/model/store";
 import { getActiveModelSummary } from "@/lib/queries";
 import { countActiveSkills, warmPreparedCacheInBackground } from "@/lib/search";
 
@@ -12,10 +12,10 @@ export async function GET() {
   try {
     const dbOk = await pingDatabase();
     if (!dbOk) throw new Error("database unreachable");
-    // Warm the prepared-skill cache and optional embedding runtime in each
-    // worker as soon as health checks run, without slowing the response.
+    // Warm the prepared-skill cache and compiled decision model in each worker
+    // as soon as health checks / the server launcher hit the endpoint.
     warmPreparedCacheInBackground();
-    warmEmbeddingRuntime();
+    void getActiveModel().catch(() => undefined);
     const [skills, model] = await Promise.all([countActiveSkills(), getActiveModelSummary()]);
     return NextResponse.json(
       {

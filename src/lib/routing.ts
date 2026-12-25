@@ -2,7 +2,12 @@ import { randomUUID } from "node:crypto";
 import { eq, or, sql } from "drizzle-orm";
 
 import { db, getLibraryRevision } from "./db";
-import { findEmbeddingMatches, getEmbeddingMinSimilarity, isEmbeddingFallbackEnabled } from "./embeddings";
+import {
+  findEmbeddingMatches,
+  getEmbeddingMinMargin,
+  getEmbeddingMinSimilarity,
+  isEmbeddingFallbackEnabled,
+} from "./embeddings";
 import { getAppUrl } from "./http";
 import { softmaxFromLogits } from "./model/classifier";
 import { predictClasses, rankCandidates, type ClassifierPrediction, type CompiledModel } from "./model/compiled";
@@ -472,9 +477,16 @@ export async function routeTask(input: RouteInput): Promise<RouteResult> {
   // loaded from Postgres into memory once per worker.
   if (decision === "review" && top && isEmbeddingFallbackEnabled()) {
     try {
-      const matches = await findEmbeddingMatches(retrievalQuery, 3);
-      const best = matches?.[0];
-      if (best && best.slug !== top.doc.slug && best.similarity >= getEmbeddingMinSimilarity()) {
+      const matchResult = await findEmbeddingMatches(retrievalQuery, 3, top.doc.slug);
+      const best = matchResult?.candidates[0];
+      const anchorSimilarity = matchResult?.anchorSimilarity ?? null;
+      const marginOverCurrent = anchorSimilarity === null ? best?.similarity ?? 0 : (best?.similarity ?? 0) - anchorSimilarity;
+      if (
+        best &&
+        best.slug !== top.doc.slug &&
+        best.similarity >= getEmbeddingMinSimilarity() &&
+        marginOverCurrent >= getEmbeddingMinMargin()
+      ) {
         let fallbackDoc = candidates.find((candidate) => candidate.doc.slug === best.slug)?.doc;
         if (!fallbackDoc) {
           const docs = await getSkillDocsBySlugs([best.slug]);

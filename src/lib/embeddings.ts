@@ -62,6 +62,17 @@ export function getEmbeddingMinSimilarity(): number {
   return Number.isFinite(raw) ? Math.min(1, Math.max(0, raw)) : 0.75;
 }
 
+export function getEmbeddingMinMargin(): number {
+  const raw = Number(process.env.EMBEDDING_MIN_MARGIN ?? "0.02");
+  return Number.isFinite(raw) ? Math.min(1, Math.max(0, raw)) : 0.02;
+}
+
+export interface EmbeddingMatchResult {
+  candidates: EmbeddingCandidate[];
+  /** Cosine similarity of the current route-top skill, when it is in the index. */
+  anchorSimilarity: number | null;
+}
+
 function resolveModelCacheDir(): string {
   if (process.env.EMBEDDING_CACHE_DIR) return resolve(process.env.EMBEDDING_CACHE_DIR);
   const bundled = resolve(process.cwd(), "models/huggingface");
@@ -208,17 +219,23 @@ async function getEmbeddingIndex(): Promise<EmbeddingIndex | null> {
  * Returns the top-k skills by cosine similarity to the query. Returns null when
  * the feature is disabled, the index is empty or the model is unavailable.
  */
-export async function findEmbeddingMatches(query: string, limit = 3): Promise<EmbeddingCandidate[] | null> {
+export async function findEmbeddingMatches(
+  query: string,
+  limit = 3,
+  anchorSlug?: string,
+): Promise<EmbeddingMatchResult | null> {
   if (!isEmbeddingFallbackEnabled()) return null;
   const [index, queryVector] = await Promise.all([getEmbeddingIndex(), embedQuery(query)]);
   if (!index || !queryVector || index.slugs.length === 0) return null;
   const k = Math.max(1, Math.min(10, Math.trunc(limit)));
   const top: EmbeddingCandidate[] = [];
+  let anchorSimilarity: number | null = null;
   for (let i = 0; i < index.slugs.length; i += 1) {
     const vector = index.vectors[i];
     if (vector.length !== queryVector.length) continue;
     let dot = 0;
     for (let j = 0; j < vector.length; j += 1) dot += vector[j] * queryVector[j];
+    if (anchorSlug && index.slugs[i] === anchorSlug) anchorSimilarity = dot;
     if (top.length < k || dot > top[top.length - 1].similarity) {
       const candidate = { slug: index.slugs[i], similarity: dot };
       let insertAt = top.length;
@@ -227,7 +244,7 @@ export async function findEmbeddingMatches(query: string, limit = 3): Promise<Em
       if (top.length > k) top.pop();
     }
   }
-  return top.length > 0 ? top : null;
+  return top.length > 0 ? { candidates: top, anchorSimilarity } : null;
 }
 
 /**

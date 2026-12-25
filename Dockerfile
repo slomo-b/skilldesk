@@ -23,6 +23,10 @@ RUN node scripts/fetch-embedding-model.mjs
 RUN npm run build
 
 FROM base AS runner
+# Debian slim lacks curl/wget, which Coolify's container healthcheck expects.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends curl ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \

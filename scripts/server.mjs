@@ -6,7 +6,9 @@
  * single container can use multiple CPU cores. Each worker has its own Node
  * heap, prepared-skill cache and Postgres pool; rate limits and monthly
  * budgets are shared through Postgres. Set WEB_CONCURRENCY to override the
- * worker count (default: min(3, availableParallelism)).
+ * worker count (default: min(2, availableParallelism); each worker holds
+ * a prepared-skill cache and an embedding model, so 2 keeps CPU headroom and
+ * stays safely inside the 2 GB container limit).
  */
 import cluster from "node:cluster";
 import { existsSync } from "node:fs";
@@ -24,7 +26,7 @@ if (!existsSync(serverEntry)) {
 
 const raw = process.env.WEB_CONCURRENCY;
 const parsed = raw ? Number.parseInt(raw, 10) : Number.NaN;
-const defaultWorkers = Math.min(3, Math.max(1, availableParallelism()));
+const defaultWorkers = Math.min(2, Math.max(1, availableParallelism()));
 const workerCount = Number.isFinite(parsed) && parsed > 0 ? Math.min(16, parsed) : defaultWorkers;
 
 if (workerCount === 1) {

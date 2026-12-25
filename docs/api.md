@@ -14,13 +14,17 @@ All requests and responses are JSON. API keys use the prefix `sd_live_...` and a
 | `ingest` | `POST /api/v1/skills`, `PUT /api/v1/skills/:slug`, `DELETE /api/v1/skills/:slug` (platform admin keys only) |
 | `manage` | `POST /api/v1/models/train` (platform admin keys only) |
 
-Keys belong to a workspace. Rate limits are **fixed by the workspace plan and apply per key**; they cannot be chosen per key:
-Free **60**, Starter **120**, Pro **600**, Team **1,500** requests/minute per key. The limit always follows the current workspace plan, so legacy
-keys and plan upgrades/downgrades take effect immediately. Responses carry `X-RateLimit-Limit`, `X-RateLimit-Remaining` and
-`X-RateLimit-Reset`. Each new `POST /api/v1/route` counts once against the workspace's monthly route quota (Free 1,000, Starter 3,000, Pro
-25,000, Team 100,000; resets at 00:00 UTC on the first of each month). A route
-served from the server dedupe cache (`X-SkillDesk-Cache: hit`, `cached: true`) does **not** consume quota and is still allowed
-when the quota is exhausted. Search, reads, feedback and model status do not consume route quota.
+Keys belong to a workspace. Rate limits are **fixed by the workspace plan and shared across all keys and endpoints**; they cannot be
+chosen per key: Free **20**, Starter **120**, Pro **600**, Team **1,500** requests/minute per workspace. The limit always follows
+the current workspace plan, so legacy keys and plan upgrades/downgrades take effect immediately. Responses carry
+`X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`.
+
+Each plan also has a **total monthly API request budget** covering every authenticated request (routes, search, skill reads,
+feedback, model status, auth/me): Free **3,000**, Starter **15,000**, Pro **150,000**, Team **600,000**; resets at 00:00 UTC on
+the first of each month. The route quota is enforced separately (Free 1,000, Starter 3,000, Pro 25,000, Team 100,000 routes; 429
+`monthly_quota_exceeded`). A route served from the server dedupe cache (`X-SkillDesk-Cache: hit`, `cached: true`) does **not**
+consume route quota. Search, reads, feedback and model status do not consume route quota, but they do consume the total API
+request budget. Exceeding the total budget returns 429 `monthly_request_quota_exceeded`.
 
 Error shape:
 
@@ -36,7 +40,7 @@ Error shape:
 
 Common codes: `400 invalid_request` / `invalid_json`, `401 missing_api_key` / `invalid_api_key`,
 `403 insufficient_scope`, `404 not_found`, `409 duplicate_feedback`, `413 payload_too_large`,
-`422 validation_error`, `429 rate_limited`, `429 monthly_quota_exceeded`, `500 internal_error`.
+`422 validation_error`, `429 rate_limited`, `429 monthly_quota_exceeded`, `429 monthly_request_quota_exceeded`, `500 internal_error`.
 
 ---
 

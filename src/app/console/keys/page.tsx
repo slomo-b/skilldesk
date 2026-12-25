@@ -30,8 +30,9 @@ export default async function KeysPage() {
         <h1 className="mt-1 text-3xl font-bold tracking-[-0.035em] sm:text-4xl">API keys</h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
           Agents and the CLI authenticate with bearer keys scoped to <span className="font-semibold text-ink">{workspace.name}</span>.
-          Each key has its own scopes and inherits the fixed <span className="font-semibold text-ink">{workspaceUsage.planName}</span> plan
-          rate limit of {formatNumber(plan.rateLimitPerMin)} requests/minute. Only a SHA-256 hash is stored — the plaintext key is shown once at creation.
+          Each key has its own scopes; the <span className="font-semibold text-ink">{workspaceUsage.planName}</span> plan fixes the limits at{" "}
+          {formatNumber(plan.rateLimitPerMin)} requests/minute and {formatNumber(plan.requestsPerMonth)} API requests/month for the whole
+          workspace. Only a SHA-256 hash is stored — the plaintext key is shown once at creation.
         </p>
       </div>
 
@@ -53,6 +54,7 @@ export default async function KeysPage() {
             limitReached={limitReached}
             limitNote={`This workspace already has ${workspaceUsage.apiKeysLimit} active API keys (${workspaceUsage.planName} plan limit). Revoke an unused key or request a plan upgrade.`}
             rateLimitPerMin={plan.rateLimitPerMin}
+            requestsPerMonth={plan.requestsPerMonth}
             planName={workspaceUsage.planName}
           />
         </div>
@@ -133,6 +135,7 @@ export default async function KeysPage() {
                       <div>
                         <p className="font-bold uppercase tracking-wider text-muted">Limit</p>
                         <p className="mt-1 font-bold text-ink">{formatNumber(plan.rateLimitPerMin)} / min</p>
+                        <p className="text-[0.68rem] font-medium text-muted">{formatNumber(plan.requestsPerMonth)} / month</p>
                       </div>
                       <div>
                         <p className="font-bold uppercase tracking-wider text-muted">Created</p>

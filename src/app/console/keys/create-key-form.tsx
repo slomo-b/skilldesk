@@ -24,13 +24,15 @@ export function CreateKeyForm({
   canManagePlatform = false,
   limitReached = false,
   limitNote,
-  rateLimitPerMin = 60,
+  rateLimitPerMin = 20,
+  requestsPerMonth = 3000,
   planName = "Free",
 }: {
   canManagePlatform?: boolean;
   limitReached?: boolean;
   limitNote?: string;
   rateLimitPerMin?: number;
+  requestsPerMonth?: number;
   planName?: string;
 }) {
   const [state, action, pending] = useActionState(createKeyAction, initialState);
@@ -114,10 +116,12 @@ export function CreateKeyForm({
           </div>
         </fieldset>
         <div className="rounded-lg border border-line bg-paper/45 px-3.5 py-3">
-          <p className="text-xs font-bold text-ink">Rate limit: {formatNumber(rateLimitPerMin)} requests / minute</p>
+          <p className="text-xs font-bold text-ink">
+            {formatNumber(rateLimitPerMin)} requests/min · {formatNumber(requestsPerMonth)} API requests/month
+          </p>
           <p className="mt-1 text-[0.7rem] leading-relaxed text-muted">
-            Fixed by the <span className="font-semibold text-ink">{planName}</span> plan and shared by every key in this workspace.
-            To raise it, upgrade the workspace plan.
+            Fixed by the <span className="font-semibold text-ink">{planName}</span> plan. The rate limit is shared across every key and
+            endpoint in this workspace; the monthly request budget includes routes, search, reads and feedback. Upgrade the plan to raise it.
           </p>
         </div>
         <button type="submit" disabled={pending || limitReached} className="btn btn-primary w-full py-2.5">

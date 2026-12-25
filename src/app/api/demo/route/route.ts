@@ -38,7 +38,7 @@ function allowDemo(key: string, limit: number): boolean {
 /** Public, rate-limited routing preview for the landing page. Never writes route events. */
 export async function POST(request: Request) {
   const ip = clientIp(request);
-  if (!allowDemo(`ip:${ip}`, 12) || !allowDemo("global", 240)) {
+  if (!allowDemo(`ip:${ip}`, 5) || !allowDemo("global", 60)) {
     return apiError(429, "rate_limited", "The public demo is busy. Try again in a minute or start free for your own API key.");
   }
   const body = await readJsonBody(request, 8 * 1024);

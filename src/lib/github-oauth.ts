@@ -6,6 +6,7 @@ import { eq } from "drizzle-orm";
 import { db } from "./db";
 import { hashPassword } from "./password";
 import { auditLogs, users, type User } from "./schema";
+import { consumeSignupAllowance } from "./signup-limiter";
 import { createWorkspaceForUser } from "./workspaces";
 
 export function isGithubOAuthEnabled(): boolean {
@@ -114,9 +115,9 @@ export async function fetchGithubProfile(accessToken: string): Promise<GithubPro
 
 export type GithubSignInResult =
   | { ok: true; user: User }
-  | { ok: false; code: "signup_disabled" | "github_email_conflict" | "github_account_failed" };
+  | { ok: false; code: "signup_disabled" | "signup_rate_limited" | "github_email_conflict" | "github_account_failed" };
 
-export async function signInWithGithub(profile: GithubProfile, options: { signupEnabled: boolean }): Promise<GithubSignInResult> {
+export async function signInWithGithub(profile: GithubProfile, options: { signupEnabled: boolean; ip?: string }): Promise<GithubSignInResult> {
   const now = new Date();
 
   const existingByGithub = await db.query.users.findFirst({ where: eq(users.githubId, profile.id) });
@@ -150,6 +151,8 @@ export async function signInWithGithub(profile: GithubProfile, options: { signup
   }
 
   if (!options.signupEnabled) return { ok: false, code: "signup_disabled" };
+  const allowance = consumeSignupAllowance(options.ip ?? "unknown");
+  if (!allowance.allowed) return { ok: false, code: "signup_rate_limited" };
 
   let user: User;
   try {

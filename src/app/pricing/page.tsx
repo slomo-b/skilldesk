@@ -32,12 +32,12 @@ const FAQ = [
   {
     question: "Can I choose per-key rate limits?",
     answer:
-      "No. Rate limits are fixed by the workspace plan so capacity and pricing stay predictable and fair: Free 60, Starter 120, Pro 600 and Team 1,500 requests per minute per key. Upgrading the workspace plan raises the limit for all keys immediately.",
+      "No. Rate limits are fixed by the workspace plan and shared across all keys and endpoints: Free 20, Starter 120, Pro 600 and Team 1,500 requests per minute. Each plan also has a total monthly API request budget — Free 3,000 (including 1,000 routes), Starter 15,000, Pro 150,000 and Team 600,000 — so capacity and pricing stay predictable and fair.",
   },
   {
     question: "What happens when I reach my limit?",
     answer:
-      "Further route calls return HTTP 429 with code quota_exceeded and the reset timestamp. Search, skill reads and feedback continue to work, and the playground remains available for testing.",
+      "Further route calls return HTTP 429 with code monthly_quota_exceeded, and further API requests after the total request budget return 429 monthly_request_quota_exceeded, both with the reset timestamp. Your usage and remaining budget are shown in the console.",
   },
   {
     question: "Can I use my own models or keys?",
@@ -101,7 +101,8 @@ export default async function PricingPage() {
                   {([
                     ["Routes per month", (plan) => formatNumber(plan.routesPerMonth)],
                     ["Active API keys", (plan) => String(plan.maxApiKeys)],
-                    ["Rate limit per key (fixed by plan)", (plan) => `${formatNumber(plan.rateLimitPerMin)}/min`],
+                    ["Rate limit (per workspace, shared by keys)", (plan) => `${formatNumber(plan.rateLimitPerMin)}/min`],
+                    ["Total API requests / month", (plan) => formatNumber(plan.requestsPerMonth)],
                     ["Full skill library", () => "Yes"],
                     ["Task-type & field filters", () => "Yes"],
                     ["Outcome feedback & intel", () => "Yes"],

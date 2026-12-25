@@ -16,6 +16,7 @@ const SIGNUP_ERRORS: Record<string, string> = {
   github_state: "Your GitHub sign-up expired. Please try again.",
   github_email_conflict: "This email is already linked to a different GitHub account.",
   signup_disabled: "Self-serve signup is currently disabled. Please contact us for access.",
+  signup_rate_limited: "Too many new accounts from this network. Please try again later.",
   github_failed: "GitHub sign-up failed. Please try again.",
 };
 

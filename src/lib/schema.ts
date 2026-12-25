@@ -9,6 +9,7 @@ import {
   jsonb,
   pgEnum,
   pgTable,
+  primaryKey,
   real,
   text,
   timestamp,
@@ -76,6 +77,20 @@ export const workspaceMembers = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [uniqueIndex("workspace_members_workspace_user_idx").on(t.workspaceId, t.userId), index("workspace_members_user_idx").on(t.userId)],
+);
+
+export const apiUsage = pgTable(
+  "api_usage",
+  {
+    workspaceId: uuid("workspace_id")
+      .notNull()
+      .references(() => workspaces.id, { onDelete: "cascade" }),
+    /** First day of the UTC month, YYYY-MM-DD. */
+    periodStart: text("period_start").notNull(),
+    requests: integer("requests").notNull().default(0),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.workspaceId, t.periodStart] })],
 );
 
 export const apiKeys = pgTable(
@@ -316,6 +331,7 @@ export const appState = pgTable("app_state", {
 
 export type User = typeof users.$inferSelect;
 export type ApiKey = typeof apiKeys.$inferSelect;
+export type ApiUsageRow = typeof apiUsage.$inferSelect;
 export type SkillRow = typeof skills.$inferSelect;
 export type ModelRow = typeof models.$inferSelect;
 export type TrainingRun = typeof trainingRuns.$inferSelect;

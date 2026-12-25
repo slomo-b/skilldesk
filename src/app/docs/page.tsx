@@ -396,7 +396,7 @@ skilldesk stats --json`}</Code>
                 <code>409 duplicate_feedback</code> — feedback already exists for this route.
               </li>
               <li>
-                <code>413 payload_too_large</code> / <code>429 rate_limited</code> / <code>429 monthly_quota_exceeded</code> — request limits.
+                <code>413 payload_too_large</code> / <code>429 rate_limited</code> / <code>429 monthly_quota_exceeded</code> / <code>429 monthly_request_quota_exceeded</code> — request limits.
                 Rate limit headers <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> and <code>X-RateLimit-Reset</code>{" "}
                 are sent on API responses.
               </li>

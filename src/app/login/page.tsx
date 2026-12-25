@@ -19,6 +19,7 @@ const OAUTH_ERRORS: Record<string, string> = {
   github_user: "Could not read your GitHub profile. Please try again.",
   github_email_conflict: "This email is already linked to a different GitHub account.",
   signup_disabled: "Self-serve signup is currently disabled. Sign in with an existing account or contact us.",
+  signup_rate_limited: "Too many new accounts from this network. Please try again later.",
   github_failed: "GitHub sign-in failed. Please try again.",
 };
 

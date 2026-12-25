@@ -16,6 +16,7 @@ import {
 import { db } from "@/lib/db";
 import { auditLogs, users } from "@/lib/schema";
 import { getSetupState } from "@/lib/setup";
+import { consumeSignupAllowance } from "@/lib/signup-limiter";
 import { createWorkspaceForUser } from "@/lib/workspaces";
 
 export interface AuthFormState {
@@ -104,6 +105,15 @@ export async function signupAction(_prev: AuthFormState, formData: FormData): Pr
 
   const existing = await db.query.users.findFirst({ where: eq(users.email, email) });
   if (existing) return { error: "An account with this email already exists. Try signing in instead." };
+
+  const headerList = await headers();
+  const ip = headerList.get("x-forwarded-for")?.split(",")[0]?.trim() || headerList.get("x-real-ip") || "local";
+  const allowance = consumeSignupAllowance(ip);
+  if (!allowance.allowed) {
+    return {
+      error: `Too many new accounts from this network. Try again in ${Math.ceil(allowance.retryAfterSeconds / 60)} minutes.`,
+    };
+  }
 
   let user;
   try {

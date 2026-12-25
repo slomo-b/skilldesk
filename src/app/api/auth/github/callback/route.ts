@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 
 import { secureCookiesEnabled, sessionCookieFor } from "@/lib/auth";
 import { exchangeGithubCode, fetchGithubProfile, githubCallbackUrl, isGithubOAuthEnabled, signInWithGithub } from "@/lib/github-oauth";
-import { getAppUrl } from "@/lib/http";
+import { clientIp, getAppUrl } from "@/lib/http";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +41,7 @@ export async function GET(request: Request) {
   try {
     const accessToken = await exchangeGithubCode({ code, redirectUri: githubCallbackUrl(appUrl) });
     const profile = await fetchGithubProfile(accessToken);
-    const result = await signInWithGithub(profile, { signupEnabled: process.env.SIGNUP_ENABLED !== "false" });
+    const result = await signInWithGithub(profile, { signupEnabled: process.env.SIGNUP_ENABLED !== "false", ip: clientIp(request) });
     if (!result.ok) return fail(result.code);
 
     const cookie = sessionCookieFor(result.user);

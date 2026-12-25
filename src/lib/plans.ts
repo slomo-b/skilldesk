@@ -8,8 +8,10 @@ export interface PlanDef {
   tagline: string;
   routesPerMonth: number;
   maxApiKeys: number;
-  /** Fixed per-key rate limit (requests/minute) for this plan; not user configurable. */
+  /** Fixed workspace rate limit (requests/minute), shared by all keys and endpoints. */
   rateLimitPerMin: number;
+  /** Fixed total API requests per month across all endpoints (routes + reads + search + feedback). */
+  requestsPerMonth: number;
   support: string;
   selfServe: boolean;
   ctaLabel: string;
@@ -25,13 +27,14 @@ export const PLANS: Record<PlanId, PlanDef> = {
     tagline: "For side projects and first agents.",
     routesPerMonth: 1000,
     maxApiKeys: 3,
-    rateLimitPerMin: 60,
+    rateLimitPerMin: 20,
+    requestsPerMonth: 3000,
     support: "Community & docs",
     selfServe: true,
     ctaLabel: "Start free",
     features: [
       "1,000 skill routes per month",
-      "3 API keys · 60 requests/min per key",
+      "3 API keys · 20 requests/min workspace · 3,000 API requests/month",
       "Full catalog with 900+ reviewed skills",
       "Task-type and field filters",
       "Structured outcome feedback",
@@ -47,12 +50,13 @@ export const PLANS: Record<PlanId, PlanDef> = {
     routesPerMonth: 3000,
     maxApiKeys: 5,
     rateLimitPerMin: 120,
+    requestsPerMonth: 15000,
     support: "Community & docs",
     selfServe: false,
     ctaLabel: "Request Starter",
     features: [
       "3,000 skill routes per month",
-      "5 API keys · 120 requests/min per key",
+      "5 API keys · 120 requests/min workspace · 15,000 API requests/month",
       "Full catalog with 900+ reviewed skills",
       "Task-type and field filters",
       "Structured outcome feedback",
@@ -68,12 +72,13 @@ export const PLANS: Record<PlanId, PlanDef> = {
     routesPerMonth: 25000,
     maxApiKeys: 10,
     rateLimitPerMin: 600,
+    requestsPerMonth: 150000,
     support: "Priority e-mail support",
     selfServe: false,
     ctaLabel: "Request Pro",
     features: [
       "25,000 skill routes per month",
-      "10 API keys · 600 requests/min per key",
+      "10 API keys · 600 requests/min workspace · 150,000 API requests/month",
       "Everything in Free",
       "Priority e-mail support",
       "Plan activation within one business day",
@@ -88,12 +93,13 @@ export const PLANS: Record<PlanId, PlanDef> = {
     routesPerMonth: 100000,
     maxApiKeys: 25,
     rateLimitPerMin: 1500,
+    requestsPerMonth: 600000,
     support: "Priority e-mail support & onboarding",
     selfServe: false,
     ctaLabel: "Request Team",
     features: [
       "100,000 skill routes per month",
-      "25 API keys · 1,500 requests/min per key",
+      "25 API keys · 1,500 requests/min workspace · 600,000 API requests/month",
       "Everything in Pro",
       "Onboarding call for your agent setup",
     ],

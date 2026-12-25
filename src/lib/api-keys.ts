@@ -4,7 +4,7 @@ import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { db } from "./db";
 import { apiError } from "./http";
 import { getPlan } from "./plans";
-import { apiKeys, auditLogs, workspaces, type ApiKey } from "./schema";
+import { apiKeys, apiUsage, auditLogs, workspaces, type ApiKey } from "./schema";
 import { DEFAULT_AGENT_SCOPES, isApiScope, type ApiScope } from "./scopes";
 import { sha256Hex } from "./text";
 
@@ -116,10 +116,70 @@ export async function authenticateApiKey(request: Request, requiredScope?: ApiSc
       response: apiError(403, "insufficient_scope", `This API key is missing the "${requiredScope}" scope.`),
     };
   }
+  const plan = getPlan(row.plan);
+
+  // Plan rate limit is enforced once per workspace across all keys and endpoints.
+  const workspaceBucket = row.key.workspaceId ? `workspace:${row.key.workspaceId}` : `key:${row.key.id}`;
+  const workspaceLimit = checkRateLimit(workspaceBucket, plan.rateLimitPerMin);
+  if (!workspaceLimit.allowed) {
+    const response = apiError(429, "rate_limited", "Workspace rate limit reached. Retry later.", {
+      retryAfterSeconds: workspaceLimit.retryAfterSeconds,
+      scope: "workspace",
+    });
+    const headers = rateLimitHeaders(workspaceLimit);
+    for (const [key, value] of Object.entries(headers)) response.headers.set(key, value);
+    response.headers.set("Retry-After", String(workspaceLimit.retryAfterSeconds));
+    return { ok: false, response };
+  }
+
+  // Every authenticated request counts against the plan's monthly total request limit.
+  if (row.key.workspaceId) {
+    const usage = await consumeMonthlyRequest(row.key.workspaceId, plan.requestsPerMonth);
+    if (!usage.allowed) {
+      return {
+        ok: false,
+        response: apiError(429, "monthly_request_quota_exceeded", "Monthly API request limit reached. Upgrade the workspace plan or wait for the next period.", {
+          used: usage.used,
+          limit: usage.limit,
+          resetsAt: usage.resetsAt.toISOString(),
+          scope: "workspace",
+        }),
+      };
+    }
+  }
+
   // Effective rate limit always follows the current workspace plan, so legacy
   // keys with old custom limits and plan upgrades/downgrades take effect at once.
-  const effectiveKey: ApiKey = { ...row.key, rateLimitPerMin: getPlan(row.plan).rateLimitPerMin };
+  const effectiveKey: ApiKey = { ...row.key, rateLimitPerMin: plan.rateLimitPerMin };
   return { ok: true, key: effectiveKey };
+}
+
+export interface MonthlyRequestUsage {
+  allowed: boolean;
+  used: number;
+  limit: number;
+  resetsAt: Date;
+}
+
+export function currentUsagePeriod(now = new Date()): { periodStart: string; resetsAt: Date } {
+  const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+  const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
+  return { periodStart: start.toISOString().slice(0, 10), resetsAt: end };
+}
+
+async function consumeMonthlyRequest(workspaceId: string, limit: number): Promise<MonthlyRequestUsage> {
+  const { periodStart, resetsAt } = currentUsagePeriod();
+  const now = new Date();
+  const [row] = await db
+    .insert(apiUsage)
+    .values({ workspaceId, periodStart, requests: 1, updatedAt: now })
+    .onConflictDoUpdate({
+      target: [apiUsage.workspaceId, apiUsage.periodStart],
+      set: { requests: sql`${apiUsage.requests} + 1`, updatedAt: now },
+    })
+    .returning({ requests: apiUsage.requests });
+  const used = Number(row?.requests ?? 1);
+  return { allowed: used <= limit, used, limit, resetsAt };
 }
 
 export async function touchApiKey(id: string): Promise<void> {

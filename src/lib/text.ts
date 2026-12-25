@@ -194,35 +194,44 @@ export function normalizeText(input: string): string {
     .replace(/\s+/g, " ");
 }
 
+// Precompiled and cached: stemming is called for every token of every prepared
+// skill, so recompiling regexes or repeating work on the same vocabulary is expensive.
+const STEM_RULES: Array<[RegExp, string]> = [
+  [/ational$/, "ate"],
+  [/tional$/, "tion"],
+  [/ization$/, "ize"],
+  [/isation$/, "ize"],
+  [/iveness$/, "ive"],
+  [/fulness$/, "ful"],
+  [/ousness$/, "ous"],
+  [/keiten$/, ""],
+  [/heiten$/, ""],
+  [/schaften$/, ""],
+  [/ungen$/, ""],
+  [/ung$/, ""],
+  [/keit$/, ""],
+  [/heit$/, ""],
+  [/lich$/, ""],
+  [/isch$/, ""],
+  [/ing$/, ""],
+  [/edly$/, ""],
+  [/ies$/, "y"],
+  [/ied$/, "y"],
+  [/ed$/, ""],
+  [/es$/, ""],
+  [/s$/, ""],
+];
+
+const globalForStemCache = globalThis as unknown as { __skilldeskStemCache?: Map<string, string> };
+const stemCache = globalForStemCache.__skilldeskStemCache ?? new Map<string, string>();
+globalForStemCache.__skilldeskStemCache = stemCache;
+
 export function stemToken(token: string): string {
   if (token.length <= 4) return token;
+  const cached = stemCache.get(token);
+  if (cached !== undefined) return cached;
   let t = token;
-  const rules: Array<[RegExp, string]> = [
-    [/ational$/, "ate"],
-    [/tional$/, "tion"],
-    [/ization$/, "ize"],
-    [/isation$/, "ize"],
-    [/iveness$/, "ive"],
-    [/fulness$/, "ful"],
-    [/ousness$/, "ous"],
-    [/keiten$/, ""],
-    [/heiten$/, ""],
-    [/schaften$/, ""],
-    [/ungen$/, ""],
-    [/ung$/, ""],
-    [/keit$/, ""],
-    [/heit$/, ""],
-    [/lich$/, ""],
-    [/isch$/, ""],
-    [/ing$/, ""],
-    [/edly$/, ""],
-    [/ies$/, "y"],
-    [/ied$/, "y"],
-    [/ed$/, ""],
-    [/es$/, ""],
-    [/s$/, ""],
-  ];
-  for (const [pattern, replacement] of rules) {
+  for (const [pattern, replacement] of STEM_RULES) {
     if (pattern.test(t)) {
       const next = t.replace(pattern, replacement);
       if (next.length >= 3) {
@@ -231,6 +240,8 @@ export function stemToken(token: string): string {
       }
     }
   }
+  if (stemCache.size >= 50_000) stemCache.clear();
+  stemCache.set(token, t);
   return t;
 }
 
@@ -393,7 +404,8 @@ export function buildSearchText(fields: {
 }
 
 export function trigramSet(input: string): Set<string> {
-  const s = ` ${normalizeText(input)} `;
+  const normalized = /^[a-z0-9 ]+$/.test(input) ? input : normalizeText(input);
+  const s = ` ${normalized} `;
   const grams = new Set<string>();
   if (s.length < 3) {
     if (s.trim()) grams.add(s.trim());

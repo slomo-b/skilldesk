@@ -1,4 +1,4 @@
-import { client } from "./db";
+import { client, getLibraryRevision } from "./db";
 import {
   filterPrepared,
   prepareSkill,
@@ -225,9 +225,45 @@ interface PreparedCacheEntry {
 
 const globalForSearch = globalThis as unknown as {
   __skilldeskPreparedCache?: Map<string, PreparedCacheEntry>;
+  __skilldeskPreparedWarm?: { started: boolean; running: boolean; revision: number | null; lastCheckAt: number };
 };
 const preparedCache = globalForSearch.__skilldeskPreparedCache ?? new Map<string, PreparedCacheEntry>();
 globalForSearch.__skilldeskPreparedCache = preparedCache;
+const warmState = globalForSearch.__skilldeskPreparedWarm ?? { started: false, running: false, revision: null, lastCheckAt: 0 };
+globalForSearch.__skilldeskPreparedWarm = warmState;
+
+/**
+ * Warms the per-skill prepared token sets in the background. Without this, a
+ * cold candidate set costs ~4 ms of tokenisation per skill on the request path;
+ * with a warm cache only scoring and the lightweight DB query remain.
+ */
+async function warmPreparedCache(): Promise<void> {
+  if (warmState.running) return;
+  warmState.running = true;
+  try {
+    const revision = await getLibraryRevision();
+    if (warmState.revision === revision && preparedCache.size > 0) return;
+    const rows = await client<RawSkillRow[]>`SELECT * FROM skills WHERE status = 'active' ORDER BY slug`;
+    for (let i = 0; i < rows.length; i += 1) {
+      getPreparedSkill(rawRowToSkillDoc(rows[i]));
+      if (i % 50 === 49) await new Promise((resolve) => setImmediate(resolve));
+    }
+    warmState.revision = revision;
+  } catch (error) {
+    console.error("prepared cache warm failed", error instanceof Error ? error.message : error);
+  } finally {
+    warmState.running = false;
+  }
+}
+
+function ensurePreparedCacheWarm(): void {
+  if (warmState.running) return;
+  const now = Date.now();
+  if (warmState.started && now - warmState.lastCheckAt < 10 * 60_000) return;
+  warmState.started = true;
+  warmState.lastCheckAt = now;
+  void warmPreparedCache();
+}
 
 /**
  * Preparing a skill tokenises its fields and builds trigram sets. That work is
@@ -259,6 +295,7 @@ export async function searchLibrary(params: SearchParams): Promise<SearchRespons
   if (!q) {
     return { query: q, mode, analysis, hits: [], totalRanked: 0, candidatesScored: 0, tookMs: 0 };
   }
+  ensurePreparedCacheWarm();
   const docs = await fetchCandidates(q, analysis, filters);
   const prepared = docs.map(getPreparedSkill);
   const ranked = searchPreparedSkills(prepared, q, { mode, limit: 500 }).hits.map((hit, index) => ({

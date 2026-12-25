@@ -100,7 +100,7 @@ export const PLANS: Record<PlanId, PlanDef> = {
   },
 };
 
-export const PLAN_LIST: PlanDef[] = [PLANS.free, PLANS.pro, PLANS.team];
+export const PLAN_LIST: PlanDef[] = [PLANS.free, PLANS.starter, PLANS.pro, PLANS.team];
 
 export function getPlan(planId: string | null | undefined): PlanDef {
   if (planId === "starter" || planId === "pro" || planId === "team") return PLANS[planId];

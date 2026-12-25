@@ -23,6 +23,7 @@ import {
   mean,
   percentile,
   sleep,
+  type BenchmarkSplit,
   type RankingMetrics,
 } from "./benchmark-utils";
 
@@ -115,7 +116,9 @@ async function main(): Promise<void> {
   const modelId = arg("model", "Xenova/multilingual-e5-small")!;
   const outPath = arg("out", `benchmarks/results/embeddings-${modelSlug(modelId)}.json`)!;
   const benchmarkPath = arg("benchmark", "benchmarks/routing-tasks.json")!;
-  const tasks = loadBenchmark(benchmarkPath);
+  const splitArg = (arg("split", "all") ?? "all") as BenchmarkSplit;
+  const split: BenchmarkSplit = splitArg === "dev" || splitArg === "test" ? splitArg : "all";
+  const tasks = loadBenchmark(benchmarkPath, split);
   const { client } = await import("../src/lib/db");
   const { searchLibrary } = await import("../src/lib/search");
   const { routeTask } = await import("../src/lib/routing");
@@ -168,6 +171,7 @@ async function main(): Promise<void> {
       id: string;
       lang: string;
       category: string;
+      split?: "dev" | "test";
       expectedSlugs: string[];
       embeddingDirect: RankingMetrics;
       embeddingHybrid: RankingMetrics;
@@ -221,6 +225,7 @@ async function main(): Promise<void> {
           id: task.id,
           lang: task.lang,
           category: task.category,
+          split: task.split,
           expectedSlugs: task.expectedSlugs,
           embeddingDirect: evaluateRanking(embeddingSlugs, task.expectedSlugs),
           embeddingHybrid: evaluateRanking(
@@ -252,6 +257,7 @@ async function main(): Promise<void> {
           id: task.id,
           lang: task.lang,
           category: task.category,
+          split: task.split,
           expectedSlugs: task.expectedSlugs,
           embeddingDirect: { top1: 0, top3: 0, top5: 0, recall20: 0, mrr: 0 },
           embeddingHybrid: { top1: 0, top3: 0, top5: 0, recall20: 0, mrr: 0 },
@@ -276,10 +282,12 @@ async function main(): Promise<void> {
     const ok = rows.filter((row) => !row.error);
     const byCategory = new Map<string, typeof ok>();
     const byLang = new Map<string, typeof ok>();
+    const bySplit = new Map<string, typeof ok>();
     for (const row of ok) {
       for (const [map, key] of [
         [byCategory, row.category],
         [byLang, row.lang],
+        [bySplit, row.split ?? "all"],
       ] as const) {
         const list = map.get(key) ?? [];
         list.push(row);
@@ -300,6 +308,7 @@ async function main(): Promise<void> {
       dim: vectors[0]?.length ?? 0,
       skills: docs.length,
       tasks: tasks.length,
+      split,
       evaluated: ok.length,
       errors: rows.length - ok.length,
       overall: summarize(ok),
@@ -308,6 +317,9 @@ async function main(): Promise<void> {
       ),
       byLang: Object.fromEntries(
         [...byLang.entries()].map(([lang, list]) => [lang, { count: list.length, ...summarize(list) }]),
+      ),
+      bySplit: Object.fromEntries(
+        [...bySplit.entries()].map(([key, list]) => [key, { count: list.length, ...summarize(list) }]),
       ),
       latency: {
         queryEmbedMs: {

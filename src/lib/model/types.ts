@@ -1,7 +1,10 @@
 export const MODEL_KIND = "skillrank-hash-mlp-v1";
 export const MODEL_LABEL = "SkillRank";
 export const TEXT_DIM = 2048;
-export const RANKER_INPUTS = 14;
+/** Lexical/classifier/feedback features before optional embedding features. */
+export const BASE_RANKER_INPUTS = 19;
+/** Full feature vector: 19 base + 4 embedding similarity/gap/margin features. */
+export const RANKER_INPUTS = 23;
 export const RANKER_HIDDEN = 16;
 
 export interface SkillExample {
@@ -30,6 +33,10 @@ export interface ValidationMetrics {
   top3: number;
   mrr: number;
   logLoss: number;
+  /** Expected calibration error of top-1 confidence (10 bins). */
+  ece?: number;
+  /** Brier score of top-1 correctness. */
+  brier?: number;
 }
 
 export interface ModelGateCheck {
@@ -59,8 +66,17 @@ export interface ModelMetrics {
   };
   averageCandidates: number;
   temperature: number;
+  /** True when semantic embedding features/candidates were available during training. */
+  embeddingFeatures?: boolean;
   /** Quality gate comparison against the previously active model (auto-training). */
   gate?: ModelGateResult;
+}
+
+export interface EmbeddingFeatureContext {
+  similarityBySlug: Map<string, number>;
+  rankScoreBySlug: Map<string, number>;
+  topSimilarity: number;
+  margin: number;
 }
 
 export interface ScoreThresholds {

@@ -1,0 +1,5584 @@
+{
+  "summary": {
+    "tasks": 107,
+    "split": "all",
+    "evaluated": 107,
+    "errors": 0,
+    "skillrank": {
+      "count": 107,
+      "top1": 0.8598130841121495,
+      "top3": 0.9345794392523364,
+      "top5": 0.9439252336448598,
+      "recall20": 0.9719626168224299,
+      "mrr": 0.900255896751224
+    },
+    "retrieval": {
+      "count": 107,
+      "top1": 0.822429906542056,
+      "top3": 0.9345794392523364,
+      "top5": 0.9439252336448598,
+      "recall20": 0.9532710280373832,
+      "mrr": 0.8777258566978192
+    },
+    "bySplit": {
+      "dev": {
+        "count": 71,
+        "skillrank": {
+          "count": 71,
+          "top1": 0.8732394366197183,
+          "top3": 0.9577464788732394,
+          "top5": 0.9577464788732394,
+          "recall20": 0.9859154929577465,
+          "mrr": 0.914570757880617
+        },
+        "retrieval": {
+          "count": 71,
+          "top1": 0.8309859154929577,
+          "top3": 0.9436619718309859,
+          "top5": 0.9577464788732394,
+          "recall20": 0.971830985915493,
+          "mrr": 0.8884976525821595
+        }
+      },
+      "test": {
+        "count": 36,
+        "skillrank": {
+          "count": 36,
+          "top1": 0.8333333333333334,
+          "top3": 0.8888888888888888,
+          "top5": 0.9166666666666666,
+          "recall20": 0.9444444444444444,
+          "mrr": 0.8720238095238095
+        },
+        "retrieval": {
+          "count": 36,
+          "top1": 0.8055555555555556,
+          "top3": 0.9166666666666666,
+          "top5": 0.9166666666666666,
+          "recall20": 0.9166666666666666,
+          "mrr": 0.8564814814814814
+        }
+      }
+    },
+    "latency": {
+      "routeTotalMs": {
+        "p50": 214.74,
+        "p95": 639.31,
+        "mean": 289.014953271028
+      },
+      "routeRetrievalMs": {
+        "p50": 199.85,
+        "p95": 556.91,
+        "mean": 245.5185046728972
+      },
+      "routeDecisionMs": {
+        "p50": 12.2,
+        "p95": 74.34,
+        "mean": 25.95560747663551
+      },
+      "searchTookMs": {
+        "p50": 167.8,
+        "p95": 287,
+        "mean": 177.4691588785047
+      }
+    },
+    "byCategory": {
+      "web": {
+        "count": 8,
+        "skillrank": {
+          "count": 8,
+          "top1": 0.875,
+          "top3": 1,
+          "top5": 1,
+          "recall20": 1,
+          "mrr": 0.9166666666666666
+        },
+        "retrieval": {
+          "count": 8,
+          "top1": 0.75,
+          "top3": 1,
+          "top5": 1,
+          "recall20": 1,
+          "mrr": 0.8541666666666666
+        }
+      },
+      "software": {
+        "count": 8,
+        "skillrank": {
+          "count": 8,
+          "top1": 0.625,
+          "top3": 0.75,
+          "top5": 0.75,
+          "recall20": 0.875,
+          "mrr": 0.703125
+        },
+        "retrieval": {
+          "count": 8,
+          "top1": 0.625,
+          "top3": 0.75,
+          "top5": 0.875,
+          "recall20": 0.875,
+          "mrr": 0.71875
+        }
+      },
+      "ai": {
+        "count": 12,
+        "skillrank": {
+          "count": 12,
+          "top1": 0.6666666666666666,
+          "top3": 0.9166666666666666,
+          "top5": 0.9166666666666666,
+          "recall20": 1,
+          "mrr": 0.7896825396825395
+        },
+        "retrieval": {
+          "count": 12,
+          "top1": 0.6666666666666666,
+          "top3": 0.9166666666666666,
+          "top5": 0.9166666666666666,
+          "recall20": 0.9166666666666666,
+          "mrr": 0.7777777777777777
+        }
+      },
+      "data": {
+        "count": 12,
+        "skillrank": {
+          "count": 12,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1,
+          "recall20": 1,
+          "mrr": 1
+        },
+        "retrieval": {
+          "count": 12,
+          "top1": 0.9166666666666666,
+          "top3": 1,
+          "top5": 1,
+          "recall20": 1,
+          "mrr": 0.9583333333333334
+        }
+      },
+      "devops": {
+        "count": 14,
+        "skillrank": {
+          "count": 14,
+          "top1": 0.8571428571428571,
+          "top3": 0.9285714285714286,
+          "top5": 0.9285714285714286,
+          "recall20": 1,
+          "mrr": 0.9030612244897959
+        },
+        "retrieval": {
+          "count": 14,
+          "top1": 0.8571428571428571,
+          "top3": 0.9285714285714286,
+          "top5": 0.9285714285714286,
+          "recall20": 1,
+          "mrr": 0.9047619047619048
+        }
+      },
+      "business": {
+        "count": 14,
+        "skillrank": {
+          "count": 14,
+          "top1": 0.9285714285714286,
+          "top3": 1,
+          "top5": 1,
+          "recall20": 1,
+          "mrr": 0.9642857142857143
+        },
+        "retrieval": {
+          "count": 14,
+          "top1": 0.9285714285714286,
+          "top3": 1,
+          "top5": 1,
+          "recall20": 1,
+          "mrr": 0.9642857142857143
+        }
+      },
+      "design": {
+        "count": 14,
+        "skillrank": {
+          "count": 14,
+          "top1": 0.9285714285714286,
+          "top3": 0.9285714285714286,
+          "top5": 1,
+          "recall20": 1,
+          "mrr": 0.9464285714285714
+        },
+        "retrieval": {
+          "count": 14,
+          "top1": 0.7857142857142857,
+          "top3": 0.9285714285714286,
+          "top5": 0.9285714285714286,
+          "recall20": 0.9285714285714286,
+          "mrr": 0.8452380952380951
+        }
+      },
+      "mobile": {
+        "count": 16,
+        "skillrank": {
+          "count": 16,
+          "top1": 0.9375,
+          "top3": 1,
+          "top5": 1,
+          "recall20": 1,
+          "mrr": 0.96875
+        },
+        "retrieval": {
+          "count": 16,
+          "top1": 0.9375,
+          "top3": 1,
+          "top5": 1,
+          "recall20": 1,
+          "mrr": 0.96875
+        }
+      },
+      "qa": {
+        "count": 9,
+        "skillrank": {
+          "count": 9,
+          "top1": 0.7777777777777778,
+          "top3": 0.7777777777777778,
+          "top5": 0.7777777777777778,
+          "recall20": 0.7777777777777778,
+          "mrr": 0.7777777777777778
+        },
+        "retrieval": {
+          "count": 9,
+          "top1": 0.7777777777777778,
+          "top3": 0.7777777777777778,
+          "top5": 0.7777777777777778,
+          "recall20": 0.7777777777777778,
+          "mrr": 0.7777777777777778
+        }
+      }
+    },
+    "misses": [
+      {
+        "id": "web-07",
+        "expected": [
+          "accelint-nextjs-best-practices"
+        ],
+        "actual": "performance-optimization-2",
+        "decision": "review",
+        "confidence": 0.4233,
+        "mrrRank": 3
+      },
+      {
+        "id": "software-01",
+        "expected": [
+          "writing-plans"
+        ],
+        "actual": "accelint-qrspi-propose",
+        "decision": "review",
+        "confidence": 0.4398,
+        "mrrRank": 2
+      },
+      {
+        "id": "software-07",
+        "expected": [
+          "deprecation-and-migration"
+        ],
+        "actual": "eas-update",
+        "decision": "no_match",
+        "confidence": 0.1283,
+        "mrrRank": 8
+      },
+      {
+        "id": "software-08",
+        "expected": [
+          "pr"
+        ],
+        "actual": "git-workflow-and-versioning",
+        "decision": "review",
+        "confidence": 0.3927,
+        "mrrRank": null
+      },
+      {
+        "id": "ai-04",
+        "expected": [
+          "speech"
+        ],
+        "actual": "accelint-readme-writer",
+        "decision": "review",
+        "confidence": 0.2974,
+        "mrrRank": 7
+      },
+      {
+        "id": "ai-06",
+        "expected": [
+          "accelint-prompt-manager"
+        ],
+        "actual": "accelint-eval-architect",
+        "decision": "review",
+        "confidence": 0.3004,
+        "mrrRank": 2
+      },
+      {
+        "id": "ai-07",
+        "expected": [
+          "accelint-eval-architect"
+        ],
+        "actual": "design",
+        "decision": "review",
+        "confidence": 0.3672,
+        "mrrRank": 3
+      },
+      {
+        "id": "ai-09",
+        "expected": [
+          "openai-docs"
+        ],
+        "actual": "claude-api",
+        "decision": "routed",
+        "confidence": 0.4815,
+        "mrrRank": 2
+      },
+      {
+        "id": "devops-09",
+        "expected": [
+          "building-incident-response-playbook"
+        ],
+        "actual": "conducting-cloud-incident-response",
+        "decision": "routed",
+        "confidence": 0.6915,
+        "mrrRank": 2
+      },
+      {
+        "id": "devops-13",
+        "expected": [
+          "azure-appservice-deploy"
+        ],
+        "actual": "azure-diagnostics",
+        "decision": "routed",
+        "confidence": 0.5088,
+        "mrrRank": 7
+      },
+      {
+        "id": "business-13",
+        "expected": [
+          "rfp-responder"
+        ],
+        "actual": "accelint-security-best-practices",
+        "decision": "review",
+        "confidence": 0.2844,
+        "mrrRank": 2
+      },
+      {
+        "id": "design-05",
+        "expected": [
+          "humanizer",
+          "taste-copywriting"
+        ],
+        "actual": "copywriting",
+        "decision": "review",
+        "confidence": 0.2478,
+        "mrrRank": 4
+      },
+      {
+        "id": "mobile-07",
+        "expected": [
+          "godot-shaders"
+        ],
+        "actual": "shader-programming",
+        "decision": "routed",
+        "confidence": 0.4771,
+        "mrrRank": 2
+      },
+      {
+        "id": "qa-05",
+        "expected": [
+          "systematic-debugging",
+          "debugging-and-error-recovery",
+          "diagnosing-bugs"
+        ],
+        "actual": "ci-cd-and-automation",
+        "decision": "review",
+        "confidence": 0.2965,
+        "mrrRank": null
+      },
+      {
+        "id": "qa-09",
+        "expected": [
+          "systematic-debugging",
+          "debugging-and-error-recovery",
+          "diagnosing-bugs"
+        ],
+        "actual": "golive",
+        "decision": "review",
+        "confidence": 0.3489,
+        "mrrRank": null
+      }
+    ],
+    "generatedAt": "2026-12-25T16:00:04.628Z"
+  },
+  "rows": [
+    {
+      "id": "web-01",
+      "lang": "en",
+      "category": "web",
+      "split": "dev",
+      "task": "Our Next.js App Router dashboard got slow after we added server components; review bundle size and rendering waterfalls.",
+      "expectedSlugs": [
+        "accelint-nextjs-best-practices"
+      ],
+      "decision": "review",
+      "confidence": 0.4423,
+      "topSlug": "accelint-nextjs-best-practices",
+      "rankedSlugs": [
+        "accelint-nextjs-best-practices",
+        "accelint-react-best-practices",
+        "performance-optimization-2",
+        "accelint-tanstack-query-best-practices",
+        "ui-ux-pro-max",
+        "pixijs-rendering",
+        "eas-observe",
+        "eas-hosting",
+        "browser-testing-with-devtools",
+        "expo-overview"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 1655.37,
+        "decisionMs": 58.31,
+        "totalMs": 3585.6
+      },
+      "searchTookMs": 217.1,
+      "candidatesEvaluated": 43,
+      "candidatesScored": 101
+    },
+    {
+      "id": "web-02",
+      "lang": "en",
+      "category": "web",
+      "split": "dev",
+      "task": "Why does this React list re-render every time the parent state changes, and how should I memoize it?",
+      "expectedSlugs": [
+        "accelint-react-best-practices"
+      ],
+      "decision": "review",
+      "confidence": 0.4203,
+      "topSlug": "accelint-react-best-practices",
+      "rankedSlugs": [
+        "accelint-react-best-practices",
+        "accelint-react-testing",
+        "performance-optimization-2",
+        "game-ai",
+        "ui-widget-developer",
+        "accelint-tanstack-query-best-practices",
+        "frontend-ui-engineering",
+        "phaser-core",
+        "expo-data-fetching",
+        "expo-animation"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 288.16,
+        "decisionMs": 11.35,
+        "totalMs": 299.57
+      },
+      "searchTookMs": 124,
+      "candidatesEvaluated": 42,
+      "candidatesScored": 99
+    },
+    {
+      "id": "web-03",
+      "lang": "en",
+      "category": "web",
+      "split": "dev",
+      "task": "Set up TanStack Query mutations with optimistic updates and proper cache invalidation for our checkout page.",
+      "expectedSlugs": [
+        "accelint-tanstack-query-best-practices"
+      ],
+      "decision": "routed",
+      "confidence": 0.995,
+      "topSlug": "accelint-tanstack-query-best-practices",
+      "rankedSlugs": [
+        "accelint-tanstack-query-best-practices",
+        "accelint-react-testing",
+        "performance-optimization-2",
+        "eas-update-insights",
+        "azure-reliability",
+        "seo-audit",
+        "alterlab-cbioportal",
+        "expo-data-fetching",
+        "implementing-devsecops-security-scanning",
+        "skill-improve"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 160.6,
+        "decisionMs": 10.96,
+        "totalMs": 171.62
+      },
+      "searchTookMs": 125,
+      "candidatesEvaluated": 49,
+      "candidatesScored": 95
+    },
+    {
+      "id": "web-04",
+      "lang": "en",
+      "category": "web",
+      "split": "test",
+      "task": "Audit our checkout form against WCAG 2.2 AA and fix keyboard focus, labels, and contrast failures.",
+      "expectedSlugs": [
+        "accessibility-engineering"
+      ],
+      "decision": "review",
+      "confidence": 0.3468,
+      "topSlug": "accessibility-engineering",
+      "rankedSlugs": [
+        "accessibility-engineering",
+        "design-qa",
+        "ui-ux-pro-max",
+        "accelint-security-best-practices",
+        "frontend-ui-engineering",
+        "accelint-ts-documentation",
+        "frontend-design-review",
+        "web-perf",
+        "continuous-llm-red-teaming-with-promptfoo",
+        "implementing-vulnerability-remediation-sla"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 146.52,
+        "decisionMs": 8.86,
+        "totalMs": 155.46
+      },
+      "searchTookMs": 111,
+      "candidatesEvaluated": 46,
+      "candidatesScored": 96
+    },
+    {
+      "id": "web-05",
+      "lang": "en",
+      "category": "web",
+      "split": "test",
+      "task": "Find the main JavaScript performance bottlenecks in our TypeScript frontend using V8 profiling.",
+      "expectedSlugs": [
+        "accelint-ts-performance"
+      ],
+      "decision": "routed",
+      "confidence": 0.7174,
+      "topSlug": "accelint-ts-performance",
+      "rankedSlugs": [
+        "accelint-ts-performance",
+        "performance-optimization-2",
+        "perf-profile",
+        "accelint-ts-best-practices",
+        "accelint-ts-testing",
+        "accelint-nextjs-best-practices",
+        "performance-optimization",
+        "accelint-react-best-practices",
+        "ui-ux-pro-max",
+        "workers-profiling"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "routeTimings": {
+        "retrievalMs": 132.15,
+        "decisionMs": 14.42,
+        "totalMs": 146.61
+      },
+      "searchTookMs": 89,
+      "candidatesEvaluated": 37,
+      "candidatesScored": 89
+    },
+    {
+      "id": "web-06",
+      "lang": "de",
+      "category": "web",
+      "split": "dev",
+      "task": "Entwirf eine stabile REST-API und saubere Modulgrenzen für unser Bestellsystem, damit wir das Interface später nicht brechen.",
+      "expectedSlugs": [
+        "api-and-interface-design"
+      ],
+      "decision": "review",
+      "confidence": 0.3681,
+      "topSlug": "api-and-interface-design",
+      "rankedSlugs": [
+        "api-and-interface-design",
+        "frontend-design-review",
+        "tamarind",
+        "audio-design",
+        "adaptyv",
+        "godot-ui-control",
+        "implementing-api-key-security-controls",
+        "expo-native-ui",
+        "implementing-api-abuse-detection-with-rate-limiting",
+        "dart-build-cli-app"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 136.86,
+        "decisionMs": 10.72,
+        "totalMs": 147.68
+      },
+      "searchTookMs": 92.9,
+      "candidatesEvaluated": 45,
+      "candidatesScored": 96
+    },
+    {
+      "id": "web-07",
+      "lang": "de",
+      "category": "web",
+      "split": "dev",
+      "task": "Unsere Next.js Seite hat schlechte Core Web Vitals und zu viel Client-JavaScript. Wie können wir sie beschleunigen?",
+      "expectedSlugs": [
+        "accelint-nextjs-best-practices"
+      ],
+      "decision": "review",
+      "confidence": 0.4233,
+      "topSlug": "performance-optimization-2",
+      "rankedSlugs": [
+        "performance-optimization-2",
+        "web-perf",
+        "accelint-nextjs-best-practices",
+        "accelint-react-best-practices",
+        "accelint-ts-performance",
+        "browser-testing-with-devtools",
+        "accelint-tanstack-query-best-practices",
+        "aspnet-core",
+        "performance-optimization",
+        "accelint-ts-best-practices"
+      ],
+      "mrrRank": 3,
+      "metrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.3333333333333333
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.3333333333333333
+      },
+      "routeTimings": {
+        "retrievalMs": 136.52,
+        "decisionMs": 7.54,
+        "totalMs": 144.14
+      },
+      "searchTookMs": 93,
+      "candidatesEvaluated": 42,
+      "candidatesScored": 95
+    },
+    {
+      "id": "web-08",
+      "lang": "en",
+      "category": "web",
+      "split": "dev",
+      "task": "I need a clean branch and commit strategy before refactoring our monorepo and opening a pull request.",
+      "expectedSlugs": [
+        "git-workflow-and-versioning"
+      ],
+      "decision": "routed",
+      "confidence": 0.463,
+      "topSlug": "git-workflow-and-versioning",
+      "rankedSlugs": [
+        "git-workflow-and-versioning",
+        "code-review-and-quality",
+        "yeet",
+        "implementing-github-advanced-security-for-code-scanning",
+        "code-simplification",
+        "implementing-infrastructure-as-code-security-scanning",
+        "security-audit",
+        "code-review-2",
+        "requesting-code-review",
+        "dart-use-pattern-matching"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 108.26,
+        "decisionMs": 7.24,
+        "totalMs": 115.55
+      },
+      "searchTookMs": 97.6,
+      "candidatesEvaluated": 46,
+      "candidatesScored": 100
+    },
+    {
+      "id": "software-01",
+      "lang": "en",
+      "category": "software",
+      "split": "dev",
+      "task": "Break this product requirement into an implementation plan with milestones and verification steps before touching code.",
+      "expectedSlugs": [
+        "writing-plans"
+      ],
+      "decision": "review",
+      "confidence": 0.4398,
+      "topSlug": "accelint-qrspi-propose",
+      "rankedSlugs": [
+        "accelint-qrspi-propose",
+        "writing-plans",
+        "incremental-implementation",
+        "code-to-prd",
+        "requesting-code-review",
+        "code-review-2",
+        "spec-driven-development",
+        "receiving-code-review",
+        "planning-and-task-breakdown",
+        "ui-ux-pro-max"
+      ],
+      "mrrRank": 2,
+      "metrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "routeTimings": {
+        "retrievalMs": 117.91,
+        "decisionMs": 4.29,
+        "totalMs": 122.27
+      },
+      "searchTookMs": 94.6,
+      "candidatesEvaluated": 39,
+      "candidatesScored": 102
+    },
+    {
+      "id": "software-02",
+      "lang": "en",
+      "category": "software",
+      "split": "dev",
+      "task": "The tests in our TypeScript package fail after a dependency upgrade; help me trace the root cause instead of guessing.",
+      "expectedSlugs": [
+        "debugging-and-error-recovery",
+        "systematic-debugging",
+        "diagnosing-bugs"
+      ],
+      "decision": "review",
+      "confidence": 0.4278,
+      "topSlug": "debugging-and-error-recovery",
+      "rankedSlugs": [
+        "debugging-and-error-recovery",
+        "test-driven-development",
+        "browser-testing-with-devtools",
+        "dart-add-unit-test",
+        "systematic-debugging",
+        "accelint-ts-testing",
+        "accelint-security-best-practices",
+        "security-audit",
+        "dart-migrate-to-checks-package",
+        "dart-generate-test-mocks"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 172.01,
+        "decisionMs": 6.3,
+        "totalMs": 178.38
+      },
+      "searchTookMs": 197.1,
+      "candidatesEvaluated": 40,
+      "candidatesScored": 100
+    },
+    {
+      "id": "software-03",
+      "lang": "en",
+      "category": "software",
+      "split": "dev",
+      "task": "A pull request has failing GitHub Actions checks and unresolved review comments. Walk me through fixing both with gh CLI.",
+      "expectedSlugs": [
+        "gh-fix-ci",
+        "gh-address-comments"
+      ],
+      "decision": "review",
+      "confidence": 0.4256,
+      "topSlug": "gh-fix-ci",
+      "rankedSlugs": [
+        "gh-fix-ci",
+        "yeet",
+        "implementing-github-advanced-security-for-code-scanning",
+        "gh-address-comments",
+        "implementing-infrastructure-as-code-security-scanning",
+        "accelint-nextjs-best-practices",
+        "security-audit",
+        "accelint-security-best-practices",
+        "accelint-qrspi-propose",
+        "verify-observability-fix"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 216.87,
+        "decisionMs": 23,
+        "totalMs": 239.95
+      },
+      "searchTookMs": 141.9,
+      "candidatesEvaluated": 42,
+      "candidatesScored": 100
+    },
+    {
+      "id": "software-04",
+      "lang": "de",
+      "category": "software",
+      "split": "test",
+      "task": "Prüfe unsere TypeScript/JavaScript Codebasis auf Sicherheitslücken und häufige Injection- oder Auth-Fehler.",
+      "expectedSlugs": [
+        "accelint-security-best-practices",
+        "security-best-practices"
+      ],
+      "decision": "review",
+      "confidence": 0.3791,
+      "topSlug": "accelint-security-best-practices",
+      "rankedSlugs": [
+        "accelint-security-best-practices",
+        "entra-app-registration",
+        "testing-for-json-web-token-vulnerabilities",
+        "applicationinsights-web-ts",
+        "security-and-hardening",
+        "testing-for-xss-vulnerabilities",
+        "supabase",
+        "auditing-mcp-servers-for-tool-poisoning",
+        "cloudflare",
+        "testing-for-open-redirect-vulnerabilities"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 249.06,
+        "decisionMs": 10.43,
+        "totalMs": 259.55
+      },
+      "searchTookMs": 143.8,
+      "candidatesEvaluated": 40,
+      "candidatesScored": 95
+    },
+    {
+      "id": "software-05",
+      "lang": "en",
+      "category": "software",
+      "split": "test",
+      "task": "I want to onboard this repository so coding agents always read our conventions and project context.",
+      "expectedSlugs": [
+        "accelint-onboard-agents"
+      ],
+      "decision": "routed",
+      "confidence": 0.4773,
+      "topSlug": "accelint-onboard-agents",
+      "rankedSlugs": [
+        "accelint-onboard-agents",
+        "wiki-agents-md",
+        "unreal-mcp",
+        "accelint-onboard-openspec",
+        "onboard",
+        "pi-agent",
+        "context-engineering",
+        "skill-creator-3",
+        "continual-learning",
+        "assess-observability-health"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 215.4,
+        "decisionMs": 10.39,
+        "totalMs": 225.82
+      },
+      "searchTookMs": 151.3,
+      "candidatesEvaluated": 39,
+      "candidatesScored": 101
+    },
+    {
+      "id": "software-06",
+      "lang": "en",
+      "category": "software",
+      "split": "dev",
+      "task": "Create a CLI tool from this OpenAPI spec with typed commands and consistent error handling.",
+      "expectedSlugs": [
+        "cli-creator"
+      ],
+      "decision": "review",
+      "confidence": 0.4201,
+      "topSlug": "cli-creator",
+      "rankedSlugs": [
+        "cli-creator",
+        "accelint-qrspi-propose",
+        "dart-build-cli-app",
+        "spec-to-repo",
+        "obsidian-cli",
+        "debugging-and-error-recovery",
+        "sentry",
+        "supabase",
+        "wrangler",
+        "testing-api-security-with-owasp-top-10"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 168.33,
+        "decisionMs": 23.38,
+        "totalMs": 191.78
+      },
+      "searchTookMs": 139.2,
+      "candidatesEvaluated": 43,
+      "candidatesScored": 102
+    },
+    {
+      "id": "software-07",
+      "lang": "de",
+      "category": "software",
+      "split": "dev",
+      "task": "Wir müssen eine alte Bibliothek schrittweise durch eine neue ersetzen, ohne alle Aufrufer gleichzeitig umzubauen.",
+      "expectedSlugs": [
+        "deprecation-and-migration"
+      ],
+      "decision": "no_match",
+      "confidence": 0.1283,
+      "topSlug": "eas-update",
+      "rankedSlugs": [
+        "eas-update",
+        "reverse-engineer-marketing",
+        "copywriting",
+        "alterlab-cbioportal",
+        "create-architecture",
+        "art-bible",
+        "code-to-prd",
+        "deprecation-and-migration",
+        "cli-creator"
+      ],
+      "mrrRank": 8,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 1,
+        "mrr": 0.125
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.25
+      },
+      "routeTimings": {
+        "retrievalMs": 76.53,
+        "decisionMs": 12.88,
+        "totalMs": 89.45
+      },
+      "searchTookMs": 58,
+      "candidatesEvaluated": 51,
+      "candidatesScored": 49
+    },
+    {
+      "id": "software-08",
+      "lang": "en",
+      "category": "software",
+      "split": "dev",
+      "task": "Write the pull request description for this branch, including summary, test plan, and risk notes.",
+      "expectedSlugs": [
+        "pr"
+      ],
+      "decision": "review",
+      "confidence": 0.3927,
+      "topSlug": "git-workflow-and-versioning",
+      "rankedSlugs": [
+        "git-workflow-and-versioning",
+        "implementing-github-advanced-security-for-code-scanning",
+        "code-review-and-quality",
+        "eas-update",
+        "security-audit",
+        "yeet",
+        "accelint-react-testing",
+        "testing-api-for-mass-assignment-vulnerability",
+        "finishing-a-development-branch",
+        "accelint-ts-audit-all"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "routeTimings": {
+        "retrievalMs": 152.1,
+        "decisionMs": 22.08,
+        "totalMs": 174.24
+      },
+      "searchTookMs": 120.2,
+      "candidatesEvaluated": 48,
+      "candidatesScored": 108
+    },
+    {
+      "id": "ai-01",
+      "lang": "en",
+      "category": "ai",
+      "split": "dev",
+      "task": "We are calling the Anthropic API from a Python service; compare current model IDs, caching options, and tool-use parameters.",
+      "expectedSlugs": [
+        "claude-api"
+      ],
+      "decision": "routed",
+      "confidence": 0.487,
+      "topSlug": "claude-api",
+      "rankedSlugs": [
+        "claude-api",
+        "azure-aigateway",
+        "alterlab-brenda",
+        "genomic-intelligence",
+        "tamarind",
+        "mcp-builder-2",
+        "azure-kubernetes",
+        "mcp-builder",
+        "microsoft-foundry",
+        "alterlab-scientific-schematics"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 172.08,
+        "decisionMs": 10.04,
+        "totalMs": 182.14
+      },
+      "searchTookMs": 125.2,
+      "candidatesEvaluated": 44,
+      "candidatesScored": 102
+    },
+    {
+      "id": "ai-02",
+      "lang": "en",
+      "category": "ai",
+      "split": "dev",
+      "task": "Build a Model Context Protocol server that exposes our database tools to an LLM client.",
+      "expectedSlugs": [
+        "mcp-builder",
+        "mcp-builder-2"
+      ],
+      "decision": "routed",
+      "confidence": 0.9615,
+      "topSlug": "mcp-builder",
+      "rankedSlugs": [
+        "mcp-builder",
+        "mcp-builder-2",
+        "claude-api",
+        "auditing-mcp-servers-for-tool-poisoning",
+        "defending-llms-with-guardrails",
+        "context-engineering",
+        "database-lookup",
+        "implementing-llm-guardrails-for-security",
+        "expo-dev-client",
+        "continuous-llm-red-teaming-with-promptfoo"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 140.66,
+        "decisionMs": 6.73,
+        "totalMs": 147.41
+      },
+      "searchTookMs": 114.8,
+      "candidatesEvaluated": 39,
+      "candidatesScored": 101
+    },
+    {
+      "id": "ai-03",
+      "lang": "en",
+      "category": "ai",
+      "split": "dev",
+      "task": "Generate a hero illustration bitmap for our landing page and edit it to match our brand palette.",
+      "expectedSlugs": [
+        "imagegen"
+      ],
+      "decision": "routed",
+      "confidence": 0.4516,
+      "topSlug": "imagegen",
+      "rankedSlugs": [
+        "imagegen",
+        "alterlab-generate-image",
+        "design-taste-frontend",
+        "landing-page-generator",
+        "frontend-design",
+        "ui-ux-pro-max",
+        "design",
+        "taste-copywriting",
+        "banner-design",
+        "alterlab-infographics"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 135.57,
+        "decisionMs": 28.91,
+        "totalMs": 164.52
+      },
+      "searchTookMs": 130.2,
+      "candidatesEvaluated": 39,
+      "candidatesScored": 94
+    },
+    {
+      "id": "ai-04",
+      "lang": "en",
+      "category": "ai",
+      "split": "test",
+      "task": "Turn this blog post into a natural-sounding English voiceover audio file.",
+      "expectedSlugs": [
+        "speech"
+      ],
+      "decision": "review",
+      "confidence": 0.2974,
+      "topSlug": "accelint-readme-writer",
+      "rankedSlugs": [
+        "accelint-readme-writer",
+        "humanizer",
+        "create-game-assets",
+        "social",
+        "godot-audio",
+        "ebitengine-game",
+        "speech",
+        "accelint-english-manager",
+        "transcribe",
+        "team-audio"
+      ],
+      "mrrRank": 7,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 1,
+        "mrr": 0.14285714285714285
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "routeTimings": {
+        "retrievalMs": 178.54,
+        "decisionMs": 15.54,
+        "totalMs": 194.14
+      },
+      "searchTookMs": 190.6,
+      "candidatesEvaluated": 46,
+      "candidatesScored": 101
+    },
+    {
+      "id": "ai-05",
+      "lang": "en",
+      "category": "ai",
+      "split": "test",
+      "task": "Transcribe this customer interview recording with speaker diarization and timestamps.",
+      "expectedSlugs": [
+        "transcribe"
+      ],
+      "decision": "review",
+      "confidence": 0.4223,
+      "topSlug": "transcribe",
+      "rankedSlugs": [
+        "transcribe",
+        "product-manager-toolkit",
+        "customer-research",
+        "meeting-analyzer",
+        "market-research-reports",
+        "constraint-driven-development",
+        "sales-enablement",
+        "interview-me",
+        "video",
+        "alterlab-clinicaltrials"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 206.32,
+        "decisionMs": 15.59,
+        "totalMs": 221.95
+      },
+      "searchTookMs": 209.9,
+      "candidatesEvaluated": 44,
+      "candidatesScored": 104
+    },
+    {
+      "id": "ai-06",
+      "lang": "de",
+      "category": "ai",
+      "split": "dev",
+      "task": "Formuliere meine vage Prompt-Idee in einen klaren, ausführbaren Prompt mit Kontext, Ziel und Ausgabebedingungen um.",
+      "expectedSlugs": [
+        "accelint-prompt-manager"
+      ],
+      "decision": "review",
+      "confidence": 0.3004,
+      "topSlug": "accelint-eval-architect",
+      "rankedSlugs": [
+        "accelint-eval-architect",
+        "accelint-prompt-manager",
+        "claude-api",
+        "implementing-llm-guardrails-for-security",
+        "defending-llms-with-guardrails",
+        "pi-agent",
+        "microsoft-foundry",
+        "openai-docs",
+        "m365-agent-evaluator",
+        "continuous-llm-red-teaming-with-promptfoo"
+      ],
+      "mrrRank": 2,
+      "metrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "routeTimings": {
+        "retrievalMs": 446.73,
+        "decisionMs": 10.92,
+        "totalMs": 457.71
+      },
+      "searchTookMs": 165.3,
+      "candidatesEvaluated": 44,
+      "candidatesScored": 96
+    },
+    {
+      "id": "ai-07",
+      "lang": "en",
+      "category": "ai",
+      "split": "dev",
+      "task": "Design a repeatable evaluation suite for our agent skill, including test cases and pass/fail criteria.",
+      "expectedSlugs": [
+        "accelint-eval-architect"
+      ],
+      "decision": "review",
+      "confidence": 0.3672,
+      "topSlug": "design",
+      "rankedSlugs": [
+        "design",
+        "m365-agent-evaluator",
+        "accelint-eval-architect",
+        "arbor",
+        "skill-creator",
+        "imagegen",
+        "game-ai",
+        "ui-ux-pro-max",
+        "ebitengine-game",
+        "accelint-design-foundation"
+      ],
+      "mrrRank": 3,
+      "metrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.3333333333333333
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.3333333333333333
+      },
+      "routeTimings": {
+        "retrievalMs": 265.32,
+        "decisionMs": 11.81,
+        "totalMs": 277.17
+      },
+      "searchTookMs": 190,
+      "candidatesEvaluated": 40,
+      "candidatesScored": 99
+    },
+    {
+      "id": "ai-08",
+      "lang": "en",
+      "category": "ai",
+      "split": "dev",
+      "task": "Create a new reusable skill for our coding agent and measure whether it actually improves task performance.",
+      "expectedSlugs": [
+        "skill-creator",
+        "skill-creator-2",
+        "skill-creator-3"
+      ],
+      "decision": "review",
+      "confidence": 0.4383,
+      "topSlug": "skill-creator",
+      "rankedSlugs": [
+        "skill-creator",
+        "unreal-mcp",
+        "accelint-ts-performance",
+        "accelint-skill-manager",
+        "pi-agent",
+        "troubleshoot-observability",
+        "accelint-eval-architect",
+        "arbor",
+        "assess-observability-health",
+        "skill-creator-3"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 174.45,
+        "decisionMs": 7.65,
+        "totalMs": 182.14
+      },
+      "searchTookMs": 138.6,
+      "candidatesEvaluated": 39,
+      "candidatesScored": 102
+    },
+    {
+      "id": "ai-09",
+      "lang": "en",
+      "category": "ai",
+      "split": "test",
+      "task": "Check the current OpenAI API docs for Responses API streaming and model migration guidance.",
+      "expectedSlugs": [
+        "openai-docs"
+      ],
+      "decision": "routed",
+      "confidence": 0.4815,
+      "topSlug": "claude-api",
+      "rankedSlugs": [
+        "claude-api",
+        "openai-docs",
+        "pi-agent",
+        "mcp-builder",
+        "chatgpt-apps",
+        "podcast-generation",
+        "open-notebook",
+        "documentation-and-adrs",
+        "azure-aigateway",
+        "cloudflare-one"
+      ],
+      "mrrRank": 2,
+      "metrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "routeTimings": {
+        "retrievalMs": 178.2,
+        "decisionMs": 30.51,
+        "totalMs": 208.73
+      },
+      "searchTookMs": 180.8,
+      "candidatesEvaluated": 45,
+      "candidatesScored": 104
+    },
+    {
+      "id": "ai-10",
+      "lang": "de",
+      "category": "ai",
+      "split": "test",
+      "task": "Ich will den Pi Coding Agent installieren und konfigurieren; welche Befehle und Konfigurationsdateien brauche ich?",
+      "expectedSlugs": [
+        "pi-agent"
+      ],
+      "decision": "review",
+      "confidence": 0.396,
+      "topSlug": "pi-agent",
+      "rankedSlugs": [
+        "pi-agent",
+        "continual-learning",
+        "unreal-mcp",
+        "game-ai",
+        "wiki-agents-md",
+        "unity-navmesh",
+        "skill-creator-3",
+        "accelint-eval-architect",
+        "transformers",
+        "claude-api"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 202.29,
+        "decisionMs": 9.27,
+        "totalMs": 211.6
+      },
+      "searchTookMs": 179.4,
+      "candidatesEvaluated": 45,
+      "candidatesScored": 102
+    },
+    {
+      "id": "ai-11",
+      "lang": "en",
+      "category": "ai",
+      "split": "dev",
+      "task": "Set up Azure AI Search and Document Intelligence for a document-grounded assistant.",
+      "expectedSlugs": [
+        "azure-ai",
+        "foundry-iq"
+      ],
+      "decision": "routed",
+      "confidence": 0.9608,
+      "topSlug": "azure-ai",
+      "rankedSlugs": [
+        "azure-ai",
+        "foundry-iq",
+        "azure-prepare",
+        "discover-azure-skills",
+        "azure-search-nav",
+        "skill-creator-3",
+        "azure-deploy",
+        "airunway-aks-setup",
+        "markitdown",
+        "m365-agent-evaluator"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 161.13,
+        "decisionMs": 9.86,
+        "totalMs": 171.02
+      },
+      "searchTookMs": 124.3,
+      "candidatesEvaluated": 44,
+      "candidatesScored": 97
+    },
+    {
+      "id": "ai-12",
+      "lang": "en",
+      "category": "ai",
+      "split": "dev",
+      "task": "Make our project documentation LLM-friendly by generating llms.txt and llms-full.txt files.",
+      "expectedSlugs": [
+        "wiki-llms-txt"
+      ],
+      "decision": "routed",
+      "confidence": 0.6287,
+      "topSlug": "wiki-llms-txt",
+      "rankedSlugs": [
+        "wiki-llms-txt",
+        "wiki-agents-md",
+        "mcp-builder",
+        "ai-seo",
+        "implementing-llm-guardrails-for-security",
+        "claude-api",
+        "defending-llms-with-guardrails",
+        "accelint-english-manager",
+        "mcp-builder-2",
+        "hatch-pet"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 193.62,
+        "decisionMs": 45.6,
+        "totalMs": 239.47
+      },
+      "searchTookMs": 122.8,
+      "candidatesEvaluated": 45,
+      "candidatesScored": 99
+    },
+    {
+      "id": "data-01",
+      "lang": "en",
+      "category": "data",
+      "split": "dev",
+      "task": "Our pandas ETL job runs out of memory on a 20 GB Parquet file; migrate the pipeline to Polars lazy execution.",
+      "expectedSlugs": [
+        "polars",
+        "alterlab-polars"
+      ],
+      "decision": "review",
+      "confidence": 0.2735,
+      "topSlug": "polars",
+      "rankedSlugs": [
+        "polars",
+        "alterlab-vaex",
+        "alterlab-polars",
+        "alterlab-dask",
+        "polars-bio",
+        "modal",
+        "azure-kusto-irql",
+        "ci-cd-and-automation",
+        "dask",
+        "performing-container-security-scanning-with-trivy"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "routeTimings": {
+        "retrievalMs": 198.47,
+        "decisionMs": 7.39,
+        "totalMs": 205.89
+      },
+      "searchTookMs": 138.2,
+      "candidatesEvaluated": 41,
+      "candidatesScored": 100
+    },
+    {
+      "id": "data-02",
+      "lang": "en",
+      "category": "data",
+      "split": "dev",
+      "task": "Scale this pandas/NumPy workflow across multiple cores and machines without rewriting everything.",
+      "expectedSlugs": [
+        "dask",
+        "alterlab-dask"
+      ],
+      "decision": "review",
+      "confidence": 0.3851,
+      "topSlug": "dask",
+      "rankedSlugs": [
+        "dask",
+        "alterlab-dask",
+        "alterlab-scikit-survival",
+        "git-workflow-and-versioning",
+        "scikit-learn",
+        "networkx",
+        "polars",
+        "neurokit2",
+        "accelint-english-manager",
+        "ci-cd-and-automation"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 159.57,
+        "decisionMs": 9.33,
+        "totalMs": 168.94
+      },
+      "searchTookMs": 116.9,
+      "candidatesEvaluated": 46,
+      "candidatesScored": 99
+    },
+    {
+      "id": "data-03",
+      "lang": "en",
+      "category": "data",
+      "split": "dev",
+      "task": "Analyze my single-cell RNA-seq data: QC, normalization, highly variable genes, clustering, and UMAP.",
+      "expectedSlugs": [
+        "scanpy"
+      ],
+      "decision": "routed",
+      "confidence": 0.5269,
+      "topSlug": "scanpy",
+      "rankedSlugs": [
+        "scanpy",
+        "scvelo",
+        "scvi-tools",
+        "deeptools",
+        "bulk-rnaseq",
+        "anndata",
+        "alterlab-geo",
+        "alterlab-eda",
+        "pydeseq2",
+        "exploratory-data-analysis"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 279.48,
+        "decisionMs": 57.85,
+        "totalMs": 337.36
+      },
+      "searchTookMs": 207.5,
+      "candidatesEvaluated": 38,
+      "candidatesScored": 102
+    },
+    {
+      "id": "data-04",
+      "lang": "de",
+      "category": "data",
+      "split": "test",
+      "task": "Baue ein hierarchisches Bayesian-Modell für unsere Konversionsraten und prüfe die Konvergenz mit MCMC-Diagnostik.",
+      "expectedSlugs": [
+        "alterlab-pymc",
+        "pymc"
+      ],
+      "decision": "review",
+      "confidence": 0.3288,
+      "topSlug": "pymc",
+      "rankedSlugs": [
+        "pymc",
+        "alterlab-pymc",
+        "accelint-eval-architect",
+        "pkpd-modeling",
+        "claude-api",
+        "defending-llms-with-guardrails",
+        "mcp-builder",
+        "mcp-builder-2",
+        "azure-aigateway",
+        "pi-agent"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 257.57,
+        "decisionMs": 16.42,
+        "totalMs": 274.27
+      },
+      "searchTookMs": 184.1,
+      "candidatesEvaluated": 48,
+      "candidatesScored": 102
+    },
+    {
+      "id": "data-05",
+      "lang": "en",
+      "category": "data",
+      "split": "test",
+      "task": "Forecast our weekly sales time series zero-shot with Google TimesFM.",
+      "expectedSlugs": [
+        "alterlab-timesfm",
+        "timesfm-forecasting"
+      ],
+      "decision": "routed",
+      "confidence": 0.9282,
+      "topSlug": "alterlab-timesfm",
+      "rankedSlugs": [
+        "alterlab-timesfm",
+        "timesfm-forecasting",
+        "aeon",
+        "alterlab-transformers",
+        "alterlab-datacommons",
+        "copywriting",
+        "alterlab-statsmodels",
+        "statsmodels",
+        "relsa-severity-assessment",
+        "neurokit2"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 141.79,
+        "decisionMs": 7.29,
+        "totalMs": 149.1
+      },
+      "searchTookMs": 117.9,
+      "candidatesEvaluated": 43,
+      "candidatesScored": 98
+    },
+    {
+      "id": "data-06",
+      "lang": "en",
+      "category": "data",
+      "split": "dev",
+      "task": "Explain which features drove our model's churn predictions using SHAP values and plots.",
+      "expectedSlugs": [
+        "alterlab-shap"
+      ],
+      "decision": "review",
+      "confidence": 0.431,
+      "topSlug": "alterlab-shap",
+      "rankedSlugs": [
+        "alterlab-shap",
+        "alphagenome",
+        "genomic-intelligence",
+        "shap",
+        "alterlab-scikit-learn",
+        "alterlab-alphafold-db",
+        "copywriting",
+        "product-marketing",
+        "statsmodels",
+        "openai-docs"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 159.75,
+        "decisionMs": 8.8,
+        "totalMs": 168.6
+      },
+      "searchTookMs": 157.2,
+      "candidatesEvaluated": 43,
+      "candidatesScored": 102
+    },
+    {
+      "id": "data-07",
+      "lang": "en",
+      "category": "data",
+      "split": "dev",
+      "task": "Store and process large chunked multidimensional arrays on S3 with Zarr and parallel I/O.",
+      "expectedSlugs": [
+        "alterlab-zarr"
+      ],
+      "decision": "routed",
+      "confidence": 0.9905,
+      "topSlug": "alterlab-zarr",
+      "rankedSlugs": [
+        "alterlab-zarr",
+        "zarr-python",
+        "alterlab-dask",
+        "dask",
+        "alterlab-polars",
+        "optimize-for-gpu",
+        "wiki-researcher",
+        "matlab",
+        "vaex",
+        "workers-profiling"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 119.25,
+        "decisionMs": 7.74,
+        "totalMs": 127.02
+      },
+      "searchTookMs": 128.6,
+      "candidatesEvaluated": 42,
+      "candidatesScored": 99
+    },
+    {
+      "id": "data-08",
+      "lang": "en",
+      "category": "data",
+      "split": "dev",
+      "task": "Look up predicted protein structures for a gene in the AlphaFold Database and compare them to experimental PDB structures.",
+      "expectedSlugs": [
+        "alterlab-alphafold-db"
+      ],
+      "decision": "routed",
+      "confidence": 0.7642,
+      "topSlug": "alterlab-alphafold-db",
+      "rankedSlugs": [
+        "alterlab-alphafold-db",
+        "alterlab-uniprot",
+        "alterlab-pdb",
+        "alterlab-interpro",
+        "gget",
+        "alterlab-ensembl",
+        "alterlab-bindingdb",
+        "alterlab-hmdb",
+        "alterlab-drugbank",
+        "alterlab-zinc-db"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 211.18,
+        "decisionMs": 74.34,
+        "totalMs": 285.56
+      },
+      "searchTookMs": 244.3,
+      "candidatesEvaluated": 39,
+      "candidatesScored": 93
+    },
+    {
+      "id": "data-09",
+      "lang": "en",
+      "category": "data",
+      "split": "test",
+      "task": "Search PubMed for recent clinical trials on GLP-1 receptor agonists and retrieve abstracts and metadata.",
+      "expectedSlugs": [
+        "alterlab-pubmed"
+      ],
+      "decision": "review",
+      "confidence": 0.2998,
+      "topSlug": "alterlab-pubmed",
+      "rankedSlugs": [
+        "alterlab-pubmed",
+        "alterlab-biorxiv",
+        "paperclip",
+        "alterlab-clinicaltrials",
+        "paper-lookup",
+        "literature-review",
+        "alterlab-arxiv",
+        "paperzilla",
+        "bgpt-paper-search",
+        "alterlab-uspto"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 160.04,
+        "decisionMs": 9.89,
+        "totalMs": 169.98
+      },
+      "searchTookMs": 167.8,
+      "candidatesEvaluated": 39,
+      "candidatesScored": 103
+    },
+    {
+      "id": "data-10",
+      "lang": "de",
+      "category": "data",
+      "split": "test",
+      "task": "Unsere Supabase-Datenbank ist langsam; prüfe unsere Postgres-Indizes, RLS-Policies und Query-Pläne.",
+      "expectedSlugs": [
+        "supabase-postgres-best-practices",
+        "supabase"
+      ],
+      "decision": "routed",
+      "confidence": 0.4957,
+      "topSlug": "supabase-postgres-best-practices",
+      "rankedSlugs": [
+        "supabase-postgres-best-practices",
+        "supabase",
+        "performance-optimization-2",
+        "accelint-tanstack-query-best-practices",
+        "polars",
+        "alterlab-bindingdb",
+        "claude-api",
+        "assess-observability-health",
+        "accelint-react-testing",
+        "azure-kusto-irql-graph"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 245.92,
+        "decisionMs": 58.29,
+        "totalMs": 304.25
+      },
+      "searchTookMs": 176.5,
+      "candidatesEvaluated": 45,
+      "candidatesScored": 88
+    },
+    {
+      "id": "data-11",
+      "lang": "en",
+      "category": "data",
+      "split": "dev",
+      "task": "Analyze this dataset with a classical scikit-learn pipeline including preprocessing and cross-validation.",
+      "expectedSlugs": [
+        "alterlab-scikit-learn",
+        "scikit-learn"
+      ],
+      "decision": "routed",
+      "confidence": 0.5576,
+      "topSlug": "alterlab-scikit-learn",
+      "rankedSlugs": [
+        "alterlab-scikit-learn",
+        "scikit-learn",
+        "scikit-survival",
+        "aeon",
+        "openpiv",
+        "pyhealth",
+        "umap-learn",
+        "alterlab-drugbank",
+        "scvi-tools",
+        "depmap"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 290.69,
+        "decisionMs": 13.96,
+        "totalMs": 304.68
+      },
+      "searchTookMs": 255.2,
+      "candidatesEvaluated": 40,
+      "candidatesScored": 103
+    },
+    {
+      "id": "data-12",
+      "lang": "en",
+      "category": "data",
+      "split": "dev",
+      "task": "Create a publication-quality multi-panel scientific figure with matplotlib and seaborn.",
+      "expectedSlugs": [
+        "alterlab-scientific-viz",
+        "alterlab-matplotlib",
+        "alterlab-seaborn",
+        "scientific-visualization"
+      ],
+      "decision": "routed",
+      "confidence": 0.6599,
+      "topSlug": "scientific-visualization",
+      "rankedSlugs": [
+        "scientific-visualization",
+        "alterlab-scientific-viz",
+        "matplotlib",
+        "alterlab-scientific-schematics",
+        "alterlab-figure-qa",
+        "alterlab-matplotlib",
+        "seaborn",
+        "alterlab-seaborn",
+        "scientific-schematics",
+        "peer-review"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 202.23,
+        "decisionMs": 5.89,
+        "totalMs": 208.14
+      },
+      "searchTookMs": 127.3,
+      "candidatesEvaluated": 36,
+      "candidatesScored": 92
+    },
+    {
+      "id": "devops-01",
+      "lang": "de",
+      "category": "devops",
+      "split": "dev",
+      "task": "Unsere Docker-Container laufen in der Produktion als Root und mit zu vielen Capabilities. Härte sie nach CIS Docker Benchmark ab.",
+      "expectedSlugs": [
+        "hardening-docker-containers-for-production"
+      ],
+      "decision": "review",
+      "confidence": 0.3732,
+      "topSlug": "hardening-docker-containers-for-production",
+      "rankedSlugs": [
+        "hardening-docker-containers-for-production",
+        "performing-container-image-hardening",
+        "hardening-docker-daemon-configuration",
+        "nextflow",
+        "implementing-container-image-minimal-base-with-distroless",
+        "browser-testing-with-devtools",
+        "scanning-kubernetes-manifests-with-kubesec",
+        "debugging-and-error-recovery",
+        "programmable-flow-protection",
+        "performing-container-security-scanning-with-trivy"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 192.94,
+        "decisionMs": 8.71,
+        "totalMs": 201.68
+      },
+      "searchTookMs": 134.8,
+      "candidatesEvaluated": 39,
+      "candidatesScored": 100
+    },
+    {
+      "id": "devops-02",
+      "lang": "en",
+      "category": "devops",
+      "split": "dev",
+      "task": "Configure the Docker daemon securely with user namespace remapping and TLS on the socket.",
+      "expectedSlugs": [
+        "hardening-docker-daemon-configuration"
+      ],
+      "decision": "routed",
+      "confidence": 0.8435,
+      "topSlug": "hardening-docker-daemon-configuration",
+      "rankedSlugs": [
+        "hardening-docker-daemon-configuration",
+        "hardening-docker-containers-for-production",
+        "performing-container-image-hardening",
+        "launch",
+        "cloudflare",
+        "image",
+        "labarchive-integration",
+        "roadmap-communicator",
+        "autoskill",
+        "accelint-onboard-openspec"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 160.62,
+        "decisionMs": 6.97,
+        "totalMs": 167.61
+      },
+      "searchTookMs": 92.8,
+      "candidatesEvaluated": 45,
+      "candidatesScored": 99
+    },
+    {
+      "id": "devops-03",
+      "lang": "en",
+      "category": "devops",
+      "split": "dev",
+      "task": "Audit our S3 buckets to find publicly readable objects and overly permissive bucket policies.",
+      "expectedSlugs": [
+        "auditing-aws-s3-bucket-permissions"
+      ],
+      "decision": "routed",
+      "confidence": 0.998,
+      "topSlug": "auditing-aws-s3-bucket-permissions",
+      "rankedSlugs": [
+        "auditing-aws-s3-bucket-permissions",
+        "auditing-terraform-infrastructure-for-security",
+        "accessibility-engineering",
+        "auditing-kubernetes-cluster-rbac",
+        "securing-aws-iam-permissions",
+        "auditing-azure-active-directory-configuration",
+        "implementing-infrastructure-as-code-security-scanning",
+        "accelint-security-best-practices",
+        "security-audit",
+        "seo-audit"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 152.86,
+        "decisionMs": 6.19,
+        "totalMs": 159.07
+      },
+      "searchTookMs": 88.2,
+      "candidatesEvaluated": 40,
+      "candidatesScored": 100
+    },
+    {
+      "id": "devops-04",
+      "lang": "en",
+      "category": "devops",
+      "split": "test",
+      "task": "Review our Kubernetes RBAC bindings for wildcard verbs and overly broad cluster-admin access.",
+      "expectedSlugs": [
+        "auditing-kubernetes-cluster-rbac"
+      ],
+      "decision": "routed",
+      "confidence": 0.5715,
+      "topSlug": "auditing-kubernetes-cluster-rbac",
+      "rankedSlugs": [
+        "auditing-kubernetes-cluster-rbac",
+        "implementing-rbac-hardening-for-kubernetes",
+        "scanning-kubernetes-manifests-with-kubesec",
+        "cloudflare-one",
+        "accelint-security-best-practices",
+        "aks-troubleshooting",
+        "aks-cost-optimization",
+        "securing-aws-iam-permissions",
+        "azure-kubernetes",
+        "implementing-secrets-management-with-vault"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 142.26,
+        "decisionMs": 7.32,
+        "totalMs": 149.61
+      },
+      "searchTookMs": 120.8,
+      "candidatesEvaluated": 43,
+      "candidatesScored": 100
+    },
+    {
+      "id": "devops-05",
+      "lang": "de",
+      "category": "devops",
+      "split": "test",
+      "task": "Wir müssen vor dem Produktlaunch eine DSGVO-Compliance-Bewertung unserer Datenverarbeitung und Auftragsverarbeiter durchführen.",
+      "expectedSlugs": [
+        "conducting-gdpr-compliance-assessment"
+      ],
+      "decision": "no_match",
+      "confidence": 0.1701,
+      "topSlug": "conducting-gdpr-compliance-assessment",
+      "rankedSlugs": [
+        "conducting-gdpr-compliance-assessment",
+        "azure-compliance",
+        "implementing-pci-dss-compliance-controls",
+        "implementing-aws-config-rules-for-compliance",
+        "hardening-docker-containers-for-production",
+        "testing-api-security-with-owasp-top-10",
+        "implementing-gdpr-data-protection-controls",
+        "configuring-multi-factor-authentication-with-duo",
+        "auditing-terraform-infrastructure-for-security"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 135.76,
+        "decisionMs": 17.71,
+        "totalMs": 153.51
+      },
+      "searchTookMs": 128.3,
+      "candidatesEvaluated": 44,
+      "candidatesScored": 99
+    },
+    {
+      "id": "devops-06",
+      "lang": "en",
+      "category": "devops",
+      "split": "dev",
+      "task": "Implement OAuth 2.0 Authorization Code flow with PKCE for our SPA and backend API.",
+      "expectedSlugs": [
+        "configuring-oauth2-authorization-flow"
+      ],
+      "decision": "routed",
+      "confidence": 0.4839,
+      "topSlug": "configuring-oauth2-authorization-flow",
+      "rankedSlugs": [
+        "configuring-oauth2-authorization-flow",
+        "labarchive-integration",
+        "implementing-api-gateway-security-controls",
+        "dart-use-pattern-matching",
+        "aspnet-core",
+        "accelint-security-best-practices",
+        "entra-app-registration",
+        "supabase",
+        "accelint-nextjs-best-practices",
+        "security-and-hardening"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 199.44,
+        "decisionMs": 11.61,
+        "totalMs": 211.11
+      },
+      "searchTookMs": 108.5,
+      "candidatesEvaluated": 43,
+      "candidatesScored": 98
+    },
+    {
+      "id": "devops-07",
+      "lang": "en",
+      "category": "devops",
+      "split": "dev",
+      "task": "Design secure API key generation, hashing at rest, rotation, and safe comparison in our backend.",
+      "expectedSlugs": [
+        "implementing-api-key-security-controls"
+      ],
+      "decision": "review",
+      "confidence": 0.441,
+      "topSlug": "implementing-api-key-security-controls",
+      "rankedSlugs": [
+        "implementing-api-key-security-controls",
+        "design",
+        "alterlab-infographics",
+        "api-and-interface-design",
+        "security-and-hardening",
+        "implementing-api-abuse-detection-with-rate-limiting",
+        "testing-api-security-with-owasp-top-10",
+        "tamarind",
+        "alterlab-scientific-schematics",
+        "level-design"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 113.56,
+        "decisionMs": 21.9,
+        "totalMs": 135.52
+      },
+      "searchTookMs": 166.3,
+      "candidatesEvaluated": 41,
+      "candidatesScored": 88
+    },
+    {
+      "id": "devops-08",
+      "lang": "en",
+      "category": "devops",
+      "split": "dev",
+      "task": "Scan our Terraform code with Checkov and tfsec and fix the security misconfigurations it finds.",
+      "expectedSlugs": [
+        "auditing-terraform-infrastructure-for-security"
+      ],
+      "decision": "routed",
+      "confidence": 0.4618,
+      "topSlug": "auditing-terraform-infrastructure-for-security",
+      "rankedSlugs": [
+        "auditing-terraform-infrastructure-for-security",
+        "implementing-infrastructure-as-code-security-scanning",
+        "accelint-security-best-practices",
+        "scanning-kubernetes-manifests-with-kubesec",
+        "cloudflare",
+        "performing-container-security-scanning-with-trivy",
+        "security-and-hardening",
+        "implementing-container-image-minimal-base-with-distroless",
+        "azure-compliance",
+        "debugging-and-error-recovery"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 158.75,
+        "decisionMs": 7.24,
+        "totalMs": 166.02
+      },
+      "searchTookMs": 157.3,
+      "candidatesEvaluated": 41,
+      "candidatesScored": 95
+    },
+    {
+      "id": "devops-09",
+      "lang": "en",
+      "category": "devops",
+      "split": "test",
+      "task": "Write an incident response playbook with roles, communication steps, and containment procedures for a data breach.",
+      "expectedSlugs": [
+        "building-incident-response-playbook"
+      ],
+      "decision": "routed",
+      "confidence": 0.6915,
+      "topSlug": "conducting-cloud-incident-response",
+      "rankedSlugs": [
+        "conducting-cloud-incident-response",
+        "building-incident-response-playbook",
+        "conducting-phishing-incident-response",
+        "conducting-gdpr-compliance-assessment",
+        "implementing-gdpr-data-protection-controls",
+        "performing-cloud-forensics-investigation",
+        "performing-network-forensics-with-wireshark",
+        "investigating-phishing-email-incident",
+        "accelint-security-best-practices",
+        "azure-kusto-irql"
+      ],
+      "mrrRank": 2,
+      "metrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "routeTimings": {
+        "retrievalMs": 149.45,
+        "decisionMs": 5.51,
+        "totalMs": 154.98
+      },
+      "searchTookMs": 99.9,
+      "candidatesEvaluated": 40,
+      "candidatesScored": 99
+    },
+    {
+      "id": "devops-10",
+      "lang": "en",
+      "category": "devops",
+      "split": "test",
+      "task": "Write vendor-neutral Sigma detection rules for suspicious PowerShell execution that work across SIEMs.",
+      "expectedSlugs": [
+        "building-detection-rules-with-sigma"
+      ],
+      "decision": "routed",
+      "confidence": 0.4586,
+      "topSlug": "building-detection-rules-with-sigma",
+      "rankedSlugs": [
+        "building-detection-rules-with-sigma",
+        "implementing-endpoint-detection-with-wazuh",
+        "azure-kusto-irql",
+        "accelint-security-best-practices",
+        "input-systems",
+        "implementing-aws-config-rules-for-compliance",
+        "expo-overview",
+        "alterlab-dask",
+        "accelint-english-manager",
+        "accelint-qrspi-apply"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 199.85,
+        "decisionMs": 18.09,
+        "totalMs": 218
+      },
+      "searchTookMs": 154.3,
+      "candidatesEvaluated": 47,
+      "candidatesScored": 95
+    },
+    {
+      "id": "devops-11",
+      "lang": "de",
+      "category": "devops",
+      "split": "dev",
+      "task": "Schütze unsere öffentliche API vor Missbrauch mit Token-Bucket- und Sliding-Window-Rate-Limits.",
+      "expectedSlugs": [
+        "implementing-api-abuse-detection-with-rate-limiting"
+      ],
+      "decision": "routed",
+      "confidence": 0.6997,
+      "topSlug": "implementing-api-abuse-detection-with-rate-limiting",
+      "rankedSlugs": [
+        "implementing-api-abuse-detection-with-rate-limiting",
+        "implementing-api-gateway-security-controls",
+        "accelint-security-best-practices",
+        "testing-api-security-with-owasp-top-10",
+        "implementing-api-key-security-controls",
+        "cli-creator",
+        "azure-aigateway",
+        "golive",
+        "claude-api",
+        "copilot-sdk"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 209.23,
+        "decisionMs": 14.81,
+        "totalMs": 224.06
+      },
+      "searchTookMs": 231.2,
+      "candidatesEvaluated": 40,
+      "candidatesScored": 94
+    },
+    {
+      "id": "devops-12",
+      "lang": "en",
+      "category": "devops",
+      "split": "dev",
+      "task": "Configure our API gateway to centrally enforce authentication, request size limits, and rate limiting.",
+      "expectedSlugs": [
+        "implementing-api-gateway-security-controls"
+      ],
+      "decision": "routed",
+      "confidence": 0.4864,
+      "topSlug": "implementing-api-gateway-security-controls",
+      "rankedSlugs": [
+        "implementing-api-gateway-security-controls",
+        "implementing-api-abuse-detection-with-rate-limiting",
+        "accelint-security-best-practices",
+        "azure-aigateway",
+        "testing-api-security-with-owasp-top-10",
+        "labarchive-integration",
+        "cloudflare-one",
+        "implementing-api-key-security-controls",
+        "autoskill",
+        "aspnet-core"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 270.25,
+        "decisionMs": 9.39,
+        "totalMs": 279.66
+      },
+      "searchTookMs": 150.9,
+      "candidatesEvaluated": 41,
+      "candidatesScored": 97
+    },
+    {
+      "id": "devops-13",
+      "lang": "en",
+      "category": "devops",
+      "split": "dev",
+      "task": "Our Azure App Service deployment fails during the build step; help me diagnose the deployment.",
+      "expectedSlugs": [
+        "azure-appservice-deploy"
+      ],
+      "decision": "routed",
+      "confidence": 0.5088,
+      "topSlug": "azure-diagnostics",
+      "rankedSlugs": [
+        "azure-diagnostics",
+        "troubleshoot-observability",
+        "azure-deploy",
+        "azure-app-onboard-prereq",
+        "azure-validate",
+        "assess-observability-health",
+        "azure-appservice-deploy",
+        "aks-troubleshooting",
+        "azure-support",
+        "azure-prepare"
+      ],
+      "mrrRank": 7,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 1,
+        "mrr": 0.14285714285714285
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 1,
+        "mrr": 0.16666666666666666
+      },
+      "routeTimings": {
+        "retrievalMs": 213.91,
+        "decisionMs": 7.3,
+        "totalMs": 221.25
+      },
+      "searchTookMs": 230.9,
+      "candidatesEvaluated": 35,
+      "candidatesScored": 96
+    },
+    {
+      "id": "devops-14",
+      "lang": "en",
+      "category": "devops",
+      "split": "test",
+      "task": "I need to check Azure Advisor recommendations and prioritize cost optimization actions.",
+      "expectedSlugs": [
+        "azure-advisor-cost-optimization",
+        "azure-advisor"
+      ],
+      "decision": "routed",
+      "confidence": 0.9021,
+      "topSlug": "azure-advisor",
+      "rankedSlugs": [
+        "azure-advisor",
+        "azure-advisor-actionability",
+        "cost-optimization",
+        "azure-advisor-cost-optimization",
+        "azure-kubernetes",
+        "perf-profile",
+        "aks-cost-optimization",
+        "troubleshoot-observability",
+        "microsoft-foundry",
+        "accelint-nextjs-best-practices"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 265.23,
+        "decisionMs": 16.25,
+        "totalMs": 281.52
+      },
+      "searchTookMs": 206.7,
+      "candidatesEvaluated": 37,
+      "candidatesScored": 93
+    },
+    {
+      "id": "business-01",
+      "lang": "en",
+      "category": "business",
+      "split": "dev",
+      "task": "Our SaaS MRR is growing but net revenue retention is falling; analyze churn, CAC payback, and LTV.",
+      "expectedSlugs": [
+        "saas-metrics-coach"
+      ],
+      "decision": "review",
+      "confidence": 0.4143,
+      "topSlug": "saas-metrics-coach",
+      "rankedSlugs": [
+        "saas-metrics-coach",
+        "product-analytics",
+        "finance-skills",
+        "pricing",
+        "ads",
+        "attribution",
+        "analytics",
+        "azure-kusto",
+        "neuropixels-analysis",
+        "alterlab-statistical-analysis"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 163.82,
+        "decisionMs": 34.4,
+        "totalMs": 198.25
+      },
+      "searchTookMs": 184.9,
+      "candidatesEvaluated": 44,
+      "candidatesScored": 106
+    },
+    {
+      "id": "business-02",
+      "lang": "en",
+      "category": "business",
+      "split": "dev",
+      "task": "Build a DCF valuation from these financial statements and explain the budget variance.",
+      "expectedSlugs": [
+        "financial-analyst"
+      ],
+      "decision": "routed",
+      "confidence": 0.9988,
+      "topSlug": "financial-analyst",
+      "rankedSlugs": [
+        "financial-analyst",
+        "finance-skills",
+        "stock-analysis",
+        "business-investment-advisor",
+        "month-end-close",
+        "saas-metrics-coach",
+        "balance-check",
+        "skill-test",
+        "accelint-security-best-practices",
+        "product-discovery"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 147.54,
+        "decisionMs": 17.02,
+        "totalMs": 164.6
+      },
+      "searchTookMs": 138.5,
+      "candidatesEvaluated": 46,
+      "candidatesScored": 103
+    },
+    {
+      "id": "business-03",
+      "lang": "en",
+      "category": "business",
+      "split": "dev",
+      "task": "Create a bookings and ARR forecast with commit, best-case, and pipeline scenarios for the board.",
+      "expectedSlugs": [
+        "commercial-forecaster"
+      ],
+      "decision": "routed",
+      "confidence": 0.4726,
+      "topSlug": "commercial-forecaster",
+      "rankedSlugs": [
+        "commercial-forecaster",
+        "implementing-secret-scanning-with-gitleaks",
+        "alterlab-mermaid",
+        "ci-cd-and-automation",
+        "securing-container-registry-images",
+        "implementing-supply-chain-security-with-in-toto",
+        "implementing-devsecops-security-scanning",
+        "azure-kusto-irql",
+        "accelint-eval-architect",
+        "nextflow"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 193.86,
+        "decisionMs": 29.34,
+        "totalMs": 223.29
+      },
+      "searchTookMs": 225.7,
+      "candidatesEvaluated": 47,
+      "candidatesScored": 100
+    },
+    {
+      "id": "business-04",
+      "lang": "de",
+      "category": "business",
+      "split": "test",
+      "task": "Wir wollen unser Preismodell von Pro-Seat auf Usage-based umstellen und die Preise neu verhandeln. Welche Preisstrategie passt?",
+      "expectedSlugs": [
+        "pricing-strategist",
+        "pricing"
+      ],
+      "decision": "review",
+      "confidence": 0.2226,
+      "topSlug": "pricing-strategist",
+      "rankedSlugs": [
+        "pricing-strategist",
+        "accelint-persona-review",
+        "pricing",
+        "cobrapy",
+        "paywalls",
+        "alphagenome",
+        "ui-ux-pro-max",
+        "saas-scaffolder",
+        "alterlab-simpy",
+        "alterlab-alphafold-db"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 171.74,
+        "decisionMs": 16.65,
+        "totalMs": 188.43
+      },
+      "searchTookMs": 148.1,
+      "candidatesEvaluated": 47,
+      "candidatesScored": 98
+    },
+    {
+      "id": "business-05",
+      "lang": "en",
+      "category": "business",
+      "split": "test",
+      "task": "Our organic traffic dropped 30% after a site migration; diagnose the SEO issues and prioritize fixes.",
+      "expectedSlugs": [
+        "seo-audit"
+      ],
+      "decision": "review",
+      "confidence": 0.3547,
+      "topSlug": "seo-audit",
+      "rankedSlugs": [
+        "seo-audit",
+        "assess-observability-health",
+        "deprecation-and-migration",
+        "site-architecture",
+        "schema",
+        "supabase",
+        "copywriting",
+        "aks-known-issues",
+        "flutter-fix-layout-issues",
+        "content-strategy"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 218.05,
+        "decisionMs": 14.31,
+        "totalMs": 232.4
+      },
+      "searchTookMs": 181,
+      "candidatesEvaluated": 45,
+      "candidatesScored": 100
+    },
+    {
+      "id": "business-06",
+      "lang": "en",
+      "category": "business",
+      "split": "dev",
+      "task": "Rewrite our homepage and pricing page copy so it is clearer and more persuasive.",
+      "expectedSlugs": [
+        "copywriting"
+      ],
+      "decision": "routed",
+      "confidence": 0.4902,
+      "topSlug": "copywriting",
+      "rankedSlugs": [
+        "copywriting",
+        "marketing-psychology",
+        "landing-page-generator",
+        "accelint-english-manager",
+        "offers",
+        "cro",
+        "taste-copywriting",
+        "sales-enablement",
+        "design-qa",
+        "revops"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 184.75,
+        "decisionMs": 29.96,
+        "totalMs": 214.74
+      },
+      "searchTookMs": 134.7,
+      "candidatesEvaluated": 40,
+      "candidatesScored": 99
+    },
+    {
+      "id": "business-07",
+      "lang": "en",
+      "category": "business",
+      "split": "dev",
+      "task": "Write a B2B cold outbound email sequence with a relevant opener and clear reason to reply.",
+      "expectedSlugs": [
+        "cold-email"
+      ],
+      "decision": "routed",
+      "confidence": 0.993,
+      "topSlug": "cold-email",
+      "rankedSlugs": [
+        "cold-email",
+        "emails",
+        "prospecting",
+        "revops",
+        "copywriting",
+        "onboarding",
+        "sales-enablement",
+        "to-questionnaire",
+        "offers",
+        "events"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 168.85,
+        "decisionMs": 5.49,
+        "totalMs": 174.35
+      },
+      "searchTookMs": 96.3,
+      "candidatesEvaluated": 39,
+      "candidatesScored": 102
+    },
+    {
+      "id": "business-08",
+      "lang": "en",
+      "category": "business",
+      "split": "dev",
+      "task": "Customers keep canceling after the first month; design a churn prevention and win-back strategy.",
+      "expectedSlugs": [
+        "churn-prevention"
+      ],
+      "decision": "routed",
+      "confidence": 0.7808,
+      "topSlug": "churn-prevention",
+      "rankedSlugs": [
+        "churn-prevention",
+        "emails",
+        "expo-native-ui",
+        "expo-animation",
+        "frontend-design",
+        "ui-ux-pro-max",
+        "roblox-ui",
+        "ui-styling",
+        "audio-design",
+        "expo-design-system"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 149.78,
+        "decisionMs": 6.09,
+        "totalMs": 155.89
+      },
+      "searchTookMs": 95.6,
+      "candidatesEvaluated": 41,
+      "candidatesScored": 93
+    },
+    {
+      "id": "business-09",
+      "lang": "en",
+      "category": "business",
+      "split": "test",
+      "task": "Generate a marketing landing page as a Next.js TSX component with Tailwind and strong conversion structure.",
+      "expectedSlugs": [
+        "landing-page-generator"
+      ],
+      "decision": "routed",
+      "confidence": 0.9972,
+      "topSlug": "landing-page-generator",
+      "rankedSlugs": [
+        "landing-page-generator",
+        "ui-styling",
+        "cro",
+        "copywriting",
+        "saas-scaffolder",
+        "accelint-nextjs-best-practices",
+        "conversion-tracking",
+        "accelint-design-foundation",
+        "accelint-tanstack-query-best-practices",
+        "accelint-react-testing"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 113.91,
+        "decisionMs": 29.49,
+        "totalMs": 143.43
+      },
+      "searchTookMs": 220.5,
+      "candidatesEvaluated": 44,
+      "candidatesScored": 93
+    },
+    {
+      "id": "business-10",
+      "lang": "en",
+      "category": "business",
+      "split": "test",
+      "task": "Prioritize these product backlog items with RICE and write user stories with acceptance criteria.",
+      "expectedSlugs": [
+        "product-manager-toolkit",
+        "agile-product-owner"
+      ],
+      "decision": "routed",
+      "confidence": 0.9939,
+      "topSlug": "agile-product-owner",
+      "rankedSlugs": [
+        "agile-product-owner",
+        "create-stories",
+        "product-manager-toolkit",
+        "story-done",
+        "story-readiness",
+        "accessibility-engineering",
+        "copywriting",
+        "content-strategy",
+        "product-skills",
+        "accelint-ac-to-playwright"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 684.19,
+        "decisionMs": 83.18,
+        "totalMs": 767.42
+      },
+      "searchTookMs": 218.6,
+      "candidatesEvaluated": 38,
+      "candidatesScored": 101
+    },
+    {
+      "id": "business-11",
+      "lang": "en",
+      "category": "business",
+      "split": "dev",
+      "task": "Write a release roadmap narrative and changelog for customers and internal stakeholders.",
+      "expectedSlugs": [
+        "roadmap-communicator"
+      ],
+      "decision": "routed",
+      "confidence": 0.675,
+      "topSlug": "roadmap-communicator",
+      "rankedSlugs": [
+        "roadmap-communicator",
+        "internal-comms-2",
+        "git-workflow-and-versioning",
+        "content-strategy",
+        "team-release",
+        "write-changelog",
+        "product-manager-toolkit",
+        "release-checklist",
+        "eas-app-stores",
+        "customer-research"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 386.15,
+        "decisionMs": 254.05,
+        "totalMs": 640.23
+      },
+      "searchTookMs": 235.5,
+      "candidatesEvaluated": 45,
+      "candidatesScored": 100
+    },
+    {
+      "id": "business-12",
+      "lang": "en",
+      "category": "business",
+      "split": "dev",
+      "task": "A sales rep wants a 25% discount beyond their authority and the customer redlined the MSA; run a deal review.",
+      "expectedSlugs": [
+        "deal-desk"
+      ],
+      "decision": "review",
+      "confidence": 0.4112,
+      "topSlug": "deal-desk",
+      "rankedSlugs": [
+        "deal-desk",
+        "commercial-skills",
+        "revops",
+        "sales-enablement",
+        "customer-research",
+        "commercial-policy",
+        "vendor-management",
+        "humanizer",
+        "prospecting",
+        "competitive-teardown"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 763.75,
+        "decisionMs": 9.64,
+        "totalMs": 773.43
+      },
+      "searchTookMs": 216.6,
+      "candidatesEvaluated": 39,
+      "candidatesScored": 100
+    },
+    {
+      "id": "business-13",
+      "lang": "de",
+      "category": "business",
+      "split": "dev",
+      "task": "Ein Kunde hat einen RFP-Fragebogen zu Sicherheit und Produktfunktionen geschickt; hilf mir beim Antworten.",
+      "expectedSlugs": [
+        "rfp-responder"
+      ],
+      "decision": "review",
+      "confidence": 0.2844,
+      "topSlug": "accelint-security-best-practices",
+      "rankedSlugs": [
+        "accelint-security-best-practices",
+        "rfp-responder",
+        "security-and-hardening",
+        "testing-for-xss-vulnerabilities",
+        "performing-container-security-scanning-with-trivy",
+        "implementing-devsecops-security-scanning",
+        "triaging-vulnerabilities-with-ssvc-framework",
+        "testing-for-xxe-injection-vulnerabilities",
+        "performing-threat-modeling-with-owasp-threat-dragon",
+        "implementing-github-advanced-security-for-code-scanning"
+      ],
+      "mrrRank": 2,
+      "metrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "routeTimings": {
+        "retrievalMs": 324.9,
+        "decisionMs": 15.49,
+        "totalMs": 340.44
+      },
+      "searchTookMs": 222.9,
+      "candidatesEvaluated": 48,
+      "candidatesScored": 103
+    },
+    {
+      "id": "business-14",
+      "lang": "en",
+      "category": "business",
+      "split": "test",
+      "task": "Design an A/B test for our onboarding flow, including hypothesis, sample size, and success metric.",
+      "expectedSlugs": [
+        "experiment-designer",
+        "ab-testing"
+      ],
+      "decision": "review",
+      "confidence": 0.379,
+      "topSlug": "ab-testing",
+      "rankedSlugs": [
+        "ab-testing",
+        "design",
+        "experiment-designer",
+        "alterlab-statistical-analysis",
+        "statistical-power",
+        "ux-researcher-designer",
+        "emails",
+        "cro",
+        "signup",
+        "statistical-analysis"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 556.91,
+        "decisionMs": 403.88,
+        "totalMs": 960.88
+      },
+      "searchTookMs": 265,
+      "candidatesEvaluated": 42,
+      "candidatesScored": 97
+    },
+    {
+      "id": "design-01",
+      "lang": "en",
+      "category": "design",
+      "split": "dev",
+      "task": "Build a design system with primitive and semantic tokens, component documentation, and developer handoff.",
+      "expectedSlugs": [
+        "ui-design-system",
+        "design-system-2"
+      ],
+      "decision": "routed",
+      "confidence": 0.8174,
+      "topSlug": "design-system-2",
+      "rankedSlugs": [
+        "design-system-2",
+        "ui-design-system",
+        "design-system",
+        "expo-design-system",
+        "accelint-design-foundation",
+        "ui-ux-pro-max",
+        "design-review",
+        "frontend-design",
+        "design",
+        "scientific-slides"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 246.46,
+        "decisionMs": 12.2,
+        "totalMs": 258.69
+      },
+      "searchTookMs": 183.3,
+      "candidatesEvaluated": 39,
+      "candidatesScored": 93
+    },
+    {
+      "id": "design-02",
+      "lang": "en",
+      "category": "design",
+      "split": "dev",
+      "task": "QA this UI screen before handoff: spacing consistency, typography, states, and accessibility issues.",
+      "expectedSlugs": [
+        "design-qa"
+      ],
+      "decision": "review",
+      "confidence": 0.4053,
+      "topSlug": "design-qa",
+      "rankedSlugs": [
+        "design-qa",
+        "frontend-design-review",
+        "ui-ux-pro-max",
+        "design-system-2",
+        "ux-review",
+        "expo-design-system",
+        "accelint-react-testing",
+        "ui-design-system",
+        "ui-styling",
+        "frontend-ui-engineering"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 251.67,
+        "decisionMs": 8.28,
+        "totalMs": 260
+      },
+      "searchTookMs": 169.4,
+      "candidatesEvaluated": 38,
+      "candidatesScored": 101
+    },
+    {
+      "id": "design-03",
+      "lang": "en",
+      "category": "design",
+      "split": "dev",
+      "task": "Plan user interviews and usability tests, then synthesize findings into personas and journey maps.",
+      "expectedSlugs": [
+        "ux-researcher-designer"
+      ],
+      "decision": "routed",
+      "confidence": 0.4995,
+      "topSlug": "ux-researcher-designer",
+      "rankedSlugs": [
+        "ux-researcher-designer",
+        "interview-me",
+        "ab-testing",
+        "customer-research",
+        "constraint-driven-development",
+        "ad-creative",
+        "product-manager-toolkit",
+        "product-skills",
+        "accelint-react-testing",
+        "product-discovery"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 238.09,
+        "decisionMs": 35.79,
+        "totalMs": 273.91
+      },
+      "searchTookMs": 242.6,
+      "candidatesEvaluated": 41,
+      "candidatesScored": 103
+    },
+    {
+      "id": "design-04",
+      "lang": "en",
+      "category": "design",
+      "split": "test",
+      "task": "Create a polished HTML presentation with Chart.js charts, responsive slides, and speaker-friendly structure.",
+      "expectedSlugs": [
+        "slides"
+      ],
+      "decision": "routed",
+      "confidence": 0.5002,
+      "topSlug": "slides",
+      "rankedSlugs": [
+        "slides",
+        "design",
+        "scientific-slides",
+        "ui-ux-pro-max",
+        "pptx",
+        "design-taste-frontend",
+        "xlsx",
+        "alterlab-infographics",
+        "design-system-2",
+        "ui-styling"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 189.75,
+        "decisionMs": 7.33,
+        "totalMs": 197.1
+      },
+      "searchTookMs": 108,
+      "candidatesEvaluated": 40,
+      "candidatesScored": 98
+    },
+    {
+      "id": "design-05",
+      "lang": "de",
+      "category": "design",
+      "split": "test",
+      "task": "Passe unsere Website-Texte an, damit sie natürlicher klingen und nicht wie von einer KI geschrieben wirken.",
+      "expectedSlugs": [
+        "humanizer",
+        "taste-copywriting"
+      ],
+      "decision": "review",
+      "confidence": 0.2478,
+      "topSlug": "copywriting",
+      "rankedSlugs": [
+        "copywriting",
+        "podcast-generation",
+        "speech",
+        "taste-copywriting",
+        "ai-seo",
+        "design-taste-frontend",
+        "emails",
+        "social",
+        "ui-widget-developer",
+        "frontend-ui-engineering"
+      ],
+      "mrrRank": 4,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.25
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.3333333333333333
+      },
+      "routeTimings": {
+        "retrievalMs": 144.07,
+        "decisionMs": 9.03,
+        "totalMs": 153.12
+      },
+      "searchTookMs": 92.3,
+      "candidatesEvaluated": 49,
+      "candidatesScored": 98
+    },
+    {
+      "id": "design-06",
+      "lang": "en",
+      "category": "design",
+      "split": "dev",
+      "task": "I need to edit a Word .docx contract, track changes, and export a clean final version.",
+      "expectedSlugs": [
+        "docx"
+      ],
+      "decision": "review",
+      "confidence": 0.4327,
+      "topSlug": "docx",
+      "rankedSlugs": [
+        "docx",
+        "accelint-english-manager",
+        "git-workflow-and-versioning",
+        "code-simplification",
+        "humanizer",
+        "documentation-and-adrs",
+        "xlsx",
+        "copywriting",
+        "incremental-implementation",
+        "meeting-analyzer"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 118.13,
+        "decisionMs": 15.38,
+        "totalMs": 133.54
+      },
+      "searchTookMs": 93.4,
+      "candidatesEvaluated": 41,
+      "candidatesScored": 100
+    },
+    {
+      "id": "design-07",
+      "lang": "en",
+      "category": "design",
+      "split": "dev",
+      "task": "Create a board deck in PowerPoint with charts, consistent layout, and editable shapes.",
+      "expectedSlugs": [
+        "pptx",
+        "scientific-slides"
+      ],
+      "decision": "review",
+      "confidence": 0.3579,
+      "topSlug": "scientific-slides",
+      "rankedSlugs": [
+        "scientific-slides",
+        "ui-ux-pro-max",
+        "slides",
+        "design",
+        "ui-styling",
+        "pptx",
+        "alterlab-infographics",
+        "scientific-visualization",
+        "alterlab-matplotlib",
+        "card-game"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 151.85,
+        "decisionMs": 18.66,
+        "totalMs": 170.55
+      },
+      "searchTookMs": 186.2,
+      "candidatesEvaluated": 41,
+      "candidatesScored": 99
+    },
+    {
+      "id": "design-08",
+      "lang": "en",
+      "category": "design",
+      "split": "dev",
+      "task": "Clean this Excel workbook, add pivot tables and formulas, and format it for finance review.",
+      "expectedSlugs": [
+        "xlsx"
+      ],
+      "decision": "review",
+      "confidence": 0.3578,
+      "topSlug": "xlsx",
+      "rankedSlugs": [
+        "xlsx",
+        "code-simplification",
+        "git-workflow-and-versioning",
+        "localize",
+        "code-review-and-quality",
+        "accelint-react-testing",
+        "code-review-2",
+        "test-driven-development",
+        "dart-use-pattern-matching",
+        "alterlab-infographics"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "routeTimings": {
+        "retrievalMs": 113.28,
+        "decisionMs": 8.99,
+        "totalMs": 122.3
+      },
+      "searchTookMs": 96.4,
+      "candidatesEvaluated": 48,
+      "candidatesScored": 97
+    },
+    {
+      "id": "design-09",
+      "lang": "en",
+      "category": "design",
+      "split": "test",
+      "task": "Extract the text and tables from this PDF and fill out a fillable PDF form.",
+      "expectedSlugs": [
+        "pdf",
+        "pdf-2"
+      ],
+      "decision": "routed",
+      "confidence": 0.5123,
+      "topSlug": "pdf",
+      "rankedSlugs": [
+        "pdf",
+        "pptx",
+        "exa-search",
+        "ui-styling",
+        "canvas-design",
+        "markitdown",
+        "social",
+        "localize",
+        "flutter-build-responsive-layout",
+        "design-qa"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 105.79,
+        "decisionMs": 7.63,
+        "totalMs": 113.44
+      },
+      "searchTookMs": 86.1,
+      "candidatesEvaluated": 47,
+      "candidatesScored": 98
+    },
+    {
+      "id": "design-10",
+      "lang": "en",
+      "category": "design",
+      "split": "test",
+      "task": "Write technical documentation with a workflow diagram as a Mermaid flowchart.",
+      "expectedSlugs": [
+        "markdown-mermaid-writing",
+        "alterlab-mermaid"
+      ],
+      "decision": "routed",
+      "confidence": 0.5214,
+      "topSlug": "alterlab-mermaid",
+      "rankedSlugs": [
+        "alterlab-mermaid",
+        "wiki-page-writer",
+        "markdown-mermaid-writing",
+        "alterlab-scientific-schematics",
+        "azure-resource-visualizer",
+        "doc-coauthoring",
+        "wiki-ado-convert",
+        "dart-write-documentation",
+        "documentation-and-adrs",
+        "reverse-document"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 112.1,
+        "decisionMs": 4.34,
+        "totalMs": 116.46
+      },
+      "searchTookMs": 120.6,
+      "candidatesEvaluated": 39,
+      "candidatesScored": 97
+    },
+    {
+      "id": "design-11",
+      "lang": "en",
+      "category": "design",
+      "split": "dev",
+      "task": "Revise my scientific manuscript for structure, clarity, and evidence provenance before submission.",
+      "expectedSlugs": [
+        "scientific-writing"
+      ],
+      "decision": "review",
+      "confidence": 0.3809,
+      "topSlug": "scientific-writing",
+      "rankedSlugs": [
+        "scientific-writing",
+        "peer-review",
+        "scientific-visualization",
+        "scientific-critical-thinking",
+        "scientific-brainstorming",
+        "alterlab-scientific-schematics",
+        "folklore-variant-evidence",
+        "bgpt-paper-search",
+        "alterlab-scientific-viz",
+        "scientific-slides"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 229.98,
+        "decisionMs": 9.55,
+        "totalMs": 239.57
+      },
+      "searchTookMs": 110.4,
+      "candidatesEvaluated": 36,
+      "candidatesScored": 93
+    },
+    {
+      "id": "design-12",
+      "lang": "en",
+      "category": "design",
+      "split": "dev",
+      "task": "Write a comprehensive README.md for this repository based on its source code and package scripts.",
+      "expectedSlugs": [
+        "accelint-readme-writer"
+      ],
+      "decision": "review",
+      "confidence": 0.3899,
+      "topSlug": "accelint-readme-writer",
+      "rankedSlugs": [
+        "accelint-readme-writer",
+        "security-threat-model",
+        "accelint-security-best-practices",
+        "accelint-ts-testing",
+        "accelint-onboard-agents",
+        "markdown-mermaid-writing",
+        "unreal-packaging",
+        "wiki-agents-md",
+        "neuropixels-analysis",
+        "git-workflow-and-versioning"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "routeTimings": {
+        "retrievalMs": 307.99,
+        "decisionMs": 12.09,
+        "totalMs": 320.16
+      },
+      "searchTookMs": 243,
+      "candidatesEvaluated": 45,
+      "candidatesScored": 98
+    },
+    {
+      "id": "design-13",
+      "lang": "en",
+      "category": "design",
+      "split": "dev",
+      "task": "Prepare meeting notes and an agenda in Notion by gathering context from our previous docs.",
+      "expectedSlugs": [
+        "notion-meeting-intelligence"
+      ],
+      "decision": "routed",
+      "confidence": 0.9976,
+      "topSlug": "notion-meeting-intelligence",
+      "rankedSlugs": [
+        "notion-meeting-intelligence",
+        "notion-research-documentation",
+        "notion-knowledge-capture",
+        "patch-notes",
+        "meeting-analyzer",
+        "product-marketing",
+        "launch",
+        "notion-spec-to-implementation",
+        "research",
+        "copywriting"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 262.74,
+        "decisionMs": 29.65,
+        "totalMs": 292.44
+      },
+      "searchTookMs": 168.4,
+      "candidatesEvaluated": 41,
+      "candidatesScored": 101
+    },
+    {
+      "id": "design-14",
+      "lang": "de",
+      "category": "design",
+      "split": "test",
+      "task": "Wir brauchen eine strukturierte Entscheidungsdokumentation mit ADRs und einem Glossar für unser Architekturteam.",
+      "expectedSlugs": [
+        "documentation-and-adrs",
+        "architecture-decision"
+      ],
+      "decision": "no_match",
+      "confidence": 0.1985,
+      "topSlug": "documentation-and-adrs",
+      "rankedSlugs": [
+        "documentation-and-adrs",
+        "propagate-design-change",
+        "architecture-review",
+        "dev-story",
+        "create-control-manifest",
+        "alterlab-mermaid",
+        "wiki-architect",
+        "architecture-decision",
+        "create-epics"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 49.1,
+        "decisionMs": 6.98,
+        "totalMs": 56.1
+      },
+      "searchTookMs": 58,
+      "candidatesEvaluated": 44,
+      "candidatesScored": 77
+    },
+    {
+      "id": "mobile-01",
+      "lang": "en",
+      "category": "mobile",
+      "split": "dev",
+      "task": "Our Flutter screen overflows on small phones and tablets; implement a responsive layout with LayoutBuilder.",
+      "expectedSlugs": [
+        "flutter-build-responsive-layout"
+      ],
+      "decision": "routed",
+      "confidence": 0.9968,
+      "topSlug": "flutter-build-responsive-layout",
+      "rankedSlugs": [
+        "flutter-build-responsive-layout",
+        "flutter-fix-layout-issues",
+        "ui-ux-pro-max",
+        "frontend-ui-engineering",
+        "flutter-apply-architecture-best-practices",
+        "flutter-add-widget-test",
+        "roblox-ui",
+        "flutter-add-widget-preview",
+        "frontend-design",
+        "flutter-setup-declarative-routing"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 134.3,
+        "decisionMs": 33.79,
+        "totalMs": 168.16
+      },
+      "searchTookMs": 230.1,
+      "candidatesEvaluated": 39,
+      "candidatesScored": 97
+    },
+    {
+      "id": "mobile-02",
+      "lang": "en",
+      "category": "mobile",
+      "split": "dev",
+      "task": "Fix the Flutter RenderFlex overflow and unbounded height constraints in this widget tree.",
+      "expectedSlugs": [
+        "flutter-fix-layout-issues"
+      ],
+      "decision": "routed",
+      "confidence": 0.673,
+      "topSlug": "flutter-fix-layout-issues",
+      "rankedSlugs": [
+        "flutter-fix-layout-issues",
+        "game-ai",
+        "flutter-add-widget-preview",
+        "debugging-and-error-recovery",
+        "ai-behavior-trees-utility-ai",
+        "performance-optimization-2",
+        "spec-to-repo",
+        "ui-ux-pro-max",
+        "schema",
+        "kql"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 203.6,
+        "decisionMs": 6.39,
+        "totalMs": 210.02
+      },
+      "searchTookMs": 207.2,
+      "candidatesEvaluated": 43,
+      "candidatesScored": 95
+    },
+    {
+      "id": "mobile-03",
+      "lang": "de",
+      "category": "mobile",
+      "split": "dev",
+      "task": "Wir bauen eine Expo React Native App und wollen file-based Routing mit verschachtelten Tabs und Deep Links.",
+      "expectedSlugs": [
+        "expo-router"
+      ],
+      "decision": "routed",
+      "confidence": 0.4571,
+      "topSlug": "expo-router",
+      "rankedSlugs": [
+        "expo-router",
+        "expo-native-ui",
+        "expo-overview",
+        "expo-design-system",
+        "eas-app-stores",
+        "expo-dom",
+        "expo-animation",
+        "expo-ui",
+        "expo-web-to-native",
+        "expo-app-clip"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 194.29,
+        "decisionMs": 10.34,
+        "totalMs": 204.66
+      },
+      "searchTookMs": 221.4,
+      "candidatesEvaluated": 37,
+      "candidatesScored": 90
+    },
+    {
+      "id": "mobile-04",
+      "lang": "en",
+      "category": "mobile",
+      "split": "test",
+      "task": "Upgrade our Expo project from SDK 52 to the latest SDK and resolve dependency issues.",
+      "expectedSlugs": [
+        "expo-upgrade"
+      ],
+      "decision": "routed",
+      "confidence": 0.9924,
+      "topSlug": "expo-upgrade",
+      "rankedSlugs": [
+        "expo-upgrade",
+        "expo-overview",
+        "azure-upgrade",
+        "expo-examples",
+        "azure-messaging",
+        "expo-brownfield",
+        "expo-dev-client",
+        "expo-project-structure",
+        "eas-update",
+        "sandbox-migrate-to-next"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 156.9,
+        "decisionMs": 9.72,
+        "totalMs": 166.64
+      },
+      "searchTookMs": 156.8,
+      "candidatesEvaluated": 42,
+      "candidatesScored": 97
+    },
+    {
+      "id": "mobile-05",
+      "lang": "en",
+      "category": "mobile",
+      "split": "test",
+      "task": "Dart pub get fails due to incompatible package versions; resolve the dependency conflict.",
+      "expectedSlugs": [
+        "dart-resolve-package-conflicts"
+      ],
+      "decision": "routed",
+      "confidence": 0.7979,
+      "topSlug": "dart-resolve-package-conflicts",
+      "rankedSlugs": [
+        "dart-resolve-package-conflicts",
+        "security-and-hardening",
+        "git-workflow-and-versioning",
+        "accelint-security-best-practices",
+        "debugging-and-error-recovery",
+        "dart-run-static-analysis",
+        "dart-fix-runtime-errors",
+        "supabase",
+        "eas-observe",
+        "dart-generate-test-mocks"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 222.86,
+        "decisionMs": 7.06,
+        "totalMs": 229.94
+      },
+      "searchTookMs": 197.8,
+      "candidatesEvaluated": 39,
+      "candidatesScored": 99
+    },
+    {
+      "id": "mobile-06",
+      "lang": "en",
+      "category": "mobile",
+      "split": "dev",
+      "task": "Implement character movement and jumping for a 2D platformer in Godot 4 with CharacterBody2D.",
+      "expectedSlugs": [
+        "godot-2d-movement"
+      ],
+      "decision": "routed",
+      "confidence": 0.9841,
+      "topSlug": "godot-2d-movement",
+      "rankedSlugs": [
+        "godot-2d-movement",
+        "platformer",
+        "godot-physics",
+        "physics-tuning",
+        "implement",
+        "level-design",
+        "godot-csharp",
+        "unity-tilemap-2d",
+        "camera-systems",
+        "godot-animation"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 383.09,
+        "decisionMs": 43.65,
+        "totalMs": 426.78
+      },
+      "searchTookMs": 210.2,
+      "candidatesEvaluated": 40,
+      "candidatesScored": 105
+    },
+    {
+      "id": "mobile-07",
+      "lang": "en",
+      "category": "mobile",
+      "split": "dev",
+      "task": "Write a Godot 4 spatial shader with scrolling UVs and fresnel rim lighting.",
+      "expectedSlugs": [
+        "godot-shaders"
+      ],
+      "decision": "routed",
+      "confidence": 0.4771,
+      "topSlug": "shader-programming",
+      "rankedSlugs": [
+        "shader-programming",
+        "godot-shaders",
+        "godot-3d-essentials",
+        "threejs-materials-lighting",
+        "create-game-assets",
+        "game-visuals",
+        "godot-tilemap",
+        "godot-animation",
+        "threejs-scene-setup",
+        "threejs-gltf-loading"
+      ],
+      "mrrRank": 2,
+      "metrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "routeTimings": {
+        "retrievalMs": 444.17,
+        "decisionMs": 25.91,
+        "totalMs": 470.11
+      },
+      "searchTookMs": 249.3,
+      "candidatesEvaluated": 40,
+      "candidatesScored": 96
+    },
+    {
+      "id": "mobile-08",
+      "lang": "en",
+      "category": "mobile",
+      "split": "dev",
+      "task": "Set up high-level multiplayer in Godot 4 with ENet host/join, RPCs, and MultiplayerSpawner.",
+      "expectedSlugs": [
+        "godot-multiplayer"
+      ],
+      "decision": "routed",
+      "confidence": 0.9995,
+      "topSlug": "godot-multiplayer",
+      "rankedSlugs": [
+        "godot-multiplayer",
+        "level-design",
+        "godot-csharp",
+        "godot-physics",
+        "performance-optimization",
+        "ai-behavior-trees-utility-ai",
+        "godot-2d-movement",
+        "security-audit-2",
+        "godot-signals-groups",
+        "godot-export"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 225.55,
+        "decisionMs": 61.67,
+        "totalMs": 287.25
+      },
+      "searchTookMs": 190.3,
+      "candidatesEvaluated": 42,
+      "candidatesScored": 96
+    },
+    {
+      "id": "mobile-09",
+      "lang": "en",
+      "category": "mobile",
+      "split": "test",
+      "task": "Our game enemies should patrol, chase the player, and return to patrol when they lose sight. Design the AI.",
+      "expectedSlugs": [
+        "ai-behavior-trees-utility-ai",
+        "game-ai"
+      ],
+      "decision": "routed",
+      "confidence": 0.5015,
+      "topSlug": "game-ai",
+      "rankedSlugs": [
+        "game-ai",
+        "unity-navmesh",
+        "ai-behavior-trees-utility-ai",
+        "level-design",
+        "team-combat",
+        "unity-animation",
+        "tower-defense",
+        "unity-physics",
+        "create-game-assets",
+        "ux-design"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 573.31,
+        "decisionMs": 14.15,
+        "totalMs": 587.49
+      },
+      "searchTookMs": 257.7,
+      "candidatesEvaluated": 39,
+      "candidatesScored": 94
+    },
+    {
+      "id": "mobile-10",
+      "lang": "en",
+      "category": "mobile",
+      "split": "test",
+      "task": "Set up a Phaser 4 game scene with the loader, physics, and asset loading lifecycle.",
+      "expectedSlugs": [
+        "phaser-core"
+      ],
+      "decision": "routed",
+      "confidence": 0.4767,
+      "topSlug": "phaser-core",
+      "rankedSlugs": [
+        "phaser-core",
+        "phaser-arcade-physics",
+        "pixijs-rendering",
+        "godot-3d-essentials",
+        "threejs-materials-lighting",
+        "physics-tuning",
+        "roblox-characters",
+        "threejs-gltf-loading",
+        "unity-physics",
+        "unity-csharp-scripting"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 266.38,
+        "decisionMs": 10.19,
+        "totalMs": 276.6
+      },
+      "searchTookMs": 261.4,
+      "candidatesEvaluated": 36,
+      "candidatesScored": 97
+    },
+    {
+      "id": "mobile-11",
+      "lang": "en",
+      "category": "mobile",
+      "split": "dev",
+      "task": "Design save/load slots and autosave for a game, handling serialization and corrupted save files.",
+      "expectedSlugs": [
+        "save-systems"
+      ],
+      "decision": "routed",
+      "confidence": 0.9933,
+      "topSlug": "save-systems",
+      "rankedSlugs": [
+        "save-systems",
+        "godot-resources",
+        "design",
+        "rpg",
+        "game-ui-ux",
+        "unity-scriptableobjects",
+        "defold-core",
+        "ui-ux-pro-max",
+        "card-game",
+        "design-qa"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 361.6,
+        "decisionMs": 107.57,
+        "totalMs": 469.2
+      },
+      "searchTookMs": 688.6,
+      "candidatesEvaluated": 40,
+      "candidatesScored": 99
+    },
+    {
+      "id": "mobile-12",
+      "lang": "de",
+      "category": "mobile",
+      "split": "dev",
+      "task": "Finde Balance-Probleme in unserer Spielökonomie: Upgrade-Kosten, Einnahmen pro Sekunde und Progressionskurven.",
+      "expectedSlugs": [
+        "balance-check"
+      ],
+      "decision": "review",
+      "confidence": 0.2691,
+      "topSlug": "balance-check",
+      "rankedSlugs": [
+        "balance-check",
+        "itch-publish",
+        "roblox-simulator-economy",
+        "prototype-fast",
+        "steam-publish",
+        "unreal-packaging",
+        "security-audit-2",
+        "azure-kubernetes",
+        "game-loop",
+        "unity-build-pipeline"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 252.88,
+        "decisionMs": 19.65,
+        "totalMs": 272.58
+      },
+      "searchTookMs": 323.7,
+      "candidatesEvaluated": 47,
+      "candidatesScored": 103
+    },
+    {
+      "id": "mobile-13",
+      "lang": "en",
+      "category": "mobile",
+      "split": "dev",
+      "task": "Build a 2D game in Rust with Bevy 0.20 using components, queries, systems, and states.",
+      "expectedSlugs": [
+        "bevy-ecs"
+      ],
+      "decision": "routed",
+      "confidence": 0.8928,
+      "topSlug": "bevy-ecs",
+      "rankedSlugs": [
+        "bevy-ecs",
+        "ui-ux-pro-max",
+        "frontend-design-review",
+        "accelint-tanstack-query-best-practices",
+        "expo-design-system",
+        "accelint-react-testing",
+        "design-system-2",
+        "map-systems",
+        "ui-styling",
+        "save-systems"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 298.74,
+        "decisionMs": 16.16,
+        "totalMs": 314.93
+      },
+      "searchTookMs": 213.5,
+      "candidatesEvaluated": 47,
+      "candidatesScored": 98
+    },
+    {
+      "id": "mobile-14",
+      "lang": "en",
+      "category": "mobile",
+      "split": "test",
+      "task": "Persist player inventory in Roblox with DataStoreService, UpdateAsync, and safe save-on-leave handling.",
+      "expectedSlugs": [
+        "roblox-datastores"
+      ],
+      "decision": "routed",
+      "confidence": 0.9967,
+      "topSlug": "roblox-datastores",
+      "rankedSlugs": [
+        "roblox-datastores",
+        "save-systems",
+        "roblox-networking",
+        "game-ui-ux",
+        "roblox-ui",
+        "roblox-physics",
+        "unity-scriptableobjects",
+        "azure-storage",
+        "roblox-studio-workflow",
+        "accelint-security-best-practices"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 374.68,
+        "decisionMs": 51.16,
+        "totalMs": 425.88
+      },
+      "searchTookMs": 216.6,
+      "candidatesEvaluated": 39,
+      "candidatesScored": 105
+    },
+    {
+      "id": "mobile-15",
+      "lang": "en",
+      "category": "mobile",
+      "split": "test",
+      "task": "Implement a smooth 2D follow camera with look-ahead and screen shake limits.",
+      "expectedSlugs": [
+        "camera-systems"
+      ],
+      "decision": "routed",
+      "confidence": 0.5177,
+      "topSlug": "camera-systems",
+      "rankedSlugs": [
+        "camera-systems",
+        "game-feel",
+        "fps-shooter",
+        "ebitengine-game",
+        "godot-2d-movement",
+        "platformer",
+        "physics-tuning",
+        "roblox-characters",
+        "unity-input-system",
+        "godot-3d-essentials"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 528.65,
+        "decisionMs": 14.57,
+        "totalMs": 543.27
+      },
+      "searchTookMs": 257.2,
+      "candidatesEvaluated": 45,
+      "candidatesScored": 105
+    },
+    {
+      "id": "mobile-16",
+      "lang": "en",
+      "category": "mobile",
+      "split": "dev",
+      "task": "Design a branching dialogue system with choices, conditions, and localization support.",
+      "expectedSlugs": [
+        "dialogue-systems"
+      ],
+      "decision": "routed",
+      "confidence": 0.9949,
+      "topSlug": "dialogue-systems",
+      "rankedSlugs": [
+        "dialogue-systems",
+        "design",
+        "frontend-design",
+        "design-system",
+        "design-system-2",
+        "experimental-design",
+        "visual-novel",
+        "brand",
+        "declarative-agent-developer",
+        "copywriting"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 248.38,
+        "decisionMs": 10.66,
+        "totalMs": 259.07
+      },
+      "searchTookMs": 207.4,
+      "candidatesEvaluated": 41,
+      "candidatesScored": 93
+    },
+    {
+      "id": "qa-01",
+      "lang": "en",
+      "category": "qa",
+      "split": "dev",
+      "task": "Automate a real browser from the terminal to fill out a login form and take a screenshot.",
+      "expectedSlugs": [
+        "playwright"
+      ],
+      "decision": "review",
+      "confidence": 0.3916,
+      "topSlug": "playwright",
+      "rankedSlugs": [
+        "playwright",
+        "eas-simulator",
+        "web-game-playtest",
+        "testing-for-xss-vulnerabilities",
+        "golive",
+        "design-qa",
+        "pi-agent",
+        "context-engineering",
+        "signup",
+        "azure-kusto-irql"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 252.62,
+        "decisionMs": 60,
+        "totalMs": 312.66
+      },
+      "searchTookMs": 287,
+      "candidatesEvaluated": 42,
+      "candidatesScored": 99
+    },
+    {
+      "id": "qa-02",
+      "lang": "en",
+      "category": "qa",
+      "split": "dev",
+      "task": "Test our local web app in a browser: click through the checkout flow and verify UI behavior.",
+      "expectedSlugs": [
+        "webapp-testing"
+      ],
+      "decision": "review",
+      "confidence": 0.4296,
+      "topSlug": "webapp-testing",
+      "rankedSlugs": [
+        "webapp-testing",
+        "playwright-interactive",
+        "browser-testing-with-devtools",
+        "playwright",
+        "web-game-playtest",
+        "design-taste-frontend",
+        "cloudflare-app-bootstrap",
+        "flutter-add-integration-test",
+        "frontend-ui-engineering",
+        "teams-app-developer"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 235.07,
+        "decisionMs": 8.08,
+        "totalMs": 243.19
+      },
+      "searchTookMs": 193.6,
+      "candidatesEvaluated": 37,
+      "candidatesScored": 93
+    },
+    {
+      "id": "qa-03",
+      "lang": "en",
+      "category": "qa",
+      "split": "dev",
+      "task": "Set up Vitest tests for our TypeScript utilities with mocking and coverage.",
+      "expectedSlugs": [
+        "accelint-ts-testing"
+      ],
+      "decision": "review",
+      "confidence": 0.4201,
+      "topSlug": "accelint-ts-testing",
+      "rankedSlugs": [
+        "accelint-ts-testing",
+        "accelint-react-testing",
+        "test-helpers",
+        "test-driven-development",
+        "accelint-eval-architect",
+        "constraint-driven-development",
+        "dart-generate-test-mocks",
+        "test-driven-development-2",
+        "dart-collect-coverage",
+        "ai-behavior-trees-utility-ai"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 518.03,
+        "decisionMs": 15.01,
+        "totalMs": 533.09
+      },
+      "searchTookMs": 172.7,
+      "candidatesEvaluated": 43,
+      "candidatesScored": 100
+    },
+    {
+      "id": "qa-04",
+      "lang": "en",
+      "category": "qa",
+      "split": "test",
+      "task": "Write React component tests with Testing Library for the user interactions in this form.",
+      "expectedSlugs": [
+        "accelint-react-testing"
+      ],
+      "decision": "routed",
+      "confidence": 0.9715,
+      "topSlug": "accelint-react-testing",
+      "rankedSlugs": [
+        "accelint-react-testing",
+        "flutter-add-integration-test",
+        "flutter-add-widget-test",
+        "testing-for-xss-vulnerabilities",
+        "interview-me",
+        "ab-testing",
+        "design-qa",
+        "frontend-design-review",
+        "frontend-ui-engineering",
+        "cro"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 221.73,
+        "decisionMs": 10.54,
+        "totalMs": 232.3
+      },
+      "searchTookMs": 165.2,
+      "candidatesEvaluated": 40,
+      "candidatesScored": 96
+    },
+    {
+      "id": "qa-05",
+      "lang": "de",
+      "category": "qa",
+      "split": "test",
+      "task": "Ein Test schlägt unerwartet nur in CI fehl. Hilf mir, systematisch die Ursache zu finden, bevor wir irgendetwas ändern.",
+      "expectedSlugs": [
+        "systematic-debugging",
+        "debugging-and-error-recovery",
+        "diagnosing-bugs"
+      ],
+      "decision": "review",
+      "confidence": 0.2965,
+      "topSlug": "ci-cd-and-automation",
+      "rankedSlugs": [
+        "ci-cd-and-automation",
+        "test-setup",
+        "godot-gdscript-headless-testing",
+        "test-flakiness",
+        "dart-add-unit-test",
+        "flutter-add-integration-test",
+        "dart-generate-test-mocks",
+        "test-helpers",
+        "dart-collect-coverage",
+        "webapp-testing"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "routeTimings": {
+        "retrievalMs": 277.64,
+        "decisionMs": 17.6,
+        "totalMs": 295.3
+      },
+      "searchTookMs": 239.3,
+      "candidatesEvaluated": 39,
+      "candidatesScored": 103
+    },
+    {
+      "id": "qa-06",
+      "lang": "en",
+      "category": "qa",
+      "split": "dev",
+      "task": "Debug our web UI directly in Chrome DevTools via MCP and inspect console/network errors.",
+      "expectedSlugs": [
+        "browser-testing-with-devtools"
+      ],
+      "decision": "routed",
+      "confidence": 0.5534,
+      "topSlug": "browser-testing-with-devtools",
+      "rankedSlugs": [
+        "browser-testing-with-devtools",
+        "flutter-fix-layout-issues",
+        "ui-widget-developer",
+        "ui-ux-pro-max",
+        "eas-observe",
+        "flutter-add-integration-test",
+        "dart-build-cli-app",
+        "expo-data-fetching",
+        "cloudflare",
+        "design"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 360.47,
+        "decisionMs": 30.86,
+        "totalMs": 391.36
+      },
+      "searchTookMs": 184.3,
+      "candidatesEvaluated": 44,
+      "candidatesScored": 95
+    },
+    {
+      "id": "qa-07",
+      "lang": "en",
+      "category": "qa",
+      "split": "dev",
+      "task": "Convert these acceptance criteria into Playwright end-to-end tests and validate they match the spec.",
+      "expectedSlugs": [
+        "accelint-ac-to-playwright"
+      ],
+      "decision": "routed",
+      "confidence": 0.9967,
+      "topSlug": "accelint-ac-to-playwright",
+      "rankedSlugs": [
+        "accelint-ac-to-playwright",
+        "skill-test",
+        "vertical-slice",
+        "playwright",
+        "webapp-testing",
+        "playwright-interactive",
+        "ux-review",
+        "spec-driven-development",
+        "interview-me",
+        "create-stories"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 285.62,
+        "decisionMs": 102.2,
+        "totalMs": 387.88
+      },
+      "searchTookMs": 457.8,
+      "candidatesEvaluated": 43,
+      "candidatesScored": 101
+    },
+    {
+      "id": "qa-08",
+      "lang": "en",
+      "category": "qa",
+      "split": "dev",
+      "task": "We have a hard-to-reproduce performance regression; set up a diagnosis loop and isolate the cause.",
+      "expectedSlugs": [
+        "diagnosing-bugs"
+      ],
+      "decision": "review",
+      "confidence": 0.4465,
+      "topSlug": "diagnosing-bugs",
+      "rankedSlugs": [
+        "diagnosing-bugs",
+        "accelint-ts-performance",
+        "performance-optimization-2",
+        "test-driven-development",
+        "performance-optimization",
+        "debugging-and-error-recovery",
+        "browser-testing-with-devtools",
+        "team-polish",
+        "accelint-react-best-practices",
+        "pygame-core"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "routeTimings": {
+        "retrievalMs": 321.8,
+        "decisionMs": 36.77,
+        "totalMs": 358.71
+      },
+      "searchTookMs": 389.6,
+      "candidatesEvaluated": 42,
+      "candidatesScored": 99
+    },
+    {
+      "id": "qa-09",
+      "lang": "en",
+      "category": "qa",
+      "split": "test",
+      "task": "My docker contianer keeps restarting after I changed the compose file; help me find out why.",
+      "expectedSlugs": [
+        "systematic-debugging",
+        "debugging-and-error-recovery",
+        "diagnosing-bugs"
+      ],
+      "decision": "review",
+      "confidence": 0.3489,
+      "topSlug": "golive",
+      "rankedSlugs": [
+        "golive",
+        "connect-observability",
+        "hardening-docker-daemon-configuration",
+        "datalad",
+        "nextflow",
+        "hardening-docker-containers-for-production",
+        "implementing-container-image-minimal-base-with-distroless",
+        "performing-container-image-hardening",
+        "render-deploy",
+        "implementing-file-integrity-monitoring-with-aide"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "routeTimings": {
+        "retrievalMs": 601.31,
+        "decisionMs": 37.89,
+        "totalMs": 639.31
+      },
+      "searchTookMs": 308.5,
+      "candidatesEvaluated": 43,
+      "candidatesScored": 101
+    }
+  ]
+}

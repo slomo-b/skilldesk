@@ -4,6 +4,7 @@ import { env as transformersEnv, pipeline } from "@huggingface/transformers";
 
 import { client } from "./db";
 import { getEmbeddingModelId, queryEmbeddingText } from "./embedding-text";
+import type { EmbeddingFeatureContext } from "./model/types";
 
 export interface EmbeddingCandidate {
   slug: string;
@@ -14,11 +15,12 @@ interface FeatureExtractor {
   (texts: string[], options: { pooling: "mean"; normalize: true }): Promise<{ data: Float32Array; dims: number[] }>;
 }
 
-interface EmbeddingIndex {
+export interface EmbeddingIndex {
   model: string;
   dim: number;
   slugs: string[];
   vectors: Float32Array[];
+  bySlug: Map<string, number>;
   loadedAt: number;
 }
 
@@ -63,14 +65,8 @@ export function getEmbeddingMinSimilarity(): number {
 }
 
 export function getEmbeddingMinMargin(): number {
-  const raw = Number(process.env.EMBEDDING_MIN_MARGIN ?? "0.02");
-  return Number.isFinite(raw) ? Math.min(1, Math.max(0, raw)) : 0.02;
-}
-
-export interface EmbeddingMatchResult {
-  candidates: EmbeddingCandidate[];
-  /** Cosine similarity of the current route-top skill, when it is in the index. */
-  anchorSimilarity: number | null;
+  const raw = Number(process.env.EMBEDDING_MIN_MARGIN ?? "0.005");
+  return Number.isFinite(raw) ? Math.min(1, Math.max(0, raw)) : 0.005;
 }
 
 function resolveModelCacheDir(): string {
@@ -146,6 +142,10 @@ export async function embedTexts(texts: string[], batchSize = 16): Promise<Float
   return vectors;
 }
 
+export async function embedQueryVector(text: string): Promise<Float32Array | null> {
+  return embedQuery(text);
+}
+
 async function embedQuery(text: string): Promise<Float32Array | null> {
   try {
     const vectors = await embedTexts([queryEmbeddingText(text)], 1);
@@ -156,7 +156,7 @@ async function embedQuery(text: string): Promise<Float32Array | null> {
   }
 }
 
-function byteaToFloat32(value: unknown): Float32Array | null {
+export function byteaToFloat32(value: unknown): Float32Array | null {
   let source: Uint8Array;
   if (Buffer.isBuffer(value)) source = value;
   else if (value instanceof Uint8Array) source = new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
@@ -165,6 +165,10 @@ function byteaToFloat32(value: unknown): Float32Array | null {
   const copy = new Uint8Array(source.byteLength);
   copy.set(source);
   return new Float32Array(copy.buffer, 0, source.byteLength / 4);
+}
+
+export function vectorToBuffer(vector: Float32Array): Buffer {
+  return Buffer.from(vector.buffer, vector.byteOffset, vector.byteLength);
 }
 
 async function loadEmbeddingIndexFromDb(): Promise<EmbeddingIndex> {
@@ -189,6 +193,7 @@ async function loadEmbeddingIndexFromDb(): Promise<EmbeddingIndex> {
     dim: vectors[0]?.length ?? 0,
     slugs,
     vectors,
+    bySlug: new Map(slugs.map((slug, index) => [slug, index])),
     loadedAt: Date.now(),
   };
 }
@@ -215,27 +220,25 @@ async function getEmbeddingIndex(): Promise<EmbeddingIndex | null> {
   return state.indexPromise;
 }
 
-/**
- * Returns the top-k skills by cosine similarity to the query. Returns null when
- * the feature is disabled, the index is empty or the model is unavailable.
- */
-export async function findEmbeddingMatches(
-  query: string,
-  limit = 3,
-  anchorSlug?: string,
-): Promise<EmbeddingMatchResult | null> {
-  if (!isEmbeddingFallbackEnabled()) return null;
-  const [index, queryVector] = await Promise.all([getEmbeddingIndex(), embedQuery(query)]);
-  if (!index || !queryVector || index.slugs.length === 0) return null;
-  const k = Math.max(1, Math.min(10, Math.trunc(limit)));
+export interface EmbeddingRankResult {
+  top: EmbeddingCandidate[];
+  topSimilarity: number;
+  margin: number;
+  rankScoreBySlug: Map<string, number>;
+}
+
+export function rankEmbeddingIndex(
+  index: EmbeddingIndex,
+  queryVector: Float32Array,
+  limit = 12,
+): EmbeddingRankResult {
+  const k = Math.max(1, Math.min(64, Math.trunc(limit)));
   const top: EmbeddingCandidate[] = [];
-  let anchorSimilarity: number | null = null;
   for (let i = 0; i < index.slugs.length; i += 1) {
     const vector = index.vectors[i];
     if (vector.length !== queryVector.length) continue;
     let dot = 0;
     for (let j = 0; j < vector.length; j += 1) dot += vector[j] * queryVector[j];
-    if (anchorSlug && index.slugs[i] === anchorSlug) anchorSimilarity = dot;
     if (top.length < k || dot > top[top.length - 1].similarity) {
       const candidate = { slug: index.slugs[i], similarity: dot };
       let insertAt = top.length;
@@ -244,7 +247,94 @@ export async function findEmbeddingMatches(
       if (top.length > k) top.pop();
     }
   }
-  return top.length > 0 ? { candidates: top, anchorSimilarity } : null;
+  const rankScoreBySlug = new Map<string, number>();
+  top.forEach((candidate, position) => rankScoreBySlug.set(candidate.slug, 1 / (position + 1)));
+  const topSimilarity = top[0]?.similarity ?? 0;
+  const margin = top.length > 1 ? top[0].similarity - top[1].similarity : topSimilarity;
+  return { top, topSimilarity, margin, rankScoreBySlug };
+}
+
+export function embeddingSimilarityForSlug(
+  index: EmbeddingIndex,
+  queryVector: Float32Array,
+  slug: string,
+): number | null {
+  const position = index.bySlug.get(slug);
+  if (position === undefined) return null;
+  const vector = index.vectors[position];
+  if (vector.length !== queryVector.length) return null;
+  let dot = 0;
+  for (let j = 0; j < vector.length; j += 1) dot += vector[j] * queryVector[j];
+  return dot;
+}
+
+export function makeEmbeddingFeatureContext(
+  index: EmbeddingIndex,
+  queryVector: Float32Array,
+  rank: EmbeddingRankResult,
+  slugs: string[],
+): EmbeddingFeatureContext {
+  const similarityBySlug = new Map<string, number>();
+  for (const slug of slugs) {
+    const similarity = embeddingSimilarityForSlug(index, queryVector, slug);
+    if (similarity !== null) similarityBySlug.set(slug, similarity);
+  }
+  return {
+    similarityBySlug,
+    rankScoreBySlug: rank.rankScoreBySlug,
+    topSimilarity: rank.topSimilarity,
+    margin: rank.margin,
+  };
+}
+
+export interface EmbeddingMatchResult {
+  top: EmbeddingCandidate[];
+  topSimilarity: number;
+  margin: number;
+  rankScoreBySlug: Map<string, number>;
+  index: EmbeddingIndex;
+  vector: Float32Array;
+  anchorSimilarity: number | null;
+}
+
+/**
+ * Embeds a query once and ranks all persisted skills. Used by the reranker for
+ * semantic features/candidate generation and by the review fallback.
+ */
+export async function matchEmbeddingQuery(
+  query: string,
+  limit = 12,
+  anchorSlug?: string,
+): Promise<EmbeddingMatchResult | null> {
+  const [index, queryVector] = await Promise.all([getEmbeddingIndex(), embedQuery(query)]);
+  if (!index || !queryVector || index.slugs.length === 0) return null;
+  const rank = rankEmbeddingIndex(index, queryVector, limit);
+  const anchorSimilarity =
+    anchorSlug !== undefined ? embeddingSimilarityForSlug(index, queryVector, anchorSlug) : null;
+  return {
+    top: rank.top,
+    topSimilarity: rank.topSimilarity,
+    margin: rank.margin,
+    rankScoreBySlug: rank.rankScoreBySlug,
+    index,
+    vector: queryVector,
+    anchorSimilarity,
+  };
+}
+
+export async function getEmbeddingIndexSnapshot(): Promise<EmbeddingIndex | null> {
+  return getEmbeddingIndex();
+}
+
+/** Compatibility helper for the review fallback (top-k + anchor similarity). */
+export async function findEmbeddingMatches(
+  query: string,
+  limit = 3,
+  anchorSlug?: string,
+): Promise<{ candidates: EmbeddingCandidate[]; anchorSimilarity: number | null } | null> {
+  const match = await matchEmbeddingQuery(query, limit, anchorSlug);
+  if (!match || match.top.length === 0) return null;
+  return { candidates: match.top, anchorSimilarity: match.anchorSimilarity };
 }
 
 /**
@@ -252,7 +342,7 @@ export async function findEmbeddingMatches(
  * low-confidence route does not pay the cold-start cost. Safe to call often.
  */
 export function warmEmbeddingRuntime(): void {
-  if (!isEmbeddingFallbackEnabled()) return;
+  if (process.env.EMBEDDING_RUNTIME?.trim().toLowerCase() === "off") return;
   void Promise.all([getEmbeddingIndex(), getExtractor()]).catch(() => undefined);
 }
 

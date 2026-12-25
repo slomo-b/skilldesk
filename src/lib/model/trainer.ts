@@ -23,9 +23,19 @@ import {
   type CompiledModel,
 } from "./compiled";
 import { extractSparseFeatures, type SparseFeature } from "./features";
-import { rankerLogits, trainRanker, type RankerSample } from "./ranker";
+import { positiveIndicesOf, rankerLogits, trainRanker, type RankerSample } from "./ranker";
 import { getAutoRetrainConfig } from "./config";
+import { aliasGroupOf, areAliases, buildAliasGroups } from "../skill-aliases";
 import {
+  getEmbeddingIndexSnapshot,
+  makeEmbeddingFeatureContext,
+  rankEmbeddingIndex,
+  type EmbeddingIndex,
+  type EmbeddingRankResult,
+} from "../embeddings";
+import { getQueryVectorsForTexts } from "./query-cache";
+import {
+  BASE_RANKER_INPUTS,
   MODEL_KIND,
   RANKER_HIDDEN,
   RANKER_INPUTS,
@@ -33,6 +43,7 @@ import {
   type ModelArtifact,
   type ModelClass,
   type ModelGateCheck,
+  type EmbeddingFeatureContext,
   type ModelGateResult,
   type ModelMetrics,
   type ScoreThresholds,
@@ -65,6 +76,8 @@ interface LabeledExample {
   kind: "synthetic" | "feedback";
   /** Real trigger/example phrasing vs. descriptive metadata text. */
   real: boolean;
+  /** Skill that was originally selected for a corrected feedback example. */
+  hardNegativeSlug?: string;
 }
 
 interface SplitResult {
@@ -75,6 +88,29 @@ interface SplitResult {
 function round(value: number, digits = 5): number {
   const factor = 10 ** digits;
   return Math.round(value * factor) / factor;
+}
+
+function calibrationMetrics(confidences: number[], correct: boolean[]): { ece: number; brier: number } {
+  if (confidences.length === 0) return { ece: 0, brier: 0 };
+  const bins = Array.from({ length: 10 }, () => ({ count: 0, confidence: 0, correct: 0 }));
+  let brierSum = 0;
+  for (let i = 0; i < confidences.length; i += 1) {
+    const confidence = Math.min(1, Math.max(0, confidences[i]));
+    const hit = correct[i] ? 1 : 0;
+    const binIndex = Math.min(9, Math.floor(confidence * 10));
+    bins[binIndex].count += 1;
+    bins[binIndex].confidence += confidence;
+    bins[binIndex].correct += hit;
+    brierSum += (confidence - hit) ** 2;
+  }
+  let ece = 0;
+  for (const bin of bins) {
+    if (bin.count === 0) continue;
+    const avgConfidence = bin.confidence / bin.count;
+    const accuracy = bin.correct / bin.count;
+    ece += (bin.count / confidences.length) * Math.abs(avgConfidence - accuracy);
+  }
+  return { ece: round(ece, 5), brier: round(brierSum / confidences.length, 5) };
 }
 
 function buildSyntheticItems(doc: SkillDoc): Array<{ text: string; kind: "real" | "descriptor" }> {
@@ -198,6 +234,8 @@ function classifierMetrics(
   let top3 = 0;
   let mrr = 0;
   let logLoss = 0;
+  const confidences: number[] = [];
+  const correctness: boolean[] = [];
   const logits = new Float32Array(classes);
   for (const example of examples) {
     logits.set(model.b);
@@ -212,21 +250,34 @@ function classifierMetrics(
     if (rank <= 3) top3 += 1;
     if (rank > 0) mrr += 1 / rank;
     logLoss += -Math.log(Math.max(probs[example.label], 1e-9));
+    confidences.push(probs[ranked[0]] ?? 0);
+    correctness.push(rank === 1);
   }
   const n = examples.length;
-  return { examples: n, top1: top1 / n, top3: top3 / n, mrr: mrr / n, logLoss: logLoss / n };
+  const calibration = calibrationMetrics(confidences, correctness);
+  return {
+    examples: n,
+    top1: top1 / n,
+    top3: top3 / n,
+    mrr: mrr / n,
+    logLoss: logLoss / n,
+    ece: calibration.ece,
+    brier: calibration.brier,
+  };
 }
 
 function calibrateTemperature(rankerModel: CompiledModel["ranker"], samples: RankerSample[]): number {
   if (samples.length === 0) return 1;
   const logitSets = samples.map((sample) => rankerLogits(rankerModel, sample.candidates));
+  const positiveSets = samples.map((sample) => positiveIndicesOf(sample));
   let bestT = 1;
   let bestLoss = Infinity;
   for (let t = 0.4; t <= 3.0 + 1e-9; t += 0.05) {
     let loss = 0;
     for (let i = 0; i < samples.length; i += 1) {
       const probs = softmaxFromLogits(logitSets[i], t);
-      loss += -Math.log(Math.max(probs[samples[i].trueIndex] ?? 0, 1e-12));
+      const mass = positiveSets[i].reduce((sum, index) => sum + (probs[index] ?? 0), 0);
+      loss += -Math.log(Math.max(mass, 1e-12));
     }
     loss /= samples.length;
     if (loss < bestLoss) {
@@ -246,18 +297,34 @@ function rankerMetrics(
   let top3 = 0;
   let mrr = 0;
   let logLoss = 0;
+  const confidences: number[] = [];
+  const correctness: boolean[] = [];
   for (const sample of samples) {
     const logits = rankerLogits(compiled.ranker, sample.candidates);
     const probs = softmaxFromLogits(logits, compiled.temperature);
+    const positives = positiveIndicesOf(sample);
+    const positiveSet = new Set(positives);
     const order = Array.from(probs.keys()).sort((a, b) => probs[b] - probs[a]);
-    const rank = order.indexOf(sample.trueIndex) + 1;
+    const rank = order.findIndex((index) => positiveSet.has(index)) + 1;
     if (rank === 1) top1 += 1;
-    if (rank <= 3) top3 += 1;
+    if (rank <= 3 && rank > 0) top3 += 1;
     if (rank > 0) mrr += 1 / rank;
-    logLoss += -Math.log(Math.max(probs[sample.trueIndex] ?? 0, 1e-12));
+    const positiveMass = positives.reduce((sum, index) => sum + (probs[index] ?? 0), 0);
+    logLoss += -Math.log(Math.max(positiveMass, 1e-12));
+    confidences.push(probs[order[0]] ?? 0);
+    correctness.push(rank === 1);
   }
   const n = samples.length;
-  return { examples: n, top1: top1 / n, top3: top3 / n, mrr: mrr / n, logLoss: logLoss / n };
+  const calibration = calibrationMetrics(confidences, correctness);
+  return {
+    examples: n,
+    top1: top1 / n,
+    top3: top3 / n,
+    mrr: mrr / n,
+    logLoss: logLoss / n,
+    ece: calibration.ece,
+    brier: calibration.brier,
+  };
 }
 
 interface RawExampleCandidate {
@@ -320,20 +387,22 @@ function trainingRetrieval(
     if (stem !== term) addPosting(index.postings.get(stem), take, cap);
   };
   // Original query terms first, then concept expansions, then popular fallbacks.
+  // A few popular skills are always included, mirroring the SQL popular CTE.
   for (const term of analysis.terms) {
     if (term.kind === "concept") continue;
-    addTerm(term.term, 4, 16);
+    addTerm(term.term, 6, 20);
   }
-  for (const term of analysis.expanded) addTerm(term, 2, 19);
+  for (const term of analysis.expanded) addTerm(term, 3, 24);
+  for (const i of index.popular.slice(0, 8)) candidateIndices.add(i);
   for (const i of index.popular) {
-    if (candidateIndices.size >= 22) break;
+    if (candidateIndices.size >= 28) break;
     candidateIndices.add(i);
   }
-  if (candidateIndices.size < 8) for (const i of index.popular) candidateIndices.add(i);
+  if (candidateIndices.size < 12) for (const i of index.popular) candidateIndices.add(i);
   return [...candidateIndices]
     .map((i) => ({ doc: prepared[i].doc, score: scorePreparedSkill(prepared[i], analysis, "hybrid") }))
     .sort(sortScored)
-    .slice(0, 8)
+    .slice(0, 14)
     .map((hit, i) => ({ ...hit, retrievalRank: i + 1 }));
 }
 
@@ -347,6 +416,8 @@ function buildCandidatePool(
   compiled: CompiledModel,
   classes: ModelClass[],
   features: SparseFeature[],
+  extraSlugs: string[] = [],
+  embeddingTopSlugs: string[] = [],
 ): { prediction: ClassifierPrediction; candidates: RawExampleCandidate[] } {
   const analysis = analyzeQuery(text);
   const ranked = trainingRetrieval(analysis, prepared, retrievalIndex);
@@ -357,17 +428,22 @@ function buildCandidatePool(
 
   const prediction = predictClasses(compiled, features);
   const selected = new Set<string>();
-  for (const hit of ranked.slice(0, 8)) selected.add(hit.doc.slug);
-  for (const classIndex of prediction.topIndices.slice(0, 6)) selected.add(classes[classIndex].slug);
+  for (const hit of ranked.slice(0, 12)) selected.add(hit.doc.slug);
+  for (const classIndex of prediction.topIndices.slice(0, 8)) selected.add(classes[classIndex].slug);
   selected.add(classes[trueLabel].slug);
+  for (const slug of extraSlugs) selected.add(slug);
+  for (const slug of embeddingTopSlugs.slice(0, 10)) selected.add(slug);
 
   const candidates: RawExampleCandidate[] = [];
   for (const slug of selected) {
     const index = docIndexBySlug.get(slug);
     if (index === undefined) continue;
     const doc = docs[index];
-    const score = scoreBySlug.get(slug);
-    if (!score) continue;
+    let score = scoreBySlug.get(slug);
+    if (!score) {
+      score = scorePreparedSkill(prepared[index], analysis, "hybrid");
+      scoreBySlug.set(slug, score);
+    }
     candidates.push({ doc, score, retrievalRank: rankBySlug.get(slug) ?? ranked.length + 1 });
   }
   return { prediction, candidates };
@@ -385,7 +461,14 @@ function makeRankerSample(
   classes: ModelClass[],
   features: SparseFeature[],
   maxRouteCount: number,
+  aliasGroups: Map<string, string[]>,
+  hardNegativeSlug?: string,
+  embedding?: { index: EmbeddingIndex; vector: Float32Array; rank: EmbeddingRankResult },
 ): RankerSample | null {
+  const trueSlug = classes[trueLabel].slug;
+  const extraSlugs =
+    hardNegativeSlug && !areAliases(trueSlug, hardNegativeSlug, aliasGroups) ? [hardNegativeSlug] : [];
+  const embeddingTopSlugs = embedding ? embedding.rank.top.map((candidate) => candidate.slug) : [];
   const { prediction, candidates } = buildCandidatePool(
     text,
     trueLabel,
@@ -396,17 +479,35 @@ function makeRankerSample(
     compiled,
     classes,
     features,
+    extraSlugs,
+    embeddingTopSlugs,
   );
+  const embeddingContext: EmbeddingFeatureContext | undefined = embedding
+    ? makeEmbeddingFeatureContext(
+        embedding.index,
+        embedding.vector,
+        embedding.rank,
+        candidates.map((candidate) => candidate.doc.slug),
+      )
+    : undefined;
+  const positives = new Set(aliasGroupOf(trueSlug, aliasGroups));
   const vectors: number[][] = [];
   let trueIndex = -1;
+  const positiveIndices: number[] = [];
   for (const candidate of candidates) {
-    const vector = buildCandidateFeatures(candidate, compiled, prediction, maxRouteCount);
+    const vector = buildCandidateFeatures(candidate, compiled, prediction, maxRouteCount, embeddingContext);
     if (!vector) continue;
-    if (candidate.doc.slug === classes[trueLabel].slug) trueIndex = vectors.length;
+    if (candidate.doc.slug === trueSlug) trueIndex = vectors.length;
+    if (positives.has(candidate.doc.slug)) positiveIndices.push(vectors.length);
     vectors.push(vector);
   }
   if (trueIndex < 0 || vectors.length < 2) return null;
-  return { candidates: vectors, trueIndex, weight };
+  return {
+    candidates: vectors,
+    trueIndex,
+    positiveIndices: positiveIndices.length > 0 ? positiveIndices : [trueIndex],
+    weight,
+  };
 }
 
 async function updateRun(
@@ -590,11 +691,12 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
     }
     const classCount = docs.length;
     const classes: ModelClass[] = docs.map((doc) => ({ skillId: doc.id, slug: doc.slug, name: doc.name }));
+    const aliasGroups = buildAliasGroups(docs.map((doc) => ({ slug: doc.slug, name: doc.name })));
     const classIndexBySlug = new Map(classes.map((cls, index) => [cls.slug, index]));
     const docIndexBySlug = new Map(docs.map((doc, index) => [doc.slug, index]));
     const prepared = docs.map(prepareSkill);
     const retrievalIndex = buildCandidateIndex(prepared);
-    const epochCount = classCount > 300 ? 5 : classCount > 150 ? 8 : classCount > 100 ? 12 : classCount > 60 ? 18 : 26;
+    const epochCount = classCount > 300 ? 8 : classCount > 150 ? 12 : classCount > 100 ? 16 : classCount > 60 ? 22 : 30;
     const maxTrainSamples = classCount > 300 ? 2600 : classCount > 150 ? 2200 : classCount > 80 ? 2600 : 4500;
 
     // Outcome feedback becomes additional, higher-weighted training data.
@@ -618,28 +720,49 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
     const slugById = new Map(allSkillRows.map((row) => [row.id, row.slug]));
     const feedbackExamples: LabeledExample[] = [];
     const feedbackSeen = new Set<string>();
+    const nowMs = Date.now();
     for (const row of feedbackRows) {
       let targetSlug: string | undefined;
+      let hardNegativeSlug: string | undefined;
       let weight = 0;
-      const corrected = Boolean(row.correctSkillId && row.correctSkillId !== row.skillId);
-      if (corrected) {
-        targetSlug = slugById.get(row.correctSkillId!);
+      const selectedSlug = row.skillId ? slugById.get(row.skillId) : undefined;
+      const correctedSlug = row.correctSkillId ? slugById.get(row.correctSkillId) : undefined;
+      const isRealCorrection = Boolean(
+        correctedSlug && selectedSlug && !areAliases(selectedSlug, correctedSlug, aliasGroups),
+      );
+      if (isRealCorrection) {
+        targetSlug = correctedSlug;
+        hardNegativeSlug = selectedSlug;
         weight = 4;
       } else if (row.outcome === "solved") {
-        targetSlug = row.skillId ? slugById.get(row.skillId) : undefined;
+        targetSlug = selectedSlug;
         weight = row.helpfulness >= 4 ? 2.6 : 1.8;
       } else if (row.outcome === "partially_solved" && row.failureMode !== "wrong_skill" && row.helpfulness >= 3) {
-        targetSlug = row.skillId ? slugById.get(row.skillId) : undefined;
+        targetSlug = selectedSlug;
         weight = 1.3;
+      } else if (correctedSlug && selectedSlug && areAliases(selectedSlug, correctedSlug, aliasGroups)) {
+        // The user selected an equivalent duplicate skill; keep it as a mild positive.
+        targetSlug = selectedSlug;
+        weight = 1.5;
       }
       if (!targetSlug || weight <= 0) continue;
       const label = classIndexBySlug.get(targetSlug);
       if (label === undefined) continue;
       const text = truncate([row.task, row.context ?? ""].join(" ").trim(), 1200);
-      const key = `${label}:${normalizeText(text)}`;
-      if (feedbackSeen.has(key)) continue;
+      const key = normalizeText(text);
+      if (!key || feedbackSeen.has(key)) continue;
       feedbackSeen.add(key);
-      feedbackExamples.push({ text, label, weight, kind: "feedback", real: true });
+      const ageDays = Math.max(0, (nowMs - new Date(row.createdAt).getTime()) / 86_400_000);
+      const decay = Math.max(0.25, Math.pow(0.5, ageDays / 90));
+      weight = Math.max(0.1, Math.round(weight * decay * 100) / 100);
+      feedbackExamples.push({
+        text,
+        label,
+        weight,
+        kind: "feedback",
+        real: true,
+        ...(hardNegativeSlug ? { hardNegativeSlug } : {}),
+      });
     }
     // In-memory label for the split stage (feedback examples are already labeled).
     const feedbackCount = feedbackExamples.length;
@@ -653,6 +776,49 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
       exampleCount: cappedTrain.length + split.validation.length,
       feedbackExamples: feedbackCount,
     });
+    // Keep calibration/evaluation fast for large libraries.
+    const rankerValidationExamples = limitTrainingExamples(
+      split.validation,
+      classCount > 300 ? 300 : classCount > 150 ? 500 : 1200,
+    );
+
+    // Optional semantic features/candidates. Embedding query vectors are cached
+    // in Postgres so retraining only embeds newly added tasks/feedback.
+    await progress("preparing_embeddings");
+    let embeddingIndex: EmbeddingIndex | null = null;
+    try {
+      embeddingIndex = await getEmbeddingIndexSnapshot();
+    } catch (error) {
+      console.warn("embedding index unavailable for training:", error instanceof Error ? error.message : error);
+    }
+    let embeddingFeaturesEnabled = Boolean(embeddingIndex && embeddingIndex.slugs.length > 0);
+    const embeddingByText = new Map<
+      string,
+      { index: EmbeddingIndex; vector: Float32Array; rank: EmbeddingRankResult }
+    >();
+    if (embeddingFeaturesEnabled && embeddingIndex) {
+      try {
+        const texts = [
+          ...new Set([
+            ...cappedTrain.map((example) => example.text),
+            ...rankerValidationExamples.map((example) => example.text),
+          ]),
+        ];
+        const vectorsByText = await getQueryVectorsForTexts(texts);
+        for (const text of texts) {
+          const vector = vectorsByText.get(text);
+          if (!vector) continue;
+          const rank = rankEmbeddingIndex(embeddingIndex, vector, 16);
+          embeddingByText.set(text, { index: embeddingIndex, vector, rank });
+        }
+        if (embeddingByText.size === 0) embeddingFeaturesEnabled = false;
+      } catch (error) {
+        console.warn("embedding query features unavailable; training without them:", error instanceof Error ? error.message : error);
+        embeddingFeaturesEnabled = false;
+        embeddingByText.clear();
+      }
+    }
+    const rankerInputs = embeddingFeaturesEnabled ? RANKER_INPUTS : BASE_RANKER_INPUTS;
 
     // --- 1. Hashed linear intent classifier --------------------------------
     await progress("training_classifier");
@@ -702,9 +868,9 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
       w: Array.from(trainedClassifier.model.w),
       b: Array.from(trainedClassifier.model.b),
       ranker: {
-        inputs: RANKER_INPUTS,
+        inputs: rankerInputs,
         hidden: RANKER_HIDDEN,
-        w1: new Array(RANKER_INPUTS * RANKER_HIDDEN).fill(0),
+        w1: new Array(rankerInputs * RANKER_HIDDEN).fill(0),
         b1: new Array(RANKER_HIDDEN).fill(0),
         w2: new Array(RANKER_HIDDEN).fill(0),
         b2: 0,
@@ -734,6 +900,9 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
         classes,
         featuresFor(example.text),
         maxRouteCount,
+        aliasGroups,
+        example.hardNegativeSlug,
+        embeddingByText.get(example.text),
       );
       if (sample) trainSamples.push(sample);
     }
@@ -741,11 +910,6 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
       throw new Error("No candidate lists could be generated for ranking.");
     }
     const validationSamples: RankerSample[] = [];
-    // For very large libraries a stratified subset keeps calibration/evaluation fast.
-    const rankerValidationExamples = limitTrainingExamples(
-      split.validation,
-      classCount > 300 ? 300 : classCount > 150 ? 500 : 1200,
-    );
     for (const example of rankerValidationExamples) {
       const sample = makeRankerSample(
         example.text,
@@ -759,13 +923,16 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
         classes,
         featuresFor(example.text),
         maxRouteCount,
+        aliasGroups,
+        example.hardNegativeSlug,
+        embeddingByText.get(example.text),
       );
       if (sample) validationSamples.push(sample);
     }
 
     await progress("training_ranker");
     const trainedRanker = trainRanker(trainSamples, {
-      inputs: RANKER_INPUTS,
+      inputs: rankerInputs,
       hidden: RANKER_HIDDEN,
       epochs: classCount > 300 ? 40 : classCount > 150 ? 60 : 90,
       learningRate: 0.02,
@@ -794,6 +961,7 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
       },
       averageCandidates: round(averageCandidates, 2),
       temperature,
+      embeddingFeatures: embeddingFeaturesEnabled,
     };
 
     // --- 4. Quality gate against the active model --------------------------
@@ -819,7 +987,7 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
       w: Array.from(trainedClassifier.model.w, (v) => round(v, 5)),
       b: Array.from(trainedClassifier.model.b, (v) => round(v, 5)),
       ranker: {
-        inputs: RANKER_INPUTS,
+        inputs: rankerInputs,
         hidden: RANKER_HIDDEN,
         w1: trainedRanker.model.w1.map((v) => round(v, 5)),
         b1: trainedRanker.model.b1.map((v) => round(v, 5)),

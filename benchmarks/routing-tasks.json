@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "description": "Fixed routing benchmark for SkillDesk. Tasks are phrased naturally (not copied from skill titles) and include English, German, and a few typos. Each task has one or more acceptable skill slugs in expectedSlugs.",
+  "version": 2,
+  "description": "Fixed routing benchmark for SkillDesk. Tasks are phrased naturally (not copied from skill titles) and include English, German, and a few typos. Each task has one or more acceptable skill slugs in expectedSlugs. The split field marks a stratified dev/test holdout; the test split must not be used for training or tuning.",
   "tasks": [
     {
       "id": "web-01",
@@ -9,7 +9,8 @@
       "task": "Our Next.js App Router dashboard got slow after we added server components; review bundle size and rendering waterfalls.",
       "expectedSlugs": [
         "accelint-nextjs-best-practices"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "web-02",
@@ -18,7 +19,8 @@
       "task": "Why does this React list re-render every time the parent state changes, and how should I memoize it?",
       "expectedSlugs": [
         "accelint-react-best-practices"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "web-03",
@@ -27,7 +29,8 @@
       "task": "Set up TanStack Query mutations with optimistic updates and proper cache invalidation for our checkout page.",
       "expectedSlugs": [
         "accelint-tanstack-query-best-practices"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "web-04",
@@ -36,7 +39,8 @@
       "task": "Audit our checkout form against WCAG 2.2 AA and fix keyboard focus, labels, and contrast failures.",
       "expectedSlugs": [
         "accessibility-engineering"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "web-05",
@@ -45,7 +49,8 @@
       "task": "Find the main JavaScript performance bottlenecks in our TypeScript frontend using V8 profiling.",
       "expectedSlugs": [
         "accelint-ts-performance"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "web-06",
@@ -54,7 +59,8 @@
       "task": "Entwirf eine stabile REST-API und saubere Modulgrenzen für unser Bestellsystem, damit wir das Interface später nicht brechen.",
       "expectedSlugs": [
         "api-and-interface-design"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "web-07",
@@ -63,7 +69,8 @@
       "task": "Unsere Next.js Seite hat schlechte Core Web Vitals und zu viel Client-JavaScript. Wie können wir sie beschleunigen?",
       "expectedSlugs": [
         "accelint-nextjs-best-practices"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "web-08",
@@ -72,7 +79,8 @@
       "task": "I need a clean branch and commit strategy before refactoring our monorepo and opening a pull request.",
       "expectedSlugs": [
         "git-workflow-and-versioning"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "software-01",
@@ -81,7 +89,8 @@
       "task": "Break this product requirement into an implementation plan with milestones and verification steps before touching code.",
       "expectedSlugs": [
         "writing-plans"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "software-02",
@@ -92,7 +101,8 @@
         "debugging-and-error-recovery",
         "systematic-debugging",
         "diagnosing-bugs"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "software-03",
@@ -102,7 +112,8 @@
       "expectedSlugs": [
         "gh-fix-ci",
         "gh-address-comments"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "software-04",
@@ -112,7 +123,8 @@
       "expectedSlugs": [
         "accelint-security-best-practices",
         "security-best-practices"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "software-05",
@@ -121,7 +133,8 @@
       "task": "I want to onboard this repository so coding agents always read our conventions and project context.",
       "expectedSlugs": [
         "accelint-onboard-agents"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "software-06",
@@ -130,7 +143,8 @@
       "task": "Create a CLI tool from this OpenAPI spec with typed commands and consistent error handling.",
       "expectedSlugs": [
         "cli-creator"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "software-07",
@@ -139,7 +153,8 @@
       "task": "Wir müssen eine alte Bibliothek schrittweise durch eine neue ersetzen, ohne alle Aufrufer gleichzeitig umzubauen.",
       "expectedSlugs": [
         "deprecation-and-migration"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "software-08",
@@ -148,7 +163,8 @@
       "task": "Write the pull request description for this branch, including summary, test plan, and risk notes.",
       "expectedSlugs": [
         "pr"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "ai-01",
@@ -157,7 +173,8 @@
       "task": "We are calling the Anthropic API from a Python service; compare current model IDs, caching options, and tool-use parameters.",
       "expectedSlugs": [
         "claude-api"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "ai-02",
@@ -167,7 +184,8 @@
       "expectedSlugs": [
         "mcp-builder",
         "mcp-builder-2"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "ai-03",
@@ -176,7 +194,8 @@
       "task": "Generate a hero illustration bitmap for our landing page and edit it to match our brand palette.",
       "expectedSlugs": [
         "imagegen"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "ai-04",
@@ -185,7 +204,8 @@
       "task": "Turn this blog post into a natural-sounding English voiceover audio file.",
       "expectedSlugs": [
         "speech"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "ai-05",
@@ -194,7 +214,8 @@
       "task": "Transcribe this customer interview recording with speaker diarization and timestamps.",
       "expectedSlugs": [
         "transcribe"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "ai-06",
@@ -203,7 +224,8 @@
       "task": "Formuliere meine vage Prompt-Idee in einen klaren, ausführbaren Prompt mit Kontext, Ziel und Ausgabebedingungen um.",
       "expectedSlugs": [
         "accelint-prompt-manager"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "ai-07",
@@ -212,7 +234,8 @@
       "task": "Design a repeatable evaluation suite for our agent skill, including test cases and pass/fail criteria.",
       "expectedSlugs": [
         "accelint-eval-architect"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "ai-08",
@@ -223,7 +246,8 @@
         "skill-creator",
         "skill-creator-2",
         "skill-creator-3"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "ai-09",
@@ -232,7 +256,8 @@
       "task": "Check the current OpenAI API docs for Responses API streaming and model migration guidance.",
       "expectedSlugs": [
         "openai-docs"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "ai-10",
@@ -241,7 +266,8 @@
       "task": "Ich will den Pi Coding Agent installieren und konfigurieren; welche Befehle und Konfigurationsdateien brauche ich?",
       "expectedSlugs": [
         "pi-agent"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "ai-11",
@@ -251,7 +277,8 @@
       "expectedSlugs": [
         "azure-ai",
         "foundry-iq"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "ai-12",
@@ -260,7 +287,8 @@
       "task": "Make our project documentation LLM-friendly by generating llms.txt and llms-full.txt files.",
       "expectedSlugs": [
         "wiki-llms-txt"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "data-01",
@@ -270,7 +298,8 @@
       "expectedSlugs": [
         "polars",
         "alterlab-polars"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "data-02",
@@ -280,7 +309,8 @@
       "expectedSlugs": [
         "dask",
         "alterlab-dask"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "data-03",
@@ -289,7 +319,8 @@
       "task": "Analyze my single-cell RNA-seq data: QC, normalization, highly variable genes, clustering, and UMAP.",
       "expectedSlugs": [
         "scanpy"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "data-04",
@@ -299,7 +330,8 @@
       "expectedSlugs": [
         "alterlab-pymc",
         "pymc"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "data-05",
@@ -309,7 +341,8 @@
       "expectedSlugs": [
         "alterlab-timesfm",
         "timesfm-forecasting"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "data-06",
@@ -318,7 +351,8 @@
       "task": "Explain which features drove our model's churn predictions using SHAP values and plots.",
       "expectedSlugs": [
         "alterlab-shap"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "data-07",
@@ -327,7 +361,8 @@
       "task": "Store and process large chunked multidimensional arrays on S3 with Zarr and parallel I/O.",
       "expectedSlugs": [
         "alterlab-zarr"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "data-08",
@@ -336,7 +371,8 @@
       "task": "Look up predicted protein structures for a gene in the AlphaFold Database and compare them to experimental PDB structures.",
       "expectedSlugs": [
         "alterlab-alphafold-db"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "data-09",
@@ -345,7 +381,8 @@
       "task": "Search PubMed for recent clinical trials on GLP-1 receptor agonists and retrieve abstracts and metadata.",
       "expectedSlugs": [
         "alterlab-pubmed"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "data-10",
@@ -355,7 +392,8 @@
       "expectedSlugs": [
         "supabase-postgres-best-practices",
         "supabase"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "data-11",
@@ -365,7 +403,8 @@
       "expectedSlugs": [
         "alterlab-scikit-learn",
         "scikit-learn"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "data-12",
@@ -377,7 +416,8 @@
         "alterlab-matplotlib",
         "alterlab-seaborn",
         "scientific-visualization"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "devops-01",
@@ -386,7 +426,8 @@
       "task": "Unsere Docker-Container laufen in der Produktion als Root und mit zu vielen Capabilities. Härte sie nach CIS Docker Benchmark ab.",
       "expectedSlugs": [
         "hardening-docker-containers-for-production"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "devops-02",
@@ -395,7 +436,8 @@
       "task": "Configure the Docker daemon securely with user namespace remapping and TLS on the socket.",
       "expectedSlugs": [
         "hardening-docker-daemon-configuration"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "devops-03",
@@ -404,7 +446,8 @@
       "task": "Audit our S3 buckets to find publicly readable objects and overly permissive bucket policies.",
       "expectedSlugs": [
         "auditing-aws-s3-bucket-permissions"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "devops-04",
@@ -413,7 +456,8 @@
       "task": "Review our Kubernetes RBAC bindings for wildcard verbs and overly broad cluster-admin access.",
       "expectedSlugs": [
         "auditing-kubernetes-cluster-rbac"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "devops-05",
@@ -422,7 +466,8 @@
       "task": "Wir müssen vor dem Produktlaunch eine DSGVO-Compliance-Bewertung unserer Datenverarbeitung und Auftragsverarbeiter durchführen.",
       "expectedSlugs": [
         "conducting-gdpr-compliance-assessment"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "devops-06",
@@ -431,7 +476,8 @@
       "task": "Implement OAuth 2.0 Authorization Code flow with PKCE for our SPA and backend API.",
       "expectedSlugs": [
         "configuring-oauth2-authorization-flow"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "devops-07",
@@ -440,7 +486,8 @@
       "task": "Design secure API key generation, hashing at rest, rotation, and safe comparison in our backend.",
       "expectedSlugs": [
         "implementing-api-key-security-controls"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "devops-08",
@@ -449,7 +496,8 @@
       "task": "Scan our Terraform code with Checkov and tfsec and fix the security misconfigurations it finds.",
       "expectedSlugs": [
         "auditing-terraform-infrastructure-for-security"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "devops-09",
@@ -458,7 +506,8 @@
       "task": "Write an incident response playbook with roles, communication steps, and containment procedures for a data breach.",
       "expectedSlugs": [
         "building-incident-response-playbook"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "devops-10",
@@ -467,7 +516,8 @@
       "task": "Write vendor-neutral Sigma detection rules for suspicious PowerShell execution that work across SIEMs.",
       "expectedSlugs": [
         "building-detection-rules-with-sigma"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "devops-11",
@@ -476,7 +526,8 @@
       "task": "Schütze unsere öffentliche API vor Missbrauch mit Token-Bucket- und Sliding-Window-Rate-Limits.",
       "expectedSlugs": [
         "implementing-api-abuse-detection-with-rate-limiting"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "devops-12",
@@ -485,7 +536,8 @@
       "task": "Configure our API gateway to centrally enforce authentication, request size limits, and rate limiting.",
       "expectedSlugs": [
         "implementing-api-gateway-security-controls"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "devops-13",
@@ -494,7 +546,8 @@
       "task": "Our Azure App Service deployment fails during the build step; help me diagnose the deployment.",
       "expectedSlugs": [
         "azure-appservice-deploy"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "devops-14",
@@ -504,7 +557,8 @@
       "expectedSlugs": [
         "azure-advisor-cost-optimization",
         "azure-advisor"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "business-01",
@@ -513,7 +567,8 @@
       "task": "Our SaaS MRR is growing but net revenue retention is falling; analyze churn, CAC payback, and LTV.",
       "expectedSlugs": [
         "saas-metrics-coach"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "business-02",
@@ -522,7 +577,8 @@
       "task": "Build a DCF valuation from these financial statements and explain the budget variance.",
       "expectedSlugs": [
         "financial-analyst"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "business-03",
@@ -531,7 +587,8 @@
       "task": "Create a bookings and ARR forecast with commit, best-case, and pipeline scenarios for the board.",
       "expectedSlugs": [
         "commercial-forecaster"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "business-04",
@@ -541,7 +598,8 @@
       "expectedSlugs": [
         "pricing-strategist",
         "pricing"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "business-05",
@@ -550,7 +608,8 @@
       "task": "Our organic traffic dropped 30% after a site migration; diagnose the SEO issues and prioritize fixes.",
       "expectedSlugs": [
         "seo-audit"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "business-06",
@@ -559,7 +618,8 @@
       "task": "Rewrite our homepage and pricing page copy so it is clearer and more persuasive.",
       "expectedSlugs": [
         "copywriting"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "business-07",
@@ -568,7 +628,8 @@
       "task": "Write a B2B cold outbound email sequence with a relevant opener and clear reason to reply.",
       "expectedSlugs": [
         "cold-email"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "business-08",
@@ -577,7 +638,8 @@
       "task": "Customers keep canceling after the first month; design a churn prevention and win-back strategy.",
       "expectedSlugs": [
         "churn-prevention"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "business-09",
@@ -586,7 +648,8 @@
       "task": "Generate a marketing landing page as a Next.js TSX component with Tailwind and strong conversion structure.",
       "expectedSlugs": [
         "landing-page-generator"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "business-10",
@@ -596,7 +659,8 @@
       "expectedSlugs": [
         "product-manager-toolkit",
         "agile-product-owner"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "business-11",
@@ -605,7 +669,8 @@
       "task": "Write a release roadmap narrative and changelog for customers and internal stakeholders.",
       "expectedSlugs": [
         "roadmap-communicator"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "business-12",
@@ -614,7 +679,8 @@
       "task": "A sales rep wants a 25% discount beyond their authority and the customer redlined the MSA; run a deal review.",
       "expectedSlugs": [
         "deal-desk"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "business-13",
@@ -623,7 +689,8 @@
       "task": "Ein Kunde hat einen RFP-Fragebogen zu Sicherheit und Produktfunktionen geschickt; hilf mir beim Antworten.",
       "expectedSlugs": [
         "rfp-responder"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "business-14",
@@ -633,7 +700,8 @@
       "expectedSlugs": [
         "experiment-designer",
         "ab-testing"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "design-01",
@@ -643,7 +711,8 @@
       "expectedSlugs": [
         "ui-design-system",
         "design-system-2"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "design-02",
@@ -652,7 +721,8 @@
       "task": "QA this UI screen before handoff: spacing consistency, typography, states, and accessibility issues.",
       "expectedSlugs": [
         "design-qa"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "design-03",
@@ -661,7 +731,8 @@
       "task": "Plan user interviews and usability tests, then synthesize findings into personas and journey maps.",
       "expectedSlugs": [
         "ux-researcher-designer"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "design-04",
@@ -670,7 +741,8 @@
       "task": "Create a polished HTML presentation with Chart.js charts, responsive slides, and speaker-friendly structure.",
       "expectedSlugs": [
         "slides"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "design-05",
@@ -680,7 +752,8 @@
       "expectedSlugs": [
         "humanizer",
         "taste-copywriting"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "design-06",
@@ -689,7 +762,8 @@
       "task": "I need to edit a Word .docx contract, track changes, and export a clean final version.",
       "expectedSlugs": [
         "docx"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "design-07",
@@ -699,7 +773,8 @@
       "expectedSlugs": [
         "pptx",
         "scientific-slides"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "design-08",
@@ -708,7 +783,8 @@
       "task": "Clean this Excel workbook, add pivot tables and formulas, and format it for finance review.",
       "expectedSlugs": [
         "xlsx"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "design-09",
@@ -718,7 +794,8 @@
       "expectedSlugs": [
         "pdf",
         "pdf-2"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "design-10",
@@ -728,7 +805,8 @@
       "expectedSlugs": [
         "markdown-mermaid-writing",
         "alterlab-mermaid"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "design-11",
@@ -737,7 +815,8 @@
       "task": "Revise my scientific manuscript for structure, clarity, and evidence provenance before submission.",
       "expectedSlugs": [
         "scientific-writing"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "design-12",
@@ -746,7 +825,8 @@
       "task": "Write a comprehensive README.md for this repository based on its source code and package scripts.",
       "expectedSlugs": [
         "accelint-readme-writer"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "design-13",
@@ -755,7 +835,8 @@
       "task": "Prepare meeting notes and an agenda in Notion by gathering context from our previous docs.",
       "expectedSlugs": [
         "notion-meeting-intelligence"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "design-14",
@@ -765,7 +846,8 @@
       "expectedSlugs": [
         "documentation-and-adrs",
         "architecture-decision"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "mobile-01",
@@ -774,7 +856,8 @@
       "task": "Our Flutter screen overflows on small phones and tablets; implement a responsive layout with LayoutBuilder.",
       "expectedSlugs": [
         "flutter-build-responsive-layout"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "mobile-02",
@@ -783,7 +866,8 @@
       "task": "Fix the Flutter RenderFlex overflow and unbounded height constraints in this widget tree.",
       "expectedSlugs": [
         "flutter-fix-layout-issues"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "mobile-03",
@@ -792,7 +876,8 @@
       "task": "Wir bauen eine Expo React Native App und wollen file-based Routing mit verschachtelten Tabs und Deep Links.",
       "expectedSlugs": [
         "expo-router"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "mobile-04",
@@ -801,7 +886,8 @@
       "task": "Upgrade our Expo project from SDK 52 to the latest SDK and resolve dependency issues.",
       "expectedSlugs": [
         "expo-upgrade"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "mobile-05",
@@ -810,7 +896,8 @@
       "task": "Dart pub get fails due to incompatible package versions; resolve the dependency conflict.",
       "expectedSlugs": [
         "dart-resolve-package-conflicts"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "mobile-06",
@@ -819,7 +906,8 @@
       "task": "Implement character movement and jumping for a 2D platformer in Godot 4 with CharacterBody2D.",
       "expectedSlugs": [
         "godot-2d-movement"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "mobile-07",
@@ -828,7 +916,8 @@
       "task": "Write a Godot 4 spatial shader with scrolling UVs and fresnel rim lighting.",
       "expectedSlugs": [
         "godot-shaders"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "mobile-08",
@@ -837,7 +926,8 @@
       "task": "Set up high-level multiplayer in Godot 4 with ENet host/join, RPCs, and MultiplayerSpawner.",
       "expectedSlugs": [
         "godot-multiplayer"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "mobile-09",
@@ -847,7 +937,8 @@
       "expectedSlugs": [
         "ai-behavior-trees-utility-ai",
         "game-ai"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "mobile-10",
@@ -856,7 +947,8 @@
       "task": "Set up a Phaser 4 game scene with the loader, physics, and asset loading lifecycle.",
       "expectedSlugs": [
         "phaser-core"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "mobile-11",
@@ -865,7 +957,8 @@
       "task": "Design save/load slots and autosave for a game, handling serialization and corrupted save files.",
       "expectedSlugs": [
         "save-systems"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "mobile-12",
@@ -874,7 +967,8 @@
       "task": "Finde Balance-Probleme in unserer Spielökonomie: Upgrade-Kosten, Einnahmen pro Sekunde und Progressionskurven.",
       "expectedSlugs": [
         "balance-check"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "mobile-13",
@@ -883,7 +977,8 @@
       "task": "Build a 2D game in Rust with Bevy 0.20 using components, queries, systems, and states.",
       "expectedSlugs": [
         "bevy-ecs"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "mobile-14",
@@ -892,7 +987,8 @@
       "task": "Persist player inventory in Roblox with DataStoreService, UpdateAsync, and safe save-on-leave handling.",
       "expectedSlugs": [
         "roblox-datastores"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "mobile-15",
@@ -901,7 +997,8 @@
       "task": "Implement a smooth 2D follow camera with look-ahead and screen shake limits.",
       "expectedSlugs": [
         "camera-systems"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "mobile-16",
@@ -910,7 +1007,8 @@
       "task": "Design a branching dialogue system with choices, conditions, and localization support.",
       "expectedSlugs": [
         "dialogue-systems"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "qa-01",
@@ -919,7 +1017,8 @@
       "task": "Automate a real browser from the terminal to fill out a login form and take a screenshot.",
       "expectedSlugs": [
         "playwright"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "qa-02",
@@ -928,7 +1027,8 @@
       "task": "Test our local web app in a browser: click through the checkout flow and verify UI behavior.",
       "expectedSlugs": [
         "webapp-testing"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "qa-03",
@@ -937,7 +1037,8 @@
       "task": "Set up Vitest tests for our TypeScript utilities with mocking and coverage.",
       "expectedSlugs": [
         "accelint-ts-testing"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "qa-04",
@@ -946,7 +1047,8 @@
       "task": "Write React component tests with Testing Library for the user interactions in this form.",
       "expectedSlugs": [
         "accelint-react-testing"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "qa-05",
@@ -957,7 +1059,8 @@
         "systematic-debugging",
         "debugging-and-error-recovery",
         "diagnosing-bugs"
-      ]
+      ],
+      "split": "test"
     },
     {
       "id": "qa-06",
@@ -966,7 +1069,8 @@
       "task": "Debug our web UI directly in Chrome DevTools via MCP and inspect console/network errors.",
       "expectedSlugs": [
         "browser-testing-with-devtools"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "qa-07",
@@ -975,7 +1079,8 @@
       "task": "Convert these acceptance criteria into Playwright end-to-end tests and validate they match the spec.",
       "expectedSlugs": [
         "accelint-ac-to-playwright"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "qa-08",
@@ -984,7 +1089,8 @@
       "task": "We have a hard-to-reproduce performance regression; set up a diagnosis loop and isolate the cause.",
       "expectedSlugs": [
         "diagnosing-bugs"
-      ]
+      ],
+      "split": "dev"
     },
     {
       "id": "qa-09",
@@ -995,7 +1101,8 @@
         "systematic-debugging",
         "debugging-and-error-recovery",
         "diagnosing-bugs"
-      ]
+      ],
+      "split": "test"
     }
   ]
 }

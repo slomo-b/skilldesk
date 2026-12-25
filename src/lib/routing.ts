@@ -3,10 +3,13 @@ import { eq, or, sql } from "drizzle-orm";
 
 import { db, getLibraryRevision } from "./db";
 import {
-  findEmbeddingMatches,
+  embeddingSimilarityForSlug,
   getEmbeddingMinMargin,
   getEmbeddingMinSimilarity,
   isEmbeddingFallbackEnabled,
+  makeEmbeddingFeatureContext,
+  matchEmbeddingQuery,
+  type EmbeddingMatchResult,
 } from "./embeddings";
 import { getAppUrl } from "./http";
 import { softmaxFromLogits } from "./model/classifier";
@@ -14,7 +17,7 @@ import { predictClasses, rankCandidates, type ClassifierPrediction, type Compile
 import { extractSparseFeatures } from "./model/features";
 import { markModelDirty } from "./model/scheduler";
 import { getActiveModel } from "./model/store";
-import { TEXT_DIM, type ScoreThresholds } from "./model/types";
+import { RANKER_INPUTS, TEXT_DIM, type EmbeddingFeatureContext, type ScoreThresholds } from "./model/types";
 import {
   routeEvents,
   skillFeedback,
@@ -303,8 +306,9 @@ function rankKnownCandidates(
   candidates: Array<{ doc: SkillDoc; score: DocScore; retrievalRank: number }>,
   compiled: CompiledModel,
   prediction: ClassifierPrediction,
+  embeddingContext?: EmbeddingFeatureContext,
 ): RouteCandidate[] {
-  return rankCandidates(candidates, compiled, prediction).map((c) => ({
+  return rankCandidates(candidates, compiled, prediction, embeddingContext).map((c) => ({
     doc: c.doc,
     score: c.score,
     retrievalRank: c.retrievalRank,
@@ -339,12 +343,22 @@ export async function routeTask(input: RouteInput): Promise<RouteResult> {
 
   // 1. Candidate retrieval ---------------------------------------------------
   const retrievalQuery = [task, context].filter(Boolean).join(" ").slice(0, 1800);
-  const search = await searchLibrary({ q: retrievalQuery, limit: 32, mode: "hybrid", filters });
+  const searchPromise = searchLibrary({ q: retrievalQuery, limit: 32, mode: "hybrid", filters });
+  const revisionPromise = getLibraryRevision();
+  const activeModel = await getActiveModel();
+  const useEmbeddingRanker = Boolean(activeModel && activeModel.compiled.ranker.inputs >= RANKER_INPUTS);
+  const embeddingMatchPromise: Promise<EmbeddingMatchResult | null> = useEmbeddingRanker
+    ? matchEmbeddingQuery(retrievalQuery, 16).catch((error) => {
+        console.error("embedding ranking failed", error instanceof Error ? error.message : error);
+        return null;
+      })
+    : Promise.resolve(null);
+  const search = await searchPromise;
   const retrievalMs = round2(performance.now() - started);
   const analysis = search.analysis;
   const retrievalCandidates = search.hits;
-  const revision = await getLibraryRevision();
-  const activeModel = await getActiveModel();
+  const revision = await revisionPromise;
+  const embeddingMatch = useEmbeddingRanker ? await embeddingMatchPromise : null;
 
   let candidates: RouteCandidate[] = [];
   let thresholds: ScoreThresholds = RETRIEVAL_THRESHOLDS;
@@ -378,6 +392,31 @@ export async function routeTask(input: RouteInput): Promise<RouteResult> {
       candidateMap.set(hit.doc.slug, { doc: hit.doc, score: hit.score, retrievalRank: index + 1 });
     });
 
+    // Embedding candidate generation: bring semantic matches into the reranker
+    // even when lexical retrieval missed them.
+    if (embeddingMatch && embeddingMatch.top.length > 0) {
+      const embeddingExtraSlugs = embeddingMatch.top
+        .slice(0, 12)
+        .map((candidate) => candidate.slug)
+        .filter((slug) => !candidateMap.has(slug) && compiled.slugToClass.has(slug));
+      if (embeddingExtraSlugs.length > 0) {
+        const embeddingDocs = await getSkillDocsBySlugs(embeddingExtraSlugs);
+        const preparedEmbedding = embeddingDocs
+          .filter((doc) => doc.status === "active")
+          .filter((doc) => !filters || passesFiltersLocal(doc, filters))
+          .map((doc) => ({
+            doc,
+            score: scorePreparedSkill(getPreparedSkill(doc), analysis, "hybrid"),
+          }));
+        preparedEmbedding.forEach((item, index) => {
+          candidateMap.set(item.doc.slug, {
+            ...item,
+            retrievalRank: retrievalCandidates.length + index + 1,
+          });
+        });
+      }
+    }
+
     const extraSlugs = prediction.topIndices
       .slice(0, 8)
       .map((classIndex) => compiled.classes[classIndex]?.slug)
@@ -396,7 +435,15 @@ export async function routeTask(input: RouteInput): Promise<RouteResult> {
     const allCandidates = [...candidateMap.values()];
     const known = allCandidates.filter((c) => compiled.slugToClass.has(c.doc.slug));
     const unknown = allCandidates.filter((c) => !compiled.slugToClass.has(c.doc.slug));
-    const rankedKnown = rankKnownCandidates(known, compiled, prediction);
+    const embeddingContext = embeddingMatch
+      ? makeEmbeddingFeatureContext(
+          embeddingMatch.index,
+          embeddingMatch.vector,
+          embeddingMatch,
+          known.map((candidate) => candidate.doc.slug),
+        )
+      : undefined;
+    const rankedKnown = rankKnownCandidates(known, compiled, prediction, embeddingContext);
     const rankedUnknown: RouteCandidate[] = unknown
       .map((c) => ({
         doc: c.doc,
@@ -477,9 +524,16 @@ export async function routeTask(input: RouteInput): Promise<RouteResult> {
   // loaded from Postgres into memory once per worker.
   if (decision === "review" && top && isEmbeddingFallbackEnabled()) {
     try {
-      const matchResult = await findEmbeddingMatches(retrievalQuery, 3, top.doc.slug);
-      const best = matchResult?.candidates[0];
-      const anchorSimilarity = matchResult?.anchorSimilarity ?? null;
+      const matchResult =
+        embeddingMatch ??
+        (await matchEmbeddingQuery(retrievalQuery, 3, top.doc.slug).catch((error) => {
+          console.error("embedding fallback failed", error instanceof Error ? error.message : error);
+          return null;
+        }));
+      const best = matchResult?.top[0];
+      const anchorSimilarity = embeddingMatch
+        ? embeddingSimilarityForSlug(embeddingMatch.index, embeddingMatch.vector, top.doc.slug)
+        : (matchResult?.anchorSimilarity ?? null);
       const marginOverCurrent = anchorSimilarity === null ? best?.similarity ?? 0 : (best?.similarity ?? 0) - anchorSimilarity;
       if (
         best &&

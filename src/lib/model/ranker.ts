@@ -5,7 +5,14 @@ export interface RankerSample {
   /** One feature vector per candidate skill. */
   candidates: number[][];
   trueIndex: number;
+  /** Candidate indices that count as correct (includes duplicate-name aliases). */
+  positiveIndices?: number[];
   weight: number;
+}
+
+export function positiveIndicesOf(sample: RankerSample): number[] {
+  if (sample.positiveIndices && sample.positiveIndices.length > 0) return sample.positiveIndices;
+  return [sample.trueIndex];
 }
 
 export function createRanker(inputs: number, hidden: number, seed = 42): RankerWeights {
@@ -113,14 +120,18 @@ export function trainRanker(samples: RankerSample[], options: TrainRankerOptions
         zs.push(z);
       }
       const probs = softmax(zs);
-      const pTrue = Math.max(probs[sample.trueIndex] ?? 0, 1e-12);
-      epochLoss += -Math.log(pTrue) * sample.weight;
+      const positives = positiveIndicesOf(sample);
+      const positiveSet = new Set(positives);
+      const positiveMass = Math.max(1e-12, positives.reduce((sum, index) => sum + (probs[index] ?? 0), 0));
+      epochLoss += -Math.log(positiveMass) * sample.weight;
       let best = 0;
       for (let i = 1; i < zs.length; i += 1) if (zs[i] > zs[best]) best = i;
-      if (best === sample.trueIndex) correct += 1;
+      if (positiveSet.has(best)) correct += 1;
+      const targetPerPositive = 1 / positives.length;
 
       for (let i = 0; i < sample.candidates.length; i += 1) {
-        const dz = (probs[i] - (i === sample.trueIndex ? 1 : 0)) * sample.weight;
+        const target = positiveSet.has(i) ? targetPerPositive : 0;
+        const dz = (probs[i] - target) * sample.weight;
         if (dz === 0) continue;
         const h = hidden[i];
         const x = sample.candidates[i];

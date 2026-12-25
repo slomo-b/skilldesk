@@ -26,7 +26,8 @@ async function main(): Promise<void> {
     console.log(`  Training data:   ${m.train.examples} examples (${trained.feedbackExamples} feedback examples)`);
     console.log(`  Validation:      Top-1 ${(m.validation.top1 * 100).toFixed(1)}% · Top-3 ${(m.validation.top3 * 100).toFixed(1)}% · MRR ${m.validation.mrr.toFixed(3)} · LogLoss ${m.validation.logLoss.toFixed(3)}`);
     console.log(`  Classifier:      Top-1 ${(m.classifierValidation.top1 * 100).toFixed(1)}% · MRR ${m.classifierValidation.mrr.toFixed(3)}`);
-    console.log(`  Temperature:     ${m.temperature} · avg candidates ${m.averageCandidates}`);
+    console.log(`  Temperature:     ${m.temperature} · avg candidates ${m.averageCandidates} · embedding features ${m.embeddingFeatures ? "on" : "off"}`);
+    if (m.validation.ece !== undefined) console.log(`  Calibration:     ECE ${m.validation.ece.toFixed(4)} · Brier ${(m.validation.brier ?? 0).toFixed(4)}`);
     console.log(`  Duration:        ${(trained.durationMs / 1000).toFixed(1)}s`);
   } finally {
     await client.end({ timeout: 5 });

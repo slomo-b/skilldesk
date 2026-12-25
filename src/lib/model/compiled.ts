@@ -11,6 +11,7 @@ import {
   MODEL_KIND,
   RANKER_INPUTS,
   TEXT_DIM,
+  type EmbeddingFeatureContext,
   type ModelArtifact,
   type RankerWeights,
 } from "./types";
@@ -110,18 +111,48 @@ export interface RankedCandidate {
   classifierRank: number | null;
 }
 
+const queryClassifierStatsCache = new WeakMap<
+  ClassifierPrediction,
+  { entropy: number; margin: number }
+>();
+
+function queryClassifierStats(prediction: ClassifierPrediction): { entropy: number; margin: number } {
+  const cached = queryClassifierStatsCache.get(prediction);
+  if (cached) return cached;
+  const probs = prediction.probabilities;
+  let entropy = 0;
+  for (let i = 0; i < probs.length; i += 1) {
+    const p = Math.max(probs[i], 1e-12);
+    entropy -= p * Math.log(p);
+  }
+  const maxEntropy = Math.log(Math.max(2, probs.length));
+  const top1 = probs[prediction.topIndices[0]] ?? 0;
+  const top2 = probs[prediction.topIndices[1]] ?? 0;
+  const stats = {
+    entropy: maxEntropy > 0 ? Math.min(1, Math.max(0, entropy / maxEntropy)) : 0,
+    margin: Math.min(1, Math.max(0, top1 - top2)),
+  };
+  queryClassifierStatsCache.set(prediction, stats);
+  return stats;
+}
+
 /**
- * Candidate feature vector (14 features):
+ * Candidate feature vector (22 features):
  * 0 lexical, 1 trigger, 2 concept, 3 fuzzy, 4 task/tags/tools, 5 name (+exact),
  * 6 classifier probability, 7 classifier rank score, 8 retrieval rank score,
  * 9 outcome quality prior (Bayesian-smoothed from rich feedback),
- * 10 popularity, 11 exact-name flag, 12 feedback volume, 13 solved rate.
+ * 10 popularity, 11 exact-name flag, 12 feedback volume, 13 solved rate,
+ * 14 trigger phrase similarity, 15 classifier entropy, 16 classifier top-1
+ * margin, 17 negative/wrong-skill rate, 18 average helpfulness,
+ * 19 embedding similarity, 20 embedding rank score, 21 embedding gap to top,
+ * 22 embedding top-1/top-2 margin.
  */
 export function buildCandidateFeatures(
   candidate: RankerCandidateInput,
   compiled: CompiledModel,
   prediction: ClassifierPrediction,
   maxRouteCount: number,
+  embeddingContext?: EmbeddingFeatureContext,
 ): number[] | null {
   const classIndex = compiled.slugToClass.get(candidate.doc.slug);
   if (classIndex === undefined) return null;
@@ -135,6 +166,27 @@ export function buildCandidateFeatures(
   const popularity = Math.min(1, Math.log1p(Math.max(0, doc.routeCount)) / Math.log1p(50));
   const feedbackVolume = Math.min(1, doc.feedbackCount / (doc.feedbackCount + 10));
   const solvedRate = Math.min(1, Math.max(0, (doc.outcomeSolved + 0.5 * doc.outcomePartial + 1) / (doc.feedbackCount + 2)));
+  const classifierStats = queryClassifierStats(prediction);
+  const negativeRate = Math.min(
+    1,
+    Math.max(0, (doc.negativeFeedback + doc.wrongSkillCount) / Math.max(1, doc.feedbackCount + 3)),
+  );
+  const helpfulnessNorm = Math.min(1, Math.max(0, doc.avgHelpfulness / 5));
+  const rawEmbeddingSimilarity = embeddingContext?.similarityBySlug.get(doc.slug);
+  // Center around typical E5 cosine range (0.70-0.95) so differences are visible
+  // to the small MLP instead of being compressed into 0.9x.
+  const embeddingSimilarity =
+    rawEmbeddingSimilarity === undefined
+      ? 0
+      : Math.min(1, Math.max(0, (rawEmbeddingSimilarity - 0.70) / 0.25));
+  const embeddingRankScore = embeddingContext?.rankScoreBySlug.get(doc.slug) ?? 0;
+  const embeddingGap =
+    rawEmbeddingSimilarity === undefined || !embeddingContext
+      ? 1
+      : Math.min(1, Math.max(0, (embeddingContext.topSimilarity - rawEmbeddingSimilarity) / 0.10));
+  const embeddingMargin = embeddingContext
+    ? Math.min(1, Math.max(0, embeddingContext.margin / 0.05))
+    : 0;
   return [
     score.lexicalScore,
     score.triggerScore,
@@ -150,6 +202,15 @@ export function buildCandidateFeatures(
     score.exactName,
     feedbackVolume,
     solvedRate,
+    score.triggerPhrase,
+    classifierStats.entropy,
+    classifierStats.margin,
+    negativeRate,
+    helpfulnessNorm,
+    embeddingSimilarity,
+    embeddingRankScore,
+    embeddingGap,
+    embeddingMargin,
   ];
 }
 
@@ -157,11 +218,14 @@ export function rankCandidates(
   candidates: RankerCandidateInput[],
   compiled: CompiledModel,
   prediction: ClassifierPrediction,
+  embeddingContext?: EmbeddingFeatureContext,
 ): RankedCandidate[] {
   const usable = candidates.filter((c) => compiled.slugToClass.has(c.doc.slug));
   if (usable.length === 0) return [];
   const maxRouteCount = Math.max(...usable.map((c) => c.doc.routeCount), 1);
-  const featureVectors = usable.map((c) => buildCandidateFeatures(c, compiled, prediction, maxRouteCount)!);
+  const featureVectors = usable.map((c) =>
+    buildCandidateFeatures(c, compiled, prediction, maxRouteCount, embeddingContext)!,
+  );
   const logits = rankerLogits(compiled.ranker, featureVectors);
   const probabilities = softmaxFromLogits(logits, compiled.temperature);
   return usable

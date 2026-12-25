@@ -1,12 +1,15 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
+export type BenchmarkSplit = "dev" | "test" | "all";
+
 export interface BenchmarkTask {
   id: string;
   lang: string;
   category: string;
   task: string;
   expectedSlugs: string[];
+  split?: "dev" | "test";
 }
 
 export interface BenchmarkFile {
@@ -15,10 +18,13 @@ export interface BenchmarkFile {
   tasks: BenchmarkTask[];
 }
 
-export function loadBenchmark(path = "benchmarks/routing-tasks.json"): BenchmarkTask[] {
+export function loadBenchmark(path = "benchmarks/routing-tasks.json", split: BenchmarkSplit = "all"): BenchmarkTask[] {
   const file = JSON.parse(readFileSync(resolve(path), "utf8")) as BenchmarkFile;
   if (!Array.isArray(file.tasks) || file.tasks.length === 0) throw new Error("Benchmark has no tasks");
-  return file.tasks;
+  if (split === "all") return file.tasks;
+  const filtered = file.tasks.filter((task) => task.split === split);
+  if (filtered.length === 0) throw new Error(`Benchmark has no tasks for split "${split}"`);
+  return filtered;
 }
 
 export interface RankingMetrics {

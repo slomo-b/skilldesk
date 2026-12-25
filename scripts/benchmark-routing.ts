@@ -18,6 +18,7 @@ import {
   mean,
   percentile,
   sleep,
+  type BenchmarkSplit,
   type RankingMetrics,
 } from "./benchmark-utils";
 
@@ -31,7 +32,9 @@ function arg(name: string, fallback?: string): string | undefined {
 async function main(): Promise<void> {
   const outPath = arg("out", "benchmarks/results/current.json")!;
   const benchmarkPath = arg("benchmark", "benchmarks/routing-tasks.json")!;
-  const tasks = loadBenchmark(benchmarkPath);
+  const splitArg = (arg("split", "all") ?? "all") as BenchmarkSplit;
+  const split: BenchmarkSplit = splitArg === "dev" || splitArg === "test" ? splitArg : "all";
+  const tasks = loadBenchmark(benchmarkPath, split);
   const { client } = await import("../src/lib/db");
   const { routeTask } = await import("../src/lib/routing");
   const { searchLibrary } = await import("../src/lib/search");
@@ -46,6 +49,7 @@ async function main(): Promise<void> {
       id: string;
       lang: string;
       category: string;
+      split?: "dev" | "test";
       task: string;
       expectedSlugs: string[];
       decision: string;
@@ -83,6 +87,7 @@ async function main(): Promise<void> {
           id: task.id,
           lang: task.lang,
           category: task.category,
+          split: task.split,
           task: task.task,
           expectedSlugs: task.expectedSlugs,
           decision: route.decision,
@@ -102,6 +107,7 @@ async function main(): Promise<void> {
           id: task.id,
           lang: task.lang,
           category: task.category,
+          split: task.split,
           task: task.task,
           expectedSlugs: task.expectedSlugs,
           decision: "error",
@@ -127,12 +133,30 @@ async function main(): Promise<void> {
       list.push(row);
       byCategory.set(row.category, list);
     }
+    const bySplit = new Map<string, typeof ok>();
+    for (const row of ok) {
+      const key = row.split ?? "all";
+      const list = bySplit.get(key) ?? [];
+      list.push(row);
+      bySplit.set(key, list);
+    }
     const summary = {
       tasks: tasks.length,
+      split,
       evaluated: ok.length,
       errors: rows.length - ok.length,
       skillrank: aggregate(ok.map((row) => row.metrics)),
       retrieval: aggregate(ok.map((row) => row.retrievalMetrics)),
+      bySplit: Object.fromEntries(
+        [...bySplit.entries()].map(([key, list]) => [
+          key,
+          {
+            count: list.length,
+            skillrank: aggregate(list.map((row) => row.metrics)),
+            retrieval: aggregate(list.map((row) => row.retrievalMetrics)),
+          },
+        ]),
+      ),
       latency: {
         routeTotalMs: {
           p50: percentile(ok.map((r) => r.routeTimings.totalMs), 50),
@@ -181,6 +205,10 @@ async function main(): Promise<void> {
     mkdirSync(dirname(resolve(outPath)), { recursive: true });
     writeFileSync(resolve(outPath), JSON.stringify({ summary, rows }, null, 2));
     console.log(`Saved ${outPath}`);
+    console.log(`Split      ${split} (${summary.evaluated} tasks)`);
+    for (const [key, value] of Object.entries(summary.bySplit)) {
+      console.log(`  ${key.padEnd(5)} SkillRank Top-1 ${formatPercent(value.skillrank.top1)}  MRR ${value.skillrank.mrr.toFixed(3)}  Hit@10 ${formatPercent(value.skillrank.recall20)}  (${value.count})`);
+    }
     console.log(`SkillRank  Top-1 ${formatPercent(summary.skillrank.top1)}  MRR ${summary.skillrank.mrr.toFixed(3)}  Hit@10 ${formatPercent(summary.skillrank.recall20)}`);
     console.log(`Retrieval  Top-1 ${formatPercent(summary.retrieval.top1)}  MRR ${summary.retrieval.mrr.toFixed(3)}  Recall@20 ${formatPercent(summary.retrieval.recall20)}`);
     console.log(`Latency    route p50 ${summary.latency.routeTotalMs.p50.toFixed(1)}ms p95 ${summary.latency.routeTotalMs.p95.toFixed(1)}ms`);

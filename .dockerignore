@@ -12,3 +12,6 @@ test-results
 playwright-report
 tsconfig.tsbuildinfo
 *.md.bak
+
+models
+.cache

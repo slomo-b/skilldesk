@@ -46,6 +46,7 @@ copyIfExists("public", "public");
 copyIfExists("content", "content");
 copyIfExists("catalog", "catalog");
 copyIfExists("drizzle", "drizzle");
+copyIfExists("models", "models");
 
 const child = spawn(process.execPath, ["server.js"], {
   cwd: standalone,

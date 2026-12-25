@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { eq, or, sql } from "drizzle-orm";
 
 import { db, getLibraryRevision } from "./db";
+import { findEmbeddingMatches, getEmbeddingMinSimilarity, isEmbeddingFallbackEnabled } from "./embeddings";
 import { getAppUrl } from "./http";
 import { softmaxFromLogits } from "./model/classifier";
 import { predictClasses, rankCandidates, type ClassifierPrediction, type CompiledModel } from "./model/compiled";
@@ -104,6 +105,9 @@ export interface RouteResult {
     matchedConcepts: string[];
     matchedFields: string[];
     candidatesEvaluated: number;
+    /** True when a low-confidence review route was re-ranked by the embedding fallback. */
+    embeddingFallback?: boolean;
+    embeddingSimilarity?: number | null;
   };
   model: {
     id: string;
@@ -444,9 +448,9 @@ export async function routeTask(input: RouteInput): Promise<RouteResult> {
   }
 
   // 2. Decision --------------------------------------------------------------
-  const top = candidates[0];
-  const second = candidates[1];
-  const confidence = top
+  let top = candidates[0];
+  let second = candidates[1];
+  let confidence = top
     ? round4(decisionMode === "retrieval" ? Math.max(top.probability, retrievalConfidence(top.score)) : top.probability)
     : 0;
   const secondConfidence = second
@@ -454,12 +458,63 @@ export async function routeTask(input: RouteInput): Promise<RouteResult> {
       ? Math.min(second.probability, retrievalConfidence(second.score))
       : second.probability
     : 0;
-  const margin = top ? round4(confidence - secondConfidence) : 0;
+  let margin = top ? round4(confidence - secondConfidence) : 0;
   const decision: RouteDecision = !top ? "no_match" : confidence >= thresholds.route ? "routed" : confidence >= thresholds.review ? "review" : "no_match";
-  const selected = decision === "no_match" || !top ? null : top;
-  const reason = top
+  let selected = decision === "no_match" || !top ? null : top;
+  let reason = top
     ? buildReason(top, second, decision, thresholds, Boolean(activeModel), confidence, margin)
     : "The library has no active skills (or no matches for the selected filters).";
+  let embeddingFallback = false;
+  let embeddingSimilarity: number | null = null;
+
+  // Fast path: routed decisions keep zero added latency. Only uncertain
+  // `review` routes pay for one query embedding; the skill index itself is
+  // loaded from Postgres into memory once per worker.
+  if (decision === "review" && top && isEmbeddingFallbackEnabled()) {
+    try {
+      const matches = await findEmbeddingMatches(retrievalQuery, 3);
+      const best = matches?.[0];
+      if (best && best.slug !== top.doc.slug && best.similarity >= getEmbeddingMinSimilarity()) {
+        let fallbackDoc = candidates.find((candidate) => candidate.doc.slug === best.slug)?.doc;
+        if (!fallbackDoc) {
+          const docs = await getSkillDocsBySlugs([best.slug]);
+          fallbackDoc = docs.find((doc) => doc.status === "active" && (!filters || passesFiltersLocal(doc, filters)));
+        }
+        if (fallbackDoc) {
+          const fallbackScore = scorePreparedSkill(getPreparedSkill(fallbackDoc), analysis, "hybrid");
+          const fallbackConfidence = round4(
+            Math.max(thresholds.review, Math.min(confidence, retrievalConfidence(fallbackScore), thresholds.route - 0.001)),
+          );
+          const fallbackCandidate: RouteCandidate = {
+            doc: fallbackDoc,
+            score: fallbackScore,
+            retrievalRank: top.retrievalRank,
+            probability: fallbackConfidence,
+            classifierProbability: 0,
+            classifierRank: null,
+            kind: "retrieval",
+          };
+          const previousTop = top;
+          candidates = [fallbackCandidate, ...candidates.filter((candidate) => candidate.doc.slug !== fallbackDoc.slug)];
+          top = fallbackCandidate;
+          second = candidates[1];
+          selected = fallbackCandidate;
+          confidence = fallbackConfidence;
+          const nextConfidence = second
+            ? Math.min(second.probability, retrievalConfidence(second.score), confidence)
+            : 0;
+          margin = round4(Math.max(0, confidence - nextConfidence));
+          embeddingFallback = true;
+          embeddingSimilarity = round4(best.similarity);
+          reason = `Embedding fallback selected "${fallbackDoc.name}" for review with ${Math.round(confidence * 100)}% confidence (semantic similarity ${Math.round(best.similarity * 100)}; previous candidate "${previousTop.doc.name}").`;
+        }
+      }
+    } catch (error) {
+      // Semantic fallback is an enhancement; never fail a route because of it.
+      console.error("embedding fallback failed", error instanceof Error ? error.message : error);
+    }
+  }
+
   const alternatives = candidates.slice(top && decision !== "no_match" ? 1 : 0, top && decision !== "no_match" ? topK : Math.max(1, topK - 1)).map(toAlternative);
   const totalMs = round2(performance.now() - started);
   const requestId = randomUUID();
@@ -529,6 +584,8 @@ export async function routeTask(input: RouteInput): Promise<RouteResult> {
       matchedConcepts: top?.score.matchedConcepts ?? [],
       matchedFields: top?.score.matchedFields ?? [],
       candidatesEvaluated: candidates.length,
+      embeddingFallback,
+      embeddingSimilarity,
     },
     model: modelInfo,
     timings: { retrievalMs, decisionMs: measuredDecisionMs, totalMs },

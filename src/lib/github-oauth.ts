@@ -151,7 +151,7 @@ export async function signInWithGithub(profile: GithubProfile, options: { signup
   }
 
   if (!options.signupEnabled) return { ok: false, code: "signup_disabled" };
-  const allowance = consumeSignupAllowance(options.ip ?? "unknown");
+  const allowance = await consumeSignupAllowance(options.ip ?? "unknown");
   if (!allowance.allowed) return { ok: false, code: "signup_rate_limited" };
 
   let user: User;

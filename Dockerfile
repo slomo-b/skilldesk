@@ -29,6 +29,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/content ./content
 COPY --from=builder --chown=nextjs:nodejs /app/catalog ./catalog
 COPY --from=builder --chown=nextjs:nodejs /app/drizzle ./drizzle
 COPY --from=builder --chown=nextjs:nodejs /app/scripts/migrate.mjs ./scripts/migrate.mjs
+COPY --from=builder --chown=nextjs:nodejs /app/scripts/server.mjs ./scripts/server.mjs
 
 USER nextjs
 EXPOSE 3000
@@ -37,4 +38,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
 
 # Run idempotent migrations (advisory-lock protected) before starting the server.
 # This makes first deploys and updates self-contained in Coolify and plain Docker.
-CMD ["sh", "-c", "node scripts/migrate.mjs && exec node server.js"]
+CMD ["sh", "-c", "node scripts/migrate.mjs && exec node scripts/server.mjs"]

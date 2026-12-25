@@ -17,7 +17,7 @@ import {
   type RouteDecision,
 } from "./schema";
 import { scorePreparedSkill, type DocScore, type SearchFilters, type SkillDoc } from "./search-core";
-import { getPreparedSkill, getSkillDocsBySlugs, searchLibrary } from "./search";
+import { getPreparedSkill, getSkillContentBySlug, getSkillDocsBySlugs, searchLibrary } from "./search";
 
 export type RouteSource = "api" | "cli" | "playground";
 
@@ -463,7 +463,12 @@ export async function routeTask(input: RouteInput): Promise<RouteResult> {
   const alternatives = candidates.slice(top && decision !== "no_match" ? 1 : 0, top && decision !== "no_match" ? topK : Math.max(1, topK - 1)).map(toAlternative);
   const totalMs = round2(performance.now() - started);
   const requestId = randomUUID();
-  const skillPayload = selected ? toPayload(selected.doc, includeContent) : null;
+  // Candidates are metadata-only; fetch the full skill body only for the final
+  // selected skill when the caller asked for it.
+  const selectedDoc = selected && includeContent
+    ? { ...selected.doc, content: await getSkillContentBySlug(selected.doc.slug) }
+    : selected?.doc;
+  const skillPayload = selectedDoc ? toPayload(selectedDoc, includeContent) : null;
   const usage = buildUsageContract({ requestId, decision, skill: skillPayload, baseUrl });
 
   // 3. Persist route event + update selection stats ---------------------------

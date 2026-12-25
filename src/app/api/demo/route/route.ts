@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 import { apiError, apiJson, clientIp, readJsonBody, zodDetails } from "@/lib/http";
+import { checkRateLimit } from "@/lib/api-keys";
+import { sha256Hex } from "@/lib/text";
 import { routeTask } from "@/lib/routing";
 
 export const dynamic = "force-dynamic";
@@ -9,36 +11,14 @@ const demoBodySchema = z.object({
   task: z.string().trim().min(6, "Describe the task in at least 6 characters.").max(500, "Keep the demo task under 500 characters."),
 });
 
-interface DemoEntry {
-  windowStart: number;
-  count: number;
-}
-
-const globalForDemo = globalThis as unknown as {
-  __skilldeskDemoLimits?: Map<string, DemoEntry>;
-};
-const demoLimits = globalForDemo.__skilldeskDemoLimits ?? new Map<string, DemoEntry>();
-globalForDemo.__skilldeskDemoLimits = demoLimits;
-
-function allowDemo(key: string, limit: number): boolean {
-  const now = Date.now();
-  let entry = demoLimits.get(key);
-  if (!entry || now - entry.windowStart >= 60_000) {
-    entry = { windowStart: now, count: 0 };
-    demoLimits.set(key, entry);
-  }
-  if (entry.count >= limit) return false;
-  entry.count += 1;
-  if (demoLimits.size > 5000) {
-    for (const [k, v] of demoLimits) if (now - v.windowStart >= 60_000) demoLimits.delete(k);
-  }
-  return true;
-}
-
 /** Public, rate-limited routing preview for the landing page. Never writes route events. */
 export async function POST(request: Request) {
   const ip = clientIp(request);
-  if (!allowDemo(`ip:${ip}`, 5) || !allowDemo("global", 60)) {
+  const [ipLimit, globalLimit] = await Promise.all([
+    checkRateLimit(`demo:ip:${sha256Hex(ip)}`, 5),
+    checkRateLimit("demo:global", 60),
+  ]);
+  if (!ipLimit.allowed || !globalLimit.allowed) {
     return apiError(429, "rate_limited", "The public demo is busy. Try again in a minute or start free for your own API key.");
   }
   const body = await readJsonBody(request, 8 * 1024);

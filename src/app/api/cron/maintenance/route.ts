@@ -21,6 +21,8 @@ async function runMaintenance() {
   const prunedEvents = Number(deleted.count ?? 0);
   const expiredCache = await client`DELETE FROM route_cache WHERE expires_at < now()`;
   const prunedCache = Number(expiredCache.count ?? 0);
+  const staleRateLimits = await client`DELETE FROM rate_limit_windows WHERE window_start < now() - interval '1 day'`;
+  const prunedRateLimits = Number(staleRateLimits.count ?? 0);
 
   // The daily maintenance task also runs one scheduler check, so libraries or
   // feedback that arrive overnight are picked up even if the frequent model
@@ -49,6 +51,7 @@ async function runMaintenance() {
     at: new Date().toISOString(),
     prunedEvents,
     prunedCache,
+    prunedRateLimits,
     retentionDays,
     feedbackSinceActive,
     autoRetrain: config,
@@ -59,6 +62,7 @@ async function runMaintenance() {
     ok: true,
     prunedEvents,
     prunedCache,
+    prunedRateLimits,
     retentionDays,
     activeModel: activeModel ? { version: activeModel.version, skillCount: activeModel.skillCount } : null,
     feedbackSinceActive,

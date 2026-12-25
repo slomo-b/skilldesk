@@ -10,7 +10,11 @@ domain switch procedures. Never commit secrets or print them in logs or chat.
   `ox5sjodrj8k3xco5xv6l2owu`.
 - **Coolify project:** `SkillDesk` (`qbkkgrgyhachwl7stvf6ervt`), environment `production`.
 - **Application:** `skilldesk` (`mzr5cdzdocvyrkbjcot2y6hn`), Docker image built from this repository's `Dockerfile`
-  (Next.js standalone, non-root user, command `node scripts/migrate.mjs && exec node server.js`).
+  (Next.js standalone, non-root user, command `node scripts/migrate.mjs && exec node scripts/server.mjs`).
+  `scripts/server.mjs` runs a Node cluster with `WEB_CONCURRENCY` workers (default `min(3, CPUs - 1)`), each with its own
+  prepared-skill/model cache and Postgres pool. Rate limits and monthly request budgets are shared through Postgres
+  (`rate_limit_windows`, `api_usage`), so scaling workers does not multiply allowances. Container limits on production:
+  app 3 CPU / 2 GB RAM (reserve 1 GB), database 1 CPU / 1 GB RAM.
 - **Database:** `skilldesk-db` (`s6qycr4uqwyf1pvpi3b9uduh`), PostgreSQL 17, internal only.
 - **Health check:** `GET http://127.0.0.1:3000/api/health` — must use `127.0.0.1`, not `localhost` (Alpine wget/IPv6 issue).
 - **Backups:** daily at `0 3 * * *` to Contabo S3.
@@ -49,7 +53,8 @@ Configured in Coolify for the `skilldesk` application (see `.env.example` for de
 | `MODEL_MAX_AGE_HOURS` / `MODEL_MAX_AGE_MIN_FEEDBACK` / `MODEL_FULL_REFRESH_DAYS` | Age-based triggers (default 24 h with 5 feedback; full refresh 7 days) |
 | `MODEL_REJECTION_COOLDOWN_MIN` | Cooldown before retrying a candidate rejected by the gate for the same library revision (default 180 min) |
 | `MODEL_GATE_TOP1_TOLERANCE` / `MODEL_GATE_MRR_TOLERANCE` / `MODEL_GATE_LOGLOSS_TOLERANCE` | Quality gate tolerances against active validation metrics (default 0.02 / 0.02 / 0.10) |
-| `DATABASE_POOL_MAX` | Pool size per app instance (default 10) |
+| `WEB_CONCURRENCY` | Node cluster worker processes in the app container (default `min(3, CPUs - 1)`) |
+| `DATABASE_POOL_MAX` | Pool size per worker process (default 10; `WEB_CONCURRENCY * 10` must stay below Postgres `max_connections`) |
 
 `Dockerfile` runs `node scripts/migrate.mjs` before starting the server, so schema migrations apply automatically on deploy. The
 migration runner is idempotent, tracked in `_skilldesk_migrations`, and guarded by a Postgres advisory lock.

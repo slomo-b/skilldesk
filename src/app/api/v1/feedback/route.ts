@@ -62,7 +62,7 @@ const feedbackBodySchema = z
 export async function POST(request: Request) {
   const auth = await authenticateApiKey(request, "route");
   if (!auth.ok) return auth.response;
-  const limitResult = checkRateLimit(`feedback:${auth.key.id}`, auth.key.rateLimitPerMin);
+  const limitResult = await checkRateLimit(`feedback:${auth.key.id}`, auth.key.rateLimitPerMin);
   if (!limitResult.allowed) {
     return apiError(429, "rate_limited", "Rate limit reached. Retry later.", { retryAfterSeconds: limitResult.retryAfterSeconds });
   }

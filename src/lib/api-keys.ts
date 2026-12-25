@@ -3,6 +3,7 @@ import { and, desc, eq, isNull, sql } from "drizzle-orm";
 
 import { db } from "./db";
 import { apiError } from "./http";
+import { consumeRateLimitWindow, type RateLimitResult } from "./rate-limit";
 import { getPlan } from "./plans";
 import { apiKeys, apiUsage, auditLogs, workspaces, type ApiKey } from "./schema";
 import { DEFAULT_AGENT_SCOPES, isApiScope, type ApiScope } from "./scopes";
@@ -120,7 +121,7 @@ export async function authenticateApiKey(request: Request, requiredScope?: ApiSc
 
   // Plan rate limit is enforced once per workspace across all keys and endpoints.
   const workspaceBucket = row.key.workspaceId ? `workspace:${row.key.workspaceId}` : `key:${row.key.id}`;
-  const workspaceLimit = checkRateLimit(workspaceBucket, plan.rateLimitPerMin);
+  const workspaceLimit = await checkRateLimit(workspaceBucket, plan.rateLimitPerMin);
   if (!workspaceLimit.allowed) {
     const response = apiError(429, "rate_limited", "Workspace rate limit reached. Retry later.", {
       retryAfterSeconds: workspaceLimit.retryAfterSeconds,
@@ -190,42 +191,11 @@ export async function touchApiKey(id: string): Promise<void> {
     .where(and(eq(apiKeys.id, id), sql`(${apiKeys.lastUsedAt} IS NULL OR ${apiKeys.lastUsedAt} < now() - interval '30 seconds')`));
 }
 
-interface RateLimitEntry {
-  windowStart: number;
-  count: number;
-}
+export type { RateLimitResult };
 
-const globalForRateLimit = globalThis as unknown as {
-  __skilldeskRateLimits?: Map<string, RateLimitEntry>;
-};
-const rateLimits = globalForRateLimit.__skilldeskRateLimits ?? new Map<string, RateLimitEntry>();
-globalForRateLimit.__skilldeskRateLimits = rateLimits;
-
-export interface RateLimitResult {
-  allowed: boolean;
-  limit: number;
-  remaining: number;
-  resetAt: number;
-  retryAfterSeconds: number;
-}
-
-export function checkRateLimit(keyId: string, limitPerMin: number): RateLimitResult {
-  const now = Date.now();
-  const windowMs = 60_000;
-  let entry = rateLimits.get(keyId);
-  if (!entry || now - entry.windowStart >= windowMs) {
-    entry = { windowStart: now, count: 0 };
-    rateLimits.set(keyId, entry);
-  }
-  const resetAt = entry.windowStart + windowMs;
-  if (entry.count >= limitPerMin) {
-    return { allowed: false, limit: limitPerMin, remaining: 0, resetAt, retryAfterSeconds: Math.max(1, Math.ceil((resetAt - now) / 1000)) };
-  }
-  entry.count += 1;
-  if (rateLimits.size > 10_000) {
-    for (const [k, v] of rateLimits) if (now - v.windowStart >= windowMs) rateLimits.delete(k);
-  }
-  return { allowed: true, limit: limitPerMin, remaining: Math.max(0, limitPerMin - entry.count), resetAt, retryAfterSeconds: 0 };
+/** Workspace/key rate limit shared across all app workers via Postgres. */
+export async function checkRateLimit(keyId: string, limitPerMin: number): Promise<RateLimitResult> {
+  return consumeRateLimitWindow(keyId, limitPerMin, 60_000);
 }
 
 export function rateLimitHeaders(result: RateLimitResult): Record<string, string> {

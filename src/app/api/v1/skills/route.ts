@@ -32,7 +32,7 @@ function parseFilters(url: URL): SearchFilters {
 export async function GET(request: Request) {
   const auth = await authenticateApiKey(request, "read");
   if (!auth.ok) return auth.response;
-  const limitResult = checkRateLimit(`skills:${auth.key.id}`, auth.key.rateLimitPerMin);
+  const limitResult = await checkRateLimit(`skills:${auth.key.id}`, auth.key.rateLimitPerMin);
   if (!limitResult.allowed) {
     return apiError(429, "rate_limited", "Rate limit reached.", { retryAfterSeconds: limitResult.retryAfterSeconds });
   }
@@ -80,7 +80,7 @@ export async function POST(request: Request) {
   if (!(await isPlatformWorkspace(auth.key.workspaceId))) {
     return apiError(403, "platform_scope_required", "Skill ingestion is reserved for the platform admin workspace.");
   }
-  const limitResult = checkRateLimit(`ingest:${auth.key.id}`, auth.key.rateLimitPerMin);
+  const limitResult = await checkRateLimit(`ingest:${auth.key.id}`, auth.key.rateLimitPerMin);
   if (!limitResult.allowed) {
     return apiError(429, "rate_limited", "Rate limit reached.", { retryAfterSeconds: limitResult.retryAfterSeconds });
   }

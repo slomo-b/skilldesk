@@ -12,7 +12,7 @@ export async function POST(request: Request) {
   if (!(await isPlatformWorkspace(auth.key.workspaceId))) {
     return apiError(403, "platform_scope_required", "Model training is reserved for the platform admin workspace.");
   }
-  const limitResult = checkRateLimit(`train:${auth.key.id}`, 10);
+  const limitResult = await checkRateLimit(`train:${auth.key.id}`, 10);
   if (!limitResult.allowed) {
     return apiError(429, "rate_limited", "Too many training requests. Try again later.", { retryAfterSeconds: limitResult.retryAfterSeconds });
   }

@@ -27,7 +27,7 @@ const routeBodySchema = z.object({
 export async function POST(request: Request) {
   const auth = await authenticateApiKey(request, "route");
   if (!auth.ok) return auth.response;
-  const limit = checkRateLimit(auth.key.id, auth.key.rateLimitPerMin);
+  const limit = await checkRateLimit(auth.key.id, auth.key.rateLimitPerMin);
   if (!limit.allowed) {
     return apiError(429, "rate_limited", "Rate limit reached. Retry later.", { retryAfterSeconds: limit.retryAfterSeconds });
   }

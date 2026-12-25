@@ -22,7 +22,7 @@ export async function GET(request: Request, context: { params: Promise<{ slug: s
   if (!auth.ok) return auth.response;
   const slug = await slugFromContext(context);
   if (!slug) return apiError(422, "validation_error", "Invalid skill slug.");
-  const limitResult = checkRateLimit(`skills:${auth.key.id}`, auth.key.rateLimitPerMin);
+  const limitResult = await checkRateLimit(`skills:${auth.key.id}`, auth.key.rateLimitPerMin);
   if (!limitResult.allowed) {
     return apiError(429, "rate_limited", "Rate limit reached.", { retryAfterSeconds: limitResult.retryAfterSeconds });
   }
@@ -43,7 +43,7 @@ export async function PUT(request: Request, context: { params: Promise<{ slug: s
   }
   const slug = await slugFromContext(context);
   if (!slug) return apiError(422, "validation_error", "Invalid skill slug.");
-  const limitResult = checkRateLimit(`ingest:${auth.key.id}`, auth.key.rateLimitPerMin);
+  const limitResult = await checkRateLimit(`ingest:${auth.key.id}`, auth.key.rateLimitPerMin);
   if (!limitResult.allowed) {
     return apiError(429, "rate_limited", "Rate limit reached.", { retryAfterSeconds: limitResult.retryAfterSeconds });
   }
@@ -80,7 +80,7 @@ export async function DELETE(request: Request, context: { params: Promise<{ slug
   }
   const slug = await slugFromContext(context);
   if (!slug) return apiError(422, "validation_error", "Invalid skill slug.");
-  const limitResult = checkRateLimit(`ingest:${auth.key.id}`, auth.key.rateLimitPerMin);
+  const limitResult = await checkRateLimit(`ingest:${auth.key.id}`, auth.key.rateLimitPerMin);
   if (!limitResult.allowed) {
     return apiError(429, "rate_limited", "Rate limit reached.", { retryAfterSeconds: limitResult.retryAfterSeconds });
   }

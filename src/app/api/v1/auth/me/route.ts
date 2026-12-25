@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
   const auth = await authenticateApiKey(request);
   if (!auth.ok) return auth.response;
-  const limit = checkRateLimit(`auth-me:${auth.key.id}`, auth.key.rateLimitPerMin);
+  const limit = await checkRateLimit(`auth-me:${auth.key.id}`, auth.key.rateLimitPerMin);
   if (!limit.allowed) {
     return apiError(429, "rate_limited", "Rate limit reached. Retry later.", { retryAfterSeconds: limit.retryAfterSeconds });
   }

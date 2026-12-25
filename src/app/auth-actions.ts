@@ -108,7 +108,7 @@ export async function signupAction(_prev: AuthFormState, formData: FormData): Pr
 
   const headerList = await headers();
   const ip = headerList.get("x-forwarded-for")?.split(",")[0]?.trim() || headerList.get("x-real-ip") || "local";
-  const allowance = consumeSignupAllowance(ip);
+  const allowance = await consumeSignupAllowance(ip);
   if (!allowance.allowed) {
     return {
       error: `Too many new accounts from this network. Try again in ${Math.ceil(allowance.retryAfterSeconds / 60)} minutes.`,

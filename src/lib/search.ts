@@ -44,7 +44,7 @@ interface RawSkillRow {
   tools: string[] | null;
   triggers: string[] | null;
   examples: unknown;
-  content: string;
+  content?: string;
   risk_level: RiskLevel;
   status: SkillDoc["status"];
   version: string;
@@ -97,7 +97,7 @@ export function rawRowToSkillDoc(row: RawSkillRow): SkillDoc {
     tools: row.tools ?? [],
     triggers: row.triggers ?? [],
     examples,
-    content: row.content,
+    content: row.content ?? "",
     riskLevel: row.risk_level,
     status: row.status,
     version: row.version,
@@ -147,6 +147,18 @@ function buildWhere(filters?: SearchFilters): SqlFragment {
   if (filters?.tools?.length) conditions.push(client`s.tools && ${filters.tools}::text[]`);
   return conditions.reduce((acc, condition) => client`${acc} AND ${condition}`);
 }
+
+// Candidate and list queries deliberately omit the large `content`, `search_text`
+// and `search_vector` columns. A full skill body averages ~11 KB; loading it for
+// every one of the ~35 candidates per route transferred hundreds of KB and made
+// retrieval DB-bound. Content is fetched only for the final selected skill, and
+// is still tokenized once into the warmed prepared cache for scoring.
+const SKILL_METADATA_COLUMNS = client`s.id, s.slug, s.name, s.summary, s.description, s.when_to_use, s.when_not_to_use,
+  s.category, s.domain, s.tags, s.tools, s.triggers, s.examples, s.risk_level, s.status, s.version,
+  s.author, s.license, s.source_url, s.source_repo, s.source_path, s.source_commit, s.source,
+  s.content_hash, s.route_count, s.positive_feedback, s.negative_feedback, s.feedback_count,
+  s.outcome_solved, s.outcome_partial, s.outcome_failed, s.wrong_skill_count, s.avg_helpfulness,
+  s.quality_score, s.last_routed_at, s.created_at, s.updated_at`;
 
 export function buildTsQuery(analysis: QueryAnalysis): string {
   const terms: string[] = [];
@@ -211,7 +223,7 @@ async function fetchCandidates(query: string, analysis: QueryAnalysis, filters?:
       UNION
       SELECT id FROM popular
     )
-    SELECT s.*
+    SELECT ${SKILL_METADATA_COLUMNS}
     FROM skills s
     JOIN ids ON ids.id = s.id
   `;
@@ -223,46 +235,65 @@ interface PreparedCacheEntry {
   prepared: PreparedSkill;
 }
 
+interface WarmState {
+  started: boolean;
+  running: boolean;
+  revision: number | null;
+  lastCheckAt: number;
+  promise: Promise<void> | null;
+}
+
 const globalForSearch = globalThis as unknown as {
   __skilldeskPreparedCache?: Map<string, PreparedCacheEntry>;
-  __skilldeskPreparedWarm?: { started: boolean; running: boolean; revision: number | null; lastCheckAt: number };
+  __skilldeskPreparedWarm?: WarmState;
 };
 const preparedCache = globalForSearch.__skilldeskPreparedCache ?? new Map<string, PreparedCacheEntry>();
 globalForSearch.__skilldeskPreparedCache = preparedCache;
-const warmState = globalForSearch.__skilldeskPreparedWarm ?? { started: false, running: false, revision: null, lastCheckAt: 0 };
+const warmState: WarmState =
+  globalForSearch.__skilldeskPreparedWarm ?? { started: false, running: false, revision: null, lastCheckAt: 0, promise: null };
 globalForSearch.__skilldeskPreparedWarm = warmState;
 
 /**
- * Warms the per-skill prepared token sets in the background. Without this, a
- * cold candidate set costs ~4 ms of tokenisation per skill on the request path;
- * with a warm cache only scoring and the lightweight DB query remain.
+ * Warms the per-skill prepared token sets once per library revision. The warm
+ * pass loads full content (needed for the content token sets), but request-path
+ * candidates only carry metadata; with a warm cache scoring stays identical
+ * without transferring skill bodies from Postgres on every route.
  */
 async function warmPreparedCache(): Promise<void> {
-  if (warmState.running) return;
+  if (warmState.running) return warmState.promise ?? Promise.resolve();
   warmState.running = true;
-  try {
-    const revision = await getLibraryRevision();
-    if (warmState.revision === revision && preparedCache.size > 0) return;
-    const rows = await client<RawSkillRow[]>`SELECT * FROM skills WHERE status = 'active' ORDER BY slug`;
-    for (let i = 0; i < rows.length; i += 1) {
-      getPreparedSkill(rawRowToSkillDoc(rows[i]));
-      if (i % 50 === 49) await new Promise((resolve) => setImmediate(resolve));
+  warmState.promise = (async () => {
+    try {
+      const revision = await getLibraryRevision();
+      if (warmState.revision === revision && preparedCache.size > 0) return;
+      const rows = await client<RawSkillRow[]>`SELECT * FROM skills WHERE status = 'active' ORDER BY slug`;
+      for (let i = 0; i < rows.length; i += 1) {
+        getPreparedSkill(rawRowToSkillDoc(rows[i]));
+        if (i % 50 === 49) await new Promise((resolve) => setImmediate(resolve));
+      }
+      warmState.revision = revision;
+    } catch (error) {
+      console.error("prepared cache warm failed", error instanceof Error ? error.message : error);
+    } finally {
+      warmState.running = false;
+      warmState.promise = null;
     }
-    warmState.revision = revision;
-  } catch (error) {
-    console.error("prepared cache warm failed", error instanceof Error ? error.message : error);
-  } finally {
-    warmState.running = false;
-  }
+  })();
+  return warmState.promise;
 }
 
-function ensurePreparedCacheWarm(): void {
-  if (warmState.running) return;
+async function ensurePreparedCacheWarm(): Promise<void> {
+  if (warmState.running) return warmState.promise ?? Promise.resolve();
   const now = Date.now();
   if (warmState.started && now - warmState.lastCheckAt < 10 * 60_000) return;
+  const firstRun = !warmState.started || warmState.revision === null || preparedCache.size === 0;
   warmState.started = true;
   warmState.lastCheckAt = now;
-  void warmPreparedCache();
+  const run = warmPreparedCache();
+  // The first warm pass must finish before scoring so every candidate is ranked
+  // with the same content-token sets. Later revision checks run in the background.
+  if (firstRun) await run;
+  else void run;
 }
 
 /**
@@ -295,7 +326,7 @@ export async function searchLibrary(params: SearchParams): Promise<SearchRespons
   if (!q) {
     return { query: q, mode, analysis, hits: [], totalRanked: 0, candidatesScored: 0, tookMs: 0 };
   }
-  ensurePreparedCacheWarm();
+  await ensurePreparedCacheWarm();
   const docs = await fetchCandidates(q, analysis, filters);
   const prepared = docs.map(getPreparedSkill);
   const ranked = searchPreparedSkills(prepared, q, { mode, limit: 500 }).hits.map((hit, index) => ({
@@ -332,8 +363,14 @@ export async function getSkillBySlugAnyStatus(slug: string): Promise<SkillDoc | 
 
 export async function getSkillDocsBySlugs(slugs: string[]): Promise<SkillDoc[]> {
   if (slugs.length === 0) return [];
-  const rows = await client<RawSkillRow[]>`SELECT * FROM skills WHERE slug = ANY(${slugs}::text[])`;
+  const rows = await client<RawSkillRow[]>`SELECT ${SKILL_METADATA_COLUMNS} FROM skills s WHERE s.slug = ANY(${slugs}::text[])`;
   return rows.map(rawRowToSkillDoc);
+}
+
+/** Fetch the body for a single skill only (used for the final route payload). */
+export async function getSkillContentBySlug(slug: string): Promise<string> {
+  const rows = await client<Array<{ content: string }>>`SELECT content FROM skills WHERE slug = ${slug} LIMIT 1`;
+  return rows[0]?.content ?? "";
 }
 
 export async function loadActiveSkillDocs(limit = 5000): Promise<SkillDoc[]> {
@@ -402,7 +439,7 @@ export async function browseSkills(params: BrowseParams = {}): Promise<{ docs: S
         ? client`s.updated_at DESC`
         : client`s.route_count DESC, s.name ASC`;
   const [rows, countRows] = await Promise.all([
-    client<RawSkillRow[]>`SELECT s.* FROM skills s WHERE ${where} ORDER BY ${orderBy} LIMIT ${limit} OFFSET ${offset}`,
+    client<RawSkillRow[]>`SELECT ${SKILL_METADATA_COLUMNS} FROM skills s WHERE ${where} ORDER BY ${orderBy} LIMIT ${limit} OFFSET ${offset}`,
     client<Array<{ count: number }>>`SELECT count(*)::int AS count FROM skills s WHERE ${where}`,
   ]);
   return { docs: rows.map(rawRowToSkillDoc), total: countRows[0]?.count ?? 0 };

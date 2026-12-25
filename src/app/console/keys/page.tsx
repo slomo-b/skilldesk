@@ -5,6 +5,7 @@ import { CreateKeyForm } from "./create-key-form";
 import { SCOPE_LABELS, isApiScope, listApiKeys } from "@/lib/api-keys";
 import { cn } from "@/lib/cn";
 import { formatDateTime, formatNumber, formatRelative } from "@/lib/format";
+import { getPlan } from "@/lib/plans";
 import { getApiKeyUsage } from "@/lib/queries";
 import { getWorkspaceUsage, requireWorkspace } from "@/lib/workspaces";
 
@@ -20,6 +21,7 @@ export default async function KeysPage() {
   ]);
   const activeKeys = keys.filter((key) => !key.revokedAt);
   const limitReached = activeKeys.length >= workspaceUsage.apiKeysLimit;
+  const plan = getPlan(workspace.plan);
 
   return (
     <div className="space-y-6">
@@ -28,7 +30,8 @@ export default async function KeysPage() {
         <h1 className="mt-1 text-3xl font-bold tracking-[-0.035em] sm:text-4xl">API keys</h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
           Agents and the CLI authenticate with bearer keys scoped to <span className="font-semibold text-ink">{workspace.name}</span>.
-          Each key has its own scopes and rate limit. Only a SHA-256 hash is stored — the plaintext key is shown once at creation.
+          Each key has its own scopes and inherits the fixed <span className="font-semibold text-ink">{workspaceUsage.planName}</span> plan
+          rate limit of {formatNumber(plan.rateLimitPerMin)} requests/minute. Only a SHA-256 hash is stored — the plaintext key is shown once at creation.
         </p>
       </div>
 
@@ -49,6 +52,8 @@ export default async function KeysPage() {
             canManagePlatform={user.role === "admin"}
             limitReached={limitReached}
             limitNote={`This workspace already has ${workspaceUsage.apiKeysLimit} active API keys (${workspaceUsage.planName} plan limit). Revoke an unused key or request a plan upgrade.`}
+            rateLimitPerMin={plan.rateLimitPerMin}
+            planName={workspaceUsage.planName}
           />
         </div>
 
@@ -127,7 +132,7 @@ export default async function KeysPage() {
                       </div>
                       <div>
                         <p className="font-bold uppercase tracking-wider text-muted">Limit</p>
-                        <p className="mt-1 font-bold text-ink">{formatNumber(key.rateLimitPerMin)} / min</p>
+                        <p className="mt-1 font-bold text-ink">{formatNumber(plan.rateLimitPerMin)} / min</p>
                       </div>
                       <div>
                         <p className="font-bold uppercase tracking-wider text-muted">Created</p>
@@ -147,8 +152,8 @@ export default async function KeysPage() {
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-mint-600" />
             <p>
               <strong className="font-semibold text-ink">Keep keys safe:</strong> store them in environment variables or your
-              agent&apos;s secret store, never in Git, tickets or chat. If a key leaks, revoke it and create a new one. Rate limits also
-              apply per key at the edge.
+              agent&apos;s secret store, never in Git, tickets or chat. If a key leaks, revoke it and create a new one. Rate limits are
+              fixed by your plan and apply to every key at the edge.
             </p>
           </div>
         </div>

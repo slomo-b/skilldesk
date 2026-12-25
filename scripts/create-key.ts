@@ -2,6 +2,7 @@
 /**
  * Creates a workspace API key and prints the secret exactly once.
  * Usage: npm run key:create -- --name "Ops" --scopes route,search,read,ingest,manage [--workspace skilldesk]
+ * Rate limits are fixed by the workspace plan, not chosen per key.
  */
 import { parseArgs } from "node:util";
 import { loadScriptEnv } from "./_env";
@@ -13,7 +14,6 @@ async function main(): Promise<void> {
     options: {
       name: { type: "string", default: "CLI Key" },
       scopes: { type: "string", default: "route,search,read" },
-      rate: { type: "string", default: "240" },
       workspace: { type: "string" },
     },
   });
@@ -36,7 +36,6 @@ async function main(): Promise<void> {
       name: String(values.name),
       scopes,
       workspaceId: workspace.id,
-      rateLimitPerMin: Number(values.rate) || 240,
       createdBy: owner?.id ?? null,
       audit: false,
     });

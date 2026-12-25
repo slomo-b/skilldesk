@@ -29,9 +29,6 @@ export async function createKeyAction(_prev: CreateKeyState, formData: FormData)
   if (requested.length !== scopes.length) {
     return { error: "The ingest and manage scopes are reserved for platform admin keys." };
   }
-  const rateRaw = Number(formData.get("rateLimitPerMin") ?? 240);
-  const rateLimitPerMin = Number.isFinite(rateRaw) ? Math.min(2000, Math.max(10, Math.trunc(rateRaw))) : 240;
-
   const [usage, existing] = await Promise.all([getWorkspaceUsage(workspace.id), listApiKeys(workspace.id)]);
   const activeCount = existing.filter((key) => !key.revokedAt).length;
   if (activeCount >= usage.apiKeysLimit) {
@@ -43,7 +40,6 @@ export async function createKeyAction(_prev: CreateKeyState, formData: FormData)
       name,
       scopes,
       workspaceId: workspace.id,
-      rateLimitPerMin,
       createdBy: user.id,
       audit: true,
     });

@@ -5,6 +5,7 @@ import { AlertTriangle, CheckCircle2, KeyRound, LoaderCircle } from "lucide-reac
 
 import { createKeyAction, type CreateKeyState } from "./actions";
 import { CopyButton } from "@/components/copy-button";
+import { formatNumber } from "@/lib/format";
 import { SCOPE_LABELS, type ApiScope } from "@/lib/scopes";
 
 const initialState: CreateKeyState = {};
@@ -23,10 +24,14 @@ export function CreateKeyForm({
   canManagePlatform = false,
   limitReached = false,
   limitNote,
+  rateLimitPerMin = 60,
+  planName = "Free",
 }: {
   canManagePlatform?: boolean;
   limitReached?: boolean;
   limitNote?: string;
+  rateLimitPerMin?: number;
+  planName?: string;
 }) {
   const [state, action, pending] = useActionState(createKeyAction, initialState);
   const curlExample = state.secret
@@ -108,17 +113,12 @@ export function CreateKeyForm({
             )}
           </div>
         </fieldset>
-        <div>
-          <label htmlFor="key-rate" className="label">
-            Rate limit per minute
-          </label>
-          <select id="key-rate" name="rateLimitPerMin" defaultValue="240" className="select">
-            <option value="60">60 requests / minute</option>
-            <option value="120">120 requests / minute</option>
-            <option value="240">240 requests / minute (recommended)</option>
-            <option value="600">600 requests / minute</option>
-            <option value="1200">1,200 requests / minute</option>
-          </select>
+        <div className="rounded-lg border border-line bg-paper/45 px-3.5 py-3">
+          <p className="text-xs font-bold text-ink">Rate limit: {formatNumber(rateLimitPerMin)} requests / minute</p>
+          <p className="mt-1 text-[0.7rem] leading-relaxed text-muted">
+            Fixed by the <span className="font-semibold text-ink">{planName}</span> plan and shared by every key in this workspace.
+            To raise it, upgrade the workspace plan.
+          </p>
         </div>
         <button type="submit" disabled={pending || limitReached} className="btn btn-primary w-full py-2.5">
           {pending ? <LoaderCircle className="h-4 w-4 spin" /> : <KeyRound className="h-4 w-4" />}

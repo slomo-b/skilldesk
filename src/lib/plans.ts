@@ -8,6 +8,8 @@ export interface PlanDef {
   tagline: string;
   routesPerMonth: number;
   maxApiKeys: number;
+  /** Fixed per-key rate limit (requests/minute) for this plan; not user configurable. */
+  rateLimitPerMin: number;
   support: string;
   selfServe: boolean;
   ctaLabel: string;
@@ -23,12 +25,13 @@ export const PLANS: Record<PlanId, PlanDef> = {
     tagline: "For side projects and first agents.",
     routesPerMonth: 1000,
     maxApiKeys: 3,
+    rateLimitPerMin: 60,
     support: "Community & docs",
     selfServe: true,
     ctaLabel: "Start free",
     features: [
       "1,000 skill routes per month",
-      "3 API keys",
+      "3 API keys · 60 requests/min per key",
       "Full catalog with 900+ reviewed skills",
       "Task-type and field filters",
       "Structured outcome feedback",
@@ -43,12 +46,13 @@ export const PLANS: Record<PlanId, PlanDef> = {
     tagline: "For production agents and small teams.",
     routesPerMonth: 25000,
     maxApiKeys: 10,
+    rateLimitPerMin: 600,
     support: "Priority e-mail support",
     selfServe: false,
     ctaLabel: "Request Pro",
     features: [
       "25,000 skill routes per month",
-      "10 API keys",
+      "10 API keys · 600 requests/min per key",
       "Everything in Free",
       "Priority e-mail support",
       "Plan activation within one business day",
@@ -62,12 +66,13 @@ export const PLANS: Record<PlanId, PlanDef> = {
     tagline: "For high-volume platforms and agencies.",
     routesPerMonth: 100000,
     maxApiKeys: 25,
+    rateLimitPerMin: 1500,
     support: "Priority e-mail support & onboarding",
     selfServe: false,
     ctaLabel: "Request Team",
     features: [
       "100,000 skill routes per month",
-      "25 API keys",
+      "25 API keys · 1,500 requests/min per key",
       "Everything in Pro",
       "Onboarding call for your agent setup",
     ],

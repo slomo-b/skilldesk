@@ -3,7 +3,8 @@ import { and, desc, eq, isNull, sql } from "drizzle-orm";
 
 import { db } from "./db";
 import { apiError } from "./http";
-import { apiKeys, auditLogs, type ApiKey } from "./schema";
+import { getPlan } from "./plans";
+import { apiKeys, auditLogs, workspaces, type ApiKey } from "./schema";
 import { DEFAULT_AGENT_SCOPES, isApiScope, type ApiScope } from "./scopes";
 import { sha256Hex } from "./text";
 
@@ -18,10 +19,11 @@ export async function createApiKey(input: {
   name: string;
   scopes: string[];
   workspaceId: string;
-  rateLimitPerMin?: number;
   createdBy?: string | null;
   audit?: boolean;
 }): Promise<ApiKeyWithSecret> {
+  const workspace = await db.query.workspaces.findFirst({ where: eq(workspaces.id, input.workspaceId) });
+  const plan = getPlan(workspace?.plan);
   const prefixPart = randomBytes(4).toString("hex");
   const secretPart = randomBytes(24).toString("base64url");
   const secret = `sd_live_${prefixPart}_${secretPart}`;
@@ -35,7 +37,8 @@ export async function createApiKey(input: {
       keyPrefix,
       keyHash: sha256Hex(secret),
       scopes: scopes.length > 0 ? scopes : DEFAULT_AGENT_SCOPES,
-      rateLimitPerMin: Math.min(6000, Math.max(10, input.rateLimitPerMin ?? 240)),
+      // Rate limits are fixed by the workspace plan, never chosen per key.
+      rateLimitPerMin: plan.rateLimitPerMin,
       createdBy: input.createdBy ?? null,
     })
     .returning();
@@ -97,17 +100,26 @@ export async function authenticateApiKey(request: Request, requiredScope?: ApiSc
       response: apiError(401, "missing_api_key", "Missing API key. Send it as `Authorization: Bearer sd_live_...`."),
     };
   }
-  const key = await db.query.apiKeys.findFirst({ where: eq(apiKeys.keyHash, sha256Hex(raw)) });
-  if (!key || key.revokedAt) {
+  const rows = await db
+    .select({ key: apiKeys, plan: workspaces.plan })
+    .from(apiKeys)
+    .leftJoin(workspaces, eq(apiKeys.workspaceId, workspaces.id))
+    .where(eq(apiKeys.keyHash, sha256Hex(raw)))
+    .limit(1);
+  const row = rows[0];
+  if (!row || row.key.revokedAt) {
     return { ok: false, response: apiError(401, "invalid_api_key", "The API key is invalid or has been revoked.") };
   }
-  if (requiredScope && !key.scopes.includes(requiredScope)) {
+  if (requiredScope && !row.key.scopes.includes(requiredScope)) {
     return {
       ok: false,
       response: apiError(403, "insufficient_scope", `This API key is missing the "${requiredScope}" scope.`),
     };
   }
-  return { ok: true, key };
+  // Effective rate limit always follows the current workspace plan, so legacy
+  // keys with old custom limits and plan upgrades/downgrades take effect at once.
+  const effectiveKey: ApiKey = { ...row.key, rateLimitPerMin: getPlan(row.plan).rateLimitPerMin };
+  return { ok: true, key: effectiveKey };
 }
 
 export async function touchApiKey(id: string): Promise<void> {

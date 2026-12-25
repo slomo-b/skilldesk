@@ -115,7 +115,8 @@ Keep the sslip.io host as fallback until all clients have moved; it still serves
 - **Console access:** `/setup` is closed on production once a user exists; admins sign in at `/login`. Regular users sign up at
   `/signup` when `SIGNUP_ENABLED=true` and receive a free workspace, 3 API keys and 1,000 monthly routes.
 - **Upgrades:** Free is self-serve; Pro/Team are manual (request by email via the pricing/settings pages) and require updating the
-  workspace `plan`, `monthly_route_limit` and `max_api_keys` fields in Postgres or via a future admin UI.
+  workspace `plan`, `monthly_route_limit` and `max_api_keys` fields in Postgres or via a future admin UI. Per-key rate limits are
+  derived live from `plan` (Free 60, Pro 600, Team 1,500 req/min), so upgrades/downgrades take effect without touching keys.
 - **GitHub OAuth:** create a GitHub OAuth App at <https://github.com/settings/developers> with homepage
   `https://skilldesk.dev` and authorization callback URL `https://skilldesk.dev/api/auth/github/callback`, then add
   `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` to the Coolify app env and redeploy. Existing email accounts are linked by

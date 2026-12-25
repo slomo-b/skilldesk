@@ -29,6 +29,11 @@ const FAQ = [
       "Free is activated instantly. Pro and Team are activated manually after a short email exchange — no card is charged on this website and no payment provider is integrated yet. We raise your workspace limits once the plan is confirmed.",
   },
   {
+    question: "Can I choose per-key rate limits?",
+    answer:
+      "No. Rate limits are fixed by the workspace plan so capacity and pricing stay predictable and fair: Free 60, Pro 600 and Team 1,500 requests per minute per key. Upgrading the workspace plan raises the limit for all keys immediately.",
+  },
+  {
     question: "What happens when I reach my limit?",
     answer:
       "Further route calls return HTTP 429 with code quota_exceeded and the reset timestamp. Search, skill reads and feedback continue to work, and the playground remains available for testing.",
@@ -78,7 +83,7 @@ export default async function PricingPage() {
                 Same router, same feedback loop, more volume.
               </h2>
               <p className="mt-4 max-w-[48ch] text-sm leading-relaxed text-muted">
-                Plans differ in monthly routes, active API keys and support. Features are never paywalled behind higher tiers.
+                Plans differ in monthly routes, active API keys, fixed per-key rate limits and support. Features are never paywalled behind higher tiers.
               </p>
             </div>
             <div className="overflow-x-auto rounded-xl border border-line">
@@ -99,7 +104,7 @@ export default async function PricingPage() {
                     ["Task-type & field filters", "Yes", "Yes", "Yes"],
                     ["Outcome feedback & intel", "Yes", "Yes", "Yes"],
                     ["Playground & activity log", "Yes", "Yes", "Yes"],
-                    ["Rate limit per key", "up to 2,000/min", "up to 2,000/min", "up to 2,000/min"],
+                    ["Rate limit per key (fixed by plan)", "60/min", "600/min", "1,500/min"],
                     ["Support", "Docs", "Priority email", "Priority + onboarding"],
                   ].map((row) => (
                     <tr key={row[0]} className="border-b border-line/70 last:border-0">

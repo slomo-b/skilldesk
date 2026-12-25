@@ -72,7 +72,6 @@ async function main(): Promise<void> {
           name: "Demo Agent",
           scopes: [...API_SCOPES],
           workspaceId: workspace.id,
-          rateLimitPerMin: 240,
           createdBy: adminId,
           audit: true,
         });

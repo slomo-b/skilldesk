@@ -164,6 +164,15 @@ async function main(): Promise<void> {
   check("Search: hybrid", search.status === 200 && firstSearchSlug.includes("hardening"), `top=${firstSearchSlug} total=${String(search.data.total)}`);
   const semantic = await call("/api/v1/search?q=enemy%20sight%20perception&mode=semantic&limit=5&category=Build%20%26%20Implement");
   check("Search: semantic + task type filter", semantic.status === 200 && Array.isArray(semantic.data.results) && (semantic.data.results as unknown[]).length > 0, `total=${String(semantic.data.total)}`);
+  // Generic verbs ("fixing") must not outrank the query's domain nouns (avatar, rigging).
+  for (const [label, query] of [
+    ["Search: domain nouns beat generic verb", "fixing%20avatar%20rigging"],
+    ["Search: domain nouns beat generic verb (typo)", "fixing%20avatr%20rigging"],
+  ] as const) {
+    const rigging = await call(`/api/v1/search?q=${query}&limit=5`);
+    const top = ((rigging.data.results as Array<Record<string, unknown>>) ?? [])[0];
+    check(label, rigging.status === 200 && pick(top, "domain") === "Game Development", `top=${String(pick(top, "slug"))} domain=${String(pick(top, "domain"))}`);
+  }
 
   // 9. Skills API
   const skills = await call("/api/v1/skills?domain=Game%20Development&limit=4");

@@ -293,6 +293,9 @@ export function scorePreparedSkill(
   const combinedWeight = totalWeight + (conceptWeightSum > 0 ? 0.6 * conceptWeightSum : 0);
 
   let lexRaw = 0;
+  // Term hits independent of precomputed concept coverage. Candidates that match
+  // no query term at all only rank on coverage and must stay clearly below real matches.
+  let termHitRaw = 0;
   let nameRaw = 0;
   let triggerRaw = 0;
   let tagToolRaw = 0;
@@ -309,6 +312,7 @@ export function scorePreparedSkill(
     if (!field) continue;
     const weight = FIELD_WEIGHTS[field];
     lexRaw += weight * term.weight;
+    termHitRaw += term.weight;
     if (field === "name") nameRaw += FIELD_WEIGHTS.name * term.weight;
     if (field === "summary") nameRaw += 0; // summary only counts toward lexical score
     if (field === "trigger") triggerRaw += FIELD_WEIGHTS.trigger * term.weight;
@@ -323,6 +327,7 @@ export function scorePreparedSkill(
     const field = matchTerm(prepared, term.term, stem);
     if (!field) continue;
     conceptRaw += FIELD_WEIGHTS[field] * term.weight;
+    termHitRaw += term.weight;
     const inName = prepared.name.tokens.has(term.term) || prepared.name.stems.has(stem);
     const inTrigger = prepared.trigger.tokens.has(term.term) || prepared.trigger.stems.has(stem);
     const inTagTool = prepared.tagTool.tokens.has(term.term) || prepared.tagTool.stems.has(stem);
@@ -423,7 +428,10 @@ export function scorePreparedSkill(
       0.22 * conceptScore +
       0.1 * fuzzyScore;
   }
-  const retrievalScore = clamp01(base + boost);
+  let retrievalScore = clamp01(base + boost);
+  // Concept coverage alone (no original, stem or expanded term matches any field)
+  // is a weak signal: damp it so unrelated skills do not surface on broad concepts.
+  if (termHitRaw === 0) retrievalScore *= 0.4;
 
   let negativeRaw = 0;
   for (const term of originalTerms) {

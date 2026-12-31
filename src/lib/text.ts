@@ -140,6 +140,12 @@ export const CONCEPTS: ConceptDef[] = [
     expand: ["shader", "tilemap", "sprite", "animation", "particle", "lighting", "audio", "sound", "asset", "visual", "texture", "art", "mesh", "material", "gltf", "scene", "canvas", "effect"],
   },
   {
+    id: "character-rigging",
+    label: "3D characters, rigging & avatar setup",
+    terms: ["avatar", "avatars", "rig", "rigs", "rigging", "rigged", "rigger", "skeleton", "skeletons", "armature", "skinning", "skin", "skinned", "weight", "weights", "weighting", "weight-painting", "bone", "bones", "joint", "joints", "bind", "bindpose", "retarget", "retargeting", "mixamo", "maya", "blender", "morph", "morphs", "ik", "fk", "deform", "deformation", "charakter", "charaktere", "knochen", "skelett", "riggen", "animation", "animationen", "animieren"],
+    expand: ["avatar", "rig", "rigging", "rigged", "rigger", "skeleton", "armature", "skinning", "weight-painting", "blend-shapes", "humanoid", "retarget", "retargeting", "deform", "deformation", "ik", "fk", "animator", "gltf", "fbx"],
+  },
+  {
     id: "game-prod",
     label: "Game production & publishing",
     terms: ["game-jam", "gamejam", "vertical-slice", "steam", "itch", "publish", "veroffentlichen", "savegame", "spielstand", "multiplayer", "netzwerk", "networking", "game-economy", "wirtschaft", "economy", "balancing", "playtest", "spieltest", "spielkonzept", "gdd", "game-design-document"],
@@ -177,6 +183,27 @@ const STOPWORDS = new Set([
 ]);
 
 const KEEP_SHORT = new Set(["ai", "ui", "ux", "db", "qa", "ci", "cd", "pr", "go", "js", "ts", "os", "ip", "io"]);
+
+/**
+ * Generic action verbs that say *what to do* but not *to what*. A query like
+ * "fixing avatar rigging" must rank by its domain nouns (avatar, rigging), not
+ * by the verb "fixing" matching every debugging/editing skill's name.
+ */
+const GENERIC_ACTION_TERMS = new Set([
+  "fix", "fixes", "fixed", "fixing", "repair", "repairing", "improve", "improving", "update", "updating",
+  "change", "changing", "modify", "modifying", "edit", "editing", "solve", "solving", "handle",
+  "handling", "check", "checking", "review", "reviewing", "add", "adding", "remove", "removing", "delete",
+  "build", "building", "create", "creating", "make", "making", "write", "writing", "implement", "implementing",
+  "reparieren", "repariere", "beheben", "behebe", "korrigieren", "korrigiere", "verbessern", "verbessere",
+  "andern", "aendern", "anpassen", "erstellen", "erstelle", "bauen", "baue", "machen", "mache", "prufen",
+  "prufe", "uberprufen", "uberprufe",
+]);
+
+/** Per-expansion weight is damped by expansion count so one concept cannot swamp the query's own words. */
+function conceptExpansionWeight(expansionCount: number): number {
+  if (expansionCount <= 0) return 0;
+  return Math.min(0.5, 0.9 / expansionCount);
+}
 
 export function normalizeText(input: string): string {
   return input
@@ -319,16 +346,19 @@ export function analyzeQuery(input: string): QueryAnalysis {
   }
   const concepts = [...conceptSet];
 
-  const expandedSet = new Set<string>();
+  const expandedWeights = new Map<string, number>();
   for (const id of concepts) {
     const concept = CONCEPT_BY_ID.get(id);
     if (!concept) continue;
+    const weight = conceptExpansionWeight(concept.expand.length);
     for (const term of concept.expand) {
       const stem = stemToken(term);
-      if (!tokenSet.has(term) && !stemSet.has(stem)) expandedSet.add(term);
+      if (tokenSet.has(term) || stemSet.has(stem)) continue;
+      const existing = expandedWeights.get(term) ?? 0;
+      if (weight > existing) expandedWeights.set(term, weight);
     }
   }
-  const expanded = [...expandedSet];
+  const expanded = [...expandedWeights.keys()];
 
   const terms: QueryTerm[] = [];
   const seen = new Set<string>();
@@ -342,12 +372,14 @@ export function analyzeQuery(input: string): QueryAnalysis {
   const counts = new Map<string, number>();
   for (const token of tokens) counts.set(token, (counts.get(token) ?? 0) + 1);
   for (const [token, count] of counts) {
-    addTerm(token, 1 + Math.min(0.4, (count - 1) * 0.15), "original");
+    const generic = GENERIC_ACTION_TERMS.has(token);
+    const baseWeight = generic ? 0.25 : 1;
+    addTerm(token, baseWeight + Math.min(0.4, (count - 1) * 0.15), "original");
     const stem = stemToken(token);
-    if (stem !== token) addTerm(stem, 0.7, "stem");
+    if (stem !== token) addTerm(stem, generic ? 0.15 : 0.7, "stem");
   }
   for (const term of expanded) {
-    addTerm(term, 0.5, "concept");
+    addTerm(term, expandedWeights.get(term) ?? 0.5, "concept");
   }
 
   const isQuestion = /\?$/.test(trimmed) || /^(wie|was|warum|wieso|welche|welcher|welches|how|what|why|which|when|where|who|can|could|should|is|are|do|does)\b/i.test(trimmed);

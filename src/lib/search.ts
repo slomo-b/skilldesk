@@ -161,20 +161,24 @@ const SKILL_METADATA_COLUMNS = client`s.id, s.slug, s.name, s.summary, s.descrip
   s.quality_score, s.last_routed_at, s.created_at, s.updated_at`;
 
 export function buildTsQuery(analysis: QueryAnalysis): string {
+  // Prefix terms (`'fix':*`) let the `simple` dictionary match inflections such as
+  // "fixing" or "rigged" that an exact stem lookup misses. Candidates are still
+  // ranked by search-core, so prefix over-matching only widens the candidate pool.
   const terms: string[] = [];
-  const add = (term: string) => {
+  const add = (term: string, prefix: boolean) => {
     if (!/^[a-z0-9]+$/.test(term)) return;
     if (term.length < 2) return;
-    if (!terms.includes(term)) terms.push(term);
+    const token = prefix && term.length >= 3 ? `'${term}':*` : `'${term}'`;
+    if (!terms.includes(token)) terms.push(token);
   };
   for (const term of analysis.terms) {
-    if (term.kind === "stem") add(term.term);
+    if (term.kind === "stem") add(term.term, true);
   }
   for (const term of analysis.terms) {
-    if (term.kind === "original") add(term.term);
+    if (term.kind === "original") add(term.term, false);
   }
-  for (const term of analysis.expanded) add(term);
-  return terms.slice(0, 32).map((t) => `'${t}'`).join(" | ");
+  for (const term of analysis.expanded) add(term, false);
+  return terms.slice(0, 32).join(" | ");
 }
 
 async function fetchCandidates(query: string, analysis: QueryAnalysis, filters?: SearchFilters): Promise<SkillDoc[]> {

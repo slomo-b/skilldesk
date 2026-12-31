@@ -677,6 +677,8 @@ function main(): void {
   }
 
   if (!onlyKey) {
+    // Only the mirrored catalog is regenerated. Hand-authored skills live in
+    // content/curated/ and are imported by the same walk, so never delete them here.
     rmSync(path.join(root, "content", "catalog"), { recursive: true, force: true });
     rmSync(path.join(root, "catalog", "licenses"), { recursive: true, force: true });
   }

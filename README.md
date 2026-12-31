@@ -20,8 +20,9 @@ intent classifier and a small listwise reranker decide on the server. The produc
 
 | Area | What it does |
 | --- | --- |
-| **Library** | 918 reviewed skills across **15 task types** and **14 fields**, hybrid/keyword/semantic search, filters by task type, field, tag, tool and risk, public library and skill pages with source, commit and license |
+| **Library** | 919 reviewed skills across **15 task types** and **14 fields** (918 mirrored + hand-authored curated skills), hybrid/keyword/semantic search, filters by task type, field, tag, tool and risk, public library and skill pages with source, commit and license |
 | **GitHub catalog** | 918 skills from 25 curated open repositories (Anthropic, OpenAI, Microsoft, Supabase, Cloudflare, Flutter, Expo, Epic Games, gamedev-skills, Matt Pocock, Addy Osmani, Superpowers, Taste Skill and more), mirrored to `content/catalog/<task-type>/<slug>/SKILL.md` |
+| **Curated skills** | Hand-authored skills in `content/curated/<task-type>/<slug>/SKILL.md` for gaps the upstream catalog does not cover (for example rigging and avatar troubleshooting). `catalog:sync` never touches this directory |
 | **Task-based taxonomy** | Every skill has exactly one **task type** (`category`, e.g. Build & Implement, Debug & Fix) and one **field** (`domain`, e.g. Game Development). Origin, author and license are attribution only — never a category, tag, filter or slug prefix |
 | **Routing API** | `POST /api/v1/route` returns the selected skill with full content, task type, field, quality prior, confidence, reason, alternatives, signals, timings, model version and a **usage contract** |
 | **Outcome feedback** | `POST /api/v1/feedback` v2 captures outcome, helpfulness, accuracy, actionability, completeness, clarity, would-reuse, failure mode, corrected skill, notes, improvement suggestions, agent metadata and execution metrics. Legacy v1 fields remain accepted |
@@ -70,7 +71,8 @@ Feedback loop:
 **Directories**
 
 ```text
-content/catalog/           Mirrored GitHub skills grouped by task-type slug
+content/catalog/           Mirrored GitHub skills grouped by task-type slug (wiped by catalog:sync)
+content/curated/           Hand-authored skills owned by this repo (preserved by catalog:sync)
 catalog/sources.json       Source registry (repo, branch, license hints)
 catalog/manifest.json      Commit pins, paths, hashes, task type/domain per skill
 catalog/ATTRIBUTION.md     Generated attribution & licenses

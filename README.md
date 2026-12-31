@@ -26,7 +26,7 @@ intent classifier and a small listwise reranker decide on the server. The produc
 | **Routing API** | `POST /api/v1/route` returns the selected skill with full content, task type, field, quality prior, confidence, reason, alternatives, signals, timings, model version and a **usage contract** |
 | **Outcome feedback** | `POST /api/v1/feedback` v2 captures outcome, helpfulness, accuracy, actionability, completeness, clarity, would-reuse, failure mode, corrected skill, notes, improvement suggestions, agent metadata and execution metrics. Legacy v1 fields remain accepted |
 | **Feedback intel** | Per-workspace dashboard with solve rate, helpfulness distribution, quality dimensions, failure modes, outcomes by task type, strongest/weakest skills and recent reports |
-| **Decision model** | SkillRank: hashed linear intent classifier + **14-feature** listwise-trained reranker with Bayesian quality prior from outcome feedback, gated retrieval fallback, quality-gated automatic retraining scheduler (skill changes, feedback/corrections, age, advisory lock), model history and validation metrics |
+| **Decision model** | SkillRank: hashed linear intent classifier + **23-feature** listwise-trained reranker with Bayesian quality prior from outcome feedback, rolling real-feedback holdout withheld from training (`realFeedbackHoldout`), gated retrieval fallback, quality-gated automatic retraining scheduler (skill changes, feedback/corrections, age, advisory lock), model history and validation metrics |
 | **Multi-tenant SaaS** | Self-serve signup (email or GitHub OAuth, workspace created automatically), workspaces, Free (1,000 routes/month, 3 keys, 20 req/min/workspace, 3,000 total requests/month), Starter (3,000 routes/month, 5 keys, 120 req/min/workspace, 15,000 total requests/month, on request), Pro (25,000, 10 keys, 600 req/min/workspace, 150,000 total requests/month, on request) and Team (100,000, 25 keys, 1,500 req/min/workspace, 600,000 total requests/month, on request) plans, monthly quotas, workspace-scoped keys, history and intel |
 | **Public website** | English marketing site with live routing demo, task-type library index, API handoff, feedback loop, model status, pricing and docs — neutral ink/paper design with one warm orange accent |
 | **CLI** | Dependency-free Node.js CLI: `auth`/`login`/`logout`, `route`, `search`, `get`, `install`, `feedback` (v2 flags), `ingest`, `models`, `train`, `stats`, `setup`, `config`; local gate skips trivial tasks without network and caches identical routes, with server-side dedupe as a second layer |
@@ -126,7 +126,8 @@ Useful scripts:
 | `npm run train` | Train and activate a new decision model |
 | `npm run cli -- route "…"` | Run the CLI |
 | `npm run test:smoke -- --url …` | End-to-end smoke test against a running instance |
-| `npm run test:gate` | Local gate/cache/stats/feedback-idempotence tests against a mock API |
+| `npm run test:gate` | Gate regression benchmark (107 must-route + 79 trivial cases) plus gate/cache/stats/feedback-idempotence tests |
+| `npm run benchmark:gate` | Gate benchmark with threshold sweep; exits non-zero on false skips/routes |
 | `npm run test:setup` | Agent setup tests: harness detection, targets, idempotence, remove, install.sh |
 | `npm run assets:sync` | Re-embed `integrations/*` into `cli/agent-assets.mjs` (checked by tests) |
 

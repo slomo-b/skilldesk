@@ -53,6 +53,7 @@ Configured in Coolify for the `skilldesk` application (see `.env.example` for de
 | `MODEL_MAX_AGE_HOURS` / `MODEL_MAX_AGE_MIN_FEEDBACK` / `MODEL_FULL_REFRESH_DAYS` | Age-based triggers (default 24 h with 5 feedback; full refresh 7 days) |
 | `MODEL_REJECTION_COOLDOWN_MIN` | Cooldown before retrying a candidate rejected by the gate for the same library revision (default 180 min) |
 | `MODEL_GATE_TOP1_TOLERANCE` / `MODEL_GATE_MRR_TOLERANCE` / `MODEL_GATE_LOGLOSS_TOLERANCE` | Quality gate tolerances against active validation metrics (default 0.02 / 0.02 / 0.10) |
+| `MODEL_FEEDBACK_HOLDOUT_FRACTION` / `_MIN` / `_MAX` | Rolling real-feedback holdout withheld from training and evaluated as `realFeedbackHoldout` (default 0.20 / 5 / 100) |
 | `WEB_CONCURRENCY` | Node cluster worker processes in the app container (default `min(2, CPUs)`) |
 | `DATABASE_POOL_MAX` | Pool size per worker process (default 10; `WEB_CONCURRENCY * 10` must stay below Postgres `max_connections`) |
 

@@ -36,3 +36,6 @@ playwright-report/
 # local model cache and benchmark caches
 /models/
 /.cache/
+# real-feedback holdout exports contain production task text
+benchmarks/*.local.json
+benchmarks/**/*.local.json

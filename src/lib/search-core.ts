@@ -124,6 +124,8 @@ export interface DocScore {
   matchedConcepts: string[];
   matchedFields: string[];
   triggerPhrase: number;
+  /** Overlap of the query with the skill's explicit "when not to use" guidance. */
+  negativeScore: number;
 }
 
 const FIELD_WEIGHTS = {
@@ -159,6 +161,7 @@ export interface PreparedSkill {
   trigger: FieldSets;
   tagTool: FieldSets;
   content: FieldSets;
+  negative: FieldSets;
   allMetaStems: Set<string>;
   triggerStrings: string[];
   triggerGrams: Set<string>[];
@@ -184,6 +187,7 @@ export function prepareSkill(doc: SkillDoc): PreparedSkill {
   // Deep body matches beyond the first 12k characters rarely influence routing;
   // capping keeps cold-start preparation fast even for 100 KB skills.
   const content = buildSets(doc.content.slice(0, 12_000));
+  const negative = buildSets(doc.whenNotToUse);
   const allMetaStems = new Set<string>([
     ...name.stems,
     ...summary.stems,
@@ -228,6 +232,7 @@ export function prepareSkill(doc: SkillDoc): PreparedSkill {
     trigger,
     tagTool,
     content,
+    negative,
     allMetaStems,
     triggerStrings,
     triggerGrams: triggerStrings.map((t) => trigramSet(t)),
@@ -255,7 +260,7 @@ const FIELD_LABELS: Record<FieldName, string> = {
   summary: "Description",
   trigger: "Triggers & examples",
   tagTool: "Task type, tags & tools",
-  content: "Anleitung",
+  content: "Guide content",
 };
 
 function tokenSimilarity(token: string, tokenGrams: Set<string>, prepared: PreparedSkill): number {
@@ -420,6 +425,21 @@ export function scorePreparedSkill(
   }
   const retrievalScore = clamp01(base + boost);
 
+  let negativeRaw = 0;
+  for (const term of originalTerms) {
+    const stem = stemToken(term.term);
+    if (prepared.negative.tokens.has(term.term) || prepared.negative.stems.has(stem)) {
+      negativeRaw += term.weight;
+    }
+  }
+  for (const term of conceptTerms) {
+    const stem = stemToken(term.term);
+    if (prepared.negative.tokens.has(term.term) || prepared.negative.stems.has(stem)) {
+      negativeRaw += term.weight * 0.5;
+    }
+  }
+  const negativeScore = clamp01(negativeRaw / totalWeight);
+
   const fieldsOut = [...matchedFields].map((f) => FIELD_LABELS[f]);
 
   return {
@@ -435,6 +455,7 @@ export function scorePreparedSkill(
     matchedConcepts: analysis.concepts.slice(0, 6),
     matchedFields: fieldsOut,
     triggerPhrase,
+    negativeScore,
   };
 }
 

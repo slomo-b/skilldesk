@@ -59,7 +59,7 @@ export const CONCEPTS: ConceptDef[] = [
     id: "code-quality",
     label: "Code quality & review",
     terms: ["refactor", "refactoring", "refaktorieren", "legacy", "clean", "wartbar", "wartbarkeit", "maintainable", "maintainability", "technische", "schulden", "debt", "review", "codereview", "pull", "request", "pr", "diff", "aufraumen", "struktur", "architektur", "design-pattern"],
-    expand: ["refactor", "refactoring", "legacy", "code", "review", "maintainability", "quality", "architecture", "pattern", "complexity", "clean", "smell"],
+    expand: ["refactor", "refactoring", "legacy", "code", "review", "maintainability", "quality", "architecture", "pattern", "complexity", "clean", "smell", "pr", "pull", "request"],
   },
   {
     id: "frontend",

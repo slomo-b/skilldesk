@@ -324,7 +324,7 @@ export async function searchLibrary(params: SearchParams): Promise<SearchRespons
   const started = performance.now();
   const q = params.q.trim().slice(0, 600);
   const mode: SearchMode = params.mode ?? "hybrid";
-  const limit = Math.min(50, Math.max(1, params.limit ?? 10));
+  const limit = Math.min(200, Math.max(1, params.limit ?? 10));
   const offset = Math.max(0, params.offset ?? 0);
   const filters = normalizeFilters(params.filters);
   const analysis = analyzeQuery(q);
@@ -441,8 +441,8 @@ export async function browseSkills(params: BrowseParams = {}): Promise<{ docs: S
     params.sort === "name"
       ? client`s.name ASC`
       : params.sort === "recent"
-        ? client`s.updated_at DESC`
-        : client`s.route_count DESC, s.name ASC`;
+        ? client`s.updated_at DESC, s.name ASC`
+        : client`case when s.name like '/%' then 1 else 0 end, s.route_count DESC, s.feedback_count DESC, s.quality_score DESC, s.name ASC`;
   const [rows, countRows] = await Promise.all([
     client<RawSkillRow[]>`SELECT ${SKILL_METADATA_COLUMNS} FROM skills s WHERE ${where} ORDER BY ${orderBy} LIMIT ${limit} OFFSET ${offset}`,
     client<Array<{ count: number }>>`SELECT count(*)::int AS count FROM skills s WHERE ${where}`,

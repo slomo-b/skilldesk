@@ -7,7 +7,7 @@
  */
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
@@ -45,7 +45,7 @@ function makeEnv(extra = {}) {
     NO_COLOR: "1",
     ...extra,
   };
-  for (const key of ["SKILLDESK_GATE", "SKILLDESK_GATE_THRESHOLD", "SKILLDESK_CACHE_TTL", "XDG_CACHE_HOME"]) {
+  for (const key of ["SKILLDESK_GATE", "SKILLDESK_GATE_THRESHOLD", "SKILLDESK_CACHE_TTL", "SKILLDESK_CACHE_MAX_ENTRIES", "SKILLDESK_CACHE_MAX_BYTES", "XDG_CACHE_HOME"]) {
     if (!(key in extra)) delete env[key];
   }
   return env;
@@ -84,7 +84,12 @@ const shouldSkip = [
   ["run the tests", "trivial_operation"],
   ["read package.json", "trivial_operation"],
   ["fix a typo in README.md", "trivial_operation"],
+  ["correct the typo in docs/api.md", "trivial_operation"],
+  ["move src/a.ts to src/b.ts", "trivial_operation"],
+  ["update the version from 1.0 to 1.1", "trivial_operation"],
+  ["run the build and tell me if it passes", "trivial_operation"],
   ["what is React?", "question_only"],
+  ["what is the difference between React and Vue?", "question_only"],
 ];
 for (const [task, expectedReason] of shouldSkip) {
   const gate = evaluateGate(task);
@@ -97,6 +102,14 @@ const shouldRoute = [
   "Godot 4 enemy stops chasing after losing sight of the player",
   "Our Stripe webhook fails with a 400 signature error in production",
   "baue ein Login Formular mit React und Tailwind",
+  "Find the main JavaScript performance bottlenecks in our TypeScript frontend using V8 profiling.",
+  "Set up Vitest tests for our TypeScript utilities with mocking and coverage.",
+  "Baue ein hierarchisches Bayesian-Modell für unsere Konversionsraten und prüfe die Konvergenz mit MCMC.",
+  "Formuliere meine vage Prompt-Idee in einen klaren, ausführbaren Prompt mit Kontext, Ziel und Ausgabe.",
+  "Schütze unsere öffentliche API vor Missbrauch mit Token-Bucket- und Sliding-Window-Rate-Limits.",
+  "Fix a race condition in a Go worker pool",
+  "Why does this React list re-render every time the parent state changes, and how should I memoize it?",
+  "Prepare a board update on ARR, churn and runway",
 ];
 for (const task of shouldRoute) {
   const gate = evaluateGate(task);
@@ -306,6 +319,11 @@ try {
 
   const cacheRaw = readFileSync(path.join(cacheDir, "routes.json"), "utf8");
   ok("local cache does not contain the API key", !cacheRaw.includes(apiKey), `${cacheRaw.length} bytes`);
+  ok(
+    "stats expose cache entry/byte usage",
+    stats.cacheEntries >= 1 && stats.cacheMaxEntries === 200 && stats.cacheBytes > 0 && stats.cacheMaxBytes === 4 * 1024 * 1024,
+    JSON.stringify({ entries: stats.cacheEntries, bytes: stats.cacheBytes }),
+  );
 
   // CLI auth: validate a pasted console key, save it, reject invalid keys, and logout.
   const authUrl = `http://127.0.0.1:${port}`;
@@ -338,6 +356,73 @@ try {
   const resetOut = await runCli(["stats", "--reset", "--json"], mockEnv);
   const afterReset = JSON.parse((await runCli(["stats", "--json"], mockEnv)).stdout);
   ok("stats --reset clears counters", resetOut.status === 0 && afterReset.routeCommands === 0 && afterReset.gateSkipped === 0, JSON.stringify({ route: afterReset.routeCommands }));
+
+  // Cache normalization folds case, umlauts/diacritics and sharp ß.
+  const normDir = path.join(tmp, "cache-norm");
+  const normEnv = makeEnv({ SKILLDESK_URL: `http://127.0.0.1:${port}`, SKILLDESK_CACHE_DIR: normDir });
+  const beforeNorm = routeRequests;
+  const norm1 = await runJson(["route", "Prüfe die Architektur der Anwendung"], normEnv);
+  const norm2 = await runJson(["route", "prufe die architektur der anwendung"], normEnv);
+  ok(
+    "local cache folds umlauts and case",
+    routeRequests === beforeNorm + 1 && norm1.cached !== true && norm2.cached === true,
+    `requests=${routeRequests - beforeNorm} cached=${norm2.cached}`,
+  );
+
+  // Cache limits: max entries and byte budget prune oldest entries without breaking routing.
+  const limitsDir = path.join(tmp, "cache-limits");
+  const limitsEnv = makeEnv({
+    SKILLDESK_URL: `http://127.0.0.1:${port}`,
+    SKILLDESK_CACHE_DIR: limitsDir,
+    SKILLDESK_CACHE_MAX_ENTRIES: "2",
+    SKILLDESK_CACHE_MAX_BYTES: "100000",
+  });
+  for (const suffix of ["alpha", "beta", "gamma"]) {
+    await runJson(["route", `${complexTask} ${suffix}`], limitsEnv);
+  }
+  const limitsFile = JSON.parse(readFileSync(path.join(limitsDir, "routes.json"), "utf8"));
+  const limitEntries = Object.values(limitsFile.entries);
+  ok(
+    "cache max entries keeps newest entries",
+    limitEntries.length === 2 &&
+      limitEntries.some((entry) => entry.result.skill.content.includes("gamma")) &&
+      !limitEntries.some((entry) => entry.result.skill.content.includes("alpha")),
+    `entries=${limitEntries.length}`,
+  );
+
+  const bytesDir = path.join(tmp, "cache-bytes");
+  const bytesEnv = makeEnv({
+    SKILLDESK_URL: `http://127.0.0.1:${port}`,
+    SKILLDESK_CACHE_DIR: bytesDir,
+    SKILLDESK_CACHE_MAX_ENTRIES: "10",
+    SKILLDESK_CACHE_MAX_BYTES: "4096",
+  });
+  for (const suffix of ["one", "two", "three"]) {
+    await runJson(["route", `${complexTask} ${suffix}`], bytesEnv);
+  }
+  const bytesRaw = readFileSync(path.join(bytesDir, "routes.json"), "utf8");
+  const bytesEntries = Object.values(JSON.parse(bytesRaw).entries);
+  ok(
+    "cache byte cap prunes oldest entries",
+    Buffer.byteLength(bytesRaw) <= 4096 && bytesEntries.length >= 1 && bytesEntries.length < 3,
+    `bytes=${Buffer.byteLength(bytesRaw)} entries=${bytesEntries.length}`,
+  );
+
+  // Expired entries are ignored/pruned lazily on read.
+  const expiredDir = path.join(tmp, "cache-expired");
+  mkdirSync(expiredDir, { recursive: true });
+  writeFileSync(
+    path.join(expiredDir, "routes.json"),
+    JSON.stringify({
+      version: 2,
+      entries: {
+        expired: { createdAt: 1, expiresAt: 1, result: { decision: "skipped" } },
+        live: { createdAt: Date.now(), expiresAt: Date.now() + 60000, result: { decision: "skipped" } },
+      },
+    }),
+  );
+  const expiredStats = JSON.parse((await runCli(["stats", "--json"], makeEnv({ SKILLDESK_CACHE_DIR: expiredDir }))).stdout);
+  ok("expired cache entries are ignored on read", expiredStats.cacheEntries === 1, `entries=${expiredStats.cacheEntries}`);
 } finally {
   server.close();
   rmSync(tmp, { recursive: true, force: true });

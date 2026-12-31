@@ -10,102 +10,185 @@
  * tiny edits). Specialised or multi-step work passes through to SkillDesk.
  */
 
-export const GATE_VERSION = "2027-01";
-export const DEFAULT_GATE_THRESHOLD = 38;
+export const GATE_VERSION = "2027-02";
+export const DEFAULT_GATE_THRESHOLD = 34;
 
 const GREETING_RE =
   /^(hi|hallo|hey|yo|moin|servus|thanks?|thank you|thx|danke( schön)?|ok(ay)?(\s+danke)?|danke schön|yes|no|yep|nope|sure|sounds good|got it|understood|continue|go on|weiter|mach weiter|passt|super|nice|cool|done|stop|halt|status|what'?s up|was geht|alles klar|guten (morgen|tag|abend))[\s!.?,]*$/i;
 
 /** Simple commands and file operations that never need a reusable playbook. */
 const TRIVIAL_OPERATION_RE = [
-  /^(please\s+)?(show|list|print|display|read|open|view)\s+(me\s+)?(the\s+)?(files?|folder|directory|contents?|file|readme|package\.json|git (status|log|diff|branch)|current (directory|branch|time|date|version)|env|environment variables?)\b.*$/i,
-  /^(please\s+)?(run|execute)\s+(the\s+)?(git\s+)?(status|log|diff|ls|pwd|cat|npm (run )?[a-z:]+|tests?|test suite|build|lint)\b.*$/i,
-  /^(ls|pwd|cd|cat|echo|grep|rg|find|git (status|log|diff|branch|add|commit|push|pull|fetch|checkout|switch|stash))\b.*$/i,
+  /^(please\s+)?(show|list|print|display|read|open|view|find|locate)\s+(me\s+)?(the\s+)?(files?|folder|directory|contents?|file|readme|package\.json|git (status|log|diff|branch)|current (directory|branch|time|date|version)|env|environment variables?)\b.*$/i,
+  /^(please\s+)?(run|execute)\s+(the\s+)?(git\s+)?(status|log|diff|ls|pwd|cat|npm (run )?[a-z:]+|pnpm (run )?[a-z:]+|yarn [a-z:]+|bun [a-z:]+|tests?|test suite|build|lint|typecheck|format)\b.*$/i,
+  /^(ls|pwd|cd|cat|echo|grep|rg|head|tail|wc|which|whoami|uname|df|du|ps|kill|mkdir|rm|mv|cp|touch|chmod|chown)\b.*$/i,
+  /^git\s+(status|log|diff|branch|add|commit|push|pull|fetch|checkout|switch|stash|show|remote|tag|restore|reset)\b.*$/i,
+  // Only shell-shaped find invocations; natural sentences like "Find the main bottleneck" must pass.
+  /^find\s+(?:[.\/~][^\s]*|[\w.-]+\/[\w./-]*|[^\s]*\/[^\s]*)(?:\s+.*)?$/i,
   /^(what(?:'s| is)\s+(the\s+)?(time|date|current (time|date|directory|branch|version))|wie\s+sp(ä|a)t|welche\s+zeit).*$/i,
-  /^(fix|correct)\s+(a\s+|the\s+)?typo\b.*$/i,
-  /^(rename|move|copy|delete|remove)\s+\S+\s+(to|into)\s+\S+[\s.!?]*$/i,
-  /^(change|update|replace|bump|set)\s+[^,;.]{1,80}\s+(to|with|from)\s+[^,;.]{1,60}[\s.!?]*$/i,
+  /^(please\s+)?(fix|correct)\s+(a\s+|the\s+)?typos?(?:\s+(in|to)\s+(?:readme|license|changelog|[\w./-]+\.[a-z0-9]{1,8}))?[\s.!?]*$/i,
+  /^(rename|move|copy)\s+(?:[^\s]*[/.][^\s]*|\S+\.\S+)\s+(to|into)\s+(?:[^\s]*[/.][^\s]*|\S+\.\S+)[\s.!?]*$/i,
+  /^(delete|remove)\s+(?:[^\s]*[/.][^\s]*|\S+\.\S+)[\s.!?]*$/i,
+  /^(please\s+)?(change|update|replace|bump|set)(?!\s+up)\s+(the\s+|our\s+|my\s+)?(version|package version|app version|port|name|value|setting|config(?:uration)?|environment variable|env var|dependency|dependencies|package|license|[\w.-]+\.[a-z0-9]{1,8})\s*(?:(?:from\s+[^,;]{1,40}\s+)?to\s+[^,;]{1,60})?[\s.!?]*$/i,
   /^(format|lint|prettify)\s+(this|the)\s+(file|code|json|yaml|markdown)\b.*$/i,
   /^(add|remove|delete)\s+(a\s+|the\s+)?(comment|console\.log|unused import|import|blank line)\b.{0,60}$/i,
   /^(what does|what is in)\s+(this|the)\s+(file|folder|directory|repo|repository)\b.*$/i,
   /^(list|zeige|liste)\s+(die\s+|alle\s+)?(dateien|files|ordner|verzeichnis)\b.*$/i,
 ];
 
-const ACTION_VERB_RE = new RegExp(
-  `(?<![\\p{L}\\p{N}])(` +
-    [
-      "build", "implement", "create", "develop", "design", "architect", "refactor", "debug", "diagnose",
-      "troubleshoot", "fix", "repair", "resolve", "audit", "review", "assess", "test", "validate", "verify",
-      "benchmark", "optimize", "optimise", "improve", "migrate", "upgrade", "deploy", "ship", "release",
-      "configure", "setup", "set up", "integrate", "secure", "harden", "encrypt", "plan", "roadmap",
-      "research", "investigate", "analyze", "analyse", "compare", "evaluate", "write", "draft", "rewrite",
-      "document", "summarize", "summarise", "outline", "generate", "produce", "convert", "transform",
-      "automate", "script", "monitor", "onboard", "launch", "market", "position", "brand", "prototype",
-      "wireframe", "illustrate", "animate", "record", "translate", "proofread", "publish",
-      "bauen", "aufbauen", "erstellen", "implementieren", "entwickeln", "entwerfen", "gestalten", "designen",
-      "planen", "konzipieren", "refaktorieren", "debuggen", "untersuchen", "analysieren", "recherchieren",
-      "prufen", "testen", "auditieren", "uberprufen", "uberarbeiten", "bewerten", "optimieren", "verbessern",
-      "migrieren", "aktualisieren", "deployen", "veroffentlichen", "einrichten", "konfigurieren", "integrieren",
-      "absichern", "harten", "verschlusseln", "schreiben", "formulieren", "verfassen", "dokumentieren",
-      "zusammenfassen", "generieren", "umwandeln", "automatisieren", "beheben", "reparieren", "losen",
-      "diagnostizieren", "vergleichen", "validieren",
-    ].join("|") +
-    `)(?![\\p{L}\\p{N}])`,
-  "iu",
-);
+/**
+ * Verb stems. Matching is stem-based and accepts common English/German
+ * inflections (write/writing/written, baue/bauen/baut) so natural phrasing is
+ * not lost just because it does not use the infinitive.
+ */
+const ACTION_VERB_STEMS = [
+  // English: build / implementation / engineering
+  "build", "implement", "develop", "design", "architect", "refactor", "debug", "debugg", "diagnos",
+  "troubleshoot", "fix", "repair", "resolv", "audit", "review", "assess", "test", "validat", "verif",
+  "verif", "benchmark", "optimiz", "optimis", "improv", "migrat", "upgrad", "deploy", "ship", "shipp",
+  "releas", "configur", "integrat", "secur", "harden", "encrypt", "decrypt", "protect", "plan", "plann",
+  "research", "investigat", "analyz", "analys", "compar", "evaluat", "writ", "wrote", "draft", "rewrit",
+  "document", "summariz", "summaris", "outlin", "generat", "produc", "creat", "convert", "transform",
+  "automat", "script", "monitor", "onboard", "launch", "market", "position", "brand", "prototyp",
+  "wirefram", "illustrat", "animat", "record", "translat", "localiz", "localis", "transcrib", "proofread",
+  "publish", "promot", "advertis", "pitch", "present", "edit", "revise", "revis", "rework", "polish",
+  "refin", "adapt", "tune", "tun", "streamlin", "reduc", "increas", "boost", "speedup", "clean",
+  "organiz", "organis", "structur", "scaffold", "provision", "orchestrat", "containeriz", "containeris",
+  "initializ", "initialis", "bootstrap", "setup", "install", "add", "remov", "delet", "updat", "chang",
+  "replac", "mov", "copi", "copy", "locat", "identif", "check", "inspect", "handle", "handl", "support",
+  "enabl", "find", "search", "memoiz", "memois", "rerender", "render", "profil", "instrument", "trace",
+  "trac", "measur", "track", "plot", "plott", "chart", "visualiz", "visualis", "comput", "calculat",
+  "predict", "simulat", "estimat", "budget", "pric", "negotiat", "prioritiz", "prioritis", "decid",
+  "strategiz", "strategis", "brainstorm", "ideat", "critiqu", "moderat", "facilitat", "coordinat",
+  "manag", "report", "persuad", "convinc", "scale", "scal", "forecast", "explain", "extract", "turn",
+  "stor", "process", "persist", "pars", "classif", "cluster", "quer", "aggregat", "ingest", "export",
+  "import", "sync", "schedul", "replicat", "partition", "shard", "vectoriz", "vectoris", "index", "cache",
+  "queu", "rout", "sign", "authenticat", "authoriz", "authoris", "patch", "guard", "rollback", "backup",
+  "restor", "compress", "deduplicat", "fill", "complet", "make", "mak", "made", "run", "runn",
+  // German stems (diacritics are folded in normalize()).
+  "bau", "aufbau", "aufsetz", "erstell", "entwickel", "implementier", "entwerf", "entwirf", "gestalt",
+  "konzipier", "refaktorier", "debug", "untersuch", "analysier", "recherchier", "pruf", "uberpruf",
+  "test", "auditier", "uberarbeit", "bewert", "optimier", "verbesser", "migrier", "aktualisier",
+  "veroffentlich", "einricht", "konfigurier", "integrier", "absicher", "verschlussel", "entschlussel",
+  "schreib", "formulier", "verfass", "dokumentier", "zusammenfass", "generier", "umwandel", "umstell",
+  "automatisier", "beheb", "reparier", "diagnostizier", "vergleich", "validier", "schutz", "ersetz",
+  "einbind", "bereitstell", "verbind", "strukturier", "priorisier", "visualisier", "simulier",
+  "kalkulier", "schatz", "modellier", "trainier", "evaluier", "study", "anpass",
+];
+
+const VERB_SUFFIXES = [
+  "", "e", "es", "ies", "s", "ed", "ied", "d", "ing", "ying", "en", "st", "t", "te", "ten", "et", "est", "end",
+  "ung", "ungen",
+];
+const Y_SUFFIX_STEMS = new Set(["classif", "identif", "verif", "quer", "prettif", "studi"]);
+const ACTION_FORMS = new Map();
+for (const stem of ACTION_VERB_STEMS) {
+  for (const suffix of VERB_SUFFIXES) ACTION_FORMS.set(stem + suffix, stem);
+  if (Y_SUFFIX_STEMS.has(stem)) ACTION_FORMS.set(`${stem}y`, stem);
+}
+const ACTION_PHRASES = [
+  ["set", "up"],
+  ["speed", "up"],
+  ["speeding", "up"],
+  ["clean", "up"],
+  ["back", "up"],
+];
+const ACTION_PHRASE_INDEX = new Map();
+for (const tokens of ACTION_PHRASES) {
+  const first = tokens[0];
+  const list = ACTION_PHRASE_INDEX.get(first) ?? [];
+  list.push(tokens);
+  ACTION_PHRASE_INDEX.set(first, list);
+}
+const ACTION_PHRASE_LABELS = new Map(ACTION_PHRASES.map((tokens) => [tokens.join(" "), tokens.join(" ")]));
 
 const DOMAIN_TERMS = [
   // web / frontend
-  "web", "website", "webseite", "webapp", "web app", "frontend", "fullstack", "full-stack", "html", "css",
-  "tailwind", "react", "next.js", "nextjs", "vue", "nuxt", "svelte", "angular", "typescript", "javascript",
-  "node.js", "nodejs", "browser", "dom", "canvas", "webgl", "three.js", "threejs", "responsive", "landing page",
-  "dashboard", "design system", "ui", "ux", "figma", "typography", "accessibility", "a11y", "wcag", "aria",
-  "seo", "copywriting", "email template", "web component", "web components", "pwa", "storybook",
+  "web", "website", "webseite", "webapp", "web app", "frontend", "front-end", "fullstack", "full-stack",
+  "html", "css", "scss", "tailwind", "react", "react native", "next.js", "nextjs", "vue", "nuxt", "svelte",
+  "angular", "astro", "remix", "vite", "webpack", "typescript", "javascript", "node.js", "nodejs", "browser",
+  "dom", "canvas", "webgl", "three.js", "threejs", "responsive", "landing page", "hero", "dashboard",
+  "design system", "design token", "design tokens", "component library", "ui", "ux", "figma", "typography",
+  "accessibility", "a11y", "wcag", "aria", "seo", "copywriting", "email template", "email", "newsletter",
+  "web component", "web components", "pwa", "storybook", "webflow", "wordpress", "shopify", "bundle",
+  "core web vitals", "client-side", "server-side", "render", "rerender", "re-render",
   // backend / data / cloud
   "backend", "back-end", "api", "rest", "graphql", "grpc", "webhook", "webhooks", "auth", "authentication",
   "authorization", "oauth", "jwt", "session", "database", "datenbank", "postgres", "postgresql", "mysql",
-  "sqlite", "sql", "redis", "mongo", "mongodb", "drizzle", "prisma", "orm", "migration", "migrations",
-  "queue", "caching", "cache", "microservice", "microservices", "server", "streaming", "etl", "pipeline",
-  "data engineering", "warehouse", "spark", "airflow", "dbt", "pandas", "analytics", "metrics",
-  "docker", "kubernetes", "k8s", "terraform", "ansible", "aws", "gcp", "azure", "cloudflare", "coolify",
-  "linux", "bash", "shell", "nginx", "ci/cd", "github actions", "gitlab ci", "deployment", "deploy",
-  "observability", "monitoring", "logging", "terraform", "serverless", "cloud", "s3", "backup",
+  "sqlite", "sql", "nosql", "redis", "mongo", "mongodb", "drizzle", "prisma", "orm", "schema", "query",
+  "queries", "migration", "migrations", "transaction", "acid", "queue", "caching", "cache", "microservice",
+  "microservices", "server", "streaming", "etl", "elt", "pipeline", "data engineering", "warehouse", "spark",
+  "airflow", "dbt", "pandas", "numpy", "polars", "duckdb", "bigquery", "snowflake", "databricks", "parquet",
+  "csv", "json", "yaml", "toml", "xml", "hdf5", "netcdf", "zarr", "analytics", "metrics", "matplotlib",
+  "seaborn", "plotly", "visualization", "chart", "plot", "statistics", "statistical", "regression",
+  "classification", "clustering", "umap", "rna", "rna-seq", "single-cell", "genome", "genomic",
+  "bioinformatics", "clinical", "pubmed", "bayesian", "mcmc", "convergence", "time series", "simulation",
+  "docker", "container", "containers", "kubernetes", "k8s", "helm", "terraform", "ansible", "aws", "gcp",
+  "azure", "cloudflare", "coolify", "linux", "bash", "shell", "nginx", "ci/cd", "github actions",
+  "gitlab ci", "deployment", "deploy", "observability", "monitoring", "logging", "opentelemetry",
+  "prometheus", "grafana", "datadog", "sentry", "serverless", "cloud", "s3", "backup", "replication",
+  "sharding", "partition", "rate limit", "rate limiting", "token bucket", "sliding window", "throttling",
+  "backpressure", "incident", "postmortem", "on-call", "sla", "slo", "uptime", "disaster recovery",
+  // programming languages / runtimes
+  "python", "golang", "go", "rust", "java", "kotlin", "scala", "ruby", "php", "elixir", "haskell", "lua",
+  "perl", "c#", "csharp", "c++", "cpp", "swift", "dart", "lisp", "clojure", "erlang",
   // ai / agents
-  "ai", "ml", "machine learning", "llm", "rag", "retrieval", "embedding", "embeddings", "vector database",
-  "agent", "agents", "agentic", "prompt", "prompts", "tool calling", "mcp", "fine-tuning", "finetuning",
-  "dataset", "training", "inference", "openai", "anthropic", "claude", "gemini", "model",
+  "ai", "ml", "machine learning", "deep learning", "llm", "llms", "rag", "retrieval", "embedding",
+  "embeddings", "vector", "vector database", "agent", "agents", "agentic", "prompt", "prompts", "prompting",
+  "tool calling", "function calling", "mcp", "fine-tuning", "finetuning", "dataset", "training", "inference",
+  "openai", "anthropic", "claude", "gemini", "chatbot", "copilot", "eval", "evals", "evaluation",
+  "context window", "token", "tokens", "transformer", "anomaly detection",
   // game / mobile / 3d
-  "game", "game dev", "gamedev", "unity", "godot", "unreal", "shader", "shaders", "physics", "sprite",
-  "level design", "gameplay", "multiplayer", "enemy", "enemies", "npc", "player", "collision", "pathfinding",
-  "state machine", "fsm", "line of sight", "ai behavior", "mobile", "ios", "android", "flutter", "react native",
-  "swift", "kotlin", "dart", "expo", "3d", "blender", "gltf", "glb", "texture",
+  "game", "game dev", "gamedev", "unity", "godot", "unreal", "roblox", "fortnite", "minecraft", "steam",
+  "shader", "shaders", "physics", "sprite", "sprites", "level design", "gameplay", "multiplayer", "enemy",
+  "enemies", "npc", "player", "inventory", "datastore", "datastoreservice", "collision", "pathfinding",
+  "state machine", "fsm", "line of sight", "ai behavior", "camera", "2d", "3d", "animation", "loot",
+  "quest", "dialogue", "economy", "game economy", "balance", "progression", "upgrade", "mobile", "ios",
+  "android", "flutter", "dart", "react native", "swift", "kotlin", "expo", "app store", "play store",
+  "push notification", "blender", "gltf", "glb", "texture", "screen shake",
   // security / testing / quality
-  "security", "sicherheit", "owasp", "pentest", "vulnerability", "hardening", "compliance", "gdpr",
-  "privacy", "soc2", "iso 27001", "encryption", "secrets", "testing", "tests", "unit test", "e2e",
-  "playwright", "cypress", "jest", "vitest", "pytest", "code review", "refactoring", "performance",
-  "architecture", "system design", "scalability", "technical debt", "debugging",
+  "security", "sicherheit", "owasp", "pentest", "penetration", "vulnerability", "hardening", "compliance",
+  "gdpr", "dsgvo", "datenschutz", "privacy", "soc2", "iso 27001", "encryption", "secrets", "iam", "rbac",
+  "zero trust", "firewall", "waf", "ddos", "phishing", "malware", "forensics", "sigma", "siem", "powershell",
+  "detection rules", "threat", "risk", "risiko", "audit", "governance", "abuse", "missbrauch", "schutz",
+  "testing", "tests", "unit test", "integration test", "e2e", "playwright", "cypress", "jest", "vitest",
+  "pytest", "mocking", "coverage", "tdd", "bdd", "regression", "flaky", "fuzz", "load test", "stress test",
+  "benchmark", "qa", "quality assurance", "test strategy", "test plan", "code review", "refactoring",
+  "performance", "architecture", "system design", "scalability", "technical debt", "debugging",
   // writing / business / docs
   "copy", "content", "blog", "article", "documentation", "docs", "readme", "changelog", "release notes",
-  "prd", "spec", "specification", "proposal", "report", "presentation", "slide", "slides", "deck",
-  "spreadsheet", "excel", "powerpoint", "invoice", "contract", "business", "strategy", "roadmap",
-  "okr", "okrs", "pricing", "sales", "marketing", "growth", "campaign", "brand", "branding", "logo",
-  "social media", "newsletter", "customer", "crm", "support", "hiring", "interview",
+  "prd", "spec", "specification", "proposal", "report", "presentation", "slide", "slides", "deck", "pdf",
+  "word", "docx", "spreadsheet", "excel", "xlsx", "powerpoint", "invoice", "contract", "business",
+  "strategy", "strategie", "roadmap", "okr", "okrs", "kpi", "kpis", "pricing", "preis", "preismodell",
+  "sales", "marketing", "growth", "campaign", "brand", "branding", "logo", "social media", "newsletter",
+  "customer", "crm", "support", "hiring", "interview", "recruiting", "onboarding", "product", "produkt",
+  "saas", "b2b", "b2c", "arr", "mrr", "churn", "retention", "cac", "ltv", "payback", "runway", "burn",
+  "revenue", "umsatz", "gewinn", "marge", "valuation", "dcf", "budget", "variance", "forecast", "financial",
+  "finance", "finanzen", "accounting", "buchhaltung", "monetization", "subscription", "abo", "legal",
+  "recht", "rfp", "backlog", "user story", "user stories", "rice", "prioritization", "investor",
+  "fundraising", "pitch deck", "board", "meeting notes", "agenda", "minutes", "transcript", "notion",
+  "obsidian", "confluence", "jira", "linear", "trello", "asana", "wiki", "knowledge base", "handbook",
+  "runbook", "playbook", "adr", "adrs", "glossary", "decision record", "voiceover", "audio", "podcast",
+  "video", "subtitle", "caption", "translation", "localization", "manuscript", "publication", "scientific",
+  "figure", "diagram", "poster", "flyer", "brochure", "packaging", "moodboard",
   // German task words
   "barrierefreiheit", "barrierefrei", "sicherheitsaudit", "prufung", "uberprufung", "dokumentation",
   "recherche", "analyse", "entwurf", "konzept", "architektur", "formular", "benutzeroberflache",
   "benutzerkonto", "zahlung", "abrechnung", "rechnung", "vertrag", "strategie", "marketingplan",
   "lernplattform", "spiel", "spieleentwicklung", "konfigurator", "tastatur", "dashboard",
+  "entscheidungsdokumentation", "glossar", "bibliothek", "aufrufer", "konversionsraten", "spielokonomie",
+  "einnahmen", "fortschritt", "kamera", "steuerung", "datenverarbeitung", "bewertung",
 ];
 
 const FAILURE_RE = new RegExp(
   `(?<![\\p{L}\\p{N}])(` +
     [
       "error", "errors", "failing", "fails", "failed", "failure", "broken", "crash", "crashes", "crashing",
-      "exception", "stack trace", "stacktrace", "bug", "bugs", "buggy", "stuck", "doesn't work", "does not work",
-      "not working", "won't work", "cannot", "can't", "timeout", "times out", "regression", "flaky",
-      "stops", "stopped", "hangs", "freezes", "freezing", "leaks", "leaking", "slow", "stale",
-      "fehler", "funktioniert nicht", "geht nicht", "absturz", "absturzt", "kaputt", "problem", "issue",
-      "blocked", "broken build", "build fails",
+      "exception", "stack trace", "stacktrace", "bug", "bugs", "buggy", "stuck", "doesn't work",
+      "does not work", "not working", "won't work", "cannot", "can't", "timeout", "times out", "regression",
+      "flaky", "stops", "stopped", "hangs", "freezes", "freezing", "leaks", "leaking", "slow", "stale",
+      "fehler", "funktioniert nicht", "geht nicht", "reagiert nicht", "absturz", "absturzt", "kaputt",
+      "problem", "issue", "blocked", "broken build", "build fails", "verhalt sich seltsam",
+      "bleibt (einfach )?stehen",
     ].join("|") +
     `)(?![\\p{L}\\p{N}])`,
   "iu",
@@ -113,9 +196,6 @@ const FAILURE_RE = new RegExp(
 
 const QUESTION_START_RE =
   /^(what|what's|which|who|where|when|why|how|is|are|does|do|did|can|could|should|would|will|was|were|have|has|wer|was|wie|warum|wieso|weshalb|welche[rs]?|ist|sind|kann|konnen|soll|sollen|muss|mussen|gibt es|hast du|haben wir)\b/i;
-
-// "How do I implement ...", "Why is my Godot enemy crashing ..." contain a real action verb or failure signal
-// and are not treated as pure questions.
 
 const CODE_FILE_RE =
   /\b[\w./-]+\.(?:tsx?|jsx?|mjs|cjs|py|go|rs|java|kt|swift|dart|cs|cpp|cc|h|hpp|css|scss|sass|html|json|ya?ml|toml|md|mdx|sql|sh|tf|vue|svelte|php|rb|xml|env)\b/i;
@@ -130,31 +210,95 @@ function normalize(text) {
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
+    .replace(/ß/g, "ss")
     .replace(/[’‘`´]/g, "'")
     .replace(/\s+/g, " ")
     .replace(/\s+([,.;:!?])/g, "$1")
     .trim();
 }
 
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const WORD_TOKEN_RE = /[\p{L}\p{N}]+/gu;
+const DOMAIN_TOKEN_RE = /[\p{L}\p{N}]+(?:[./+#-][\p{L}\p{N}]+|[+#]+)*/gu;
+const DOMAIN_SINGLE = new Map();
+const DOMAIN_PHRASE_INDEX = new Map();
+for (const term of DOMAIN_TERMS) {
+  const normalized = normalize(term);
+  const tokens = normalized.match(DOMAIN_TOKEN_RE) ?? [];
+  if (tokens.length === 0) continue;
+  if (tokens.length === 1) {
+    if (!DOMAIN_SINGLE.has(tokens[0])) DOMAIN_SINGLE.set(tokens[0], normalized);
+    continue;
+  }
+  const first = tokens[0];
+  const list = DOMAIN_PHRASE_INDEX.get(first) ?? [];
+  list.push({ tokens, term: normalized });
+  DOMAIN_PHRASE_INDEX.set(first, list);
 }
 
-function termMatcher(terms) {
-  const patterns = terms.map((term) => {
-    const normalized = normalize(term);
-    // Multi-word and punctuation terms (next.js, ci/cd) get simple escaped boundaries.
-    const escaped = escapeRegExp(normalized).replace(/\\ /g, "\\s+");
-    return `(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`;
-  });
-  return new RegExp(patterns.join("|"), "iu");
+function findDomainMatches(text) {
+  const tokens = text.match(DOMAIN_TOKEN_RE) ?? [];
+  const found = new Set();
+  for (const token of tokens) {
+    const single = DOMAIN_SINGLE.get(token);
+    if (single) found.add(single);
+    if (/[./-]/.test(token)) {
+      for (const part of token.split(/[./-]+/)) {
+        const partMatch = DOMAIN_SINGLE.get(part);
+        if (partMatch) found.add(partMatch);
+      }
+    }
+  }
+  for (let i = 0; i < tokens.length; i += 1) {
+    const phrases = DOMAIN_PHRASE_INDEX.get(tokens[i]);
+    if (!phrases) continue;
+    for (const phrase of phrases) {
+      let matches = true;
+      for (let j = 1; j < phrase.tokens.length; j += 1) {
+        if (tokens[i + j] !== phrase.tokens[j]) {
+          matches = false;
+          break;
+        }
+      }
+      if (matches) found.add(phrase.term);
+    }
+  }
+  return [...found];
 }
 
-const DOMAIN_RE = termMatcher(DOMAIN_TERMS);
+function findActionMatches(text) {
+  const tokens = text.match(WORD_TOKEN_RE) ?? [];
+  const found = new Set();
+  for (const token of tokens) {
+    const stem = ACTION_FORMS.get(token);
+    if (stem) found.add(token);
+  }
+  for (let i = 0; i < tokens.length; i += 1) {
+    const phrases = ACTION_PHRASE_INDEX.get(tokens[i]);
+    if (!phrases) continue;
+    for (const phrase of phrases) {
+      let matches = true;
+      for (let j = 1; j < phrase.length; j += 1) {
+        if (tokens[i + j] !== phrase[j]) {
+          matches = false;
+          break;
+        }
+      }
+      if (matches) found.add(ACTION_PHRASE_LABELS.get(phrase.join(" ")) ?? phrase.join(" "));
+    }
+  }
+  return [...found];
+}
+
+const globalRegexCache = new WeakMap();
 
 function countMatches(text, re) {
-  const flags = re.flags.includes("g") ? re.flags : `${re.flags}g`;
-  const global = new RegExp(re.source, flags);
+  let global = globalRegexCache.get(re);
+  if (!global) {
+    const flags = re.flags.includes("g") ? re.flags : `${re.flags}g`;
+    global = new RegExp(re.source, flags);
+    globalRegexCache.set(re, global);
+  }
+  global.lastIndex = 0;
   const found = new Set();
   let match;
   while ((match = global.exec(text)) !== null) {
@@ -165,8 +309,9 @@ function countMatches(text, re) {
 }
 
 function wordCount(text) {
-  const matches = text.match(/[\p{L}\p{N}][\p{L}\p{N}'-]*/gu);
-  return matches ? matches.length : 0;
+  const trimmed = String(text ?? "").trim();
+  if (!trimmed) return 0;
+  return trimmed.split(/\s+/).filter((token) => /[\p{L}\p{N}]/u.test(token)).length;
 }
 
 function sentenceCount(text) {
@@ -233,14 +378,14 @@ export function evaluateGate(task, options = {}) {
   const matched = [];
   let score = 0;
 
-  const actionMatches = countMatches(combined, ACTION_VERB_RE);
+  const actionMatches = findActionMatches(combined);
   if (actionMatches.length > 0) {
     score += 25;
     matched.push(`action:${actionMatches.slice(0, 3).join(",")}`);
   }
   const hasAction = actionMatches.length > 0;
 
-  const domainMatches = countMatches(combined, DOMAIN_RE);
+  const domainMatches = findDomainMatches(combined);
   if (domainMatches.length >= 1) {
     score += 18;
     matched.push(`domain:${domainMatches.slice(0, 4).join(",")}`);
@@ -294,6 +439,14 @@ export function evaluateGate(task, options = {}) {
     score += 6;
     matched.push("words>=28");
   }
+  if (hasAction && words >= 8) {
+    score += 8;
+    matched.push("action_with_detail");
+  }
+  if (domainMatches.length >= 1 && words >= 8) {
+    score += 6;
+    matched.push("domain_with_words>=8");
+  }
   if (sentences >= 2) {
     score += 5;
     matched.push("multi_sentence");
@@ -301,8 +454,14 @@ export function evaluateGate(task, options = {}) {
 
   const questionOnly = QUESTION_START_RE.test(taskNorm) && !hasAction && failureMatches.length === 0;
   if (questionOnly) {
-    score -= 25;
-    matched.push("question_only");
+    const substantiveQuestion = words >= 14 && (domainMatches.length >= 1 || constraint || sentences >= 2);
+    if (substantiveQuestion) {
+      score -= 10;
+      matched.push("question_substantial");
+    } else {
+      score -= 25;
+      matched.push("question_only");
+    }
   } else if (QUESTION_START_RE.test(taskNorm) && !hasAction && failureMatches.length > 0) {
     score -= 8;
     matched.push("question_with_failure");
@@ -315,9 +474,19 @@ export function evaluateGate(task, options = {}) {
   }
 
   const trivialTaskOp = !contextHasSubstance && TRIVIAL_OPERATION_RE.some((re) => re.test(taskNorm));
+  let trivialApplied = false;
   if (trivialTaskOp) {
-    score = Math.min(score, 12);
-    matched.push("trivial_operation");
+    const substantiveOverride =
+      failureMatches.length > 0 ||
+      (hasAction && words >= 8 && (domainMatches.length >= 1 || constraint)) ||
+      (constraint && words >= 8 && domainMatches.length >= 1);
+    if (substantiveOverride) {
+      matched.push("trivial_operation_overridden");
+    } else {
+      score = Math.min(score, 12);
+      matched.push("trivial_operation");
+      trivialApplied = true;
+    }
   }
 
   score = Math.max(0, Math.min(100, Math.round(score)));
@@ -325,7 +494,7 @@ export function evaluateGate(task, options = {}) {
 
   let reason;
   let summary;
-  if (trivialTaskOp) {
+  if (trivialApplied) {
     reason = "trivial_operation";
     summary = "Simple shell or file operation — no skill needed.";
   } else if (!shouldRoute && questionOnly) {

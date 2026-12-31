@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { asc, desc, eq, inArray } from "drizzle-orm";
+import { asc, desc, eq } from "drizzle-orm";
 
 import { client, db, getLibraryRevision } from "../db";
 import {
@@ -25,6 +25,13 @@ import {
 import { extractSparseFeatures, type SparseFeature } from "./features";
 import { positiveIndicesOf, rankerLogits, trainRanker, type RankerSample } from "./ranker";
 import { getAutoRetrainConfig } from "./config";
+import {
+  buildFeedbackHoldout,
+  feedbackHoldoutKey,
+  getFeedbackHoldoutConfig,
+  isContradictoryFeedback,
+  isTestFeedbackAgent,
+} from "./feedback-holdout";
 import { aliasGroupOf, areAliases, buildAliasGroups } from "../skill-aliases";
 import {
   getEmbeddingIndexSnapshot,
@@ -36,6 +43,8 @@ import {
 import { getQueryVectorsForTexts } from "./query-cache";
 import {
   BASE_RANKER_INPUTS,
+  CLASSIFIER_CANDIDATE_SLOTS,
+  EMBEDDING_CANDIDATE_SLOTS,
   MODEL_KIND,
   RANKER_HIDDEN,
   RANKER_INPUTS,
@@ -222,6 +231,67 @@ function limitTrainingExamples(examples: LabeledExample[], maxTotal: number): La
     depth += 1;
   }
   return out;
+}
+
+/**
+ * Deterministic stratified validation sample: keeps a proportional quota per
+ * task type and shuffles within each slice so validation is not dominated by
+ * alphabetical skill order (the previous first-300-slug slice).
+ */
+function selectValidationExamples(
+  examples: LabeledExample[],
+  docs: SkillDoc[],
+  maxTotal: number,
+): LabeledExample[] {
+  if (examples.length <= maxTotal) return examples;
+  const categoryByLabel = docs.map((doc) => doc.category || "General");
+  const groups = new Map<string, LabeledExample[]>();
+  for (const example of examples) {
+    const category = categoryByLabel[example.label] ?? "General";
+    const list = groups.get(category);
+    if (list) list.push(example);
+    else groups.set(category, [example]);
+  }
+  const entries = [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  for (const [category, list] of entries) {
+    const rand = mulberry32(hash32(category, 0x7a11d));
+    for (let i = list.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(rand() * (i + 1));
+      const tmp = list[i];
+      list[i] = list[j];
+      list[j] = tmp;
+    }
+  }
+  const total = examples.length;
+  const alloc = entries.map(([category, list]) => {
+    const exact = (maxTotal * list.length) / total;
+    return { category, list, exact, take: Math.min(list.length, Math.floor(exact)) };
+  });
+  let remaining = maxTotal - alloc.reduce((sum, item) => sum + item.take, 0);
+  const byFraction = [...alloc].sort((a, b) => {
+    const diff = (b.exact - Math.floor(b.exact)) - (a.exact - Math.floor(a.exact));
+    return diff !== 0 ? diff : a.category.localeCompare(b.category);
+  });
+  for (const item of byFraction) {
+    if (remaining <= 0) break;
+    if (item.take < item.list.length) {
+      item.take += 1;
+      remaining -= 1;
+    }
+  }
+  while (remaining > 0) {
+    let added = false;
+    for (const item of alloc) {
+      if (remaining <= 0) break;
+      if (item.take < item.list.length) {
+        item.take += 1;
+        remaining -= 1;
+        added = true;
+      }
+    }
+    if (!added) break;
+  }
+  return alloc.flatMap((item) => item.list.slice(0, item.take));
 }
 
 function classifierMetrics(
@@ -428,11 +498,13 @@ function buildCandidatePool(
 
   const prediction = predictClasses(compiled, features);
   const selected = new Set<string>();
-  for (const hit of ranked.slice(0, 12)) selected.add(hit.doc.slug);
-  for (const classIndex of prediction.topIndices.slice(0, 8)) selected.add(classes[classIndex].slug);
+  for (const hit of ranked.slice(0, 14)) selected.add(hit.doc.slug);
+  for (const classIndex of prediction.topIndices.slice(0, CLASSIFIER_CANDIDATE_SLOTS)) {
+    selected.add(classes[classIndex].slug);
+  }
   selected.add(classes[trueLabel].slug);
   for (const slug of extraSlugs) selected.add(slug);
-  for (const slug of embeddingTopSlugs.slice(0, 10)) selected.add(slug);
+  for (const slug of embeddingTopSlugs.slice(0, EMBEDDING_CANDIDATE_SLOTS)) selected.add(slug);
 
   const candidates: RawExampleCandidate[] = [];
   for (const slug of selected) {
@@ -587,8 +659,12 @@ function evaluateModelGate(input: {
   const canCompare =
     Boolean(activeValidation && activeValidation.examples > 0) &&
     Boolean(candidateValidation && candidateValidation.examples > 0);
+  const sameValidationSlice =
+    Boolean(activeMetrics.validationVersion) &&
+    Boolean(input.candidateMetrics.validationVersion) &&
+    activeMetrics.validationVersion === input.candidateMetrics.validationVersion;
 
-  if (canCompare && activeValidation && candidateValidation) {
+  if (canCompare && sameValidationSlice && activeValidation && candidateValidation) {
     const top1Passed = candidateValidation.top1 >= activeValidation.top1 - config.gateTop1Tolerance;
     checks.push({
       name: "validation_top1",
@@ -616,6 +692,17 @@ function evaluateModelGate(input: {
       tolerance: `<= active + ${config.gateLogLossTolerance}`,
       message: `LogLoss ${logLossPassed ? "passed" : "failed"}: candidate ${candidateValidation.logLoss.toFixed(3)} vs active ${activeValidation.logLoss.toFixed(3)}.`,
     });
+    if (activeValidation.ece !== undefined && candidateValidation.ece !== undefined) {
+      const ecePassed = candidateValidation.ece <= activeValidation.ece + config.gateEceTolerance;
+      checks.push({
+        name: "validation_ece",
+        passed: ecePassed,
+        candidate: round(candidateValidation.ece, 4),
+        active: round(activeValidation.ece, 4),
+        tolerance: `<= active + ${config.gateEceTolerance}`,
+        message: `ECE ${ecePassed ? "passed" : "failed"}: candidate ${candidateValidation.ece.toFixed(3)} vs active ${activeValidation.ece.toFixed(3)}.`,
+      });
+    }
   } else {
     checks.push({
       name: "validation_metrics",
@@ -623,7 +710,9 @@ function evaluateModelGate(input: {
       candidate: candidateValidation?.examples ?? 0,
       active: activeValidation?.examples ?? 0,
       tolerance: null,
-      message: "Validation metric comparison skipped because the active model has no comparable holdout metrics.",
+      message: sameValidationSlice
+        ? "Validation metric comparison skipped because the active model has no comparable holdout metrics."
+        : "Validation metric comparison skipped because validation sampling changed (new models are evaluated on the stratified slice).",
     });
   }
 
@@ -696,13 +785,14 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
     const docIndexBySlug = new Map(docs.map((doc, index) => [doc.slug, index]));
     const prepared = docs.map(prepareSkill);
     const retrievalIndex = buildCandidateIndex(prepared);
-    const epochCount = classCount > 300 ? 8 : classCount > 150 ? 12 : classCount > 100 ? 16 : classCount > 60 ? 22 : 30;
-    const maxTrainSamples = classCount > 300 ? 2600 : classCount > 150 ? 2200 : classCount > 80 ? 2600 : 4500;
+    const epochCount = classCount > 300 ? 12 : classCount > 150 ? 16 : classCount > 100 ? 18 : classCount > 60 ? 22 : 30;
+    const maxTrainSamples = classCount > 300 ? 3200 : classCount > 150 ? 2800 : classCount > 80 ? 3000 : 4500;
 
     // Outcome feedback becomes additional, higher-weighted training data.
     // Corrections (wrong chosen skill, correct skill supplied) are the strongest signal.
     const feedbackRows = await db
       .select({
+        id: skillFeedback.id,
         task: routeEvents.task,
         context: routeEvents.context,
         outcome: skillFeedback.outcome,
@@ -710,18 +800,60 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
         failureMode: skillFeedback.failureMode,
         skillId: skillFeedback.skillId,
         correctSkillId: skillFeedback.correctSkillId,
+        agentName: skillFeedback.agentName,
         createdAt: skillFeedback.createdAt,
       })
       .from(skillFeedback)
       .innerJoin(routeEvents, eq(skillFeedback.routeEventId, routeEvents.id))
       .orderBy(desc(skillFeedback.createdAt))
       .limit(2500);
+    const filteredFeedbackRows = feedbackRows.filter(
+      (row) => !isTestFeedbackAgent(row.agentName) && !isContradictoryFeedback(row.outcome, row.failureMode),
+    );
     const allSkillRows = await db.select({ id: skills.id, slug: skills.slug }).from(skills);
     const slugById = new Map(allSkillRows.map((row) => [row.id, row.slug]));
+
+    // A rolling window of the newest unambiguous real feedback is withheld from
+    // training and evaluated on the compiled model, so real-agent success is
+    // tracked without leaking the holdout cases into the training set.
+    const feedbackHoldout = buildFeedbackHoldout(
+      filteredFeedbackRows.map((row) => ({
+        feedbackId: row.id,
+        task: row.task,
+        context: row.context,
+        outcome: row.outcome,
+        helpfulness: row.helpfulness,
+        failureMode: row.failureMode,
+        selectedSlug: row.skillId ? (slugById.get(row.skillId) ?? null) : null,
+        correctedSlug: row.correctSkillId ? (slugById.get(row.correctSkillId) ?? null) : null,
+        createdAt: row.createdAt,
+      })),
+      aliasGroups,
+      getFeedbackHoldoutConfig(),
+      new Set(classes.map((cls) => cls.slug)),
+    );
+    const feedbackHoldoutExamples: LabeledExample[] = [];
+    for (const item of feedbackHoldout.cases) {
+      const label = classIndexBySlug.get(item.targetSlug);
+      if (label === undefined) continue;
+      const selectedSlug = item.row.selectedSlug;
+      const hardNegativeSlug =
+        item.kind === "correction" && selectedSlug && !areAliases(selectedSlug, item.targetSlug, aliasGroups)
+          ? selectedSlug
+          : undefined;
+      feedbackHoldoutExamples.push({
+        text: item.text,
+        label,
+        weight: 1,
+        kind: "feedback",
+        real: true,
+        ...(hardNegativeSlug ? { hardNegativeSlug } : {}),
+      });
+    }
     const feedbackExamples: LabeledExample[] = [];
     const feedbackSeen = new Set<string>();
     const nowMs = Date.now();
-    for (const row of feedbackRows) {
+    for (const row of filteredFeedbackRows) {
       let targetSlug: string | undefined;
       let hardNegativeSlug: string | undefined;
       let weight = 0;
@@ -749,8 +881,9 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
       const label = classIndexBySlug.get(targetSlug);
       if (label === undefined) continue;
       const text = truncate([row.task, row.context ?? ""].join(" ").trim(), 1200);
-      const key = normalizeText(text);
+      const key = feedbackHoldoutKey(row.task, row.context) || normalizeText(text);
       if (!key || feedbackSeen.has(key)) continue;
+      if (feedbackHoldout.keys.has(key)) continue;
       feedbackSeen.add(key);
       const ageDays = Math.max(0, (nowMs - new Date(row.createdAt).getTime()) / 86_400_000);
       const decay = Math.max(0.25, Math.pow(0.5, ageDays / 90));
@@ -776,10 +909,12 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
       exampleCount: cappedTrain.length + split.validation.length,
       feedbackExamples: feedbackCount,
     });
-    // Keep calibration/evaluation fast for large libraries.
-    const rankerValidationExamples = limitTrainingExamples(
+    // Stratified validation slice across task types; unlike the old cap this
+    // does not depend on alphabetical slug order.
+    const rankerValidationExamples = selectValidationExamples(
       split.validation,
-      classCount > 300 ? 300 : classCount > 150 ? 500 : 1200,
+      docs,
+      classCount > 300 ? 480 : classCount > 150 ? 600 : 1200,
     );
 
     // Optional semantic features/candidates. Embedding query vectors are cached
@@ -802,6 +937,7 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
           ...new Set([
             ...cappedTrain.map((example) => example.text),
             ...rankerValidationExamples.map((example) => example.text),
+            ...feedbackHoldoutExamples.map((example) => example.text),
           ]),
         ];
         const vectorsByText = await getQueryVectorsForTexts(texts);
@@ -929,6 +1065,26 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
       );
       if (sample) validationSamples.push(sample);
     }
+    const feedbackHoldoutSamples: RankerSample[] = [];
+    for (const example of feedbackHoldoutExamples) {
+      const sample = makeRankerSample(
+        example.text,
+        example.label,
+        example.weight,
+        prepared,
+        docs,
+        docIndexBySlug,
+        retrievalIndex,
+        tempCompiled,
+        classes,
+        featuresFor(example.text),
+        maxRouteCount,
+        aliasGroups,
+        example.hardNegativeSlug,
+        embeddingByText.get(example.text),
+      );
+      if (sample) feedbackHoldoutSamples.push(sample);
+    }
 
     await progress("training_ranker");
     const trainedRanker = trainRanker(trainSamples, {
@@ -949,11 +1105,18 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
       temperature,
     });
     const validation = rankerMetrics(finalCompiled, validationSamples);
+    const realFeedbackHoldout = {
+      ...rankerMetrics(finalCompiled, feedbackHoldoutSamples),
+      eligible: feedbackHoldout.eligibleCount,
+      corrections: feedbackHoldout.cases.filter((item) => item.kind === "correction").length,
+    };
     const averageCandidates =
       trainSamples.reduce((sum, sample) => sum + sample.candidates.length, 0) / trainSamples.length;
     const metrics: ModelMetrics = {
       validation,
       classifierValidation,
+      validationVersion: "stratified-v1",
+      realFeedbackHoldout,
       train: {
         examples: cappedTrain.length,
         loss: round(trainedRanker.finalLoss, 5),
@@ -1105,14 +1268,16 @@ export function evaluateQueries(
   const docBySlug = new Map(docs.map((d) => [d.slug, d]));
   const retrievalIndex = buildCandidateIndex(prepared);
   return queries.map((query) => {
-    const features = extractSparseFeatures(query.task, TEXT_DIM);
+    const features = extractSparseFeatures(query.task, compiled.classifier.dim);
     const prediction = predictClasses(compiled, features);
     const analysis = analyzeQuery(query.task);
     const hits = trainingRetrieval(analysis, prepared, retrievalIndex);
     const hitBySlug = new Map(hits.map((h) => [h.doc.slug, h]));
     const selected = new Set<string>();
-    for (const hit of hits.slice(0, 8)) selected.add(hit.doc.slug);
-    prediction.topIndices.slice(0, 8).forEach((ci) => selected.add(compiled.classes[ci].slug));
+    for (const hit of hits.slice(0, 14)) selected.add(hit.doc.slug);
+    prediction.topIndices
+      .slice(0, CLASSIFIER_CANDIDATE_SLOTS)
+      .forEach((ci) => selected.add(compiled.classes[ci].slug));
     if (query.expectedSlug) selected.add(query.expectedSlug);
     const candidates = [...selected]
       .map((slug) => {

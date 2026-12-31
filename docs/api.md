@@ -356,7 +356,7 @@ skilldesk config --url https://skilldesk.dev --key sd_live_...
 skilldesk route "<task>" [--top 3] [--context "…"] [--category "<Task type>"] [--domain "<Field>"]
                   [--tag X] [--tool X] [--risk low,medium] [--print human|json|slug|skill]
                   [--no-content] [--install [dir]] [--force] [--refresh] [--no-cache]
-                  [--threshold 38] [--cache-ttl SECONDS]
+                  [--threshold 34] [--cache-ttl SECONDS]
 
 # Search / read / install
 skilldesk search "<query>" [--limit 8] [--mode hybrid|keyword|semantic] [--category X] [--domain X] [--json]
@@ -399,13 +399,17 @@ skilldesk auth
 
 ### Local gate, cache and feedback idempotence
 
-- `skilldesk route` first runs the local gate (`cli/gate.mjs`, default threshold 38). Simple tasks return
+- `skilldesk route` first runs the local gate (`cli/gate.mjs`, default threshold 34). Trivial operations are
+  detected by shell/command shape (so natural sentences like "Find the main bottleneck" are not mistaken for Unix commands),
+  verbs are matched with common English/German inflections, and the domain lexicon covers all 15 task types. Simple tasks return
   `decision: "skipped"`, `skipped: true`, `feedbackToken: null`, `usage.next: "proceed_without_skill"` and exit `0` without a
   network call or API key. `--print slug|skill` exits `2` when skipped. `--force`, explicit filters (`--category`, `--domain`,
   `--tag`, `--tool`, `--risk`), `SKILLDESK_GATE=off` or `skilldesk config --gate off` bypass the gate.
 - Identical normalized task + context + filters reuse the local cache (`~/.cache/skilldesk/routes.json`, default TTL 21600s,
-  max 200 entries) with `cached: true` and `cache.source: "local"`. `--refresh` bypasses cache reads; `--no-cache` disables
-  cache read/write; `SKILLDESK_CACHE_TTL=0` disables; `SKILLDESK_CACHE_DIR` changes the directory.
+  max 200 entries / 4 MB) with `cached: true` and `cache.source: "local"`. Normalization folds case, whitespace, punctuation,
+  diacritics and `ß → ss`. `--refresh` bypasses cache reads; `--no-cache` disables cache read/write; `SKILLDESK_CACHE_TTL=0`
+  disables; `SKILLDESK_CACHE_DIR` changes the directory; `SKILLDESK_CACHE_MAX_ENTRIES` / `SKILLDESK_CACHE_MAX_BYTES` bound the
+  cache (oldest entries are pruned first, expired entries are skipped on read).
 - The cache stores results and only a hash fragment of the API key — never the key.
 - `skilldesk feedback` treats `409 duplicate` as success ("already recorded", exit `0`) and marks matching cached entries with
   `feedbackSubmittedAt`, so later cached responses set `usage.feedback.required: false`.

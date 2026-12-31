@@ -1,11 +1,16 @@
 export const MODEL_KIND = "skillrank-hash-mlp-v1";
 export const MODEL_LABEL = "SkillRank";
 export const TEXT_DIM = 2048;
-/** Lexical/classifier/feedback features before optional embedding features. */
-export const BASE_RANKER_INPUTS = 19;
-/** Full feature vector: 19 base + 4 embedding similarity/gap/margin features. */
-export const RANKER_INPUTS = 23;
+/** Minimum ranker input count that includes the 4 embedding features (legacy 23-feature layout). */
+export const EMBEDDING_RANKER_INPUTS = 23;
+/** Lexical/classifier/feedback features + whenNotToUse negative match (no embeddings). */
+export const BASE_RANKER_INPUTS = 20;
+/** Full feature vector: 19 base + 4 embedding features + whenNotToUse negative match. */
+export const RANKER_INPUTS = 24;
 export const RANKER_HIDDEN = 16;
+/** Candidate expansion sizes shared by training and serving for candidate parity. */
+export const CLASSIFIER_CANDIDATE_SLOTS = 20;
+export const EMBEDDING_CANDIDATE_SLOTS = 16;
 
 export interface SkillExample {
   task: string;
@@ -66,6 +71,10 @@ export interface ModelMetrics {
   };
   averageCandidates: number;
   temperature: number;
+  /** Rolling holdout of real agent feedback withheld from training. */
+  realFeedbackHoldout?: ValidationMetrics & { eligible?: number; corrections?: number };
+  /** Sampling version of the synthetic validation slice (gates compare only like-for-like). */
+  validationVersion?: string;
   /** True when semantic embedding features/candidates were available during training. */
   embeddingFeatures?: boolean;
   /** Quality gate comparison against the previously active model (auto-training). */

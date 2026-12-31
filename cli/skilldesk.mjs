@@ -14,9 +14,11 @@ import path from "node:path";
 import { runAgentSetup } from "./agent-setup.mjs";
 import { evaluateGate, GATE_VERSION } from "./gate.mjs";
 
-const VERSION = "2.3.0";
-const CACHE_VERSION = 1;
+const VERSION = "2.4.1";
+const CACHE_VERSION = 2;
 const DEFAULT_CACHE_TTL_SECONDS = 21600;
+const DEFAULT_CACHE_MAX_ENTRIES = 200;
+const DEFAULT_CACHE_MAX_BYTES = 4 * 1024 * 1024;
 const CONFIG_PATH = process.env.SKILLDESK_CONFIG || path.join(os.homedir(), ".config", "skilldesk", "config.json");
 const useColor = process.stdout.isTTY && !process.env.NO_COLOR;
 const c = {
@@ -199,11 +201,22 @@ function stableStringify(value) {
 
 function collapseText(value) {
   return String(value ?? "")
-    .trim()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
+    .replace(/ß/g, "ss")
+    .replace(/[’‘`´]/g, "'")
     .replace(/\s+/g, " ")
     .replace(/\s+([,.;:!?])/g, "$1")
     .trim();
+}
+
+function resolveCacheLimits() {
+  const entriesRaw = Number(process.env.SKILLDESK_CACHE_MAX_ENTRIES);
+  const bytesRaw = Number(process.env.SKILLDESK_CACHE_MAX_BYTES);
+  const maxEntries = Number.isFinite(entriesRaw) && entriesRaw >= 1 ? Math.trunc(entriesRaw) : DEFAULT_CACHE_MAX_ENTRIES;
+  const maxBytes = Number.isFinite(bytesRaw) && bytesRaw >= 512 ? Math.trunc(bytesRaw) : DEFAULT_CACHE_MAX_BYTES;
+  return { maxEntries, maxBytes };
 }
 
 function resolveCacheTtl(flags, config) {
@@ -230,17 +243,33 @@ function readRouteCache() {
   if (!raw || raw.version !== CACHE_VERSION || typeof raw.entries !== "object" || raw.entries === null) {
     return { version: CACHE_VERSION, entries: {} };
   }
-  return raw;
+  const now = Date.now();
+  const entries = {};
+  for (const [key, entry] of Object.entries(raw.entries)) {
+    if (!entry || !entry.result) continue;
+    if (entry.expiresAt && entry.expiresAt <= now) continue;
+    entries[key] = entry;
+  }
+  return { version: CACHE_VERSION, entries };
 }
 
 function writeRouteCache(cache) {
   const now = Date.now();
-  const entries = {};
+  const limits = resolveCacheLimits();
   const live = Object.entries(cache.entries || {})
     .filter(([, entry]) => entry && entry.result && (!entry.expiresAt || entry.expiresAt > now))
-    .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0))
-    .slice(0, 200);
-  for (const [key, entry] of live) entries[key] = entry;
+    .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+  const entries = {};
+  let usedBytes = 64; // JSON envelope overhead
+  let count = 0;
+  for (const [key, entry] of live) {
+    if (count >= limits.maxEntries) break;
+    const entryBytes = Buffer.byteLength(JSON.stringify(key), "utf8") + Buffer.byteLength(JSON.stringify(entry), "utf8") + 2;
+    if (usedBytes + entryBytes > limits.maxBytes) continue;
+    entries[key] = entry;
+    usedBytes += entryBytes;
+    count += 1;
+  }
   writeJsonAtomic(cachePaths().routes, { version: CACHE_VERSION, entries });
 }
 
@@ -926,10 +955,13 @@ async function cmdConfig(argv) {
   if (!changing) {
     const { url, apiKey, gate, cacheTtlSeconds, minGateScore } = resolveConfig();
     const paths = cachePaths();
+    const limits = resolveCacheLimits();
     console.log(`URL: ${url}`);
     console.log(`API key: ${apiKey ? `${apiKey.slice(0, 12)}... (${process.env.SKILLDESK_API_KEY ? "from ENV" : "from config"})` : "not set"}`);
     console.log(`Local gate: ${gate ? "on" : "off"}${minGateScore !== undefined ? ` (threshold ${minGateScore})` : ""}`);
-    console.log(`Local cache: ${cacheTtlSeconds > 0 ? `${cacheTtlSeconds}s TTL` : "off"} · ${paths.dir}`);
+    console.log(
+      `Local cache: ${cacheTtlSeconds > 0 ? `${cacheTtlSeconds}s TTL` : "off"} · ${limits.maxEntries} entries / ${limits.maxBytes} bytes · ${paths.dir}`,
+    );
     console.log(c.dim(`Config file: ${CONFIG_PATH}`));
     return;
   }
@@ -963,10 +995,23 @@ async function cmdStats(argv) {
     return;
   }
   const stats = readStats();
+  const paths = cachePaths();
+  const cache = readRouteCache();
+  const limits = resolveCacheLimits();
+  let cacheBytes = 0;
+  try {
+    cacheBytes = statSync(paths.routes).size;
+  } catch {
+    // no cache file yet
+  }
   const out = {
     ...stats,
     estimatedApiCallsAvoided: (stats.gateSkipped || 0) + (stats.cacheHits || 0),
-    cacheDir: cachePaths().dir,
+    cacheDir: paths.dir,
+    cacheEntries: Object.keys(cache.entries).length,
+    cacheMaxEntries: limits.maxEntries,
+    cacheBytes,
+    cacheMaxBytes: limits.maxBytes,
   };
   if (flags.json) {
     console.log(JSON.stringify(out, null, 2));
@@ -980,7 +1025,11 @@ async function cmdStats(argv) {
   console.log(c.green(`  API calls avoided:       ${out.estimatedApiCallsAvoided}`));
   const reasons = Object.entries(out.byReason || {});
   if (reasons.length > 0) console.log(c.dim(`  Gate reasons: ${reasons.map(([key, value]) => `${key}=${value}`).join(", ")}`));
-  console.log(c.dim(`  Cache dir: ${out.cacheDir}`));
+  console.log(
+    c.dim(
+      `  Local cache:             ${out.cacheEntries}/${out.cacheMaxEntries} entries · ${out.cacheBytes}/${out.cacheMaxBytes} bytes · ${out.cacheDir}`,
+    ),
+  );
 }
 
 function help() {
@@ -990,7 +1039,7 @@ Usage:
   skilldesk route "<task>" [--top 3] [--context "..."] [--category "Debug & Fix"] [--domain "Web Development"]
                          [--tag X] [--tool X] [--risk low,medium] [--print human|json|slug|skill]
                          [--no-content] [--install [dir]] [--force] [--refresh] [--no-cache]
-                         [--threshold 38] [--cache-ttl SECONDS]
+                         [--threshold 34] [--cache-ttl SECONDS]
   skilldesk search "<query>" [--limit 8] [--mode hybrid|keyword|semantic] [--category X] [--domain X] [--json]
   skilldesk get <slug> [--json|--meta]
   skilldesk install <slug> [--dir .skills]
@@ -1025,8 +1074,10 @@ Environment:
   SKILLDESK_CONFIG         alternative path to the config file
   SKILLDESK_CACHE_DIR      alternative cache directory (default: ~/.cache/skilldesk)
   SKILLDESK_CACHE_TTL      local route cache TTL in seconds (0 disables)
+  SKILLDESK_CACHE_MAX_ENTRIES  max cached routes (default: 200)
+  SKILLDESK_CACHE_MAX_BYTES    max local cache bytes (default: 4194304)
   SKILLDESK_GATE           off to always route (default: on)
-  SKILLDESK_GATE_THRESHOLD local gate threshold (default: 38)
+  SKILLDESK_GATE_THRESHOLD local gate threshold (default: 34)
 
 Examples:
   skilldesk auth                                 paste your API key from the console

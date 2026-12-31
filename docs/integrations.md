@@ -105,8 +105,8 @@ A route call should be the exception for simple work, not a tax on every message
 | Layer | Where | What it prevents | Default |
 | --- | --- | --- | --- |
 | **One route per task** | Agent contract | Re-routing every message, tool call or sub-step | Instruction in skill + AGENTS/SOUL block |
-| **Local gate** | `cli/gate.mjs` in the CLI | Network calls for greetings, simple shell/file ops, short factual questions, typo/rename edits, tiny vague requests | On, threshold 38 |
-| **Local route cache** | `~/.cache/skilldesk/routes.json` | Repeated API calls for the same task/context/filters | 6 hours (21,600s), up to 200 entries |
+| **Local gate** | `cli/gate.mjs` in the CLI | Network calls for greetings, simple shell/file ops, short factual questions, typo/rename edits, tiny vague requests | On, threshold 34 |
+| **Local route cache** | `~/.cache/skilldesk/routes.json` | Repeated API calls for the same task/context/filters | 6 hours (21,600s), up to 200 entries / 4 MB |
 | **Server dedupe cache** | Postgres `route_cache` | Duplicate direct API calls, retries and multi-agent repeats within the window; cache hits do not consume monthly quota | 15 minutes (900s) |
 
 ### Local gate
@@ -124,17 +124,22 @@ A route call should be the exception for simple work, not a tax on every message
 ```
 
 Skipped tasks need no API key, do not create a route event and need no feedback. Agents should honor `decision: skipped` and
-proceed directly. The gate only skips clearly small tasks; explicit filters (`--category`, `--domain`, `--tag`, `--tool`,
+proceed directly. The gate only skips clearly small tasks: trivial-operation patterns require shell/command or tiny-edit shape,
+verbs match common English/German inflections (stem-based) and the domain vocabulary spans all 15 task types. Explicit filters (`--category`, `--domain`, `--tag`, `--tool`,
 `--risk`), `--force`, `SKILLDESK_GATE=off` or `skilldesk config --gate off` bypass it. Tune with
 `SKILLDESK_GATE_THRESHOLD` or `skilldesk config --min-gate-score N` (5–95). Passing substantial `--context` raises the score, so
-short task titles with rich context still route.
+short task titles with rich context still route. Run `npm run benchmark:gate` to check the gate against the 107 routing
+benchmark tasks (must all route) and the 79-case trivial corpus (must all skip).
 
 ### Local cache and stats
 
 Identical normalized task + context + filters reuse the previous response with `cached: true`, `cache.source: "local"` and no
-network call. Flags: `--refresh` (force a new route), `--no-cache` (disable read/write), `--cache-ttl SECONDS`,
-`SKILLDESK_CACHE_TTL=0` (disable), `SKILLDESK_CACHE_DIR` (alternative directory). The cache stores only route results and a hash
-of the API key prefix — never the key itself. Feedback sent through the CLI marks cached entries, so later cached responses set
+network call. Normalization folds case, whitespace, punctuation, diacritics (`Prüfe` = `prufe`) and `ß` → `ss`. Flags:
+`--refresh` (force a new route), `--no-cache` (disable read/write), `--cache-ttl SECONDS`, `SKILLDESK_CACHE_TTL=0` (disable),
+`SKILLDESK_CACHE_DIR` (alternative directory). The cache is bounded to 200 entries and 4 MB
+(`SKILLDESK_CACHE_MAX_ENTRIES`, `SKILLDESK_CACHE_MAX_BYTES`); oldest entries are pruned first, expired entries are ignored lazily
+on read. `skilldesk stats --json` reports `cacheEntries`, `cacheBytes` and the configured limits. The cache stores only route
+results and a hash of the API key prefix — never the key itself. Feedback sent through the CLI marks cached entries, so later cached responses set
 `usage.feedback.required: false` and `usage.feedback.alreadySubmitted: true`.
 
 ```bash

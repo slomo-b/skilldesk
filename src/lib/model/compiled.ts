@@ -8,8 +8,8 @@ import {
 import type { SparseFeature } from "./features";
 import { rankerLogits } from "./ranker";
 import {
+  EMBEDDING_RANKER_INPUTS,
   MODEL_KIND,
-  RANKER_INPUTS,
   TEXT_DIM,
   type EmbeddingFeatureContext,
   type ModelArtifact,
@@ -43,7 +43,7 @@ export function compileModel(artifact: ModelArtifact): CompiledModel {
   const slugToClass = new Map<string, number>();
   classes.forEach((cls, index) => slugToClass.set(cls.slug, index));
   const ranker: RankerWeights = {
-    inputs: artifact.ranker?.inputs ?? RANKER_INPUTS,
+    inputs: artifact.ranker?.inputs ?? EMBEDDING_RANKER_INPUTS,
     hidden: artifact.ranker?.hidden ?? 16,
     w1: artifact.ranker?.w1 ?? [],
     b1: artifact.ranker?.b1 ?? [],
@@ -137,7 +137,10 @@ function queryClassifierStats(prediction: ClassifierPrediction): { entropy: numb
 }
 
 /**
- * Candidate feature vector (22 features):
+ * Candidate feature vector. Layout is kept backward compatible with 23-input
+ * models (19 base + 4 embedding features) and extends new models with the
+ * `whenNotToUse` negative-match feature (20 base inputs without embeddings,
+ * 24 inputs with embedding features).
  * 0 lexical, 1 trigger, 2 concept, 3 fuzzy, 4 task/tags/tools, 5 name (+exact),
  * 6 classifier probability, 7 classifier rank score, 8 retrieval rank score,
  * 9 outcome quality prior (Bayesian-smoothed from rich feedback),
@@ -187,7 +190,7 @@ export function buildCandidateFeatures(
   const embeddingMargin = embeddingContext
     ? Math.min(1, Math.max(0, embeddingContext.margin / 0.05))
     : 0;
-  return [
+  const baseFeatures = [
     score.lexicalScore,
     score.triggerScore,
     score.conceptScore,
@@ -207,11 +210,15 @@ export function buildCandidateFeatures(
     classifierStats.margin,
     negativeRate,
     helpfulnessNorm,
-    embeddingSimilarity,
-    embeddingRankScore,
-    embeddingGap,
-    embeddingMargin,
   ];
+  const embeddingFeatures = [embeddingSimilarity, embeddingRankScore, embeddingGap, embeddingMargin];
+  const inputs = compiled.ranker.inputs;
+  if (inputs <= baseFeatures.length) return baseFeatures.slice(0, inputs);
+  if (inputs === baseFeatures.length + 1) return [...baseFeatures, score.negativeScore];
+  if (inputs <= EMBEDDING_RANKER_INPUTS) {
+    return [...baseFeatures, ...embeddingFeatures].slice(0, inputs);
+  }
+  return [...baseFeatures, ...embeddingFeatures, score.negativeScore].slice(0, inputs);
 }
 
 export function rankCandidates(

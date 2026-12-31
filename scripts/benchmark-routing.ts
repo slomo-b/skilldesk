@@ -7,7 +7,7 @@
  *   DATABASE_URL=postgres://... npx tsx scripts/benchmark-routing.ts \
  *     --out benchmarks/results/current.json
  */
-import { writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { loadScriptEnv } from "./_env";
 import {
@@ -35,6 +35,12 @@ async function main(): Promise<void> {
   const splitArg = (arg("split", "all") ?? "all") as BenchmarkSplit;
   const split: BenchmarkSplit = splitArg === "dev" || splitArg === "test" ? splitArg : "all";
   const tasks = loadBenchmark(benchmarkPath, split);
+  const benchmarkMeta = JSON.parse(readFileSync(resolve(benchmarkPath), "utf8")) as {
+    version?: number;
+    source?: string;
+    description?: string;
+    holdout?: Record<string, unknown>;
+  };
   const { client } = await import("../src/lib/db");
   const { routeTask } = await import("../src/lib/routing");
   const { searchLibrary } = await import("../src/lib/search");
@@ -52,8 +58,11 @@ async function main(): Promise<void> {
       split?: "dev" | "test";
       task: string;
       expectedSlugs: string[];
+      origin?: string;
+      meta?: Record<string, unknown>;
       decision: string;
       confidence: number;
+      modelVersion: string | null;
       topSlug: string | null;
       rankedSlugs: string[];
       mrrRank: number | null;
@@ -88,10 +97,13 @@ async function main(): Promise<void> {
           lang: task.lang,
           category: task.category,
           split: task.split,
-          task: task.task,
+          task: task.origin === "feedback" ? `[feedback ${task.id}]` : task.task,
           expectedSlugs: task.expectedSlugs,
+          origin: task.origin,
+          meta: task.meta,
           decision: route.decision,
           confidence: route.confidence,
+          modelVersion: route.model?.version ?? null,
           topSlug: rankedSlugs[0] ?? null,
           rankedSlugs: rankedSlugs.slice(0, 10),
           mrrRank: firstRank >= 0 ? firstRank + 1 : null,
@@ -108,10 +120,13 @@ async function main(): Promise<void> {
           lang: task.lang,
           category: task.category,
           split: task.split,
-          task: task.task,
+          task: task.origin === "feedback" ? `[feedback ${task.id}]` : task.task,
           expectedSlugs: task.expectedSlugs,
+          origin: task.origin,
+          meta: task.meta,
           decision: "error",
           confidence: 0,
+          modelVersion: null,
           topSlug: null,
           rankedSlugs: [],
           mrrRank: null,
@@ -140,9 +155,29 @@ async function main(): Promise<void> {
       list.push(row);
       bySplit.set(key, list);
     }
+    const feedbackRows = ok.filter((row) => row.origin === "feedback");
+    const recordedOutcomes: Record<string, number> = {};
+    const labelKinds: Record<string, number> = {};
+    const currentDecisions: Record<string, number> = {};
+    for (const row of feedbackRows) {
+      const outcome = typeof row.meta?.recordedOutcome === "string" ? row.meta.recordedOutcome : "unknown";
+      const labelKind = typeof row.meta?.labelKind === "string" ? row.meta.labelKind : "unknown";
+      recordedOutcomes[outcome] = (recordedOutcomes[outcome] ?? 0) + 1;
+      labelKinds[labelKind] = (labelKinds[labelKind] ?? 0) + 1;
+      currentDecisions[row.decision] = (currentDecisions[row.decision] ?? 0) + 1;
+    }
+    const feedbackSkillrank = aggregate(feedbackRows.map((row) => row.metrics));
+    const routedTop1 = feedbackRows.filter((row) => row.decision === "routed" && row.metrics.top1 === 1).length;
     const summary = {
       tasks: tasks.length,
       split,
+      benchmark: {
+        path: benchmarkPath,
+        version: benchmarkMeta.version ?? null,
+        source: benchmarkMeta.source ?? "synthetic",
+        holdout: benchmarkMeta.holdout ?? null,
+      },
+      modelVersion: ok.find((row) => row.modelVersion)?.modelVersion ?? null,
       evaluated: ok.length,
       errors: rows.length - ok.length,
       skillrank: aggregate(ok.map((row) => row.metrics)),
@@ -189,6 +224,18 @@ async function main(): Promise<void> {
           },
         ]),
       ),
+      realFeedback: feedbackRows.length > 0
+        ? {
+            cases: feedbackRows.length,
+            labelKinds,
+            recordedOutcomes,
+            currentDecisions,
+            currentTop1: feedbackSkillrank.top1,
+            currentMrr: feedbackSkillrank.mrr,
+            currentHit10: feedbackSkillrank.recall20,
+            routedTop1Rate: feedbackRows.length > 0 ? routedTop1 / feedbackRows.length : 0,
+          }
+        : null,
       misses: ok
         .filter((row) => row.metrics.top1 === 0)
         .map((row) => ({
@@ -212,6 +259,14 @@ async function main(): Promise<void> {
     console.log(`SkillRank  Top-1 ${formatPercent(summary.skillrank.top1)}  MRR ${summary.skillrank.mrr.toFixed(3)}  Hit@10 ${formatPercent(summary.skillrank.recall20)}`);
     console.log(`Retrieval  Top-1 ${formatPercent(summary.retrieval.top1)}  MRR ${summary.retrieval.mrr.toFixed(3)}  Recall@20 ${formatPercent(summary.retrieval.recall20)}`);
     console.log(`Latency    route p50 ${summary.latency.routeTotalMs.p50.toFixed(1)}ms p95 ${summary.latency.routeTotalMs.p95.toFixed(1)}ms`);
+    if (summary.realFeedback) {
+      console.log(
+        `Real fdbk  Top-1 ${formatPercent(summary.realFeedback.currentTop1)}  MRR ${summary.realFeedback.currentMrr.toFixed(3)}  cases ${summary.realFeedback.cases} (${summary.realFeedback.labelKinds.correction ?? 0} corrections)`,
+      );
+      console.log(
+        `           recorded outcomes ${JSON.stringify(summary.realFeedback.recordedOutcomes)}  current decisions ${JSON.stringify(summary.realFeedback.currentDecisions)}`,
+      );
+    }
     console.log(`Misses     ${summary.misses.length}/${summary.evaluated}`);
     if (summary.errors > 0) console.log(`Errors     ${summary.errors}`);
   } finally {

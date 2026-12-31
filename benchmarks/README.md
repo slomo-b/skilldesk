@@ -20,6 +20,9 @@ loop so models are compared on identical inputs.
 - `results/current-prod-baseline.json` / `current-prod-fallback.json` — previous
   production model validation before the training upgrades.
 - `results/embeddings-e5-small.json` — original embedding retrieval prototype.
+- `scripts/export-feedback-holdout.ts` — builds the real-feedback holdout from
+  `route_events` + `skill_feedback` into `benchmarks/feedback-holdout.local.json`
+  (gitignored; contains production task text, never feedback notes/keys).
 
 Each task has one or more `expectedSlugs`; alternates cover genuine duplicate
 skills from different upstream repos. Do not edit ground truth to fit a model's
@@ -35,9 +38,9 @@ predictions; add new tasks or fix factual errors and bump the benchmark version.
 - **Calibration** — model validation also reports ECE (10-bin expected
   calibration error) and Brier score.
 
-The 107-task set has no real user outcome labels yet and small changes of 1–3
-tasks are directional, not statistically significant. The next major benchmark
-step is adding a holdout of real `route_events` + `skill_feedback` cases.
+The 107-task set has only synthetic labels and small changes of 1–3 tasks are
+directional, not statistically significant. Real agent cases are tracked
+separately in the rolling feedback holdout below.
 
 ## Reproduce
 
@@ -88,6 +91,46 @@ split moved from 86.1% to 83.3% (one task: `devops-09`, where semantic features
 prefer the related `conducting-cloud-incident-response`). This is why the test
 split stays locked and the next iteration needs a larger holdout plus real
 feedback cases before claiming broad improvement.
+
+## Real-feedback holdout and drift tracking
+
+The trainer withholds a rolling window of the newest unambiguous real-feedback
+cases (`src/lib/model/feedback-holdout.ts`) and never trains on them, so its
+`realFeedbackHoldout` metrics are a genuine out-of-training check on real agent
+tasks. Eligible labels are corrections (`wrong_skill` + `correctSkillSlug`) and
+`solved` reports without a contradictory `missing_skill`/`wrong_skill` failure
+mode; duplicate task texts collapse to the newest report. The window is
+`max(MIN, ceil(eligible * FRACTION))` cases, capped at `MAX` and at half of all
+eligible cases:
+
+| Variable | Default | Meaning |
+| --- | ---: | --- |
+| `MODEL_FEEDBACK_HOLDOUT_FRACTION` | `0.20` | Share of eligible real cases withheld |
+| `MODEL_FEEDBACK_HOLDOUT_MIN` | `5` | Minimum holdout size (once ≥ 4 cases exist) |
+| `MODEL_FEEDBACK_HOLDOUT_MAX` | `100` | Maximum holdout size |
+
+Every training run stores holdout Top-1/Top-3/MRR/LogLoss/ECE/Brier in the model
+metrics (`realFeedbackHoldout`, shown in the console Decision model page). For an
+end-to-end drift check against the full route pipeline (thresholds, review
+fallback, latency):
+
+```bash
+DATABASE_URL=postgres://... npx tsx scripts/export-feedback-holdout.ts \
+  --out benchmarks/feedback-holdout.local.json
+DATABASE_URL=postgres://... EMBEDDING_CACHE_DIR=.cache/huggingface \
+  npx tsx scripts/benchmark-routing.ts \
+  --benchmark benchmarks/feedback-holdout.local.json \
+  --out benchmarks/results/feedback-<date>.json
+```
+
+The benchmark output adds a `realFeedback` block with label kinds, recorded
+outcome distribution, current decisions and current Top-1/MRR/Hit@10. In the
+result rows real-feedback task text is replaced by `[feedback <id>]` so result
+files can be shared without production task text. Compare successive snapshots
+by `generatedAt`/`modelVersion` to track drift. With only a
+few dozen real feedback rows the holdout is still small and noisy — treat it as
+a guardrail and trend signal, not a tuning target, and keep the synthetic test
+split closed.
 
 ## What changed in v3
 

@@ -66,6 +66,12 @@ calibrated confidence to one of three decisions: `routed`, `review` or `no_match
   - `solved`: weight **2.6** / **1.8** depending on confidence/recency signals;
   - `partially_solved`: weight **1.3**;
   - `not_solved` / `abandoned`: negative signals.
+- Before training, a rolling holdout of the newest unambiguous real feedback is removed from the training set
+  (`src/lib/model/feedback-holdout.ts`; configurable via `MODEL_FEEDBACK_HOLDOUT_FRACTION` / `_MIN` / `_MAX`).
+  Only corrections and clean `solved` reports are eligible; duplicate task texts collapse to their newest report, and
+  the same selected keys are skipped even when older duplicate rows exist, preventing leakage. The compiled model is
+  evaluated on the holdout and stores Top-1/Top-3/MRR/LogLoss/ECE/Brier in `metrics.realFeedbackHoldout` (echoed in
+  `/api/v1/models` and the console Decision model page).
 - Trains the hashed classifier (sparse features + SGD/regularisation) and the listwise MLP reranker using candidate lists from
   the retrieval pipeline.
 - Splits synthetic data into train/validation, calibrates temperature, evaluates Top-1, Top-3, MRR, log loss and classifier
@@ -138,8 +144,10 @@ improvements, in priority order:
 
 1. **Outcome-weighted listwise loss** — optimize the reranker directly against outcome labels (solved/partial/failed) with
    pairwise/listwise margins instead of relying mainly on synthetic class labels.
-2. **Real-feedback holdout and drift tracking** — hold out a rolling window of real agent tasks and report route success rate
-   on it alongside synthetic Top-1/Top-3/MRR, preventing synthetic-data overfitting.
+2. **Real-feedback holdout and drift tracking** — implemented: a rolling window of the newest labelled real feedback is
+   withheld from training and evaluated per model (`metrics.realFeedbackHoldout`); `scripts/export-feedback-holdout.ts`
+   plus `scripts/benchmark-routing.ts --benchmark <file>` re-evaluate the full route pipeline on the same holdout for
+   snapshot-to-snapshot drift tracking. Needs more real usage to grow beyond a small guardrail.
 3. **Hard-negative mining from corrections** — treat each `wrong_skill` → `correctSkillSlug` pair as a hard negative and mine
    similar tasks that were routed to the wrong skill, reweighting those candidates in training lists.
 4. **Learned confidence calibration for P(solved)** — fit temperature/Platt or isotonic calibration on observed solve outcomes,

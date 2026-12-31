@@ -10,6 +10,9 @@ export interface BenchmarkTask {
   task: string;
   expectedSlugs: string[];
   split?: "dev" | "test";
+  /** "feedback" for tasks exported from real route_events + skill_feedback. */
+  origin?: string;
+  meta?: Record<string, unknown>;
 }
 
 export interface BenchmarkFile {

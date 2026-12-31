@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  Activity,
   AlertTriangle,
   ArrowRight,
   BrainCircuit,
@@ -178,6 +179,15 @@ export default async function ModelsPage() {
                   { icon: Database, label: "Model size", value: formatBytes(activeModel.sizeBytes) },
                   { icon: GitBranch, label: "Library revision", value: `${activeModel.libraryRevision}${stale ? ` → ${data.libraryRevision}` : ""}` },
                   { icon: Clock3, label: "Epochs", value: String(metrics?.train?.epochs ?? "—") },
+                  ...(metrics?.realFeedbackHoldout && metrics.realFeedbackHoldout.examples > 0
+                    ? [
+                        {
+                          icon: Activity,
+                          label: "Real feedback Top-1",
+                          value: `${formatPercent(metrics.realFeedbackHoldout.top1, 1)} (${metrics.realFeedbackHoldout.examples})`,
+                        },
+                      ]
+                    : []),
                 ].map((item) => (
                   <div key={item.label} className="flex items-center justify-between gap-3">
                     <dt className="flex items-center gap-1.5 text-xs text-muted">

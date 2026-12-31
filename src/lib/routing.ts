@@ -17,7 +17,13 @@ import { predictClasses, rankCandidates, type ClassifierPrediction, type Compile
 import { extractSparseFeatures } from "./model/features";
 import { markModelDirty } from "./model/scheduler";
 import { getActiveModel } from "./model/store";
-import { RANKER_INPUTS, TEXT_DIM, type EmbeddingFeatureContext, type ScoreThresholds } from "./model/types";
+import {
+  CLASSIFIER_CANDIDATE_SLOTS,
+  EMBEDDING_CANDIDATE_SLOTS,
+  EMBEDDING_RANKER_INPUTS,
+  type EmbeddingFeatureContext,
+  type ScoreThresholds,
+} from "./model/types";
 import {
   routeEvents,
   skillFeedback,
@@ -346,9 +352,9 @@ export async function routeTask(input: RouteInput): Promise<RouteResult> {
   const searchPromise = searchLibrary({ q: retrievalQuery, limit: 32, mode: "hybrid", filters });
   const revisionPromise = getLibraryRevision();
   const activeModel = await getActiveModel();
-  const useEmbeddingRanker = Boolean(activeModel && activeModel.compiled.ranker.inputs >= RANKER_INPUTS);
+  const useEmbeddingRanker = Boolean(activeModel && activeModel.compiled.ranker.inputs >= EMBEDDING_RANKER_INPUTS);
   const embeddingMatchPromise: Promise<EmbeddingMatchResult | null> = useEmbeddingRanker
-    ? matchEmbeddingQuery(retrievalQuery, 16).catch((error) => {
+    ? matchEmbeddingQuery(retrievalQuery, EMBEDDING_CANDIDATE_SLOTS).catch((error) => {
         console.error("embedding ranking failed", error instanceof Error ? error.message : error);
         return null;
       })
@@ -384,7 +390,7 @@ export async function routeTask(input: RouteInput): Promise<RouteResult> {
     };
     const decisionStarted = performance.now();
     const modelText = [task, context].filter(Boolean).join(" ").slice(0, 4000);
-    const features = extractSparseFeatures(modelText, TEXT_DIM);
+    const features = extractSparseFeatures(modelText, compiled.classifier.dim);
     const prediction = predictClasses(compiled, features);
 
     const candidateMap = new Map<string, { doc: SkillDoc; score: DocScore; retrievalRank: number }>();
@@ -396,7 +402,7 @@ export async function routeTask(input: RouteInput): Promise<RouteResult> {
     // even when lexical retrieval missed them.
     if (embeddingMatch && embeddingMatch.top.length > 0) {
       const embeddingExtraSlugs = embeddingMatch.top
-        .slice(0, 12)
+        .slice(0, EMBEDDING_CANDIDATE_SLOTS)
         .map((candidate) => candidate.slug)
         .filter((slug) => !candidateMap.has(slug) && compiled.slugToClass.has(slug));
       if (embeddingExtraSlugs.length > 0) {
@@ -418,7 +424,7 @@ export async function routeTask(input: RouteInput): Promise<RouteResult> {
     }
 
     const extraSlugs = prediction.topIndices
-      .slice(0, 8)
+      .slice(0, CLASSIFIER_CANDIDATE_SLOTS)
       .map((classIndex) => compiled.classes[classIndex]?.slug)
       .filter((slug): slug is string => Boolean(slug) && !candidateMap.has(slug));
     if (extraSlugs.length > 0) {

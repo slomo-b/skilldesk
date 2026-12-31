@@ -202,7 +202,7 @@ export default async function ModelsPage() {
                 <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">How a decision is made</p>
                 <p className="mt-1.5 text-[0.82rem] leading-relaxed text-muted">
                   Candidates from Postgres full-text search, trigram matching and concept expansion are merged with the top classes
-                  of the intent classifier. For each candidate the reranker scores a 14-feature vector: lexical, trigger, concept,
+                  of the intent classifier. For each candidate the reranker scores a 24-feature vector: lexical, trigger, concept,
                   fuzzy, tag/tool, name, class probability, class rank, retrieval rank, Bayesian quality prior from outcome
                   feedback, feedback volume, solved rate, popularity and exact name. Softmax over candidates gives the confidence;
                   below the thresholds the API answers <span className="code-inline">review</span> or <span className="code-inline">no_match</span>.

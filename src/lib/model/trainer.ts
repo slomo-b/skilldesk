@@ -624,6 +624,8 @@ function evaluateModelGate(input: {
   activeSkills: string[];
   candidateMetrics: ModelMetrics;
   active: ModelRow | null;
+  /** Active model evaluated on the current validation slice (v3 legacy models lack matching sampling). */
+  activeValidation?: ValidationMetrics;
 }): ModelGateResult {
   const config = getAutoRetrainConfig();
   const checks: ModelGateCheck[] = [];
@@ -654,15 +656,16 @@ function evaluateModelGate(input: {
   }
 
   const activeMetrics = (input.active.metrics ?? {}) as Partial<ModelMetrics>;
-  const activeValidation = activeMetrics.validation;
+  const activeValidation = input.activeValidation ?? activeMetrics.validation;
   const candidateValidation = input.candidateMetrics.validation;
   const canCompare =
     Boolean(activeValidation && activeValidation.examples > 0) &&
     Boolean(candidateValidation && candidateValidation.examples > 0);
   const sameValidationSlice =
-    Boolean(activeMetrics.validationVersion) &&
-    Boolean(input.candidateMetrics.validationVersion) &&
-    activeMetrics.validationVersion === input.candidateMetrics.validationVersion;
+    Boolean(input.activeValidation) ||
+    (Boolean(activeMetrics.validationVersion) &&
+      Boolean(input.candidateMetrics.validationVersion) &&
+      activeMetrics.validationVersion === input.candidateMetrics.validationVersion);
 
   if (canCompare && sameValidationSlice && activeValidation && candidateValidation) {
     const top1Passed = candidateValidation.top1 >= activeValidation.top1 - config.gateTop1Tolerance;
@@ -1130,11 +1133,49 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
     // --- 4. Quality gate against the active model --------------------------
     await progress("evaluating_gate");
     const activeModel = await db.query.models.findFirst({ where: eq(models.status, "active") });
+    let activeValidationOnCurrentSlice: ValidationMetrics | undefined;
+    if (activeModel) {
+      try {
+        const activeCompiled = compileModel(activeModel.artifact);
+        const activeFeatureCache = new Map<string, SparseFeature[]>();
+        const activeFeaturesFor = (text: string): SparseFeature[] => {
+          const cached = activeFeatureCache.get(text);
+          if (cached) return cached;
+          const value = extractSparseFeatures(text, activeCompiled.classifier.dim);
+          activeFeatureCache.set(text, value);
+          return value;
+        };
+        const activeSamples: RankerSample[] = [];
+        for (const example of rankerValidationExamples) {
+          const sample = makeRankerSample(
+            example.text,
+            example.label,
+            example.weight,
+            prepared,
+            docs,
+            docIndexBySlug,
+            retrievalIndex,
+            activeCompiled,
+            classes,
+            activeFeaturesFor(example.text),
+            maxRouteCount,
+            aliasGroups,
+            example.hardNegativeSlug,
+            embeddingByText.get(example.text),
+          );
+          if (sample) activeSamples.push(sample);
+        }
+        activeValidationOnCurrentSlice = rankerMetrics(activeCompiled, activeSamples);
+      } catch (error) {
+        console.warn("could not evaluate active model on current validation slice:", error instanceof Error ? error.message : error);
+      }
+    }
     const gate = evaluateModelGate({
       candidateClasses: classes,
       activeSkills: docs.map((doc) => doc.slug),
       candidateMetrics: metrics,
       active: activeModel ?? null,
+      activeValidation: activeValidationOnCurrentSlice,
     });
     metrics.gate = gate;
 

@@ -321,7 +321,7 @@ skilldesk stats --json`}</Code>
                 concepts and engineering metadata, producing class probabilities for candidate skills.
               </li>
               <li>
-                <strong>Listwise reranker</strong> — a small MLP scoring every candidate with 14 features: lexical, trigger, concept,
+                <strong>Listwise reranker</strong> — a small MLP scoring every candidate with 24 features: lexical, trigger, concept,
                 fuzzy, tag/tool, name, classifier probability, classifier rank, retrieval rank, Bayesian outcome quality prior,
                 feedback volume, solved rate, popularity and exact-name match. Softmax over candidates yields calibrated confidence.
               </li>

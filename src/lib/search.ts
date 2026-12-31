@@ -214,14 +214,36 @@ async function fetchCandidates(query: string, analysis: QueryAnalysis, filters?:
       LIMIT 25
     )`;
 
+  // Exact name/slug lookup keeps short or abbreviation-named skills (e.g. "PR")
+  // in the candidate set even when long FTS queries rank them below the top 60.
+  const nameTerms = [
+    ...new Set(
+      [...analysis.terms.map((t) => t.term), ...analysis.expanded]
+        .map((term) => term.trim().toLowerCase())
+        .filter((term) => term.length >= 2),
+    ),
+  ];
+  const nameCte =
+    nameTerms.length > 0
+      ? client`name_match AS (
+          SELECT s.id
+          FROM skills s
+          WHERE (lower(s.name) = ANY(${nameTerms}::text[]) OR lower(s.slug) = ANY(${nameTerms}::text[]))
+            AND ${where}
+          LIMIT 25
+        )`
+      : client`name_match AS (SELECT NULL::uuid AS id WHERE false)`;
+
   const rows = await client<RawSkillRow[]>`
-    WITH ${ftsCte}, ${fuzzyCte}, ${popularCte},
+    WITH ${ftsCte}, ${fuzzyCte}, ${popularCte}, ${nameCte},
     ids AS (
       SELECT id FROM fts
       UNION
       SELECT id FROM fuzzy
       UNION
       SELECT id FROM popular
+      UNION
+      SELECT id FROM name_match
     )
     SELECT ${SKILL_METADATA_COLUMNS}
     FROM skills s

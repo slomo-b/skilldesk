@@ -14,7 +14,7 @@ domain switch procedures. Never commit secrets or print them in logs or chat.
   `scripts/server.mjs` runs a Node cluster with `WEB_CONCURRENCY` workers (default `min(2, CPUs)`), each with its own
   prepared-skill/model cache and Postgres pool. Rate limits and monthly request budgets are shared through Postgres
   (`rate_limit_windows`, `api_usage`), so scaling workers does not multiply allowances. Container limits on production:
-  app 3 CPU / 2 GB RAM (reserve 1 GB), database 1 CPU / 1 GB RAM.
+  app 3 CPU / 4 GB RAM (reserve 2 GB), database 1 CPU / 1 GB RAM (server: 8 CPUs / 24 GB RAM, app swap 8 GB).
 - **Database:** `skilldesk-db` (`s6qycr4uqwyf1pvpi3b9uduh`), PostgreSQL 17, internal only.
 - **Health check:** `GET http://127.0.0.1:3000/api/health` — must use `127.0.0.1`, not `localhost` (Alpine wget/IPv6 issue).
 - **Backups:** daily at `0 3 * * *` to Contabo S3.
@@ -52,7 +52,7 @@ Configured in Coolify for the `skilldesk` application (see `.env.example` for de
 | `MODEL_SKILL_DEBOUNCE_MIN` / `MODEL_MIN_INTERVAL_MIN` | Wait for skill changes to settle (default 5 min); minimum gap between training attempts (default 30 min) |
 | `MODEL_MAX_AGE_HOURS` / `MODEL_MAX_AGE_MIN_FEEDBACK` / `MODEL_FULL_REFRESH_DAYS` | Age-based triggers (default 24 h with 5 feedback; full refresh 7 days) |
 | `MODEL_REJECTION_COOLDOWN_MIN` | Cooldown before retrying a candidate rejected by the gate for the same library revision (default 180 min) |
-| `MODEL_GATE_TOP1_TOLERANCE` / `MODEL_GATE_MRR_TOLERANCE` / `MODEL_GATE_LOGLOSS_TOLERANCE` | Quality gate tolerances against active validation metrics (default 0.02 / 0.02 / 0.10) |
+| `MODEL_GATE_TOP1_TOLERANCE` / `MODEL_GATE_MRR_TOLERANCE` / `MODEL_GATE_LOGLOSS_TOLERANCE` / `MODEL_GATE_ECE_TOLERANCE` | Quality gate tolerances against active validation metrics (default 0.02 / 0.02 / 0.10 / 0.05) |
 | `MODEL_FEEDBACK_HOLDOUT_FRACTION` / `_MIN` / `_MAX` | Rolling real-feedback holdout withheld from training and evaluated as `realFeedbackHoldout` (default 0.20 / 5 / 100) |
 | `WEB_CONCURRENCY` | Node cluster worker processes in the app container (default `min(2, CPUs)`) |
 | `DATABASE_POOL_MAX` | Pool size per worker process (default 10; `WEB_CONCURRENCY * 10` must stay below Postgres `max_connections`) |

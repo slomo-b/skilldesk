@@ -23,12 +23,14 @@ calibrated confidence to one of three decisions: `routed`, `review` or `no_match
      matched fields and terms for observability.
 
 4. **Intent classifier** (`src/lib/model/features.ts`, `compiled.ts`)
-   - Hashed sparse features over task text plus skill descriptors (task type, field, tags, tools, triggers, examples, source
-     metadata where relevant) projected into a fixed vector (`TEXT_DIM`), multiplied by a trained weight matrix to produce class
-     logits for every skill, softmax probabilities and top-K class ranks.
+   - Hashed sparse features over **task text** (words, stems, character trigrams, bigrams, bilingual concepts) projected into a
+     fixed vector (`TEXT_DIM = 2048`), multiplied by a trained weight matrix to produce class logits for every skill, softmax
+     probabilities and top-K class ranks. Skill metadata (triggers, examples, summaries, tags) shapes the training labels; it is
+     not an author/source feature. Classifier candidate expansion is 20 classes (shared with training parity).
 
 5. **Listwise reranker** (`src/lib/routing.ts`, `compiled.ts`)
-   - An MLP scores each candidate from a 14-dimensional feature vector (`RANKER_INPUTS = 14`):
+   - An MLP scores each candidate from a 23/24-dimensional feature vector (`RANKER_INPUTS = 24`, backward compatible with
+     23-input legacy models):
      1. lexical retrieval score
      2. trigger score
      3. concept score
@@ -40,9 +42,19 @@ calibrated confidence to one of three decisions: `routed`, `review` or `no_match
      9. retrieval rank
      10. Bayesian outcome quality prior (`qualityScore`)
      11. feedback volume (`feedbackVolume`)
-     12. outcome success rate (`outcomeSuccessRate`)
+     12. outcome success rate
      13. popularity (route count)
      14. exact-name match
+     15. trigger phrase similarity
+     16. classifier entropy
+     17. classifier top-1 margin
+     18. negative/wrong-skill rate
+     19. average helpfulness
+     20. embedding similarity
+     21. embedding rank score
+     22. embedding gap to top
+     23. embedding top-1/top-2 margin
+     24. `whenNotToUse` negative-match score (new in 24-input models)
    - A listwise softmax over the candidate scores produces candidate probabilities and confidence. The margin between the top
      two candidates is tracked and used for decision thresholds and warnings.
 
@@ -69,16 +81,21 @@ calibrated confidence to one of three decisions: `routed`, `review` or `no_match
 - Before training, a rolling holdout of the newest unambiguous real feedback is removed from the training set
   (`src/lib/model/feedback-holdout.ts`; configurable via `MODEL_FEEDBACK_HOLDOUT_FRACTION` / `_MIN` / `_MAX`).
   Only corrections and clean `solved` reports are eligible; duplicate task texts collapse to their newest report, and
-  the same selected keys are skipped even when older duplicate rows exist, preventing leakage. The compiled model is
-  evaluated on the holdout and stores Top-1/Top-3/MRR/LogLoss/ECE/Brier in `metrics.realFeedbackHoldout` (echoed in
-  `/api/v1/models` and the console Decision model page).
+  the same selected keys are skipped even when older duplicate rows exist, preventing leakage. Internal smoke/test agents
+  (`smoke-test`, `cli-test`, benchmark/eval) and contradictory labels (`solved` + `missing_skill`/`wrong_skill`) are excluded
+  from training and holdout. The compiled model is evaluated on the holdout and stores Top-1/Top-3/MRR/LogLoss/ECE/Brier in
+  `metrics.realFeedbackHoldout` (echoed in `/api/v1/models` and the console Decision model page).
 - Trains the hashed classifier (sparse features + SGD/regularisation) and the listwise MLP reranker using candidate lists from
   the retrieval pipeline.
-- Splits synthetic data into train/validation, calibrates temperature, evaluates Top-1, Top-3, MRR, log loss and classifier
-  validation metrics.
-- Evaluates a **quality gate** against the currently active model before activation: all active skills must be covered, and
-  validation Top-1/MRR/LogLoss may not regress beyond configured tolerances (`MODEL_GATE_*`). Rejected candidates are stored
-  with status `rejected`; the active model stays in service.
+- Splits synthetic data into train/validation, calibrates temperature, evaluates Top-1, Top-3, MRR, log loss, ECE/Brier and
+  classifier validation metrics. Validation is a deterministic stratified slice across task types (`validationVersion:
+  stratified-v1`, up to 480 examples for large libraries) rather than the first N skills in alphabetical order.
+- Uses 3,200 training examples for 300+ skills, 12 classifier epochs, 20 classifier candidate slots and 16 embedding
+  candidate slots (same parity in training and serving).
+- Evaluates a **quality gate** against the currently active model before activation: all active skills must be covered;
+  validation Top-1/MRR/LogLoss/ECE may not regress beyond configured tolerances (`MODEL_GATE_*`). When the active model predates
+  the stratified validation slice, the trainer re-evaluates it on the current slice for a like-for-like comparison. Rejected
+  candidates are stored with status `rejected`; the active model stays in service.
 - Activates a passing model atomically and archives the previous version in `models`; every run is logged in `training_runs` with
   trigger, reason, stage, counts, metrics, duration and error.
 - Training runs are single-flight across processes via Postgres advisory lock `skilldesk_model_training` plus the in-memory fast
@@ -133,7 +150,7 @@ model exceeds `AUTO_RETRAIN_FEEDBACK_THRESHOLD` (default 25) when `AUTO_RETRAIN=
 
 - `/api/health` reports database, library counts, active model version and migration status.
 - `/api/v1/models` exposes validation metrics and model metadata.
-- Console `/console/models` shows active model metrics, 14-feature explanation, training runs, a live training indicator and
+- Console `/console/models` shows active model metrics, 24-feature explanation, training runs, a live training indicator and
   version history. `/console/intel` shows the feedback intelligence described above.
 - Every route event stores candidates, confidences, decision mode, model version, timings and feedback linkage for analysis.
 

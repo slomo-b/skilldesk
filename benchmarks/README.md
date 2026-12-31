@@ -16,7 +16,8 @@ loop so models are compared on identical inputs.
   measured with `EMBEDDING_FALLBACK=false` (embedding reranker features/candidates
   stay active; only the review swap is disabled).
 - `results/prod-v3-fallback.json` — same model with the review embedding fallback
-  enabled (`EMBEDDING_MIN_MARGIN=0.005`).
+  enabled (`EMBEDDING_MIN_MARGIN=0.005`; raised to the default `0.05` after the
+  v3.1 reranker already captures semantic signal on routed candidates).
 - `results/current-prod-baseline.json` / `current-prod-fallback.json` — previous
   production model validation before the training upgrades.
 - `results/embeddings-e5-small.json` — original embedding retrieval prototype.
@@ -68,7 +69,7 @@ DATABASE_URL=postgres://skilldesk:skilldesk@localhost:55432/skilldesk \
 
 DATABASE_URL=postgres://skilldesk:skilldesk@localhost:55432/skilldesk \
   EMBEDDING_CACHE_DIR=.cache/huggingface EMBEDDING_FALLBACK=true \
-  EMBEDDING_MIN_MARGIN=0.005 npx tsx scripts/benchmark-routing.ts --split all \
+  EMBEDDING_MIN_MARGIN=0.05 npx tsx scripts/benchmark-routing.ts --split all \
   --out benchmarks/results/prod-v3-fallback.json
 ```
 

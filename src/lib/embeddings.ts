@@ -65,8 +65,8 @@ export function getEmbeddingMinSimilarity(): number {
 }
 
 export function getEmbeddingMinMargin(): number {
-  const raw = Number(process.env.EMBEDDING_MIN_MARGIN ?? "0.005");
-  return Number.isFinite(raw) ? Math.min(1, Math.max(0, raw)) : 0.005;
+  const raw = Number(process.env.EMBEDDING_MIN_MARGIN ?? "0.05");
+  return Number.isFinite(raw) ? Math.min(1, Math.max(0, raw)) : 0.05;
 }
 
 function resolveModelCacheDir(): string {

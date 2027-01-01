@@ -52,8 +52,8 @@ export const CONCEPTS: ConceptDef[] = [
   {
     id: "performance",
     label: "Performance",
-    terms: ["performance", "langsam", "slow", "speed", "schneller", "beschleunigen", "optimieren", "optimierung", "optimization", "latency", "latenz", "ladezeit", "bottleneck", "engpass", "cache", "caching", "cdn", "bundle", "core-web-vitals", "ttfb"],
-    expand: ["performance", "latency", "optimize", "optimization", "caching", "cache", "profiling", "speed", "load", "bundle", "bottleneck", "lcp", "render"],
+    terms: ["performance", "langsam", "slow", "speed", "schneller", "beschleunigen", "optimieren", "optimierung", "optimization", "latency", "latenz", "ladezeit", "bottleneck", "engpass", "cache", "caching", "cdn", "bundle", "core-web-vitals", "ttfb", "fps", "frame", "frames", "frame-time", "profile", "profiling", "profiler", "hotspot", "hotspots", "lag", "render", "rendering", "lcp", "cls", "inp", "web-vitals"],
+    expand: ["performance", "latency", "optimize", "optimization", "caching", "cache", "profiling", "speed", "load", "bundle", "bottleneck", "lcp", "render", "fps", "frame", "frame-time", "profile", "profiler", "hotspot", "web-vitals", "javascript"],
   },
   {
     id: "code-quality",
@@ -94,7 +94,7 @@ export const CONCEPTS: ConceptDef[] = [
   {
     id: "ai",
     label: "AI & agents",
-    terms: ["ai", "ki", "llm", "llms", "prompt", "prompts", "prompting", "agent", "agents", "agenten", "rag", "embedding", "embeddings", "model", "modelle", "modell", "fine-tuning", "finetuning", "mcp", "mcp-server", "mcp server", "openai", "claude", "chatbot", "evaluation", "eval", "evals", "evaluation-suite", "evaluation suite", "evaluation plan", "halluzination", "hallucination", "context", "kontext", "system-prompt", "system prompt", "speech", "voiceover", "tts", "transcribe", "transcription", "skill-creator", "skill creator", "chatgpt", "copilot", "api-gateway", "api gateway", "guardrails", "red-teaming", "red teaming"],
+    terms: ["ai", "ki", "llm", "llms", "prompt", "prompts", "prompting", "agent", "agents", "agenten", "rag", "embedding", "embeddings", "model", "modelle", "modell", "fine-tuning", "finetuning", "mcp", "mcp-server", "mcp server", "openai", "claude", "chatbot", "evaluation", "eval", "evals", "evaluation-suite", "evaluation suite", "evaluation plan", "halluzination", "hallucination", "context", "kontext", "system-prompt", "system prompt", "speech", "voiceover", "voice", "recording", "narration", "tts", "transcribe", "transcription", "skill-creator", "skill creator", "chatgpt", "copilot", "api-gateway", "api gateway", "guardrails", "red-teaming", "red teaming"],
     expand: ["llm", "ai", "prompt", "agent", "rag", "embedding", "evaluation", "mcp", "fine", "tuning", "model", "retrieval", "context", "chatbot", "speech", "transcription", "voiceover", "tts", "eval"],
   },
   {
@@ -160,13 +160,13 @@ export const CONCEPTS: ConceptDef[] = [
   {
     id: "marketing",
     label: "Marketing & growth",
-    terms: ["seo", "seo-audit", "seo audit", "copywriting", "copy", "landing-page", "landing page", "pricing-page", "pricing page", "ab-test", "a/b test", "ab test", "conversion", "conversion-rate", "conversion rate", "cro", "signup", "signup-flow", "signup flow", "marketing-plan", "marketing plan", "editorial-calendar", "editorial calendar", "content-calendar", "content calendar", "redaktionsplan", "marketingplan", "launch", "campaign", "campaigns", "ads", "social", "email-sequence", "email sequence", "cold-email", "cold email", "lead-magnet", "lead magnet", "churn", "retention", "referral", "affiliate", "influencer", "public-relations", "public relations", "press release", "schema", "json-ld", "site-architecture", "site architecture", "programmatic-seo", "programmatic seo", "aso", "traffic"],
+    terms: ["seo", "seo-audit", "seo audit", "copywriting", "copy", "pricing-page", "pricing page", "ab-test", "a/b test", "ab test", "conversion", "conversion-rate", "conversion rate", "cro", "signup", "signup-flow", "signup flow", "marketing-plan", "marketing plan", "editorial-calendar", "editorial calendar", "content-calendar", "content calendar", "redaktionsplan", "marketingplan", "launch", "campaign", "campaigns", "ads", "social", "email-sequence", "email sequence", "cold-email", "cold email", "churn", "retention", "referral", "affiliate", "influencer", "public-relations", "public relations", "press release", "schema", "json-ld", "site-architecture", "site architecture", "programmatic-seo", "programmatic seo", "aso", "traffic", "paywall", "paywalls", "backlink", "backlinks", "magnet", "lead-magnet"],
     expand: ["marketing", "seo", "copy", "copywriting", "conversion", "cro", "campaign", "launch", "audience", "growth", "content", "landing", "ads", "email", "social", "traffic", "keyword"],
   },
   {
     id: "design",
     label: "Visual design",
-    terms: ["branding", "logo", "farbe", "farben", "color", "colors", "typografie", "typography", "styleguide", "style", "visuell", "visual", "moodboard", "illustration", "icon", "icons", "palette", "design-system", "design system", "design-tokens", "design tokens", "typography", "hud", "menu", "game-ui", "game ui", "banner", "brand", "landingpage", "landing page"],
+    terms: ["branding", "logo", "farbe", "farben", "color", "colors", "typografie", "typography", "styleguide", "style", "visuell", "visual", "moodboard", "illustration", "icon", "icons", "palette", "design-system", "design system", "design-tokens", "design tokens", "typography", "hud", "menu", "game-ui", "game ui", "banner", "brand", "landingpage", "landing page", "image", "images", "bitmap", "illustration", "hero", "illustrations"],
     expand: ["design", "branding", "typography", "color", "visual", "ux", "ui", "style", "palette", "layout", "system", "tokens", "hud", "menu"],
   },
 ];

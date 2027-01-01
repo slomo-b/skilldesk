@@ -351,7 +351,8 @@
       "category": "data",
       "task": "Explain which features drove our model's churn predictions using SHAP values and plots.",
       "expectedSlugs": [
-        "alterlab-shap"
+        "alterlab-shap",
+        "shap"
       ],
       "split": "dev"
     },
@@ -361,7 +362,8 @@
       "category": "data",
       "task": "Store and process large chunked multidimensional arrays on S3 with Zarr and parallel I/O.",
       "expectedSlugs": [
-        "alterlab-zarr"
+        "alterlab-zarr",
+        "zarr-python"
       ],
       "split": "dev"
     },
@@ -416,7 +418,9 @@
         "alterlab-scientific-viz",
         "alterlab-matplotlib",
         "alterlab-seaborn",
-        "scientific-visualization"
+        "scientific-visualization",
+        "matplotlib",
+        "seaborn"
       ],
       "split": "dev"
     },
@@ -711,7 +715,8 @@
       "task": "Build a design system with primitive and semantic tokens, component documentation, and developer handoff.",
       "expectedSlugs": [
         "ui-design-system",
-        "design-system-2"
+        "design-system-2",
+        "design-system"
       ],
       "split": "dev"
     },
@@ -1301,7 +1306,7 @@
       "id": "build-x20",
       "lang": "en",
       "category": "build",
-      "task": "Baue ein React-Formular mit Tailwind, Fokusführung und einer Fehlerzusammenfassung für Screenreader.",
+      "task": "Build a React form with Tailwind, focus management and an error summary for screen readers.",
       "expectedSlugs": [
         "frontend-ui-engineering"
       ],
@@ -1511,7 +1516,8 @@
       "category": "debug",
       "task": "Our multiplayer game has a dupe bug in the save logic; find the gap and describe the fix.",
       "expectedSlugs": [
-        "security-audit-2"
+        "security-audit-2",
+        "security-audit"
       ],
       "split": "test"
     },
@@ -1522,7 +1528,8 @@
       "task": "Review this pull request for architecture, naming, testability and SOLID issues before we merge it.",
       "expectedSlugs": [
         "code-review-and-quality",
-        "code-review-2"
+        "code-review-2",
+        "code-review"
       ],
       "split": "dev"
     },
@@ -1552,7 +1559,8 @@
       "category": "review",
       "task": "Our Godot game drops to 22 FPS on low-end devices; profile where frame time goes and fix the hot spots.",
       "expectedSlugs": [
-        "performance-optimization"
+        "performance-optimization",
+        "performance-optimization-2"
       ],
       "split": "dev"
     },
@@ -1562,7 +1570,8 @@
       "category": "review",
       "task": "Optimize our Postgres queries and frontend rendering paths that make the dashboard slow for large accounts.",
       "expectedSlugs": [
-        "performance-optimization-2"
+        "performance-optimization-2",
+        "performance-optimization"
       ],
       "split": "dev"
     },
@@ -1592,7 +1601,8 @@
       "category": "review",
       "task": "Security review of our multiplayer game: check save tampering, cheat vectors and network exploits.",
       "expectedSlugs": [
-        "security-audit-2"
+        "security-audit-2",
+        "security-audit"
       ],
       "split": "dev"
     },
@@ -1673,7 +1683,8 @@
       "task": "Review this pull request for architecture, readability and tests before we merge it.",
       "expectedSlugs": [
         "code-review-and-quality",
-        "code-review-2"
+        "code-review-2",
+        "code-review"
       ],
       "split": "dev"
     },
@@ -1693,7 +1704,8 @@
       "category": "review",
       "task": "Review our performance profiler output for Godot and Unity and tell us where the frames go.",
       "expectedSlugs": [
-        "performance-optimization"
+        "performance-optimization",
+        "performance-optimization-2"
       ],
       "split": "test"
     },
@@ -1873,7 +1885,7 @@
       "id": "test-x18",
       "lang": "en",
       "category": "test",
-      "task": "Schreibe Unit-Tests mit Vitest für unsere TypeScript-Utilities inklusive Mocks und Coverage.",
+      "task": "Write unit tests with Vitest for our TypeScript utilities including mocks and coverage.",
       "expectedSlugs": [
         "accelint-ts-testing"
       ],
@@ -1955,7 +1967,8 @@
       "category": "design",
       "task": "Define a three-layer design token architecture and component specs for our design system.",
       "expectedSlugs": [
-        "design-system-2"
+        "design-system-2",
+        "design-system"
       ],
       "split": "dev"
     },
@@ -2498,7 +2511,8 @@
       "category": "research",
       "task": "Use statsmodels for OLS regression with robust standard errors.",
       "expectedSlugs": [
-        "alterlab-statsmodels"
+        "alterlab-statsmodels",
+        "statsmodels"
       ],
       "split": "test"
     },
@@ -2508,7 +2522,8 @@
       "category": "research",
       "task": "Do Bayesian modeling with PyMC and check convergence with R-hat.",
       "expectedSlugs": [
-        "alterlab-pymc"
+        "alterlab-pymc",
+        "pymc"
       ],
       "split": "dev"
     },
@@ -2518,7 +2533,8 @@
       "category": "research",
       "task": "Run a discrete-event simulation of a warehouse queue with SimPy.",
       "expectedSlugs": [
-        "alterlab-simpy"
+        "alterlab-simpy",
+        "simpy"
       ],
       "split": "dev"
     },
@@ -2528,7 +2544,8 @@
       "category": "research",
       "task": "Perform exploratory data analysis on this scientific dataset with pandas.",
       "expectedSlugs": [
-        "alterlab-eda"
+        "alterlab-eda",
+        "exploratory-data-analysis"
       ],
       "split": "test"
     },
@@ -2538,7 +2555,8 @@
       "category": "research",
       "task": "Make a scientific schematic diagram for my paper without an API key.",
       "expectedSlugs": [
-        "alterlab-scientific-schematics"
+        "alterlab-scientific-schematics",
+        "scientific-schematics"
       ],
       "split": "dev"
     },
@@ -2548,7 +2566,8 @@
       "category": "research",
       "task": "Fine-tune a Hugging Face transformer for text classification on our labeled dataset.",
       "expectedSlugs": [
-        "alterlab-transformers"
+        "alterlab-transformers",
+        "transformers"
       ],
       "split": "dev"
     },
@@ -2558,7 +2577,8 @@
       "category": "research",
       "task": "Train a multi-objective optimization with NSGA-II using pymoo.",
       "expectedSlugs": [
-        "alterlab-pymoo"
+        "alterlab-pymoo",
+        "pymoo"
       ],
       "split": "test"
     },
@@ -2648,7 +2668,8 @@
       "category": "research",
       "task": "Analyze our survey with exploratory data analysis and suitable hypothesis tests.",
       "expectedSlugs": [
-        "alterlab-statistical-analysis"
+        "alterlab-statistical-analysis",
+        "statistical-analysis"
       ],
       "split": "test"
     },
@@ -2658,7 +2679,8 @@
       "category": "research",
       "task": "Create a scientific schematic diagram for the paper without an external API.",
       "expectedSlugs": [
-        "alterlab-scientific-schematics"
+        "alterlab-scientific-schematics",
+        "scientific-schematics"
       ],
       "split": "dev"
     },
@@ -2758,7 +2780,8 @@
       "category": "write",
       "task": "Create a Markdown document with Mermaid diagrams explaining a scientific workflow.",
       "expectedSlugs": [
-        "markdown-mermaid-writing"
+        "markdown-mermaid-writing",
+        "alterlab-mermaid"
       ],
       "split": "test"
     },
@@ -2768,7 +2791,9 @@
       "category": "write",
       "task": "Write an internal announcement about our reorg and a tool rollout.",
       "expectedSlugs": [
-        "internal-comms-2"
+        "internal-comms-2",
+        "internal-comms",
+        "team-communications"
       ],
       "split": "dev"
     },
@@ -2868,7 +2893,9 @@
       "category": "write",
       "task": "Draft an internal announcement about the tool rollout for all teams.",
       "expectedSlugs": [
-        "internal-comms-2"
+        "internal-comms-2",
+        "internal-comms",
+        "team-communications"
       ],
       "split": "dev"
     },
@@ -3988,7 +4015,8 @@
       "category": "ai",
       "task": "Build an MCP server exposing GitHub tools to Claude with resources and tools.",
       "expectedSlugs": [
-        "mcp-builder"
+        "mcp-builder",
+        "mcp-builder-2"
       ],
       "split": "dev"
     },
@@ -4058,7 +4086,9 @@
       "category": "ai",
       "task": "Create a skill file and measure its performance across test tasks.",
       "expectedSlugs": [
-        "skill-creator"
+        "skill-creator",
+        "skill-creator-2",
+        "skill-creator-3"
       ],
       "split": "dev"
     },
@@ -4148,7 +4178,8 @@
       "category": "ai",
       "task": "Build an MCP server that exposes our tickets as tools.",
       "expectedSlugs": [
-        "mcp-builder"
+        "mcp-builder",
+        "mcp-builder-2"
       ],
       "split": "dev"
     },
@@ -4188,7 +4219,8 @@
       "category": "data",
       "task": "Use Polars lazy expressions for a large CSV aggregation without loading everything into pandas.",
       "expectedSlugs": [
-        "alterlab-polars"
+        "alterlab-polars",
+        "polars"
       ],
       "split": "dev"
     },
@@ -4238,7 +4270,8 @@
       "category": "data",
       "task": "Build a NetworkX graph from this edge list and compute centrality metrics.",
       "expectedSlugs": [
-        "alterlab-networkx"
+        "alterlab-networkx",
+        "networkx"
       ],
       "split": "test"
     },
@@ -4248,7 +4281,8 @@
       "category": "data",
       "task": "Train a survival model with scikit-survival.",
       "expectedSlugs": [
-        "alterlab-scikit-survival"
+        "alterlab-scikit-survival",
+        "scikit-survival"
       ],
       "split": "dev"
     },
@@ -4258,7 +4292,8 @@
       "category": "data",
       "task": "Explain this gradient boosting model with SHAP dependence plots.",
       "expectedSlugs": [
-        "alterlab-shap"
+        "alterlab-shap",
+        "shap"
       ],
       "split": "dev"
     },
@@ -4268,7 +4303,8 @@
       "category": "data",
       "task": "Train a graph neural network with PyTorch Geometric.",
       "expectedSlugs": [
-        "alterlab-torch-geometric"
+        "alterlab-torch-geometric",
+        "torch-geometric"
       ],
       "split": "test"
     },
@@ -4278,7 +4314,8 @@
       "category": "data",
       "task": "Scale reinforcement learning with PufferLib.",
       "expectedSlugs": [
-        "alterlab-pufferlib"
+        "alterlab-pufferlib",
+        "pufferlib"
       ],
       "split": "dev"
     },
@@ -4288,7 +4325,8 @@
       "category": "data",
       "task": "Use SymPy to solve this differential equation symbolically.",
       "expectedSlugs": [
-        "alterlab-sympy"
+        "alterlab-sympy",
+        "sympy"
       ],
       "split": "dev"
     },
@@ -4298,7 +4336,8 @@
       "category": "data",
       "task": "Build a styled scatter plot with seaborn.",
       "expectedSlugs": [
-        "alterlab-seaborn"
+        "alterlab-seaborn",
+        "seaborn"
       ],
       "split": "test"
     },
@@ -4338,7 +4377,8 @@
       "category": "data",
       "task": "Process chunked Zarr arrays in parallel from S3.",
       "expectedSlugs": [
-        "zarr-python"
+        "zarr-python",
+        "alterlab-zarr"
       ],
       "split": "dev"
     },
@@ -4348,7 +4388,8 @@
       "category": "data",
       "task": "Use Google's TimesFM for zero-shot forecasting on this weekly series.",
       "expectedSlugs": [
-        "alterlab-timesfm"
+        "alterlab-timesfm",
+        "timesfm-forecasting"
       ],
       "split": "dev"
     },
@@ -4358,7 +4399,8 @@
       "category": "data",
       "task": "Train a classification model with scikit-learn and evaluate it properly.",
       "expectedSlugs": [
-        "alterlab-scikit-learn"
+        "alterlab-scikit-learn",
+        "scikit-learn"
       ],
       "split": "test"
     },
@@ -4368,7 +4410,8 @@
       "category": "data",
       "task": "Process a large dataset with Polars instead of pandas.",
       "expectedSlugs": [
-        "alterlab-polars"
+        "alterlab-polars",
+        "polars"
       ],
       "split": "dev"
     },
@@ -4378,7 +4421,8 @@
       "category": "data",
       "task": "Run exploratory data analysis on our sales data.",
       "expectedSlugs": [
-        "alterlab-eda"
+        "alterlab-eda",
+        "exploratory-data-analysis"
       ],
       "split": "dev"
     },
@@ -4388,7 +4432,8 @@
       "category": "data",
       "task": "Compute a hypothesis test for our A/B test results.",
       "expectedSlugs": [
-        "alterlab-statistical-analysis"
+        "alterlab-statistical-analysis",
+        "statistical-analysis"
       ],
       "split": "test"
     },

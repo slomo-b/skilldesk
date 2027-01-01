@@ -3,7 +3,9 @@ export interface AliasSkill {
   name: string;
 }
 
-const VENDOR_PREFIX_RE = /^(?:alterlab|accelint|anthropic|microsoft|openai|gamedev-skills|supabase|cloudflare|expo)-/;
+// Only the AlterLab mirror prefixes its slugs with the repo name; other vendor
+// prefixes (microsoft-docs, openai-docs, expo-design-system) are distinct skills.
+const VENDOR_PREFIX_RE = /^alterlab-/;
 
 /**
  * Curated equivalence families: skills from different upstream repositories that

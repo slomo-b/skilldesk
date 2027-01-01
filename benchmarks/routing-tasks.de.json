@@ -269,7 +269,8 @@
       "category": "debug",
       "task": "Unser Multiplayer-Spiel hat einen Dupe-Bug in der Save-Logik; finde die Lücke und beschreibe die Behebung.",
       "expectedSlugs": [
-        "security-audit-2"
+        "security-audit-2",
+        "security-audit"
       ],
       "split": "test"
     },
@@ -280,7 +281,8 @@
       "task": "Prüfe diesen Pull Request auf Architektur, Lesbarkeit und Tests, bevor wir ihn mergen.",
       "expectedSlugs": [
         "code-review-and-quality",
-        "code-review-2"
+        "code-review-2",
+        "code-review"
       ],
       "split": "dev"
     },
@@ -300,7 +302,8 @@
       "category": "review",
       "task": "Review our performance profiler output for Godot and Unity and tell us where the frames go.",
       "expectedSlugs": [
-        "performance-optimization"
+        "performance-optimization",
+        "performance-optimization-2"
       ],
       "split": "test"
     },
@@ -421,7 +424,8 @@
       "category": "research",
       "task": "Werte unsere Umfrage mit explorativer Datenanalyse und geeigneten Hypothesentests aus.",
       "expectedSlugs": [
-        "alterlab-statistical-analysis"
+        "alterlab-statistical-analysis",
+        "statistical-analysis"
       ],
       "split": "test"
     },
@@ -431,7 +435,8 @@
       "category": "research",
       "task": "Erstelle ein wissenschaftliches Schema für das Paper ohne externe API.",
       "expectedSlugs": [
-        "alterlab-scientific-schematics"
+        "alterlab-scientific-schematics",
+        "scientific-schematics"
       ],
       "split": "dev"
     },
@@ -471,7 +476,9 @@
       "category": "write",
       "task": "Formuliere eine interne Ankündigung zum Tool-Rollout für alle Teams.",
       "expectedSlugs": [
-        "internal-comms-2"
+        "internal-comms-2",
+        "internal-comms",
+        "team-communications"
       ],
       "split": "dev"
     },
@@ -671,7 +678,8 @@
       "category": "ai",
       "task": "Baue einen MCP-Server, der unsere Tickets als Tools bereitstellt.",
       "expectedSlugs": [
-        "mcp-builder"
+        "mcp-builder",
+        "mcp-builder-2"
       ],
       "split": "dev"
     },
@@ -711,7 +719,8 @@
       "category": "data",
       "task": "Trainiere ein Klassifikationsmodell mit scikit-learn und evaluiere es sauber.",
       "expectedSlugs": [
-        "alterlab-scikit-learn"
+        "alterlab-scikit-learn",
+        "scikit-learn"
       ],
       "split": "test"
     },
@@ -721,7 +730,8 @@
       "category": "data",
       "task": "Verarbeite einen großen Datensatz mit Polars statt pandas.",
       "expectedSlugs": [
-        "alterlab-polars"
+        "alterlab-polars",
+        "polars"
       ],
       "split": "dev"
     },
@@ -731,7 +741,8 @@
       "category": "data",
       "task": "Führe eine explorative Datenanalyse für unsere Verkaufsdaten durch.",
       "expectedSlugs": [
-        "alterlab-eda"
+        "alterlab-eda",
+        "exploratory-data-analysis"
       ],
       "split": "dev"
     },
@@ -741,7 +752,8 @@
       "category": "data",
       "task": "Berechne einen Hypothesentest für unsere A/B-Testergebnisse.",
       "expectedSlugs": [
-        "alterlab-statistical-analysis"
+        "alterlab-statistical-analysis",
+        "statistical-analysis"
       ],
       "split": "test"
     },

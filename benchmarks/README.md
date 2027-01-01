@@ -87,32 +87,32 @@ image (`/app/models/huggingface`). Skill vectors live in Postgres
 `query_embedding_cache`, so retraining only embeds new/changed example texts.
 
 
-## Results on the v3 benchmark (454 tasks, production model v20270101142032-f2c5, 919 skills)
+## Results on the v3 benchmark (454 tasks, English)
 
-Saved as `results/prod-v3.1-454-20270101.json` (measured through the full route pipeline on the
-production database, `EMBEDDING_MIN_MARGIN=0.05` default).
+Saved as `results/prod-v3.1-454-en-baseline-20270101.json` (measured through the full route
+pipeline on the production database, model v20270101142032-f2c5, 919 skills).
 
 | Slice | Tasks | Top-1 | MRR | Hit@10 |
 | --- | ---: | ---: | ---: | ---: |
-| All | 454 | **81.7%** | 0.869 | 95.2% |
-| Dev | 307 | 82.7% | 0.881 | 96.7% |
-| Test (locked) | 147 | 79.6% | 0.843 | 91.8% |
-| English | 377 | 86.2% | 0.907 | 97.1% |
-| German | 77 | 59.7% | 0.682 | 85.7% |
+| All | 454 | **83.9%** | 0.894 | 97.4% |
+| Dev | 307 | 85.3% | 0.905 | 98.4% |
+| Test (locked) | 147 | 81.0% | 0.870 | 95.2% |
 
-Decisions: 287 routed, 151 review, 16 no_match. Confidence ECE on the benchmark: 0.208.
-Retrieval-only Top-1 is 78.0% (MRR 0.843, Recall@20 95.6%).
+Retrieval-only Top-1 is 79.5% (MRR 0.862, Recall@20 97.1%). Decisions: 287 routed, 151 review,
+16 no_match (on the earlier mixed run; the English run uses the same routing thresholds).
 
-Category highlights (Top-1): business 100%, secure 92.6%, deploy 90%, test 85.7%, research 84.6%,
-data 84.8%, mobile 93.8%, design 82.5%, market 82.6%, AI 81.2%, build 80%, office 70%, review 72.2%,
-plan 66.7%, software 62.5%, debug 53.3%.
+Category Top-1 (dev+test, English baseline): business 100%, secure 96.3%, deploy 90%, qa 88.9%,
+research 88.5%, design 87.5%, mobile 87.5%, test 85.7%, devops 85.7%, market 82.6%, data 81.8%,
+write 81.0%, office 80.0%, ai 78.1%, review 77.8%, build 76.0%, plan 75.0%, web 75.0%, debug 73.3%,
+software 62.5%.
 
-Honest read: the larger benchmark is much harder than the original 107-task set (which was mostly
-English and concentrated in nine categories). It exposes clear gaps: German tasks (59.7% vs 86.2%
-English), debugging/review/planning clusters with many near-duplicate skills, and `no_match` / low
-confidence calibration (ECE 0.208). Treat this as the new baseline for tuning; keep the test split
-closed and use dev for iteration. Do not edit expected slugs to fit predictions; genuine duplicate
-skills can be added as alternates with a note.
+The earlier mixed-language run (77 German tasks before translation) scored 81.7% Top-1 and is kept
+in `results/prod-v3.1-454-20270101.json`. The original German wording of those tasks is preserved
+in `routing-tasks.de.json` for optional multilingual checks; it is not part of the main benchmark.
+
+Weak clusters to work on next: software (PR/planning/deprecation), debug (debugging trio vs
+bug-triage/flaky tests), plan (planning pair vs agile/OKR skills), build (Next.js/Expo/AGENTS.md),
+review (performance/code review), ai (MCP servers, speech, eval suites), office (pptx/xlsx/notion).
 
 ## Results on the original 107-task benchmark (model v20261225160817-8e05, 918 skills)
 

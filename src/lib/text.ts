@@ -152,6 +152,24 @@ export const CONCEPTS: ConceptDef[] = [
     expand: ["prototype", "vertical", "slice", "publish", "steam", "itch", "release", "save", "multiplayer", "network", "economy", "balance", "playtest", "build", "packaging", "scope", "milestone", "launch"],
   },
   {
+    id: "image-generation",
+    label: "Image generation & editing",
+    terms: ["imagegen", "image-generation", "image generation", "raster", "bitmap", "illustration", "illustrations", "image", "images", "mockup", "mockups", "texture", "textures", "photo", "photos"],
+    expand: ["image", "images", "raster", "bitmap", "illustration", "generate", "edit", "mockup", "texture"],
+  },
+  {
+    id: "okr",
+    label: "OKRs & goals",
+    terms: ["okr", "okrs", "objective", "objectives", "key-result", "key-results", "key result", "key results", "quarterly", "cascade"],
+    expand: ["okr", "okrs", "goal", "goals", "objective", "quarterly", "roadmap", "vision"],
+  },
+  {
+    id: "arxiv",
+    label: "arXiv & preprints",
+    terms: ["arxiv", "preprint", "preprints", "scholarly"],
+    expand: ["arxiv", "preprint", "preprints", "paper", "papers"],
+  },
+  {
     id: "office",
     label: "Documents, slides & spreadsheets",
     terms: ["pdf", "pdfs", "docx", "word", "xlsx", "excel", "spreadsheet", "spreadsheets", "pptx", "powerpoint", "presentation", "presentations", "slide", "slides", "deck", "notion", "obsidian", "confluence", "jira", "template", "templates", "poster", "posters", "pivot", "pivot-table", "pivot-tables", "pivot table", "pivot tables", "formula", "formulas", "formel", "bookmarks", "bookmark", "table-of-contents", "table of contents", "json-canvas", "canvas", "knap", "doc-coauthoring", "fillable"],

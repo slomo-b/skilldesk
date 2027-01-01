@@ -73,6 +73,8 @@ const ACTION_VERB_STEMS = [
   "automatisier", "beheb", "reparier", "diagnostizier", "vergleich", "validier", "schutz", "ersetz",
   "einbind", "bereitstell", "verbind", "strukturier", "priorisier", "visualisier", "simulier",
   "kalkulier", "schatz", "modellier", "trainier", "evaluier", "study", "anpass",
+  "diagnos", "train", "solv", "prepar", "administer", "us", "look", "berechn", "erzeug", "entwickl", "eingrenz",
+  "zerleg", "definier", "auswert", "harte", "harten", "hartet", "modellier", "classif", "cluster",
 ];
 
 const VERB_SUFFIXES = [
@@ -87,6 +89,10 @@ for (const stem of ACTION_VERB_STEMS) {
 }
 const ACTION_PHRASES = [
   ["set", "up"],
+  ["werte", "aus"],
+  ["wertet", "aus"],
+  ["wertete", "aus"],
+  ["lese", "aus"],
   ["speed", "up"],
   ["speeding", "up"],
   ["clean", "up"],
@@ -176,6 +182,14 @@ const DOMAIN_TERMS = [
   "benutzerkonto", "zahlung", "abrechnung", "rechnung", "vertrag", "strategie", "marketingplan",
   "lernplattform", "spiel", "spieleentwicklung", "konfigurator", "tastatur", "dashboard",
   "entscheidungsdokumentation", "glossar", "bibliothek", "aufrufer", "konversionsraten", "spielokonomie",
+  "memory", "leak", "runtime", "diagnosis", "feature", "akzeptanzkriterien", "alphagenome", "atlas", "variant",
+  "optimization", "multi-objective", "nsga", "pymoo", "reinforcement learning", "pufferlib", "astronomy",
+  "astrophysics", "astropy", "umfrage", "datenanalyse", "hypothesentest", "hypothesentests", "verkaufsdaten",
+  "produktlaunch", "conversion", "conversion-rate", "signup", "procurement", "process", "atlassian", "sso",
+  "permissions", "partner", "partnerschaft", "partnerschaftsstufe", "partnervertrag", "daemon", "docker-daemon",
+  "sprachaufnahme", "audio", "cytometry", "flow cytometry", "survival", "scikit-survival", "model", "models",
+  "neural network", "pytorch", "geometric", "graph", "sympy", "differential equation", "meeting",
+  "ursache", "ci", "a/b", "testergebnisse",
   "einnahmen", "fortschritt", "kamera", "steuerung", "datenverarbeitung", "bewertung",
 ];
 

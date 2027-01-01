@@ -36,12 +36,14 @@ export async function playgroundFeedbackAction(
   const ratingRaw = Number(formData.get("helpfulness"));
   const helpfulness = Number.isFinite(ratingRaw) && ratingRaw >= 1 && ratingRaw <= 5 ? Math.round(ratingRaw) : defaultRating[outcome];
   const note = String(formData.get("note") ?? "").trim() || undefined;
+  const correctSkillSlug = String(formData.get("correctSkillSlug") ?? "").trim() || undefined;
   const result = await submitRouteFeedback({
     routeId,
     workspaceId: workspace.id,
     outcome,
     helpfulness,
     note: note ? note.slice(0, 2000) : undefined,
+    ...(correctSkillSlug ? { correctSkillSlug, failureMode: "wrong_skill" as const } : {}),
   });
   if (!result.ok) return { error: result.message };
   revalidatePath("/console/playground");

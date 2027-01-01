@@ -150,7 +150,8 @@ console.log("\nOffline gate (no network)\n");
 console.log("\nCLI cache and server flow (mock API)\n");
 let routeRequests = 0;
 let feedbackRequests = 0;
-let feedbackRecorded = false;
+const feedbackBodies = [];
+const feedbackRecordedIds = new Set();
 
 const server = http.createServer((req, res) => {
   let raw = "";
@@ -243,10 +244,12 @@ const server = http.createServer((req, res) => {
     }
     if (req.url === "/api/v1/feedback" && req.method === "POST") {
       feedbackRequests += 1;
-      if (feedbackRecorded) {
+      const fbBody = JSON.parse(raw || "{}");
+      if (feedbackRecordedIds.has(fbBody.routeId)) {
         return send(409, { error: { code: "duplicate", message: "Feedback was already recorded for this route." } });
       }
-      feedbackRecorded = true;
+      feedbackRecordedIds.add(fbBody.routeId);
+      feedbackBodies.push(fbBody);
       return send(200, {
         ok: true,
         routeId: feedbackToken,
@@ -356,6 +359,39 @@ try {
   const resetOut = await runCli(["stats", "--reset", "--json"], mockEnv);
   const afterReset = JSON.parse((await runCli(["stats", "--json"], mockEnv)).stdout);
   ok("stats --reset clears counters", resetOut.status === 0 && afterReset.routeCommands === 0 && afterReset.gateSkipped === 0, JSON.stringify({ route: afterReset.routeCommands }));
+
+  // Quick feedback shortcuts map to outcomes, default ratings and corrections.
+  const quickEnv = makeEnv({
+    SKILLDESK_URL: `http://127.0.0.1:${port}`,
+    SKILLDESK_CACHE_DIR: path.join(tmp, "cache-quick"),
+  });
+  const quickSolved = await runCli(["feedback", "22222222-2222-4222-8222-222222222222", "--quick", "solved"], quickEnv);
+  const quickPartial = await runCli(["feedback", "33333333-3333-4333-8333-333333333333", "--quick", "partial"], quickEnv);
+  const quickFailed = await runCli(
+    ["feedback", "44444444-4444-4444-8444-444444444444", "--quick", "failed", "--correct", "test-skill"],
+    quickEnv,
+  );
+  const solvedBody = feedbackBodies.find((body) => body.routeId === "22222222-2222-4222-8222-222222222222");
+  const partialBody = feedbackBodies.find((body) => body.routeId === "33333333-3333-4333-8333-333333333333");
+  const failedBody = feedbackBodies.find((body) => body.routeId === "44444444-4444-4444-8444-444444444444");
+  ok(
+    "feedback --quick maps solved/partial/failed with default ratings",
+    quickSolved.status === 0 &&
+      quickPartial.status === 0 &&
+      quickFailed.status === 0 &&
+      solvedBody?.outcome === "solved" &&
+      solvedBody?.helpfulness === 5 &&
+      partialBody?.outcome === "partially_solved" &&
+      partialBody?.helpfulness === 3 &&
+      failedBody?.outcome === "not_solved" &&
+      failedBody?.helpfulness === 2,
+    JSON.stringify({ solved: solvedBody?.outcome, partial: partialBody?.outcome, failed: failedBody?.outcome }),
+  );
+  ok(
+    "feedback --quick forwards correction slug",
+    failedBody?.correctSkillSlug === "test-skill",
+    `correct=${failedBody?.correctSkillSlug}`,
+  );
 
   // Cache normalization folds case, umlauts/diacritics and sharp ß.
   const normDir = path.join(tmp, "cache-norm");

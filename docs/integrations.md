@@ -26,7 +26,7 @@ Agent starts a substantial task (once per task, not per step)
         │
         ▼
   Only if usage.feedback.required is true:
-  skilldesk feedback <feedbackToken> --outcome solved --rating 5 ...
+  skilldesk feedback <feedbackToken> --quick solved
         │
         └─ quality prior updated immediately; feedback stored for next training run
 ```
@@ -256,7 +256,8 @@ skilldesk route "hi" --print json
 # decision: skipped, no network, usage.next: proceed_without_skill
 
 skilldesk route "Our Godot 4 enemy stops chasing after losing sight of the player" --print json
-skilldesk feedback <feedbackToken> --outcome solved --rating 5 --accuracy 5 --would-reuse --note "tested"
+skilldesk feedback <feedbackToken> --quick solved          # or --outcome solved --rating 5 ...
+skilldesk feedback <feedbackToken> --quick failed --correct <alternative-slug>   # correction from review alternatives
 skilldesk stats --json
 hermes skills list | grep skilldesk                     # when Hermes is installed
 codex debug prompt-input "hello" | grep -i skilldesk    # optional offline prompt check

@@ -313,7 +313,11 @@ export default async function PlaygroundPage({
                 )}
 
                 <div className="border-t border-line pt-4">
-                  <FeedbackButtons routeId={result.feedbackToken} />
+                  <FeedbackButtons
+                    routeId={result.feedbackToken}
+                    selectedSlug={result.skill?.slug ?? null}
+                    alternatives={result.alternatives.map((alt) => ({ slug: alt.slug, name: alt.name }))}
+                  />
                 </div>
               </div>
             </div>

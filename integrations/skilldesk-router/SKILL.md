@@ -59,6 +59,8 @@ Route before starting substantial, specialised or multi-step implementation, deb
 4. **Report the outcome once** after finishing, failing or abandoning a real route, only when `usage.feedback.required` is `true`:
 
    ```bash
+   skilldesk feedback <feedbackToken> --quick solved
+   # or detailed:
    skilldesk feedback <feedbackToken> \
      --outcome solved --rating 5 \
      --accuracy 5 --actionability 4 --completeness 4 --clarity 5 \
@@ -66,6 +68,8 @@ Route before starting substantial, specialised or multi-step implementation, deb
      --note "Short evidence of what helped or what was missing" \
      --agent <your-agent-name> --model <your-model>
    ```
+
+   `--quick solved|partial|failed|abandoned` maps to the outcome and a sensible default rating, so a one-line report is enough. If a `review` route picked the wrong skill, pass one of the `alternatives[].slug` values from the route response with `--correct <slug>` to record a correction.
 
    - Outcomes: `solved`, `partially_solved`, `not_solved`, `abandoned`.
    - If another skill would have been right, add `--failure-mode wrong_skill --correct <correct-skill-slug>`.
@@ -91,7 +95,7 @@ skilldesk route "<task>" --print slug        # slug only (exit code 2 when skipp
 skilldesk search "<query>" --domain "<field>" --json
 skilldesk get <slug> --meta                  # metadata without content
 skilldesk install <slug> --dir .skills       # save SKILL.md into a local skills directory
-skilldesk feedback <routeId> --outcome solved --rating 5 --would-reuse
+skilldesk feedback <routeId> --quick solved         # fastest feedback (or --outcome ... --rating 5)
 skilldesk stats --json                       # local skipped/cached/api-call counters
 skilldesk models --json
 ```

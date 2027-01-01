@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "description": "Fixed routing benchmark for SkillDesk. Tasks are phrased naturally (not copied from skill titles) and include English, German, and a few typos. Each task has one or more acceptable skill slugs in expectedSlugs. The split field marks a stratified dev/test holdout; the test split must not be used for training or tuning.",
+  "version": 3,
+  "description": "Fixed routing benchmark for SkillDesk (v3). Tasks are phrased naturally (not copied from skill titles) and include English, German, typos and stack/constraint details. Each task has one or more acceptable skill slugs in expectedSlugs. The split field marks a stratified dev/test holdout; the test split must not be used for training or tuning. v3 expands the benchmark to all 15 task types and 14 fields.",
   "tasks": [
     {
       "id": "web-01",
@@ -1103,6 +1103,3476 @@
         "diagnosing-bugs"
       ],
       "split": "test"
+    },
+    {
+      "id": "build-x01",
+      "lang": "en",
+      "category": "build",
+      "task": "We're moving our marketing site to the Next.js App Router and the current route groups feel wrong; propose a clean folder structure with layouts and loading states.",
+      "expectedSlugs": [
+        "accelint-nextjs-best-practices"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x02",
+      "lang": "en",
+      "category": "build",
+      "task": "Our React data grid rerenders on every keystroke while typing filter chips in a form. How do we avoid unnecessary renders?",
+      "expectedSlugs": [
+        "accelint-react-best-practices"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x03",
+      "lang": "en",
+      "category": "build",
+      "task": "Set up TanStack Query so updating a todo invalidates the correct list and detail queries without refetching everything.",
+      "expectedSlugs": [
+        "accelint-tanstack-query-best-practices"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "build-x04",
+      "lang": "en",
+      "category": "build",
+      "task": "Design the public API surface for our invoicing module with stable types and clear boundaries so we don't break clients later.",
+      "expectedSlugs": [
+        "api-and-interface-design"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x05",
+      "lang": "en",
+      "category": "build",
+      "task": "We have a long-running Cobra CLI to build against our REST API; scaffold it from the OpenAPI spec with subcommands and JSON output.",
+      "expectedSlugs": [
+        "cli-creator"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x06",
+      "lang": "en",
+      "category": "build",
+      "task": "Implement a server-authoritative 2-player match in Godot 4 with MultiplayerSpawner and RPC calls.",
+      "expectedSlugs": [
+        "godot-multiplayer"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "build-x07",
+      "lang": "en",
+      "category": "build",
+      "task": "Set up a procedural tilemap with autotiling rules in Godot 4.3 for a top-down RPG level.",
+      "expectedSlugs": [
+        "godot-tilemap"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x08",
+      "lang": "en",
+      "category": "build",
+      "task": "Build a 2D pixel-art platformer in Phaser 4 with Arcade Physics collisions and coin pickups.",
+      "expectedSlugs": [
+        "phaser-arcade-physics"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x09",
+      "lang": "en",
+      "category": "build",
+      "task": "Create a LÖVE 11 game skeleton with a fixed timestep and pixel-perfect canvas scaling.",
+      "expectedSlugs": [
+        "love2d-core"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "build-x10",
+      "lang": "en",
+      "category": "build",
+      "task": "Build an Ebitengine v2 Go game with a title scene, input handling and a packaged binary.",
+      "expectedSlugs": [
+        "ebitengine-game"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x11",
+      "lang": "en",
+      "category": "build",
+      "task": "Scaffold an Expo app with file-based routing, an auth route group and a dynamic product route.",
+      "expectedSlugs": [
+        "expo-project-structure"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x12",
+      "lang": "en",
+      "category": "build",
+      "task": "Add a native Swift module to our Expo app that reads the battery level and expose it to JS.",
+      "expectedSlugs": [
+        "expo-module"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "build-x13",
+      "lang": "en",
+      "category": "build",
+      "task": "Move our existing web React checkout page into an Expo native app without losing the existing web build.",
+      "expectedSlugs": [
+        "expo-web-to-native"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x14",
+      "lang": "en",
+      "category": "build",
+      "task": "Our Flutter screen overflows on small phones; fix the Column layout with sensible constraints.",
+      "expectedSlugs": [
+        "flutter-fix-layout-issues"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x15",
+      "lang": "en",
+      "category": "build",
+      "task": "Implement manual JSON serialization (fromJson/toJson) for our Flutter Article model.",
+      "expectedSlugs": [
+        "flutter-implement-json-serialization"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "build-x16",
+      "lang": "en",
+      "category": "build",
+      "task": "Create a .NET 10 minimal API with endpoint filters, validation and integration tests in ASP.NET Core.",
+      "expectedSlugs": [
+        "aspnet-core"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x17",
+      "lang": "en",
+      "category": "build",
+      "task": "Write an AGENTS.md for our repository so coding agents understand conventions and how to run tests.",
+      "expectedSlugs": [
+        "accelint-onboard-agents"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x18",
+      "lang": "en",
+      "category": "build",
+      "task": "Build a Dart CLI that parses TOML config and returns proper exit codes.",
+      "expectedSlugs": [
+        "dart-build-cli-app"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "build-x19",
+      "lang": "en",
+      "category": "build",
+      "task": "Use Dart 3 sealed classes and switch expressions to model API states.",
+      "expectedSlugs": [
+        "dart-use-pattern-matching"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x20",
+      "lang": "en",
+      "category": "build",
+      "task": "Baue ein React-Formular mit Tailwind, Fokusführung und einer Fehlerzusammenfassung für Screenreader.",
+      "expectedSlugs": [
+        "frontend-ui-engineering"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x21",
+      "lang": "de",
+      "category": "build",
+      "task": "Implementiere einen Godot-4-Dialog mit Bedingungen und Verzweigungen im JSON-Format.",
+      "expectedSlugs": [
+        "dialogue-systems"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "build-x22",
+      "lang": "de",
+      "category": "build",
+      "task": "Erstelle eine Flutter-Seite mit LayoutBuilder, die sich auf Tablets und schmalen Handys gut anfühlt.",
+      "expectedSlugs": [
+        "flutter-build-responsive-layout"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x23",
+      "lang": "de",
+      "category": "build",
+      "task": "Migration unserer Expo-App von SDK 52 auf 54 inklusive Abhängigkeiten und Build-Fixes.",
+      "expectedSlugs": [
+        "expo-upgrade"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x24",
+      "lang": "de",
+      "category": "build",
+      "task": "Baue einen 8-Richtungen-Charaktercontroller in Godot 4 mit Beschleunigung und Slopes.",
+      "expectedSlugs": [
+        "godot-2d-movement"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "build-x25",
+      "lang": "de",
+      "category": "build",
+      "task": "Schreibe eine Spezifikation mit Akzeptanzkriterien, bevor wir das neue Feature implementieren.",
+      "expectedSlugs": [
+        "spec-driven-development"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "debug-x01",
+      "lang": "en",
+      "category": "debug",
+      "task": "Our Unity character's arms stretch and collapse at the shoulders after importing the rigged FBX from Blender; the mesh looks broken only when animated.",
+      "expectedSlugs": [
+        "avatar-rigging"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "debug-x02",
+      "lang": "en",
+      "category": "debug",
+      "task": "The skinned mesh in Godot stays in bind pose and the avatar configuration warns about an invalid bone mapping.",
+      "expectedSlugs": [
+        "avatar-rigging"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "debug-x03",
+      "lang": "en",
+      "category": "debug",
+      "task": "A Mixamo walk animation retargeted in three.js twists the character 90 degrees and the feet slide.",
+      "expectedSlugs": [
+        "avatar-rigging"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "debug-x04",
+      "lang": "en",
+      "category": "debug",
+      "task": "Flaky integration test that only fails on CI; help me find the root cause instead of just retrying.",
+      "expectedSlugs": [
+        "systematic-debugging"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "debug-x05",
+      "lang": "en",
+      "category": "debug",
+      "task": "Our production build breaks right after upgrading a dependency; walk through a reproducible root-cause investigation.",
+      "expectedSlugs": [
+        "debugging-and-error-recovery"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "debug-x06",
+      "lang": "en",
+      "category": "debug",
+      "task": "A subtle memory leak shows up only after hours of runtime; I need a systematic diagnosis.",
+      "expectedSlugs": [
+        "diagnosing-bugs"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "debug-x07",
+      "lang": "en",
+      "category": "debug",
+      "task": "Triage these 40 bug reports by severity vs priority and decide which go into the next sprint.",
+      "expectedSlugs": [
+        "bug-triage"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "debug-x08",
+      "lang": "en",
+      "category": "debug",
+      "task": "Turn this vague user complaint into a structured bug report with reproduction steps and environment details.",
+      "expectedSlugs": [
+        "bug-report"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "debug-x09",
+      "lang": "en",
+      "category": "debug",
+      "task": "Our PR checks are failing on GitHub but the same tests pass locally; diagnose and fix the CI failure.",
+      "expectedSlugs": [
+        "gh-fix-ci"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "debug-x10",
+      "lang": "en",
+      "category": "debug",
+      "task": "Our AKS cluster pods keep restarting; gather read-only evidence and find out why.",
+      "expectedSlugs": [
+        "aks-troubleshooting"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "debug-x11",
+      "lang": "en",
+      "category": "debug",
+      "task": "We need an emergency hotfix for a crash affecting all players right now; follow an emergency fix process.",
+      "expectedSlugs": [
+        "hotfix"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "debug-x12",
+      "lang": "en",
+      "category": "debug",
+      "task": "The Dart analyzer reports twenty issues across our Flutter project; fix them starting from runtime errors and lints.",
+      "expectedSlugs": [
+        "dart-fix-runtime-errors"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "debug-x13",
+      "lang": "de",
+      "category": "debug",
+      "task": "Der Fehler tritt nur in CI auf, nicht lokal – hilf mir, die Ursache systematisch einzugrenzen.",
+      "expectedSlugs": [
+        "systematic-debugging"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "debug-x14",
+      "lang": "de",
+      "category": "debug",
+      "task": "Unsere Unity-Charaktere verzerren beim Animieren: die Arme spießen am Gelenk und die Haut kollabiert.",
+      "expectedSlugs": [
+        "avatar-rigging"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "debug-x15",
+      "lang": "de",
+      "category": "debug",
+      "task": "Unser Multiplayer-Spiel hat einen Dupe-Bug in der Save-Logik; finde die Lücke und beschreibe die Behebung.",
+      "expectedSlugs": [
+        "security-audit-2"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "review-x01",
+      "lang": "en",
+      "category": "review",
+      "task": "Review this pull request for architecture, naming, testability and SOLID issues before we merge it.",
+      "expectedSlugs": [
+        "code-review-and-quality"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "review-x02",
+      "lang": "en",
+      "category": "review",
+      "task": "The latest commit is bloated; simplify the module and remove unnecessary abstractions without changing behavior.",
+      "expectedSlugs": [
+        "code-simplification"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "review-x03",
+      "lang": "en",
+      "category": "review",
+      "task": "Our landing page looks amateurish: critique the layout, typography and hierarchy and make it feel intentional.",
+      "expectedSlugs": [
+        "frontend-design-review"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "review-x04",
+      "lang": "en",
+      "category": "review",
+      "task": "Our Godot game drops to 22 FPS on low-end devices; profile where frame time goes and fix the hot spots.",
+      "expectedSlugs": [
+        "performance-optimization"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "review-x05",
+      "lang": "en",
+      "category": "review",
+      "task": "Optimize our Postgres queries and frontend rendering paths that make the dashboard slow for large accounts.",
+      "expectedSlugs": [
+        "performance-optimization-2"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "review-x06",
+      "lang": "en",
+      "category": "review",
+      "task": "Our AKS bill is 40 percent too high; find idle resources and right-size the cluster.",
+      "expectedSlugs": [
+        "aks-cost-optimization"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "review-x07",
+      "lang": "en",
+      "category": "review",
+      "task": "Analyze our Azure spend and recommend reservations and idle-resource cleanups.",
+      "expectedSlugs": [
+        "cost-optimization"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "review-x08",
+      "lang": "en",
+      "category": "review",
+      "task": "Security review of our multiplayer game: check save tampering, cheat vectors and network exploits.",
+      "expectedSlugs": [
+        "security-audit-2"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "review-x09",
+      "lang": "en",
+      "category": "review",
+      "task": "Audit our game assets against naming conventions, file size budgets and format standards.",
+      "expectedSlugs": [
+        "asset-audit"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "review-x10",
+      "lang": "en",
+      "category": "review",
+      "task": "Audit our game content: what was planned in the GDDs versus what is actually implemented.",
+      "expectedSlugs": [
+        "content-audit"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "review-x11",
+      "lang": "en",
+      "category": "review",
+      "task": "Scan our codebase for deepening opportunities and architecture problems and produce an HTML report.",
+      "expectedSlugs": [
+        "improve-codebase-architecture"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "review-x12",
+      "lang": "en",
+      "category": "review",
+      "task": "Review this design doc for completeness, contradictions and implementability.",
+      "expectedSlugs": [
+        "design-review"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "review-x13",
+      "lang": "en",
+      "category": "review",
+      "task": "Check all our GDDs for contradictions and dominant strategies across systems.",
+      "expectedSlugs": [
+        "review-all-gdds"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "review-x14",
+      "lang": "en",
+      "category": "review",
+      "task": "Our scientific figure looks noisy; run a render-then-verify QA pass on the matplotlib chart.",
+      "expectedSlugs": [
+        "alterlab-figure-qa"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "review-x15",
+      "lang": "en",
+      "category": "review",
+      "task": "Audit these TypeScript files for type safety and maintainability problems before we open the PR.",
+      "expectedSlugs": [
+        "accelint-ts-audit-all"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "review-x16",
+      "lang": "de",
+      "category": "review",
+      "task": "Prüfe diesen Pull Request auf Architektur, Lesbarkeit und Tests, bevor wir ihn mergen.",
+      "expectedSlugs": [
+        "code-review-and-quality"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "review-x17",
+      "lang": "de",
+      "category": "review",
+      "task": "Unsere Azure-Kosten sind stark gestiegen – analysiere die Ausgaben und schlage Einsparungen vor.",
+      "expectedSlugs": [
+        "cost-optimization"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "review-x18",
+      "lang": "de",
+      "category": "review",
+      "task": "Review our performance profiler output for Godot and Unity and tell us where the frames go.",
+      "expectedSlugs": [
+        "performance-optimization"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "test-x01",
+      "lang": "en",
+      "category": "test",
+      "task": "Write Playwright end-to-end tests for our checkout flow with reliable selectors and proper cleanup.",
+      "expectedSlugs": [
+        "playwright"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "test-x02",
+      "lang": "en",
+      "category": "test",
+      "task": "Convert these acceptance criteria into Playwright test cases and validate coverage.",
+      "expectedSlugs": [
+        "accelint-ac-to-playwright"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "test-x03",
+      "lang": "en",
+      "category": "test",
+      "task": "Our React component tests with Testing Library are brittle; refactor them to test user-visible behavior.",
+      "expectedSlugs": [
+        "accelint-react-testing"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "test-x04",
+      "lang": "en",
+      "category": "test",
+      "task": "Write Vitest unit tests for our TypeScript date helpers including edge cases and fake timers.",
+      "expectedSlugs": [
+        "accelint-ts-testing"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "test-x05",
+      "lang": "en",
+      "category": "test",
+      "task": "Test our Flutter widget with WidgetTester to verify rendering and tap interaction.",
+      "expectedSlugs": [
+        "flutter-add-widget-test"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "test-x06",
+      "lang": "en",
+      "category": "test",
+      "task": "Add unit tests and mocks for our Dart repository layer with package:mockito.",
+      "expectedSlugs": [
+        "dart-generate-test-mocks"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "test-x07",
+      "lang": "en",
+      "category": "test",
+      "task": "Set up coverage collection and an LCOV report for our Flutter package.",
+      "expectedSlugs": [
+        "dart-collect-coverage"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "test-x08",
+      "lang": "en",
+      "category": "test",
+      "task": "Find flaky tests from these CI logs and rank the most intermittent failures.",
+      "expectedSlugs": [
+        "test-flakiness"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "test-x09",
+      "lang": "en",
+      "category": "test",
+      "task": "Write a sprint QA plan classifying stories into logic, integration, visual and UI checks.",
+      "expectedSlugs": [
+        "qa-plan"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "test-x10",
+      "lang": "en",
+      "category": "test",
+      "task": "Plan a six-hour soak test for our game and tell me what to log for leaks and memory growth.",
+      "expectedSlugs": [
+        "soak-test"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "test-x11",
+      "lang": "en",
+      "category": "test",
+      "task": "Turn these playtest notes into a structured playtest report with findings and next steps.",
+      "expectedSlugs": [
+        "playtest-report"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "test-x12",
+      "lang": "en",
+      "category": "test",
+      "task": "Our team needs test strategy, test plan and QA sign-off for the upcoming release.",
+      "expectedSlugs": [
+        "team-qa"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "test-x13",
+      "lang": "en",
+      "category": "test",
+      "task": "Set up the test framework and CI workflow for a new Godot 4 project.",
+      "expectedSlugs": [
+        "test-setup"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "test-x14",
+      "lang": "en",
+      "category": "test",
+      "task": "Review our test evidence: are the assertions meaningful or are they only checking that elements exist?",
+      "expectedSlugs": [
+        "test-evidence-review"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "test-x15",
+      "lang": "en",
+      "category": "test",
+      "task": "Playtest this browser game through real inputs and verify the game state with screenshots.",
+      "expectedSlugs": [
+        "web-game-playtest"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "test-x16",
+      "lang": "en",
+      "category": "test",
+      "task": "Debug our Next.js app in a real Chrome browser via the DevTools protocol and capture console errors.",
+      "expectedSlugs": [
+        "browser-testing-with-devtools"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "test-x17",
+      "lang": "en",
+      "category": "test",
+      "task": "Use TDD red-green-refactor to guide the first test and implementation slice for a new feature.",
+      "expectedSlugs": [
+        "test-driven-development"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "test-x18",
+      "lang": "en",
+      "category": "test",
+      "task": "Schreibe Unit-Tests mit Vitest für unsere TypeScript-Utilities inklusive Mocks und Coverage.",
+      "expectedSlugs": [
+        "accelint-ts-testing"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "test-x19",
+      "lang": "de",
+      "category": "test",
+      "task": "Unsere Flutter-Widgets brauchen Widget-Tests für Rendering und Interaktion.",
+      "expectedSlugs": [
+        "flutter-add-widget-test"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "test-x20",
+      "lang": "de",
+      "category": "test",
+      "task": "Analysiere unsere CI-Logs: Welche Tests sind flaky und wie oft schlagen sie fehl?",
+      "expectedSlugs": [
+        "test-flakiness"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "test-x21",
+      "lang": "de",
+      "category": "test",
+      "task": "Erstelle einen QA-Plan für den nächsten Sprint inklusive Testumfang und Risiken.",
+      "expectedSlugs": [
+        "qa-plan"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "design-x01",
+      "lang": "en",
+      "category": "design",
+      "task": "Design a distinctive editorial portfolio site with an asymmetric grid, strong typography and scroll storytelling – avoid the template look.",
+      "expectedSlugs": [
+        "frontend-design"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x02",
+      "lang": "en",
+      "category": "design",
+      "task": "Critique this landing page's visual design and make it feel intentional rather than AI-generated.",
+      "expectedSlugs": [
+        "design-taste-frontend"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x03",
+      "lang": "en",
+      "category": "design",
+      "task": "Design the full UI/UX for a fleet management dashboard including navigation, tables and empty states.",
+      "expectedSlugs": [
+        "ui-ux-pro-max"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "design-x04",
+      "lang": "en",
+      "category": "design",
+      "task": "Build an accessible shadcn/ui and Tailwind styling layer for our app with consistent dark mode.",
+      "expectedSlugs": [
+        "ui-styling"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x05",
+      "lang": "en",
+      "category": "design",
+      "task": "Define a three-layer design token architecture and component specs for our design system.",
+      "expectedSlugs": [
+        "design-system-2"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x06",
+      "lang": "en",
+      "category": "design",
+      "task": "Create a reusable design system with tokens, component docs, responsive scales and accessibility notes.",
+      "expectedSlugs": [
+        "ui-design-system"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "design-x07",
+      "lang": "en",
+      "category": "design",
+      "task": "Create the brand voice, visual identity and messaging framework for our developer-tools startup.",
+      "expectedSlugs": [
+        "brand"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x08",
+      "lang": "en",
+      "category": "design",
+      "task": "Apply Anthropic's official brand colors and typography to this artifact.",
+      "expectedSlugs": [
+        "brand-guidelines"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x09",
+      "lang": "en",
+      "category": "design",
+      "task": "Design a multi-format campaign banner set for social media, ads and a website hero.",
+      "expectedSlugs": [
+        "banner-design"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "design-x10",
+      "lang": "en",
+      "category": "design",
+      "task": "Create a strategic HTML slide deck with Chart.js, design tokens and responsive layout.",
+      "expectedSlugs": [
+        "slides"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x11",
+      "lang": "en",
+      "category": "design",
+      "task": "Generate p5.js algorithmic art with seeded randomness and interactive parameters.",
+      "expectedSlugs": [
+        "algorithmic-art"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x12",
+      "lang": "en",
+      "category": "design",
+      "task": "Review our iOS navigation and controls against the Apple Human Interface Guidelines.",
+      "expectedSlugs": [
+        "apple-hig-expert"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "design-x13",
+      "lang": "en",
+      "category": "design",
+      "task": "Design the HUD and main menu flow for our space game so screens scale cleanly.",
+      "expectedSlugs": [
+        "game-ui-ux"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x14",
+      "lang": "en",
+      "category": "design",
+      "task": "Plan lighting, materials and particles to give our game a moody atmospheric look.",
+      "expectedSlugs": [
+        "game-visuals"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x15",
+      "lang": "en",
+      "category": "design",
+      "task": "Build a warehouse level for our stealth game: player metrics, sightlines, cover and encounter flow.",
+      "expectedSlugs": [
+        "level-design"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "design-x16",
+      "lang": "en",
+      "category": "design",
+      "task": "Design the audio bus layout and loudness targets for our game.",
+      "expectedSlugs": [
+        "audio-design"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x17",
+      "lang": "en",
+      "category": "design",
+      "task": "Author the Art Bible for our game before asset production starts.",
+      "expectedSlugs": [
+        "art-bible"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x18",
+      "lang": "en",
+      "category": "design",
+      "task": "Design a Roblox HUD with ScreenGui and UDim2 scaling for multiple devices.",
+      "expectedSlugs": [
+        "roblox-ui"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "design-x19",
+      "lang": "en",
+      "category": "design",
+      "task": "Set up design tokens and the theme for our Expo app with a consistent color palette.",
+      "expectedSlugs": [
+        "expo-design-system"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x20",
+      "lang": "en",
+      "category": "design",
+      "task": "Design QA this screen before handoff: spacing, typography, states and accessibility.",
+      "expectedSlugs": [
+        "design-qa"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x21",
+      "lang": "en",
+      "category": "design",
+      "task": "Run UX research for our onboarding: personas, journey map and a usability test plan.",
+      "expectedSlugs": [
+        "ux-researcher-designer"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "design-x22",
+      "lang": "en",
+      "category": "design",
+      "task": "Add game feel to our jump: screen shake, hit-stop and particles without making it unreadable.",
+      "expectedSlugs": [
+        "game-feel"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x23",
+      "lang": "de",
+      "category": "design",
+      "task": "Entwerfe eine unverwechselbare Landingpage für ein Architekturbüro mit starker Typografie.",
+      "expectedSlugs": [
+        "frontend-design"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x24",
+      "lang": "de",
+      "category": "design",
+      "task": "Bewerte die visuelle Gestaltung unserer SaaS-Startseite und mache sie eigenständiger.",
+      "expectedSlugs": [
+        "design-taste-frontend"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "design-x25",
+      "lang": "de",
+      "category": "design",
+      "task": "Erstelle ein Designsystem mit Tokens, Komponenten-Doku und responsiven Skalen.",
+      "expectedSlugs": [
+        "ui-design-system"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x26",
+      "lang": "de",
+      "category": "design",
+      "task": "Gestalte HUD und Menüführung für unser 2D-Spiel mit gut lesbaren Zuständen.",
+      "expectedSlugs": [
+        "game-ui-ux"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x01",
+      "lang": "en",
+      "category": "plan",
+      "task": "Turn this spec into an ordered task breakdown with milestones and verification steps before coding.",
+      "expectedSlugs": [
+        "writing-plans"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x02",
+      "lang": "en",
+      "category": "plan",
+      "task": "Break this product requirement into small implementation tasks with clear acceptance criteria.",
+      "expectedSlugs": [
+        "planning-and-task-breakdown"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x03",
+      "lang": "en",
+      "category": "plan",
+      "task": "We chose Postgres over MySQL; write an ADR documenting the context, options and consequences.",
+      "expectedSlugs": [
+        "architecture-decision"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "plan-x04",
+      "lang": "en",
+      "category": "plan",
+      "task": "Review our architecture docs for traceability from requirements to decisions.",
+      "expectedSlugs": [
+        "architecture-review"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x05",
+      "lang": "en",
+      "category": "plan",
+      "task": "Author the architecture blueprint for a new multiplayer game before code is written.",
+      "expectedSlugs": [
+        "create-architecture"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x06",
+      "lang": "en",
+      "category": "plan",
+      "task": "Run product discovery to validate our new onboarding idea before adding it to the roadmap.",
+      "expectedSlugs": [
+        "product-discovery"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "plan-x07",
+      "lang": "en",
+      "category": "plan",
+      "task": "Design Q4 OKRs and cascade them into team goals.",
+      "expectedSlugs": [
+        "product-strategist"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x08",
+      "lang": "en",
+      "category": "plan",
+      "task": "Prioritize this backlog with RICE and write user stories with acceptance criteria.",
+      "expectedSlugs": [
+        "product-manager-toolkit"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x09",
+      "lang": "en",
+      "category": "plan",
+      "task": "Run sprint analytics: forecast velocity, check sprint health and draft retro actions.",
+      "expectedSlugs": [
+        "scrum-master"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "plan-x10",
+      "lang": "en",
+      "category": "plan",
+      "task": "Create the next sprint plan from the current milestone, remaining work and team capacity.",
+      "expectedSlugs": [
+        "sprint-plan"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x11",
+      "lang": "en",
+      "category": "plan",
+      "task": "Write a roadmap narrative and release notes for stakeholders next quarter.",
+      "expectedSlugs": [
+        "roadmap-communicator"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x12",
+      "lang": "en",
+      "category": "plan",
+      "task": "Turn the current conversation into a spec and publish it to the issue tracker.",
+      "expectedSlugs": [
+        "to-spec"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "plan-x13",
+      "lang": "en",
+      "category": "plan",
+      "task": "Estimate the effort of these tasks using complexity, dependencies and team velocity.",
+      "expectedSlugs": [
+        "estimate"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x14",
+      "lang": "en",
+      "category": "plan",
+      "task": "Plan capacity for our support team with Erlang C and utilization targets.",
+      "expectedSlugs": [
+        "capacity-planner"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x15",
+      "lang": "en",
+      "category": "plan",
+      "task": "Evaluate direct versus partner channel economics and recommend a route to market.",
+      "expectedSlugs": [
+        "channel-economics"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "plan-x16",
+      "lang": "en",
+      "category": "plan",
+      "task": "Estimate Azure costs for a planned workload with resource-level pricing.",
+      "expectedSlugs": [
+        "cost-estimation"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x17",
+      "lang": "en",
+      "category": "plan",
+      "task": "Build a competitor teardown across pricing, reviews, hiring, SEO and UX.",
+      "expectedSlugs": [
+        "competitive-teardown"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x18",
+      "lang": "en",
+      "category": "plan",
+      "task": "Write SOPs and on-call runbooks for our operations team.",
+      "expectedSlugs": [
+        "knowledge-ops"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "plan-x19",
+      "lang": "en",
+      "category": "plan",
+      "task": "Analyze this meeting transcript for decisions, owners and action items.",
+      "expectedSlugs": [
+        "meeting-analyzer"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x20",
+      "lang": "en",
+      "category": "plan",
+      "task": "Write an ARCHITECTURE.md for this repository that documents the main modules and decisions.",
+      "expectedSlugs": [
+        "accelint-architecture-doc"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x21",
+      "lang": "de",
+      "category": "plan",
+      "task": "Zerlege das Feature in geordnete Aufgaben und Akzeptanzkriterien, bevor wir coden.",
+      "expectedSlugs": [
+        "planning-and-task-breakdown"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "plan-x22",
+      "lang": "de",
+      "category": "plan",
+      "task": "Schreibe ein ADR für unsere Entscheidung zwischen Monolith und Microservices.",
+      "expectedSlugs": [
+        "architecture-decision"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x23",
+      "lang": "de",
+      "category": "plan",
+      "task": "Erstelle den Sprintplan für den nächsten Meilenstein mit Risiken und Kapazität.",
+      "expectedSlugs": [
+        "sprint-plan"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x24",
+      "lang": "de",
+      "category": "plan",
+      "task": "Definiere messbare Quartals-OKRs für das Produktteam.",
+      "expectedSlugs": [
+        "product-strategist"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "research-x01",
+      "lang": "en",
+      "category": "research",
+      "task": "Estimate intracellular metabolic fluxes from steady-state 13C labeling data.",
+      "expectedSlugs": [
+        "13c-metabolic-flux"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x02",
+      "lang": "en",
+      "category": "research",
+      "task": "Look up precomputed AlphaGenome Atlas effects for a variant using the AlphaGenome workflow.",
+      "expectedSlugs": [
+        "alphagenome"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x03",
+      "lang": "en",
+      "category": "research",
+      "task": "Design and run a protein-small-molecule docking workflow with DiffDock.",
+      "expectedSlugs": [
+        "diffdock"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "research-x04",
+      "lang": "en",
+      "category": "research",
+      "task": "Query the PDB for experimental structures of this enzyme.",
+      "expectedSlugs": [
+        "alterlab-pdb"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x05",
+      "lang": "en",
+      "category": "research",
+      "task": "Access the AlphaFold DB of predicted structures for these proteins.",
+      "expectedSlugs": [
+        "alterlab-alphafold-db"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x06",
+      "lang": "en",
+      "category": "research",
+      "task": "Build a bulk RNA-seq pipeline with STAR or Salmon and featureCounts.",
+      "expectedSlugs": [
+        "bulk-rnaseq"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "research-x07",
+      "lang": "en",
+      "category": "research",
+      "task": "Run the CellProfiler pipeline on these microscopy images and summarize nuclei counts.",
+      "expectedSlugs": [
+        "cellprofiler"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x08",
+      "lang": "en",
+      "category": "research",
+      "task": "Query ClinVar for variants and their clinical significance.",
+      "expectedSlugs": [
+        "alterlab-clinvar"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x09",
+      "lang": "en",
+      "category": "research",
+      "task": "Use statsmodels for OLS regression with robust standard errors.",
+      "expectedSlugs": [
+        "alterlab-statsmodels"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "research-x10",
+      "lang": "en",
+      "category": "research",
+      "task": "Do Bayesian modeling with PyMC and check convergence with R-hat.",
+      "expectedSlugs": [
+        "alterlab-pymc"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x11",
+      "lang": "en",
+      "category": "research",
+      "task": "Run a discrete-event simulation of a warehouse queue with SimPy.",
+      "expectedSlugs": [
+        "alterlab-simpy"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x12",
+      "lang": "en",
+      "category": "research",
+      "task": "Perform exploratory data analysis on this scientific dataset with pandas.",
+      "expectedSlugs": [
+        "alterlab-eda"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "research-x13",
+      "lang": "en",
+      "category": "research",
+      "task": "Make a scientific schematic diagram for my paper without an API key.",
+      "expectedSlugs": [
+        "alterlab-scientific-schematics"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x14",
+      "lang": "en",
+      "category": "research",
+      "task": "Fine-tune a Hugging Face transformer for text classification on our labeled dataset.",
+      "expectedSlugs": [
+        "alterlab-transformers"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x15",
+      "lang": "en",
+      "category": "research",
+      "task": "Train a multi-objective optimization with NSGA-II using pymoo.",
+      "expectedSlugs": [
+        "alterlab-pymoo"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "research-x16",
+      "lang": "en",
+      "category": "research",
+      "task": "Query the GWAS Catalog for associations of this trait.",
+      "expectedSlugs": [
+        "alterlab-gwas"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x17",
+      "lang": "en",
+      "category": "research",
+      "task": "Search arXiv for recent preprints about LLM evaluation and retrieve abstracts.",
+      "expectedSlugs": [
+        "alterlab-arxiv"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x18",
+      "lang": "en",
+      "category": "research",
+      "task": "Manage citations and BibTeX for my manuscript before submission.",
+      "expectedSlugs": [
+        "citation-management"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "research-x19",
+      "lang": "en",
+      "category": "research",
+      "task": "Formulate evidence-bounded scientific hypotheses and experiments for this data.",
+      "expectedSlugs": [
+        "hypothesis-generation"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x20",
+      "lang": "en",
+      "category": "research",
+      "task": "Design an experiment before collecting data with proper controls and power analysis.",
+      "expectedSlugs": [
+        "experimental-design"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x21",
+      "lang": "en",
+      "category": "research",
+      "task": "Search scientific web content with Exa for recent work on this topic.",
+      "expectedSlugs": [
+        "exa-search"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "research-x22",
+      "lang": "en",
+      "category": "research",
+      "task": "Analyze astronomical observation data with Astropy.",
+      "expectedSlugs": [
+        "astropy"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x23",
+      "lang": "en",
+      "category": "research",
+      "task": "Use RDKit or datamol to compute molecular descriptors for this SMILES list.",
+      "expectedSlugs": [
+        "datamol"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x24",
+      "lang": "de",
+      "category": "research",
+      "task": "Werte unsere Umfrage mit explorativer Datenanalyse und geeigneten Hypothesentests aus.",
+      "expectedSlugs": [
+        "alterlab-statistical-analysis"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "research-x25",
+      "lang": "de",
+      "category": "research",
+      "task": "Erstelle ein wissenschaftliches Schema für das Paper ohne externe API.",
+      "expectedSlugs": [
+        "alterlab-scientific-schematics"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x26",
+      "lang": "de",
+      "category": "research",
+      "task": "Recherchiere in arXiv nach aktuellen Preprints zu diesem Thema.",
+      "expectedSlugs": [
+        "alterlab-arxiv"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x01",
+      "lang": "en",
+      "category": "write",
+      "task": "Improve our JSDoc and TypeScript API documentation so every exported function has clear examples.",
+      "expectedSlugs": [
+        "accelint-ts-documentation"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x02",
+      "lang": "en",
+      "category": "write",
+      "task": "Rewrite this paragraph to be tighter and more natural, removing AI-sounding phrasing.",
+      "expectedSlugs": [
+        "accelint-english-manager"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x03",
+      "lang": "en",
+      "category": "write",
+      "task": "Humanize this AI-generated product announcement while keeping the facts unchanged.",
+      "expectedSlugs": [
+        "humanizer"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "write-x04",
+      "lang": "en",
+      "category": "write",
+      "task": "Audit and revise this SKILL.md guidance so the behavior rules are unambiguous.",
+      "expectedSlugs": [
+        "accelint-skill-prose"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x05",
+      "lang": "en",
+      "category": "write",
+      "task": "Write a skill file that teaches an agent how to run our deployment checklist.",
+      "expectedSlugs": [
+        "writing-skills"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x06",
+      "lang": "en",
+      "category": "write",
+      "task": "Draft a complete documentation site structure: quick start, guides and reference.",
+      "expectedSlugs": [
+        "perfect-docs"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "write-x07",
+      "lang": "en",
+      "category": "write",
+      "task": "Write documentation and ADRs for our service and detect drift from the code.",
+      "expectedSlugs": [
+        "documentation-and-adrs"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x08",
+      "lang": "en",
+      "category": "write",
+      "task": "Draft a scientific manuscript section with explicit claims and evidence references.",
+      "expectedSlugs": [
+        "scientific-writing"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x09",
+      "lang": "en",
+      "category": "write",
+      "task": "Create a Markdown document with Mermaid diagrams explaining a scientific workflow.",
+      "expectedSlugs": [
+        "markdown-mermaid-writing"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "write-x10",
+      "lang": "en",
+      "category": "write",
+      "task": "Write an internal announcement about our reorg and a tool rollout.",
+      "expectedSlugs": [
+        "internal-comms-2"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x11",
+      "lang": "en",
+      "category": "write",
+      "task": "Write player-facing patch notes from this git history.",
+      "expectedSlugs": [
+        "patch-notes"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x12",
+      "lang": "en",
+      "category": "write",
+      "task": "Generate a structured changelog categorized by features, fixes and breaking changes.",
+      "expectedSlugs": [
+        "wiki-changelog"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "write-x13",
+      "lang": "en",
+      "category": "write",
+      "task": "Write Dart /// API documentation for these public classes.",
+      "expectedSlugs": [
+        "dart-write-documentation"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x14",
+      "lang": "en",
+      "category": "write",
+      "task": "Write the GDD and feature index for our game.",
+      "expectedSlugs": [
+        "game-docs"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x15",
+      "lang": "en",
+      "category": "write",
+      "task": "Turn my raw notes into an essay with a clear structure and natural voice.",
+      "expectedSlugs": [
+        "writing-shape"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "write-x16",
+      "lang": "en",
+      "category": "write",
+      "task": "Create an llms.txt and llms-full.txt file for our documentation site.",
+      "expectedSlugs": [
+        "wiki-llms-txt"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x17",
+      "lang": "en",
+      "category": "write",
+      "task": "Convert this web page to clean Markdown with Defuddle.",
+      "expectedSlugs": [
+        "defuddle"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x18",
+      "lang": "de",
+      "category": "write",
+      "task": "Schreibe eine verständliche README für unser Projekt mit Installation und Nutzung.",
+      "expectedSlugs": [
+        "accelint-readme-writer"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "write-x19",
+      "lang": "de",
+      "category": "write",
+      "task": "Überarbeite diesen Text, damit er natürlicher klingt und nicht wie von einer KI.",
+      "expectedSlugs": [
+        "humanizer"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x20",
+      "lang": "de",
+      "category": "write",
+      "task": "Formuliere eine interne Ankündigung zum Tool-Rollout für alle Teams.",
+      "expectedSlugs": [
+        "internal-comms-2"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x21",
+      "lang": "de",
+      "category": "write",
+      "task": "Schreibe die API-Dokumentation für unsere Dart-Klassen im ///-Stil.",
+      "expectedSlugs": [
+        "dart-write-documentation"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x01",
+      "lang": "en",
+      "category": "market",
+      "task": "Audit our SEO: why did organic traffic drop after the site migration?",
+      "expectedSlugs": [
+        "seo-audit"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x02",
+      "lang": "en",
+      "category": "market",
+      "task": "Rewrite our homepage copy to be sharper and more conversion-focused.",
+      "expectedSlugs": [
+        "copywriting"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x03",
+      "lang": "en",
+      "category": "market",
+      "task": "Edit our existing landing page copy: tighten the sentences and proofread them.",
+      "expectedSlugs": [
+        "copy-editing"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x04",
+      "lang": "en",
+      "category": "market",
+      "task": "Our signup page converts poorly; find friction and run a CRO analysis.",
+      "expectedSlugs": [
+        "cro"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x05",
+      "lang": "en",
+      "category": "market",
+      "task": "Plan an A/B test for our new pricing page with hypothesis, sample size and success metric.",
+      "expectedSlugs": [
+        "ab-testing"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x06",
+      "lang": "en",
+      "category": "market",
+      "task": "Plan paid campaigns on Google and LinkedIn with budget allocation and targeting.",
+      "expectedSlugs": [
+        "ads"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x07",
+      "lang": "en",
+      "category": "market",
+      "task": "Write ten ad hooks and judge which creative is most likely to perform.",
+      "expectedSlugs": [
+        "ad-creative"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x08",
+      "lang": "en",
+      "category": "market",
+      "task": "Design an automated onboarding email sequence for new trial users.",
+      "expectedSlugs": [
+        "emails"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x09",
+      "lang": "en",
+      "category": "market",
+      "task": "Create a cold outbound email sequence for our DevTools startup with a relevant opener.",
+      "expectedSlugs": [
+        "cold-email"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x10",
+      "lang": "en",
+      "category": "market",
+      "task": "Plan our content strategy for next quarter: which topics and pieces to prioritize.",
+      "expectedSlugs": [
+        "content-strategy"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x11",
+      "lang": "en",
+      "category": "market",
+      "task": "Build dated competitor profiles including pricing and positioning.",
+      "expectedSlugs": [
+        "competitor-profiling"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x12",
+      "lang": "en",
+      "category": "market",
+      "task": "Create X versus Y comparison and alternative pages for our product.",
+      "expectedSlugs": [
+        "competitors"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x13",
+      "lang": "en",
+      "category": "market",
+      "task": "Plan a product launch with readiness checklist and channel plan.",
+      "expectedSlugs": [
+        "launch"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x14",
+      "lang": "en",
+      "category": "market",
+      "task": "Write a full go-to-market plan for a new B2B SaaS product.",
+      "expectedSlugs": [
+        "marketing-plan"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x15",
+      "lang": "en",
+      "category": "market",
+      "task": "Brainstorm growth tactics for our developer tool.",
+      "expectedSlugs": [
+        "marketing-ideas"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x16",
+      "lang": "en",
+      "category": "market",
+      "task": "Review our pricing and packaging strategy for usage-based billing.",
+      "expectedSlugs": [
+        "pricing"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x17",
+      "lang": "en",
+      "category": "market",
+      "task": "Reduce churn: analyze why customers cancel and design retention plays.",
+      "expectedSlugs": [
+        "churn-prevention"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x18",
+      "lang": "en",
+      "category": "market",
+      "task": "Improve onboarding activation: why do new users drop off in the first week?",
+      "expectedSlugs": [
+        "onboarding"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x19",
+      "lang": "en",
+      "category": "market",
+      "task": "Design an in-app paywall and upgrade screen for our mobile app.",
+      "expectedSlugs": [
+        "paywalls"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x20",
+      "lang": "en",
+      "category": "market",
+      "task": "Improve our popups and exit-intent offers with a CRO review.",
+      "expectedSlugs": [
+        "popups"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x21",
+      "lang": "en",
+      "category": "market",
+      "task": "Plan a referral and affiliate program for our SaaS.",
+      "expectedSlugs": [
+        "referrals"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x22",
+      "lang": "en",
+      "category": "market",
+      "task": "Create a 30-day social content calendar for LinkedIn and X.",
+      "expectedSlugs": [
+        "social"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x23",
+      "lang": "en",
+      "category": "market",
+      "task": "Plan an SMS and WhatsApp marketing campaign with opt-in flow.",
+      "expectedSlugs": [
+        "sms"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x24",
+      "lang": "en",
+      "category": "market",
+      "task": "Plan a product explainer video using AI tools and code.",
+      "expectedSlugs": [
+        "video"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x25",
+      "lang": "en",
+      "category": "market",
+      "task": "Add and validate JSON-LD schema markup for our documentation pages.",
+      "expectedSlugs": [
+        "schema"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x26",
+      "lang": "en",
+      "category": "market",
+      "task": "Restructure our site architecture and internal linking for better crawlability.",
+      "expectedSlugs": [
+        "site-architecture"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x27",
+      "lang": "en",
+      "category": "market",
+      "task": "Plan programmatic SEO pages generated from templates and data.",
+      "expectedSlugs": [
+        "programmatic-seo"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x28",
+      "lang": "en",
+      "category": "market",
+      "task": "Build backlinks and get cited in AI answers for our product.",
+      "expectedSlugs": [
+        "link-building"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x29",
+      "lang": "en",
+      "category": "market",
+      "task": "Optimize our content to get cited in ChatGPT and Perplexity answers.",
+      "expectedSlugs": [
+        "ai-seo"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x30",
+      "lang": "en",
+      "category": "market",
+      "task": "Audit our App Store listing and improve keyword ranking.",
+      "expectedSlugs": [
+        "aso"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x31",
+      "lang": "en",
+      "category": "market",
+      "task": "Set up conversion tracking and attribution across our ads.",
+      "expectedSlugs": [
+        "conversion-tracking"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x32",
+      "lang": "en",
+      "category": "market",
+      "task": "Plan a lead magnet and free tool strategy for our newsletter.",
+      "expectedSlugs": [
+        "lead-magnets"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x33",
+      "lang": "en",
+      "category": "market",
+      "task": "Plan creator and influencer partnerships for our launch.",
+      "expectedSlugs": [
+        "influencer-marketing"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x34",
+      "lang": "en",
+      "category": "market",
+      "task": "Write a press release and pitch reporters about our funding round.",
+      "expectedSlugs": [
+        "public-relations"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x35",
+      "lang": "en",
+      "category": "market",
+      "task": "Design revenue operations: lead routing, handoffs and lifecycle stages.",
+      "expectedSlugs": [
+        "revops"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x36",
+      "lang": "en",
+      "category": "market",
+      "task": "Create sales collateral and a one-page champion brief for our product.",
+      "expectedSlugs": [
+        "sales-enablement"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x37",
+      "lang": "en",
+      "category": "market",
+      "task": "Improve our signup flow CRO and reduce form abandonment.",
+      "expectedSlugs": [
+        "signup"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x38",
+      "lang": "en",
+      "category": "market",
+      "task": "Research customer interviews and synthesize the main insights.",
+      "expectedSlugs": [
+        "customer-research"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x39",
+      "lang": "en",
+      "category": "market",
+      "task": "Submit our startup to relevant directories and review sites.",
+      "expectedSlugs": [
+        "directory-submissions"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x40",
+      "lang": "en",
+      "category": "market",
+      "task": "Reverse-engineer how our competitor grew and what to copy.",
+      "expectedSlugs": [
+        "reverse-engineer-marketing"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x41",
+      "lang": "de",
+      "category": "market",
+      "task": "Analysiere unsere Website mit einem SEO-Audit und erkläre den Traffic-Einbruch.",
+      "expectedSlugs": [
+        "seo-audit"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x42",
+      "lang": "de",
+      "category": "market",
+      "task": "Schreibe überzeugenden Copy für unsere neue Pricing-Seite.",
+      "expectedSlugs": [
+        "copywriting"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x43",
+      "lang": "de",
+      "category": "market",
+      "task": "Plane eine A/B-Test-Strategie für unsere Landingpage mit Erfolgsmetrik.",
+      "expectedSlugs": [
+        "ab-testing"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x44",
+      "lang": "de",
+      "category": "market",
+      "task": "Entwickle einen Marketingplan für den Produktlaunch.",
+      "expectedSlugs": [
+        "marketing-plan"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x45",
+      "lang": "de",
+      "category": "market",
+      "task": "Verbessere die Conversion-Rate unseres Signup-Flows.",
+      "expectedSlugs": [
+        "signup"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x46",
+      "lang": "de",
+      "category": "market",
+      "task": "Erstelle einen Redaktionsplan für die nächsten drei Monate.",
+      "expectedSlugs": [
+        "content-strategy"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "business-x01",
+      "lang": "en",
+      "category": "business",
+      "task": "Analyze our financial statements and build a DCF valuation with a sensitivity table.",
+      "expectedSlugs": [
+        "financial-analyst"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "business-x02",
+      "lang": "en",
+      "category": "business",
+      "task": "Coach us on SaaS metrics: ARR, churn and net revenue retention are trending poorly.",
+      "expectedSlugs": [
+        "saas-metrics-coach"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "business-x03",
+      "lang": "en",
+      "category": "business",
+      "task": "Build a bookings and NRR forecast with commit, best-case and worst-case scenarios.",
+      "expectedSlugs": [
+        "commercial-forecaster"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "business-x04",
+      "lang": "en",
+      "category": "business",
+      "task": "Write a discount matrix and approval thresholds for our sales team.",
+      "expectedSlugs": [
+        "commercial-policy"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "business-x05",
+      "lang": "en",
+      "category": "business",
+      "task": "Review this deal before closing: discount beyond quota and contract redlines.",
+      "expectedSlugs": [
+        "deal-desk"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "business-x06",
+      "lang": "en",
+      "category": "business",
+      "task": "Parse this RFP and map requirements to our product capabilities.",
+      "expectedSlugs": [
+        "rfp-responder"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "business-x07",
+      "lang": "en",
+      "category": "business",
+      "task": "Cut SaaS spend: audit our software subscriptions and suppliers.",
+      "expectedSlugs": [
+        "procurement-optimizer"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "business-x08",
+      "lang": "en",
+      "category": "business",
+      "task": "Score our vendors with scorecards and SLA compliance reviews.",
+      "expectedSlugs": [
+        "vendor-management"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "business-x09",
+      "lang": "en",
+      "category": "business",
+      "task": "Document our procurement process end to end.",
+      "expectedSlugs": [
+        "process-mapper"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "business-x10",
+      "lang": "en",
+      "category": "business",
+      "task": "Decide whether this equipment purchase is worth it given cash flow constraints.",
+      "expectedSlugs": [
+        "business-investment-advisor"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "business-x11",
+      "lang": "en",
+      "category": "business",
+      "task": "Evaluate this private syndication deal as a passive investor.",
+      "expectedSlugs": [
+        "passive-deal-screener"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "business-x12",
+      "lang": "en",
+      "category": "business",
+      "task": "Administer our Atlassian org: users, groups, permissions and SSO.",
+      "expectedSlugs": [
+        "atlassian-admin"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "business-x13",
+      "lang": "en",
+      "category": "business",
+      "task": "Generate audience-tailored onboarding guides for our repository.",
+      "expectedSlugs": [
+        "wiki-onboarding"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "business-x14",
+      "lang": "de",
+      "category": "business",
+      "task": "Analysiere unsere Finanzzahlen und bewerte das Unternehmen mit einem DCF.",
+      "expectedSlugs": [
+        "financial-analyst"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "business-x15",
+      "lang": "de",
+      "category": "business",
+      "task": "Erstelle ein Discount-Regelwerk mit Genehmigungsgrenzen für den Vertrieb.",
+      "expectedSlugs": [
+        "commercial-policy"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "business-x16",
+      "lang": "de",
+      "category": "business",
+      "task": "Bewerte diesen Partnervertrag und empfehle eine Partnerschaftsstufe.",
+      "expectedSlugs": [
+        "partnerships-architect"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "business-x17",
+      "lang": "de",
+      "category": "business",
+      "task": "Erstelle einen Forecast für ARR und NRR mit Best- und Worst-Case.",
+      "expectedSlugs": [
+        "commercial-forecaster"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "deploy-x01",
+      "lang": "en",
+      "category": "deploy",
+      "task": "Configure a production-ready AKS cluster with node pools, networking and autoscaling.",
+      "expectedSlugs": [
+        "azure-kubernetes"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "deploy-x02",
+      "lang": "en",
+      "category": "deploy",
+      "task": "Prepare an azd-based Azure project for deployment with IaC and config.",
+      "expectedSlugs": [
+        "azure-prepare"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "deploy-x03",
+      "lang": "en",
+      "category": "deploy",
+      "task": "Deploy our prepared app to Azure App Service with the correct startup command.",
+      "expectedSlugs": [
+        "azure-appservice-deploy"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "deploy-x04",
+      "lang": "en",
+      "category": "deploy",
+      "task": "Validate our Azure deployment readiness before shipping to production.",
+      "expectedSlugs": [
+        "azure-validate"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "deploy-x05",
+      "lang": "en",
+      "category": "deploy",
+      "task": "Deploy our Next.js app to Cloudflare and configure routing and environment.",
+      "expectedSlugs": [
+        "cloudflare-deploy"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "deploy-x06",
+      "lang": "en",
+      "category": "deploy",
+      "task": "Bootstrap a Cloudflare Workers app with local dev and request handling.",
+      "expectedSlugs": [
+        "cloudflare-app-bootstrap"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "deploy-x07",
+      "lang": "en",
+      "category": "deploy",
+      "task": "Set up the Cloudflare CLI to manage our zones and KV namespaces.",
+      "expectedSlugs": [
+        "cf-cli"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "deploy-x08",
+      "lang": "en",
+      "category": "deploy",
+      "task": "Configure Cloudflare One for zero trust access to internal apps.",
+      "expectedSlugs": [
+        "cloudflare-one"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "deploy-x09",
+      "lang": "en",
+      "category": "deploy",
+      "task": "Deploy Expo app updates over the air with EAS Update.",
+      "expectedSlugs": [
+        "eas-update"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "deploy-x10",
+      "lang": "en",
+      "category": "deploy",
+      "task": "Set up EAS Workflows YAML for CI/CD builds and app store submissions.",
+      "expectedSlugs": [
+        "eas-workflows"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "deploy-x11",
+      "lang": "en",
+      "category": "deploy",
+      "task": "Instrument our browser app with the Application Insights JavaScript SDK.",
+      "expectedSlugs": [
+        "applicationinsights-web-ts"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "deploy-x12",
+      "lang": "en",
+      "category": "deploy",
+      "task": "Set up CI/CD pipeline automation for our web app with tests and deployments.",
+      "expectedSlugs": [
+        "ci-cd-and-automation"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "deploy-x13",
+      "lang": "en",
+      "category": "deploy",
+      "task": "Write a Kusto query to parse and aggregate application logs for error rates.",
+      "expectedSlugs": [
+        "kql"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "deploy-x14",
+      "lang": "en",
+      "category": "deploy",
+      "task": "Debug an Azure production issue using AppLens and Azure Monitor.",
+      "expectedSlugs": [
+        "azure-diagnostics"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "deploy-x15",
+      "lang": "en",
+      "category": "deploy",
+      "task": "Assess our Azure application's reliability posture and configuration gaps.",
+      "expectedSlugs": [
+        "azure-reliability"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "deploy-x16",
+      "lang": "en",
+      "category": "deploy",
+      "task": "Deploy a game to Steam with SteamPipe depots and app configuration.",
+      "expectedSlugs": [
+        "steam-publish"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "deploy-x17",
+      "lang": "de",
+      "category": "deploy",
+      "task": "Richte eine Cloudflare-Workers-App mit lokalem Dev-Server und Router ein.",
+      "expectedSlugs": [
+        "cloudflare-app-bootstrap"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "deploy-x18",
+      "lang": "de",
+      "category": "deploy",
+      "task": "Konfiguriere das Deployment unserer Azure-Web-App mit App Service.",
+      "expectedSlugs": [
+        "azure-appservice-deploy"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "deploy-x19",
+      "lang": "de",
+      "category": "deploy",
+      "task": "Unsere Azure-App hat ein Produktionsproblem; debugge es mit Azure Monitor und AppLens.",
+      "expectedSlugs": [
+        "azure-diagnostics"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "deploy-x20",
+      "lang": "de",
+      "category": "deploy",
+      "task": "Richte eine CI/CD-Pipeline mit Tests und automatischem Deployment ein.",
+      "expectedSlugs": [
+        "ci-cd-and-automation"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x01",
+      "lang": "en",
+      "category": "secure",
+      "task": "Audit our S3 bucket permissions for public access and overbroad policies.",
+      "expectedSlugs": [
+        "auditing-aws-s3-bucket-permissions"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x02",
+      "lang": "en",
+      "category": "secure",
+      "task": "Harden our Dockerfiles and container runtime before the production launch.",
+      "expectedSlugs": [
+        "hardening-docker-containers-for-production"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x03",
+      "lang": "en",
+      "category": "secure",
+      "task": "Harden the Docker daemon configuration on our hosts.",
+      "expectedSlugs": [
+        "hardening-docker-daemon-configuration"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "secure-x04",
+      "lang": "en",
+      "category": "secure",
+      "task": "Configure an OAuth 2.0 authorization flow with PKCE for our web app.",
+      "expectedSlugs": [
+        "configuring-oauth2-authorization-flow"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x05",
+      "lang": "en",
+      "category": "secure",
+      "task": "Implement API key generation and rotation security controls.",
+      "expectedSlugs": [
+        "implementing-api-key-security-controls"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x06",
+      "lang": "en",
+      "category": "secure",
+      "task": "Configure Vault dynamic secrets for Postgres credentials.",
+      "expectedSlugs": [
+        "implementing-hashicorp-vault-dynamic-secrets"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "secure-x07",
+      "lang": "en",
+      "category": "secure",
+      "task": "Scan our repo with gitleaks to detect committed secrets.",
+      "expectedSlugs": [
+        "implementing-secret-scanning-with-gitleaks"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x08",
+      "lang": "en",
+      "category": "secure",
+      "task": "Audit our Kubernetes RBAC for overprivileged roles and permissions.",
+      "expectedSlugs": [
+        "auditing-kubernetes-cluster-rbac"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x09",
+      "lang": "en",
+      "category": "secure",
+      "task": "Configure Kubernetes network policies with Calico for namespace isolation.",
+      "expectedSlugs": [
+        "implementing-kubernetes-network-policy-with-calico"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "secure-x10",
+      "lang": "en",
+      "category": "secure",
+      "task": "Deploy Wazuh for endpoint detection and monitoring.",
+      "expectedSlugs": [
+        "implementing-endpoint-detection-with-wazuh"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x11",
+      "lang": "en",
+      "category": "secure",
+      "task": "Investigate a phishing email incident and contain the affected accounts.",
+      "expectedSlugs": [
+        "investigating-phishing-email-incident"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x12",
+      "lang": "en",
+      "category": "secure",
+      "task": "Analyze this RAM dump with Volatility3 for malicious processes.",
+      "expectedSlugs": [
+        "performing-memory-forensics-with-volatility3"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "secure-x13",
+      "lang": "en",
+      "category": "secure",
+      "task": "Investigate a suspicious pcap with Wireshark and produce findings.",
+      "expectedSlugs": [
+        "performing-network-forensics-with-wireshark"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x14",
+      "lang": "en",
+      "category": "secure",
+      "task": "Audit our HTTP security headers: CSP, HSTS and X-Frame-Options.",
+      "expectedSlugs": [
+        "performing-security-headers-audit"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x15",
+      "lang": "en",
+      "category": "secure",
+      "task": "Implement technical and organizational GDPR controls for our application.",
+      "expectedSlugs": [
+        "implementing-gdpr-data-protection-controls"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "secure-x16",
+      "lang": "en",
+      "category": "secure",
+      "task": "Audit our MCP servers for tool poisoning and shadowing risks.",
+      "expectedSlugs": [
+        "auditing-mcp-servers-for-tool-poisoning"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x17",
+      "lang": "en",
+      "category": "secure",
+      "task": "Generate an SBOM and analyze supply chain vulnerabilities.",
+      "expectedSlugs": [
+        "analyzing-sbom-for-supply-chain-vulnerabilities"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x18",
+      "lang": "en",
+      "category": "secure",
+      "task": "Implement mTLS for service-to-service zero trust communication.",
+      "expectedSlugs": [
+        "implementing-mtls-for-zero-trust-services"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "secure-x19",
+      "lang": "en",
+      "category": "secure",
+      "task": "Deploy FIDO2/WebAuthn passwordless authentication for our users.",
+      "expectedSlugs": [
+        "implementing-passwordless-authentication-with-fido2"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x20",
+      "lang": "en",
+      "category": "secure",
+      "task": "Implement PCI DSS controls for our payment data handling.",
+      "expectedSlugs": [
+        "implementing-pci-dss-compliance-controls"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x21",
+      "lang": "en",
+      "category": "secure",
+      "task": "Perform a privacy impact assessment for our new analytics feature.",
+      "expectedSlugs": [
+        "performing-privacy-impact-assessment"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "secure-x22",
+      "lang": "en",
+      "category": "secure",
+      "task": "Run continuous LLM red teaming in CI with Promptfoo and DeepTeam.",
+      "expectedSlugs": [
+        "continuous-llm-red-teaming-with-promptfoo"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x23",
+      "lang": "en",
+      "category": "secure",
+      "task": "Implement threat modeling with MITRE ATT&CK for our SaaS.",
+      "expectedSlugs": [
+        "implementing-threat-modeling-with-mitre-attack"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x24",
+      "lang": "de",
+      "category": "secure",
+      "task": "Prüfe unsere AWS-IAM-Berechtigungen und setze Permission Boundaries.",
+      "expectedSlugs": [
+        "implementing-aws-iam-permission-boundaries"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "secure-x25",
+      "lang": "de",
+      "category": "secure",
+      "task": "Härte unseren Docker-Daemon auf den Produktionshosts.",
+      "expectedSlugs": [
+        "hardening-docker-daemon-configuration"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x26",
+      "lang": "de",
+      "category": "secure",
+      "task": "Implementiere technische und organisatorische DSGVO-Massnahmen für unsere App.",
+      "expectedSlugs": [
+        "implementing-gdpr-data-protection-controls"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x27",
+      "lang": "de",
+      "category": "secure",
+      "task": "Analysiere einen Phishing-Vorfall und leite Sofortmaßnahmen ein.",
+      "expectedSlugs": [
+        "conducting-phishing-incident-response"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "ai-x01",
+      "lang": "en",
+      "category": "ai",
+      "task": "Build an MCP server exposing GitHub tools to Claude with resources and tools.",
+      "expectedSlugs": [
+        "mcp-builder"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "ai-x02",
+      "lang": "en",
+      "category": "ai",
+      "task": "Design a repeatable evaluation suite for our agent skill with test cases and graders.",
+      "expectedSlugs": [
+        "accelint-eval-architect"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "ai-x03",
+      "lang": "en",
+      "category": "ai",
+      "task": "Rewrite this system prompt so it's shorter and follows the output format rules.",
+      "expectedSlugs": [
+        "accelint-prompt-manager"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "ai-x04",
+      "lang": "en",
+      "category": "ai",
+      "task": "Build a Claude API streaming chat app with tool use.",
+      "expectedSlugs": [
+        "claude-api"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "ai-x05",
+      "lang": "en",
+      "category": "ai",
+      "task": "What's the correct OpenAI Responses API payload for function calling? Use official docs.",
+      "expectedSlugs": [
+        "openai-docs"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "ai-x06",
+      "lang": "en",
+      "category": "ai",
+      "task": "Build a ChatGPT app using the Apps SDK and its widget components.",
+      "expectedSlugs": [
+        "chatgpt-apps"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "ai-x07",
+      "lang": "en",
+      "category": "ai",
+      "task": "Create an evaluation suite for Microsoft 365 declarative agents.",
+      "expectedSlugs": [
+        "m365-agent-evaluator"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "ai-x08",
+      "lang": "en",
+      "category": "ai",
+      "task": "Create a skill file and measure its performance across test tasks.",
+      "expectedSlugs": [
+        "skill-creator"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "ai-x09",
+      "lang": "en",
+      "category": "ai",
+      "task": "Build an animated pet skill package for Codex.",
+      "expectedSlugs": [
+        "hatch-pet"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "ai-x10",
+      "lang": "en",
+      "category": "ai",
+      "task": "Use Azure AI Search and Document Intelligence for document grounding.",
+      "expectedSlugs": [
+        "azure-ai"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "ai-x11",
+      "lang": "en",
+      "category": "ai",
+      "task": "Set up Azure API Management as an AI gateway for models and MCP tools.",
+      "expectedSlugs": [
+        "azure-aigateway"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "ai-x12",
+      "lang": "en",
+      "category": "ai",
+      "task": "Build a Cloudflare Agents SDK app with tools and persistent state.",
+      "expectedSlugs": [
+        "agents-sdk"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "ai-x13",
+      "lang": "en",
+      "category": "ai",
+      "task": "Generate voiceover audio from this script with text-to-speech.",
+      "expectedSlugs": [
+        "speech"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "ai-x14",
+      "lang": "en",
+      "category": "ai",
+      "task": "Transcribe this podcast recording with speaker diarization.",
+      "expectedSlugs": [
+        "transcribe"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "ai-x15",
+      "lang": "en",
+      "category": "ai",
+      "task": "Build a GitHub Copilot SDK app with a custom tool.",
+      "expectedSlugs": [
+        "copilot-sdk"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "ai-x16",
+      "lang": "en",
+      "category": "ai",
+      "task": "Generate an llms.txt for our documentation site.",
+      "expectedSlugs": [
+        "wiki-llms-txt"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "ai-x17",
+      "lang": "de",
+      "category": "ai",
+      "task": "Baue einen MCP-Server, der unsere Tickets als Tools bereitstellt.",
+      "expectedSlugs": [
+        "mcp-builder"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "ai-x18",
+      "lang": "de",
+      "category": "ai",
+      "task": "Erstelle einen Evaluationsplan für unseren Agenten mit Testfällen und Bewertung.",
+      "expectedSlugs": [
+        "accelint-eval-architect"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "ai-x19",
+      "lang": "de",
+      "category": "ai",
+      "task": "Formuliere diesen Prompt klarer und ausführbar mit Kontext und Ausgaberegeln.",
+      "expectedSlugs": [
+        "accelint-prompt-manager"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "ai-x20",
+      "lang": "de",
+      "category": "ai",
+      "task": "Erzeuge eine Sprachaufnahme aus diesem Skript.",
+      "expectedSlugs": [
+        "speech"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x01",
+      "lang": "en",
+      "category": "data",
+      "task": "Use Polars lazy expressions for a large CSV aggregation without loading everything into pandas.",
+      "expectedSlugs": [
+        "alterlab-polars"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x02",
+      "lang": "en",
+      "category": "data",
+      "task": "Query ChEMBL for binding affinities of this compound.",
+      "expectedSlugs": [
+        "alterlab-chembl"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x03",
+      "lang": "en",
+      "category": "data",
+      "task": "Query PubChem for properties of these molecules.",
+      "expectedSlugs": [
+        "alterlab-pubchem"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "data-x04",
+      "lang": "en",
+      "category": "data",
+      "task": "Read and write Flow Cytometry Standard files.",
+      "expectedSlugs": [
+        "flowio"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x05",
+      "lang": "en",
+      "category": "data",
+      "task": "Analyze flow cytometry data with FlowKit and apply gating.",
+      "expectedSlugs": [
+        "flowkit"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x06",
+      "lang": "en",
+      "category": "data",
+      "task": "Build a NetworkX graph from this edge list and compute centrality metrics.",
+      "expectedSlugs": [
+        "alterlab-networkx"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "data-x07",
+      "lang": "en",
+      "category": "data",
+      "task": "Train a survival model with scikit-survival.",
+      "expectedSlugs": [
+        "alterlab-scikit-survival"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x08",
+      "lang": "en",
+      "category": "data",
+      "task": "Explain this gradient boosting model with SHAP dependence plots.",
+      "expectedSlugs": [
+        "alterlab-shap"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x09",
+      "lang": "en",
+      "category": "data",
+      "task": "Train a graph neural network with PyTorch Geometric.",
+      "expectedSlugs": [
+        "alterlab-torch-geometric"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "data-x10",
+      "lang": "en",
+      "category": "data",
+      "task": "Scale reinforcement learning with PufferLib.",
+      "expectedSlugs": [
+        "alterlab-pufferlib"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x11",
+      "lang": "en",
+      "category": "data",
+      "task": "Use SymPy to solve this differential equation symbolically.",
+      "expectedSlugs": [
+        "alterlab-sympy"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x12",
+      "lang": "en",
+      "category": "data",
+      "task": "Build a styled scatter plot with seaborn.",
+      "expectedSlugs": [
+        "alterlab-seaborn"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "data-x13",
+      "lang": "en",
+      "category": "data",
+      "task": "Query the KEGG database for pathway maps.",
+      "expectedSlugs": [
+        "alterlab-kegg"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x14",
+      "lang": "en",
+      "category": "data",
+      "task": "Query STRING for protein-protein interactions.",
+      "expectedSlugs": [
+        "alterlab-string-db"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x15",
+      "lang": "en",
+      "category": "data",
+      "task": "Query the Reactome API for pathway analysis.",
+      "expectedSlugs": [
+        "alterlab-reactome"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "data-x16",
+      "lang": "en",
+      "category": "data",
+      "task": "Process chunked Zarr arrays in parallel from S3.",
+      "expectedSlugs": [
+        "zarr-python"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x17",
+      "lang": "en",
+      "category": "data",
+      "task": "Use Google's TimesFM for zero-shot forecasting on this weekly series.",
+      "expectedSlugs": [
+        "alterlab-timesfm"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x18",
+      "lang": "de",
+      "category": "data",
+      "task": "Trainiere ein Klassifikationsmodell mit scikit-learn und evaluiere es sauber.",
+      "expectedSlugs": [
+        "alterlab-scikit-learn"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "data-x19",
+      "lang": "de",
+      "category": "data",
+      "task": "Verarbeite einen großen Datensatz mit Polars statt pandas.",
+      "expectedSlugs": [
+        "alterlab-polars"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x20",
+      "lang": "de",
+      "category": "data",
+      "task": "Führe eine explorative Datenanalyse für unsere Verkaufsdaten durch.",
+      "expectedSlugs": [
+        "alterlab-eda"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x21",
+      "lang": "de",
+      "category": "data",
+      "task": "Berechne einen Hypothesentest für unsere A/B-Testergebnisse.",
+      "expectedSlugs": [
+        "alterlab-statistical-analysis"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "office-x01",
+      "lang": "en",
+      "category": "office",
+      "task": "Create a Word document from this outline with styles and a table of contents.",
+      "expectedSlugs": [
+        "docx"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "office-x02",
+      "lang": "en",
+      "category": "office",
+      "task": "Edit this .docx contract with tracked changes and update the payment terms.",
+      "expectedSlugs": [
+        "docx"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "office-x03",
+      "lang": "en",
+      "category": "office",
+      "task": "Merge two PDFs and add a table of contents.",
+      "expectedSlugs": [
+        "pdf"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "office-x04",
+      "lang": "en",
+      "category": "office",
+      "task": "Build a .pptx from this data with speaker notes and consistent charts.",
+      "expectedSlugs": [
+        "pptx"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "office-x05",
+      "lang": "en",
+      "category": "office",
+      "task": "Create a scientific poster as editable PowerPoint (.pptx) with three columns.",
+      "expectedSlugs": [
+        "pptx-posters"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "office-x06",
+      "lang": "en",
+      "category": "office",
+      "task": "Build an Excel model with formulas, pivot tables and charts.",
+      "expectedSlugs": [
+        "xlsx"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "office-x07",
+      "lang": "en",
+      "category": "office",
+      "task": "Create a JSON Canvas board with nodes, edges and groups.",
+      "expectedSlugs": [
+        "json-canvas"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "office-x08",
+      "lang": "en",
+      "category": "office",
+      "task": "Create an Obsidian Base with views, filters and formulas.",
+      "expectedSlugs": [
+        "obsidian-bases"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "office-x09",
+      "lang": "en",
+      "category": "office",
+      "task": "Use the Obsidian CLI to search and update my vault.",
+      "expectedSlugs": [
+        "obsidian-cli"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "office-x10",
+      "lang": "en",
+      "category": "office",
+      "task": "Sync and publish my Obsidian vault from the command line.",
+      "expectedSlugs": [
+        "obsidian-headless"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "office-x11",
+      "lang": "en",
+      "category": "office",
+      "task": "Render Markdown from templates and structured data with Knap.",
+      "expectedSlugs": [
+        "knap"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "office-x12",
+      "lang": "en",
+      "category": "office",
+      "task": "Capture decisions from this chat into a structured Notion page.",
+      "expectedSlugs": [
+        "notion-knowledge-capture"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "office-x13",
+      "lang": "en",
+      "category": "office",
+      "task": "Prepare meeting materials using our Notion context.",
+      "expectedSlugs": [
+        "notion-meeting-intelligence"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "office-x14",
+      "lang": "en",
+      "category": "office",
+      "task": "Turn this Notion spec into an implementation plan and tasks.",
+      "expectedSlugs": [
+        "notion-spec-to-implementation"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "office-x15",
+      "lang": "en",
+      "category": "office",
+      "task": "Create Jira and Confluence templates and page blueprints.",
+      "expectedSlugs": [
+        "atlassian-templates"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "office-x16",
+      "lang": "en",
+      "category": "office",
+      "task": "Prepare journal manuscript formatting with the venue's template.",
+      "expectedSlugs": [
+        "venue-templates"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "office-x17",
+      "lang": "de",
+      "category": "office",
+      "task": "Erstelle eine PowerPoint-Präsentation mit Diagrammen aus unseren Quartalszahlen.",
+      "expectedSlugs": [
+        "pptx"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "office-x18",
+      "lang": "de",
+      "category": "office",
+      "task": "Baue ein Excel-Modell mit Formeln und Pivot-Tabellen.",
+      "expectedSlugs": [
+        "xlsx"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "office-x19",
+      "lang": "de",
+      "category": "office",
+      "task": "Lege eine strukturierte Notion-Seite mit Entscheidungen aus diesem Gespräch an.",
+      "expectedSlugs": [
+        "notion-knowledge-capture"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "office-x20",
+      "lang": "de",
+      "category": "office",
+      "task": "Erstelle ein PDF mit Lesezeichen und Inhaltsverzeichnis aus diesen Dokumenten.",
+      "expectedSlugs": [
+        "pdf"
+      ],
+      "split": "dev"
     }
   ]
 }

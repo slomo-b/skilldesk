@@ -14,7 +14,7 @@ import path from "node:path";
 import { runAgentSetup } from "./agent-setup.mjs";
 import { evaluateGate, GATE_VERSION } from "./gate.mjs";
 
-const VERSION = "2.4.1";
+const VERSION = "2.4.2";
 const CACHE_VERSION = 2;
 const DEFAULT_CACHE_TTL_SECONDS = 21600;
 const DEFAULT_CACHE_MAX_ENTRIES = 200;
@@ -34,6 +34,7 @@ const VALUE_FLAGS = new Set([
   "top", "context", "category", "domain", "tag", "tool", "risk", "limit", "mode", "print", "dir", "note", "role", "url", "key",
   "install", "outcome", "rating", "helpfulness", "accuracy", "actionability", "completeness", "clarity", "failure-mode", "correct",
   "improvement", "agent", "model", "agent-version", "duration-ms", "steps", "tool-calls", "tokens", "retries",
+  "quick",
   "threshold", "cache-ttl", "gate", "min-gate-score",
 ]);
 
@@ -673,8 +674,11 @@ async function cmdFeedback(argv) {
   const body = { routeId };
   let hasExplicit = false;
 
-  if (flags.outcome) {
-    body.outcome = String(flags.outcome);
+  if (flags.outcome || flags.quick) {
+    const quickMap = { solved: "solved", partial: "partially_solved", partially_solved: "partially_solved", failed: "not_solved", not_solved: "not_solved", abandoned: "abandoned" };
+    const rawOutcome = flags.outcome ?? quickMap[String(flags.quick).toLowerCase()];
+    if (!rawOutcome) fail("Use --quick solved|partial|failed|abandoned (or --outcome solved|partially_solved|not_solved|abandoned).");
+    body.outcome = String(rawOutcome);
     hasExplicit = true;
     const defaultRating = { solved: 5, partially_solved: 3, not_solved: 2, abandoned: 1 }[body.outcome] ?? 3;
     const rating = flags.rating ?? flags.helpfulness;
@@ -690,7 +694,7 @@ async function cmdFeedback(argv) {
     body.correctSkillSlug = flags.wrong;
     hasExplicit = true;
   }
-  if (!hasExplicit) fail("Provide --outcome <solved|partially_solved|not_solved|abandoned> --rating 1-5 (or legacy --helpful / --not-helpful / --wrong <slug>).");
+  if (!hasExplicit) fail("Provide --quick <solved|partial|failed|abandoned> or --outcome <solved|partially_solved|not_solved|abandoned> --rating 1-5 (or legacy --helpful / --not-helpful / --wrong <slug>).");
   for (const key of ["accuracy", "actionability", "completeness", "clarity"]) {
     if (flags[key] !== undefined) body[key] = integerFlag(flags[key]);
   }
@@ -1043,6 +1047,9 @@ Usage:
   skilldesk search "<query>" [--limit 8] [--mode hybrid|keyword|semantic] [--category X] [--domain X] [--json]
   skilldesk get <slug> [--json|--meta]
   skilldesk install <slug> [--dir .skills]
+  skilldesk feedback <routeId> --quick <solved|partial|failed|abandoned>
+                         [--correct <slug>] [--failure-mode <mode>] [--note "evidence"]
+                         [--agent opencode] [--model "..."] [--would-reuse | --no-reuse]
   skilldesk feedback <routeId> --outcome <solved|partially_solved|not_solved|abandoned> --rating <1-5>
                          [--accuracy 1-5] [--actionability 1-5] [--completeness 1-5] [--clarity 1-5]
                          [--would-reuse | --no-reuse] [--correct <slug>] [--failure-mode <mode>]

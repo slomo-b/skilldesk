@@ -6,12 +6,15 @@ loop so models are compared on identical inputs.
 
 ## Contents
 
-- `routing-tasks.json` — 107 naturally phrased tasks across 9 categories
-  (web, software, AI/agents, data, DevOps/security, business/marketing,
-  design/docs, mobile/game development, test/QA), 89 English / 18 German with a
-  few realistic typos. Version 2 adds a stratified `split` field:
-  **71 dev / 36 test**. The test split is reserved for final validation and must
-  not be used for training or tuning.
+- `routing-tasks.json` — **454** naturally phrased tasks across all **15 task
+  types** and **14 fields** (build, debug, review, test, design, plan, research,
+  write, market, business, deploy, secure, AI, data, office categories plus the
+  original web/software/devops/mobile/qa labels), 377 English / 77 German with
+  realistic typos and stack/constraint details. Version 3 keeps the version-2
+  tasks and adds 347 tasks covering the previously missing task types and
+  fields. Each task has a stratified `split` field: **307 dev / 147 test**. The
+  test split is reserved for final validation and must not be used for training
+  or tuning.
 - `results/prod-v3-baseline.json` — current production model (`v20261225160817-8e05`)
   measured with `EMBEDDING_FALLBACK=false` (embedding reranker features/candidates
   stay active; only the review swap is disabled).
@@ -39,8 +42,9 @@ predictions; add new tasks or fix factual errors and bump the benchmark version.
 - **Calibration** — model validation also reports ECE (10-bin expected
   calibration error) and Brier score.
 
-The 107-task set has only synthetic labels and small changes of 1–3 tasks are
-directional, not statistically significant. Real agent cases are tracked
+The 454-task set has synthetic labels (no real user outcome labels yet) and is
+grouped in 15+ task categories, many with a single-digit number of tasks; small
+changes in one category remain directional. Real agent cases are tracked
 separately in the rolling feedback holdout below.
 
 ## Reproduce

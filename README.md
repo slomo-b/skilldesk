@@ -185,7 +185,7 @@ node cli/skilldesk.mjs route "Audit our checkout form for WCAG 2.2 AA" --print s
 node cli/skilldesk.mjs route "Plan a zero-downtime Postgres migration" --install .skills
 node cli/skilldesk.mjs route "hi" --print json        # skipped locally, no API call
 node cli/skilldesk.mjs stats --json                    # API calls avoided by gate + cache
-node cli/skilldesk.mjs feedback <routeId> --outcome solved --rating 5 --accuracy 5 --would-reuse
+node cli/skilldesk.mjs feedback <routeId> --quick solved
 node cli/skilldesk.mjs search "docker hardening" --domain "DevOps & Cloud"
 ```
 

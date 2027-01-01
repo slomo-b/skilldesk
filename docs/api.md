@@ -364,6 +364,7 @@ skilldesk get <slug> [--json|--meta]
 skilldesk install <slug> [--dir .skills]
 
 # Feedback v2
+skilldesk feedback <routeId> --quick <solved|partial|failed|abandoned>  [--correct <slug>]
 skilldesk feedback <routeId> --outcome <solved|partially_solved|not_solved|abandoned> --rating <1-5>
                   [--accuracy 1-5] [--actionability 1-5] [--completeness 1-5] [--clarity 1-5]
                   [--would-reuse | --no-reuse] [--correct <slug>] [--failure-mode <mode>]
@@ -411,6 +412,10 @@ skilldesk auth
   disables; `SKILLDESK_CACHE_DIR` changes the directory; `SKILLDESK_CACHE_MAX_ENTRIES` / `SKILLDESK_CACHE_MAX_BYTES` bound the
   cache (oldest entries are pruned first, expired entries are skipped on read).
 - The cache stores results and only a hash fragment of the API key — never the key.
+- `skilldesk feedback <routeId> --quick <solved|partial|failed|abandoned>` is the one-line shortcut: solved → `solved`/5, partial →
+  `partially_solved`/3, failed → `not_solved`/2, abandoned → `abandoned`/1. Combine with `--correct <slug>` to record a correction
+  (the API sets `failure_mode=wrong_skill` and moves a solved outcome to `not_solved` when the skill differs). The console
+  Playground offers the same correction picker from the route's alternatives when you report a failed outcome.
 - `skilldesk feedback` treats `409 duplicate` as success ("already recorded", exit `0`) and marks matching cached entries with
   `feedbackSubmittedAt`, so later cached responses set `usage.feedback.required: false`.
 - `skilldesk stats [--json]` reports local `gateSkipped`, `cacheHits`, `apiCalls`, `serverCacheHits`, feedback counts and

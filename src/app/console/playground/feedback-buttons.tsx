@@ -14,9 +14,26 @@ const OPTIONS = [
   { value: "abandoned", label: "Abandoned", icon: CircleSlash, hint: "The task was dropped." },
 ] as const;
 
-export function FeedbackButtons({ routeId, disabled = false }: { routeId: string; disabled?: boolean }) {
+export interface FeedbackAlternative {
+  slug: string;
+  name: string;
+}
+
+export function FeedbackButtons({
+  routeId,
+  selectedSlug,
+  alternatives = [],
+  disabled = false,
+}: {
+  routeId: string;
+  selectedSlug?: string | null;
+  alternatives?: FeedbackAlternative[];
+  disabled?: boolean;
+}) {
   const [state, action, pending] = useActionState(playgroundFeedbackAction, initialState);
   const [showNote, setShowNote] = useState(false);
+  const [outcome, setOutcome] = useState<string>("");
+  const [correctSlug, setCorrectSlug] = useState<string>("");
 
   if (state.ok) {
     return (
@@ -25,9 +42,15 @@ export function FeedbackButtons({ routeId, disabled = false }: { routeId: string
       </div>
     );
   }
+  const failed = outcome !== "" && outcome !== "solved";
+  const hasAlternatives = alternatives.filter((alt) => alt.slug !== selectedSlug).length > 0;
   return (
     <form action={action} className="space-y-3">
       <input type="hidden" name="routeId" value={routeId} />
+      <input type="hidden" name="outcome" value={outcome} />
+      {failed && correctSlug ? (
+        <input type="hidden" name="correctSkillSlug" value={correctSlug} />
+      ) : null}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-bold text-ink">Report the outcome of this route</span>
         <button
@@ -49,10 +72,45 @@ export function FeedbackButtons({ routeId, disabled = false }: { routeId: string
       )}
       <div className="flex flex-wrap gap-2">
         {OPTIONS.map((option) => (
-          <button key={option.value} type="submit" name="outcome" value={option.value} disabled={pending || disabled} className="btn btn-secondary btn-sm" title={option.hint}>
+          <button
+            key={option.value}
+            type="button"
+            onClick={() => setOutcome(option.value)}
+            disabled={pending || disabled}
+            className={`btn btn-sm ${outcome === option.value ? "btn-primary" : "btn-secondary"}`}
+            title={option.hint}
+          >
             <option.icon className="h-3.5 w-3.5" /> {option.label}
           </button>
         ))}
+      </div>
+      {failed && hasAlternatives && (
+        <label className="block text-xs text-muted">
+          <span className="font-semibold text-ink">Which skill would have been right?</span>
+          <select
+            name="correctSkillSlug"
+            value={correctSlug}
+            onChange={(event) => setCorrectSlug(event.target.value)}
+            className="select mt-1 w-full text-xs"
+          >
+            <option value="">— same skill / no better match —</option>
+            {alternatives
+              .filter((alt) => alt.slug !== selectedSlug)
+              .map((alt) => (
+                <option key={alt.slug} value={alt.slug}>
+                  {alt.name} ({alt.slug})
+                </option>
+              ))}
+          </select>
+          <span className="mt-1 block text-[0.68rem]">
+            Picking another skill records a high-weight correction for that skill.
+          </span>
+        </label>
+      )}
+      <div>
+        <button type="submit" disabled={pending || disabled || outcome === ""} className="btn btn-primary btn-sm">
+          {pending ? "Sending…" : "Send feedback"}
+        </button>
       </div>
       <p className="text-[0.7rem] leading-relaxed text-muted">
         Full feedback (quality ratings, corrections, failure modes, execution metadata) is available through{" "}

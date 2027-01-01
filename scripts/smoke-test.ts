@@ -222,7 +222,9 @@ async function main(): Promise<void> {
 
     const wrongToken = String(appRouteToken(pg));
     if (wrongToken) {
-      const correctSlug = String(pick(a11y.data, "skill", "slug") ?? "godot-gdscript");
+      const routedSlug = String(pick(pg.data, "skill", "slug") ?? "");
+      const a11ySlug = String(pick(a11y.data, "skill", "slug") ?? "godot-gdscript");
+      const correctSlug = a11ySlug && a11ySlug !== routedSlug ? a11ySlug : "godot-gdscript";
       const correction = await call("/api/v1/feedback", {
         method: "POST",
         body: JSON.stringify({
@@ -232,6 +234,7 @@ async function main(): Promise<void> {
           failureMode: "wrong_skill",
           correctSkillSlug: correctSlug,
           note: "Smoke test correction",
+          agent: { name: "smoke-test", model: "none" },
         }),
       });
       check(

@@ -10,6 +10,15 @@ export function isTestFeedbackAgent(agentName: string | null | undefined): boole
   return /(?:^|[-_ ])(smoke|cli-test|benchmark|eval|qa-test|test)(?:$|[-_ ])/.test(value);
 }
 
+/** Test/contract-test notes are excluded even when an older client omitted the agent name. */
+export function isTestFeedbackNote(note: string | null | undefined): boolean {
+  const value = String(note ?? "").trim().toLowerCase();
+  if (!value) return false;
+  return /^(?:smoke[- ]?test|smoke test evidence|smoke test correction|api contract test|legacy v1|cli end-to-end test|no skill covered this synthetic task)\b/.test(
+    value,
+  );
+}
+
 /** Contradictory outcome/failure combinations are ignored as training labels. */
 export function isContradictoryFeedback(outcome: string, failureMode: string | null | undefined): boolean {
   return outcome === "solved" && (failureMode === "missing_skill" || failureMode === "wrong_skill");

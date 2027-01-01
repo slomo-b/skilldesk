@@ -36,6 +36,7 @@ async function main(): Promise<void> {
     getFeedbackHoldoutConfig,
     isContradictoryFeedback,
     isTestFeedbackAgent,
+    isTestFeedbackNote,
   } = await import("../src/lib/model/feedback-holdout");
   const { analyzeQuery } = await import("../src/lib/text");
 
@@ -63,6 +64,7 @@ async function main(): Promise<void> {
         skillId: skillFeedback.skillId,
         correctSkillId: skillFeedback.correctSkillId,
         agentName: skillFeedback.agentName,
+        note: skillFeedback.note,
         createdAt: skillFeedback.createdAt,
         routeDecision: routeEvents.decision,
         routeConfidence: routeEvents.confidence,
@@ -77,7 +79,10 @@ async function main(): Promise<void> {
 
     const config = getFeedbackHoldoutConfig();
     const filteredRows = rows.filter(
-      (row) => !isTestFeedbackAgent(row.agentName) && !isContradictoryFeedback(row.outcome, row.failureMode),
+      (row) =>
+        !isTestFeedbackAgent(row.agentName) &&
+        !isTestFeedbackNote(row.note) &&
+        !isContradictoryFeedback(row.outcome, row.failureMode),
     );
     const holdout = buildFeedbackHoldout(
       filteredRows.map((row) => ({

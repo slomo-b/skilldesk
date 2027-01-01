@@ -31,6 +31,7 @@ import {
   getFeedbackHoldoutConfig,
   isContradictoryFeedback,
   isTestFeedbackAgent,
+  isTestFeedbackNote,
 } from "./feedback-holdout";
 import { aliasGroupOf, areAliases, buildAliasGroups } from "../skill-aliases";
 import {
@@ -804,6 +805,7 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
         skillId: skillFeedback.skillId,
         correctSkillId: skillFeedback.correctSkillId,
         agentName: skillFeedback.agentName,
+        note: skillFeedback.note,
         createdAt: skillFeedback.createdAt,
       })
       .from(skillFeedback)
@@ -811,7 +813,10 @@ export async function trainDecisionModel(options: TrainDecisionModelOptions = {}
       .orderBy(desc(skillFeedback.createdAt))
       .limit(2500);
     const filteredFeedbackRows = feedbackRows.filter(
-      (row) => !isTestFeedbackAgent(row.agentName) && !isContradictoryFeedback(row.outcome, row.failureMode),
+      (row) =>
+        !isTestFeedbackAgent(row.agentName) &&
+        !isTestFeedbackNote(row.note) &&
+        !isContradictoryFeedback(row.outcome, row.failureMode),
     );
     const allSkillRows = await db.select({ id: skills.id, slug: skills.slug }).from(skills);
     const slugById = new Map(allSkillRows.map((row) => [row.id, row.slug]));

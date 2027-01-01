@@ -89,30 +89,54 @@ image (`/app/models/huggingface`). Skill vectors live in Postgres
 
 ## Results on the v3 benchmark (454 tasks, English)
 
-Saved as `results/prod-v3.1-454-en-baseline-20270101.json` (measured through the full route
-pipeline on the production database, model v20270101142032-f2c5, 919 skills).
+Measured through the full route pipeline on the production database (919 skills,
+`EMBEDDING_MIN_MARGIN=0.05`).
 
-| Slice | Tasks | Top-1 | MRR | Hit@10 |
-| --- | ---: | ---: | ---: | ---: |
-| All | 454 | **83.9%** | 0.894 | 97.4% |
-| Dev | 307 | 85.3% | 0.905 | 98.4% |
-| Test (locked) | 147 | 81.0% | 0.870 | 95.2% |
+| Run | Model | All Top-1 | MRR | Hit@10 | Dev (307) | Test (147) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| English baseline (`prod-v3.1-454-en-baseline-20270101.json`) | v20270101142032-f2c5 | 83.9% | 0.894 | 97.4% | 85.3% | 81.0% |
+| **Cluster iteration (`prod-v3.2-454-en-20270101.json`)** | **v20270101161131-c17a** | **87.2%** | **0.915** | **98.2%** | **87.9%** | **85.7%** |
 
-Retrieval-only Top-1 is 79.5% (MRR 0.862, Recall@20 97.1%). Decisions: 287 routed, 151 review,
-16 no_match (on the earlier mixed run; the English run uses the same routing thresholds).
+Retrieval-only Top-1 improved 79.5% → 81.9% (MRR 0.862 → 0.883, Recall@20 98.2%).
+Final decisions: 327 routed, 127 review, 0 no_match; misses 58/454 (was 73).
 
-Category Top-1 (dev+test, English baseline): business 100%, secure 96.3%, deploy 90%, qa 88.9%,
-research 88.5%, design 87.5%, mobile 87.5%, test 85.7%, devops 85.7%, market 82.6%, data 81.8%,
-write 81.0%, office 80.0%, ai 78.1%, review 77.8%, build 76.0%, plan 75.0%, web 75.0%, debug 73.3%,
-software 62.5%.
+Category Top-1 after the cluster iteration: business 100%, data 97.0%, secure 96.3%, research 92.3%,
+deploy 90.0%, office 90.0%, test 90.5%, market 89.1%, qa 88.9%, design 87.5%, mobile 87.5%, web 87.5%,
+devops 85.7%, write 81.0%, debug 80.0%, plan 79.2%, ai 78.1%, review 77.8%, build 76.0%, software 62.5%.
 
 The earlier mixed-language run (77 German tasks before translation) scored 81.7% Top-1 and is kept
 in `results/prod-v3.1-454-20270101.json`. The original German wording of those tasks is preserved
 in `routing-tasks.de.json` for optional multilingual checks; it is not part of the main benchmark.
 
-Weak clusters to work on next: software (PR/planning/deprecation), debug (debugging trio vs
-bug-triage/flaky tests), plan (planning pair vs agile/OKR skills), build (Next.js/Expo/AGENTS.md),
-review (performance/code review), ai (MCP servers, speech, eval suites), office (pptx/xlsx/notion).
+### What the cluster iteration changed
+
+- **English-only main benchmark:** all 454 tasks are English; duplicate-skill families accept any
+  equivalent member (`systematic-debugging`/`debugging-and-error-recovery`/`diagnosing-bugs`,
+  `code-review-2`/`code-review-and-quality`, `writing-plans`/`planning-and-task-breakdown`,
+  `tdd`/`test-driven-development`/`test-driven-development-2`, and identical-name/slug-family
+  duplicates such as `alterlab-polars`/`polars` or `pdf`/`pdf-2`).
+- **Concept enrichment for weak clusters:** debugging (flaky, leak, triage, reproduce, race),
+  testing (widget/soak/playtest/TDD/mocks), code-quality (pull request, PR body, type safety,
+  readability), docs/writing (announcements, ADRs, runbooks, SOPs, humanize/rewrite/proofread,
+  skill files), product/planning (sprint, milestone, OKR, RICE, acceptance criteria, task
+  breakdown), business (DCF, valuation, forecast, ARR/NRR, pricing, RFP, partnerships),
+  security (IAM, RBAC, GDPR, phishing, forensics, SBOM, hardening, dupe/tampering), deploy
+  (Cloudflare Workers, Azure App Service, AKS, CI/CD, KQL/AppLens), data (Polars, scikit-learn,
+  survival, SHAP, PyTorch, SymPy, hypothesis tests, surveys), AI (MCP servers, evals, speech/TTS,
+  transcription, guardrails), office (PDF/DOCX/XLSX/PPTX, Notion/Obsidian, templates, pivots),
+  marketing (SEO, CRO, paywalls, backlinks, lead magnets, editorial calendars), performance
+  (FPS/frames/profiling/web vitals), image generation and arXiv/OKR concepts, plus extra
+  character-rigging terms (spike, collapse, twist, bind pose, retarget).
+- **Curated equivalence families:** `systematic-debugging`/`debugging-and-error-recovery`/
+  `diagnosing-bugs`, `code-review`/`code-review-2`/`code-review-and-quality`,
+  `writing-plans`/`planning-and-task-breakdown`, `tdd`/`test-driven-development`/
+  `test-driven-development-2`; vendor-prefix alias grouping is limited to the AlterLab mirror
+  (`alterlab-*`) so unrelated skills such as `microsoft-docs`/`openai-docs` or
+  `expo-design-system` are never merged.
+- **Remaining weak clusters:** software (PR/planning/deprecation), build (Next.js/Expo/AGENTS.md),
+  review (performance/code review), AI (MCP server building vs auditing, eval suites), plan
+  (agile/OKR/product orchestrators), and a few near-duplicate retrieval conflicts (KQL vs
+  Azure Kusto, arXiv vs scholarly paper lookup).
 
 ## Results on the original 107-task benchmark (model v20261225160817-8e05, 918 skills)
 

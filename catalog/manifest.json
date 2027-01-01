@@ -1,97 +1,97 @@
 {
-  "generatedAt": "2026-12-19T20:09:29.153Z",
+  "generatedAt": "2027-01-01T15:13:49.386539Z",
   "generator": "scripts/sync-catalog.ts",
   "organisation": "primary: task type (category), secondary: domain; origin only as attribution",
-  "totalSkills": 918,
+  "totalSkills": 919,
   "taskTypes": [
     {
       "slug": "build",
       "name": "Build & Implement",
-      "description": "Features, Komponenten, Integrationen und Spielinhalte umsetzen.",
+      "description": "Implement features, components, integrations and game content.",
       "count": 216
     },
     {
       "slug": "debug",
       "name": "Debug & Fix",
-      "description": "Fehler reproduzieren, Ursachen finden und zuverlässig beheben.",
-      "count": 10
+      "description": "Reproduce failures, find root causes and fix them reliably.",
+      "count": 11
     },
     {
       "slug": "review",
       "name": "Review & Improve",
-      "description": "Code, Inhalte und Ergebnisse prüfen, vereinfachen und verbessern.",
+      "description": "Review, simplify and improve code, content and outcomes.",
       "count": 24
     },
     {
       "slug": "test",
       "name": "Test & QA",
-      "description": "Teststrategie, Testfälle, Automatisierung und Qualitätssicherung.",
+      "description": "Test strategy, test cases, automation and quality assurance.",
       "count": 25
     },
     {
       "slug": "design",
       "name": "Design & UX",
-      "description": "Interfaces, Marken, Spielerlebnis und visuelle Systeme gestalten.",
+      "description": "Shape interfaces, brands, game feel and visual systems.",
       "count": 37
     },
     {
       "slug": "plan",
       "name": "Plan & Architect",
-      "description": "Produkte, Architektur, Projekte und Entscheidungen strukturieren.",
+      "description": "Structure products, architecture, projects and decisions.",
       "count": 46
     },
     {
       "slug": "research",
       "name": "Research & Analyze",
-      "description": "Recherchieren, untersuchen, auswerten und einordnen.",
+      "description": "Research, investigate, analyze and contextualize.",
       "count": 161
     },
     {
       "slug": "write",
       "name": "Write & Communicate",
-      "description": "Dokumente, Texte, Erklärungen und Botschaften formulieren.",
+      "description": "Write documents, copy, explanations and messages.",
       "count": 27
     },
     {
       "slug": "market",
       "name": "Market & Grow",
-      "description": "SEO, Kampagnen, Zielgruppen, Launch und Wachstum.",
+      "description": "SEO, campaigns, audiences, launch and growth.",
       "count": 58
     },
     {
       "slug": "business",
       "name": "Run & Sell",
-      "description": "Finanzen, Recht, Kunden, Personal und Geschäftsbetrieb.",
+      "description": "Finance, legal, customers, people and business operations.",
       "count": 17
     },
     {
       "slug": "deploy",
       "name": "Deploy & Automate",
-      "description": "Container, CI/CD, Cloud, Monitoring und Betrieb.",
+      "description": "Containers, CI/CD, cloud, monitoring and operations.",
       "count": 86
     },
     {
       "slug": "secure",
       "name": "Secure & Comply",
-      "description": "Sicherheit, Datenschutz, Risiko und Compliance.",
+      "description": "Security, privacy, risk and compliance.",
       "count": 80
     },
     {
       "slug": "ai",
       "name": "Build AI & Agents",
-      "description": "Prompts, RAG, Agenten, MCP, Evals und KI-Integrationen.",
+      "description": "Prompts, RAG, agents, MCP, evals and AI integrations.",
       "count": 29
     },
     {
       "slug": "data",
       "name": "Data & Databases",
-      "description": "Datenbanken, Abfragen, Pipelines, Analyse und Visualisierung.",
+      "description": "Databases, queries, pipelines, analysis and visualization.",
       "count": 82
     },
     {
       "slug": "office",
       "name": "Create Documents & Slides",
-      "description": "PDF, Word, Excel, Präsentationen und Wissensnotizen.",
+      "description": "PDF, Word, Excel, presentations and knowledge notes.",
       "count": 20
     }
   ],
@@ -99,85 +99,85 @@
     {
       "slug": "web-development",
       "name": "Web Development",
-      "description": "Frontend, Fullstack, Browser, Barrierefreiheit und Web-Performance.",
+      "description": "Frontend, fullstack, browser, accessibility and web performance.",
       "count": 18
     },
     {
       "slug": "game-development",
       "name": "Game Development",
-      "description": "Game Design, Engines, Gameplay, Art, Audio und Produktion.",
-      "count": 163
+      "description": "Game design, engines, gameplay, art, audio and production.",
+      "count": 164
     },
     {
       "slug": "software-engineering",
       "name": "Software Engineering",
-      "description": "Architektur, Code-Qualität, APIs und Engineering-Workflows.",
+      "description": "Architecture, code quality, APIs and engineering workflows.",
       "count": 109
     },
     {
       "slug": "backend-data",
       "name": "Backend & Data",
-      "description": "Datenbanken, SQL, Caching, Queues, Pipelines und Analytics.",
+      "description": "Databases, SQL, caching, queues, pipelines and analytics.",
       "count": 71
     },
     {
       "slug": "devops-cloud",
       "name": "DevOps & Cloud",
-      "description": "Container, CI/CD, Cloud-Plattformen, Deployment und Betrieb.",
+      "description": "Containers, CI/CD, cloud platforms, deployment and operations.",
       "count": 74
     },
     {
       "slug": "ai-agents",
       "name": "AI & Agents",
-      "description": "LLM-Anwendungen, Agenten, RAG, MCP und Evaluation.",
+      "description": "LLM applications, agents, RAG, MCP and evaluation.",
       "count": 30
     },
     {
       "slug": "security-compliance",
       "name": "Security & Compliance",
-      "description": "AppSec, Cloud-Security, Forensik, Datenschutz und Compliance.",
+      "description": "AppSec, cloud security, forensics, privacy and compliance.",
       "count": 79
     },
     {
       "slug": "design-ux",
       "name": "Design & UX",
-      "description": "UI/UX, Designsysteme, Brand, visuelles Design und Kreation.",
+      "description": "UI/UX, design systems, brand, visual design and craft.",
       "count": 16
     },
     {
       "slug": "mobile-apps",
       "name": "Mobile & App Development",
-      "description": "Flutter, Dart, Expo, React Native, Builds und App-Stores.",
+      "description": "Flutter, Dart, Expo, React Native, builds and app stores.",
       "count": 48
     },
     {
       "slug": "product-business",
       "name": "Product & Business",
-      "description": "Produktmanagement, Projekte, Finanzen und Geschäftsbetrieb.",
+      "description": "Product management, projects, finance and business operations.",
       "count": 55
     },
     {
       "slug": "marketing-growth",
       "name": "Marketing & Growth",
-      "description": "SEO, Copywriting, CRO, Ads, E-Mail und Wachstum.",
+      "description": "SEO, copywriting, CRO, ads, email and growth.",
       "count": 53
     },
     {
       "slug": "content-communication",
       "name": "Content & Communication",
-      "description": "Technisches Schreiben, Dokumentation und Kommunikation.",
+      "description": "Technical writing, documentation and communication.",
       "count": 12
     },
     {
       "slug": "office-productivity",
       "name": "Office & Productivity",
-      "description": "Dokumente, Folien, Tabellen, PDFs und Wissensbasen.",
+      "description": "Documents, slides, spreadsheets, PDFs and knowledge bases.",
       "count": 13
     },
     {
       "slug": "science-research",
       "name": "Science & Research",
-      "description": "Wissenschaftliches Rechnen, Bioinformatik, Chemie und Statistik.",
+      "description": "Scientific computing, bioinformatics, chemistry and statistics.",
       "count": 177
     }
   ],
@@ -2617,6 +2617,20 @@
       "license": "MIT",
       "commit": "157fc7be3a4b6784821be0b58fa19d69b26990e0",
       "contentHash": "b7a39df3160db6c9b354ad188c1f30bc63e9f625cae4a8d16fa4bb7d86c343cd"
+    },
+    {
+      "slug": "avatar-rigging",
+      "name": "Fixing Character Rigging & Avatars",
+      "taskType": "Debug & Fix",
+      "taskTypeSlug": "debug",
+      "domain": "Game Development",
+      "domainSlug": "game-development",
+      "repo": "SkillDesk",
+      "path": "content/curated/debug/avatar-rigging/SKILL.md",
+      "sourceUrl": "https://skilldesk.dev/skills/avatar-rigging",
+      "license": "CC-BY-4.0",
+      "commit": "curated",
+      "contentHash": "231404617b8c326f"
     },
     {
       "slug": "azure-advisor",

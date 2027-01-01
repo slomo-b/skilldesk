@@ -16,20 +16,20 @@ export const CONCEPTS: ConceptDef[] = [
   {
     id: "debugging",
     label: "Debugging",
-    terms: ["bug", "bugs", "debug", "debuggen", "fehler", "error", "errors", "crash", "crashes", "exception", "stacktrace", "absturz", "kaputt", "broken", "defekt", "fail", "fails", "failing", "stuck", "hangt", "haengt"],
-    expand: ["debug", "debugging", "troubleshoot", "error", "crash", "exception", "root", "cause", "reproduce", "logs", "stack", "trace", "fix"],
+    terms: ["bug", "bugs", "debug", "debuggen", "fehler", "error", "errors", "crash", "crashes", "exception", "stacktrace", "absturz", "kaputt", "broken", "defekt", "fail", "fails", "failing", "stuck", "hangt", "haengt", "flaky", "leak", "leaks", "memory", "memory-leak", "dupe", "dupe-bug", "root-cause", "root cause", "reproduce", "repro", "triage", "bug-report", "bug report", "bug-triage", "race-condition", "race condition", "intermittent", "diagnosis", "diagnose", "systematic"],
+    expand: ["debug", "debugging", "troubleshoot", "error", "crash", "exception", "root", "cause", "reproduce", "logs", "stack", "trace", "fix", "systematic", "isolate", "bisect", "hypothesis", "flaky", "intermittent", "triage", "leak", "race", "diagnose"],
   },
   {
     id: "testing",
     label: "Testing & QA",
-    terms: ["test", "tests", "testen", "testing", "prufen", "prufung", "qa", "spec", "specs", "unit", "e2e", "jest", "vitest", "playwright", "cypress", "abnahme", "regression", "regressionstest", "ab", "abtest", "ab-test", "split-test", "experiment"],
-    expand: ["test", "testing", "qa", "unit", "integration", "e2e", "coverage", "spec", "playwright", "vitest", "jest", "assertion", "regression", "experiment", "experimentation", "variant", "hypothesis", "conversion", "significance"],
+    terms: ["test", "tests", "testen", "testing", "prufen", "prufung", "qa", "spec", "specs", "unit", "e2e", "jest", "vitest", "playwright", "cypress", "abnahme", "regression", "regressionstest", "ab", "abtest", "ab-test", "split-test", "experiment", "widget-test", "widget-tests", "widget test", "widget tests", "flaky", "soak", "soak-test", "playtest", "playtest-report", "qa-plan", "qa plan", "test-plan", "test plan", "test-strategy", "test strategy", "tdd", "test-driven", "unit-test", "unit tests", "integration-test", "integration test", "test-setup", "test setup", "mocks", "mocking"],
+    expand: ["test", "testing", "qa", "unit", "integration", "e2e", "coverage", "spec", "playwright", "vitest", "jest", "assertion", "regression", "experiment", "experimentation", "variant", "hypothesis", "conversion", "significance", "widget", "flaky", "soak", "playtest", "plan", "strategy", "mock"],
   },
   {
     id: "security",
     label: "Security",
-    terms: ["security", "sicherheit", "sicher", "unsicher", "vulnerability", "vulnerabilities", "schwachstelle", "schwachstellen", "cve", "owasp", "exploit", "angriff", "hack", "unsafe", "injection", "xss", "csrf", "penetration", "pentest"],
-    expand: ["security", "vulnerability", "audit", "owasp", "threat", "hardening", "secure", "exploit", "injection", "xss", "csrf", "secrets", "dependency"],
+    terms: ["security", "sicherheit", "sicher", "unsicher", "vulnerability", "vulnerabilities", "schwachstelle", "schwachstellen", "cve", "owasp", "exploit", "angriff", "hack", "unsafe", "injection", "xss", "csrf", "penetration", "pentest", "iam", "permission-boundaries", "permission boundaries", "docker-daemon", "docker daemon", "gdpr", "dsgvo", "phishing", "s3", "rbac", "kubernetes", "vault", "secrets", "mfa", "oauth", "zero-trust", "zero trust", "threat-modeling", "threat modeling", "sbom", "forensics", "incident-response", "incident response", "detection-rules", "detection rules", "sigma", "hardening", "rate-limit", "rate limit", "rate-limiting", "api-key", "api key", "api keys", "compliance", "dupe", "cheat", "cheats", "tampering", "save-tampering", "data-exposure"],
+    expand: ["security", "vulnerability", "audit", "owasp", "threat", "hardening", "secure", "exploit", "injection", "xss", "csrf", "secrets", "dependency", "compliance", "gdpr", "iam", "rbac", "vault", "phishing", "forensics", "sbom", "zero", "trust", "mfa", "hardening"],
   },
   {
     id: "auth",
@@ -40,8 +40,8 @@ export const CONCEPTS: ConceptDef[] = [
   {
     id: "deploy",
     label: "Deployment & containers",
-    terms: ["deploy", "deployment", "deployen", "release", "ausliefern", "veroffentlichen", "docker", "container", "containerisierung", "coolify", "vps", "server", "hosting", "production", "produktiv", "rollout", "traefik", "kubernetes", "k8s", "compose", "image"],
-    expand: ["deploy", "deployment", "docker", "container", "coolify", "hosting", "server", "release", "rollout", "compose", "traefik", "vps", "pipeline", "image"],
+    terms: ["deploy", "deployment", "deployen", "release", "ausliefern", "veroffentlichen", "docker", "container", "containerisierung", "coolify", "vps", "server", "hosting", "production", "produktiv", "rollout", "traefik", "kubernetes", "k8s", "compose", "image", "cloudflare", "workers", "cloudflare workers", "azure", "app-service", "app service", "appservice", "aks", "ci/cd", "pipeline", "eas", "expo", "steam", "itch", "app-insights", "application insights", "kusto", "kql", "azure monitor", "applens", "github actions"],
+    expand: ["deploy", "deployment", "docker", "container", "coolify", "hosting", "server", "release", "rollout", "compose", "traefik", "vps", "pipeline", "image", "cloudflare", "azure", "kubernetes", "ci", "cd", "monitoring", "diagnostics"],
   },
   {
     id: "database",
@@ -58,14 +58,14 @@ export const CONCEPTS: ConceptDef[] = [
   {
     id: "code-quality",
     label: "Code quality & review",
-    terms: ["refactor", "refactoring", "refaktorieren", "legacy", "clean", "wartbar", "wartbarkeit", "maintainable", "maintainability", "technische", "schulden", "debt", "review", "codereview", "pull", "request", "pr", "diff", "aufraumen", "struktur", "architektur", "design-pattern"],
-    expand: ["refactor", "refactoring", "legacy", "code", "review", "maintainability", "quality", "architecture", "pattern", "complexity", "clean", "smell", "pr", "pull", "request"],
+    terms: ["refactor", "refactoring", "refaktorieren", "legacy", "clean", "wartbar", "wartbarkeit", "maintainable", "maintainability", "technische", "schulden", "debt", "review", "codereview", "pull", "request", "pr", "diff", "aufraumen", "struktur", "architektur", "design-pattern", "pull-request", "pull request", "pr-description", "pr description", "pr body", "code-review", "code review", "review-comments", "type-safety", "type safety", "readability", "simplify", "simplification", "audit"],
+    expand: ["refactor", "refactoring", "legacy", "code", "review", "maintainability", "quality", "architecture", "pattern", "complexity", "clean", "smell", "pr", "pull", "request", "readability", "simplify", "audit", "standards"],
   },
   {
     id: "frontend",
     label: "Frontend & UI",
-    terms: ["ui", "ux", "frontend", "interface", "oberflache", "button", "form", "formular", "layout", "responsive", "css", "tailwind", "react", "nextjs", "component", "komponente", "komponenten", "design", "wireframe", "prototype", "prototyp", "mockup", "usability", "bedienbarkeit", "accessible", "accessibility", "barrierefreiheit", "barrierefrei", "a11y", "webseite", "website", "landingpage", "page"],
-    expand: ["ui", "ux", "frontend", "react", "nextjs", "css", "tailwind", "component", "design", "wireframe", "prototype", "accessibility", "layout", "responsive", "usability", "interface", "page"],
+    terms: ["ui", "ux", "frontend", "interface", "oberflache", "button", "form", "formular", "layout", "responsive", "css", "tailwind", "react", "nextjs", "component", "komponente", "komponenten", "design", "wireframe", "prototype", "prototyp", "mockup", "usability", "bedienbarkeit", "accessible", "accessibility", "barrierefreiheit", "barrierefrei", "a11y", "webseite", "website", "landingpage", "page", "design-system", "design system", "design-tokens", "design tokens", "typography", "hud", "menu", "game-ui", "game ui", "ui/ux", "ui-ux", "banner", "brand", "branding", "logo"],
+    expand: ["ui", "ux", "frontend", "react", "nextjs", "css", "tailwind", "component", "design", "wireframe", "prototype", "accessibility", "layout", "responsive", "usability", "interface", "page", "design", "system", "tokens", "typography", "hud", "menu"],
   },
   {
     id: "api",
@@ -76,26 +76,26 @@ export const CONCEPTS: ConceptDef[] = [
   {
     id: "docs",
     label: "Documentation",
-    terms: ["documentation", "doku", "dokumentation", "dokumentieren", "docs", "readme", "guide", "anleitung", "handbuch", "changelog", "release", "releases", "notes", "release-notes", "releasenotes", "patch-notes", "version", "beschreiben", "beschreibung"],
-    expand: ["documentation", "docs", "readme", "guide", "release", "notes", "changelog", "patch", "version", "manual", "reference", "write", "summary"],
+    terms: ["documentation", "doku", "dokumentation", "dokumentieren", "docs", "readme", "guide", "anleitung", "handbuch", "changelog", "release", "releases", "notes", "release-notes", "releasenotes", "patch-notes", "version", "beschreiben", "beschreibung", "api-documentation", "api documentation", "api docs", "jsdoc", "docstring", "dartdoc", "announcement", "internal-announcement", "internal announcement", "adr", "adrs", "architecture-decision", "architecture decision", "glossary", "runbook", "runbooks", "sop", "sops", "patch notes", "release notes", "llms.txt", "mermaid", "skill"],
+    expand: ["documentation", "docs", "readme", "guide", "release", "notes", "changelog", "patch", "version", "manual", "reference", "write", "summary", "announcement", "decision", "runbook", "glossary", "diagram"],
   },
   {
     id: "writing",
     label: "Writing & content",
-    terms: ["text", "texte", "copy", "copywriting", "artikel", "article", "blog", "blogartikel", "newsletter", "email", "mail", "mails", "betreff", "subject", "anschreiben", "ubersetzung", "ubersetzen", "translation", "translate", "locale", "i18n", "lokalisierung", "content", "inhalt", "werbetext"],
-    expand: ["copywriting", "email", "content", "seo", "translation", "localization", "brief", "article", "newsletter", "tone", "headline", "message"],
+    terms: ["text", "texte", "copy", "copywriting", "artikel", "article", "blog", "blogartikel", "newsletter", "email", "mail", "mails", "betreff", "subject", "anschreiben", "ubersetzung", "ubersetzen", "translation", "translate", "locale", "i18n", "lokalisierung", "content", "inhalt", "werbetext", "humanize", "humanizer", "rewrite", "rewriting", "tighten", "proofread", "proofreading", "essay", "natural", "ai-sounding", "skill-file", "skill file", "prose", "tone", "voice", "copy-editing", "copy editing", "skill", "notes", "shape", "structure"],
+    expand: ["copywriting", "email", "content", "seo", "translation", "localization", "brief", "article", "newsletter", "tone", "headline", "message", "rewrite", "humanize", "prose", "natural", "essay"],
   },
   {
     id: "data",
     label: "Data & analytics",
-    terms: ["data", "daten", "datenanalyse", "analyse", "analyze", "analysis", "analytics", "report", "reports", "auswertung", "auswerten", "chart", "diagramm", "visualisierung", "visualization", "kpi", "kpis", "metric", "metrics", "metriken", "statistik", "dashboard", "trend", "prognose"],
-    expand: ["data", "analytics", "analysis", "visualization", "report", "metrics", "dashboard", "sql", "chart", "kpi", "insight", "dataset"],
+    terms: ["data", "daten", "datenanalyse", "analyse", "analyze", "analysis", "analytics", "report", "reports", "auswertung", "auswerten", "chart", "diagramm", "visualisierung", "visualization", "kpi", "kpis", "metric", "metrics", "metriken", "statistik", "dashboard", "trend", "prognose", "polars", "pandas", "scikit-learn", "sklearn", "survival", "shap", "pytorch", "sympy", "seaborn", "plotly", "matplotlib", "kegg", "reactome", "zarr", "timesfm", "hypothesis-test", "hypothesis test", "hypothesis tests", "hypothesentest", "hypothesentests", "classification", "classifier", "classification model", "clustering", "dataframe", "data analysis", "survey", "umfrage", "sales data", "verkaufsdaten"],
+    expand: ["data", "analytics", "analysis", "visualization", "report", "metrics", "dashboard", "sql", "chart", "kpi", "insight", "dataset", "classification", "model", "hypothesis", "test", "survey"],
   },
   {
     id: "ai",
     label: "AI & agents",
-    terms: ["ai", "ki", "llm", "llms", "prompt", "prompts", "prompting", "agent", "agents", "agenten", "rag", "embedding", "embeddings", "model", "modelle", "modell", "fine-tuning", "finetuning", "mcp", "openai", "claude", "chatbot", "evaluation", "eval", "halluzination", "hallucination", "context", "kontext"],
-    expand: ["llm", "ai", "prompt", "agent", "rag", "embedding", "evaluation", "mcp", "fine", "tuning", "model", "retrieval", "context", "chatbot"],
+    terms: ["ai", "ki", "llm", "llms", "prompt", "prompts", "prompting", "agent", "agents", "agenten", "rag", "embedding", "embeddings", "model", "modelle", "modell", "fine-tuning", "finetuning", "mcp", "mcp-server", "mcp server", "openai", "claude", "chatbot", "evaluation", "eval", "evals", "evaluation-suite", "evaluation suite", "evaluation plan", "halluzination", "hallucination", "context", "kontext", "system-prompt", "system prompt", "speech", "voiceover", "tts", "transcribe", "transcription", "skill-creator", "skill creator", "chatgpt", "copilot", "api-gateway", "api gateway", "guardrails", "red-teaming", "red teaming"],
+    expand: ["llm", "ai", "prompt", "agent", "rag", "embedding", "evaluation", "mcp", "fine", "tuning", "model", "retrieval", "context", "chatbot", "speech", "transcription", "voiceover", "tts", "eval"],
   },
   {
     id: "ops",
@@ -106,8 +106,8 @@ export const CONCEPTS: ConceptDef[] = [
   {
     id: "product",
     label: "Product & requirements",
-    terms: ["product", "produkt", "anforderung", "anforderungen", "requirements", "prd", "feature", "features", "roadmap", "user-story", "user-stories", "spezifikation", "spec", "scope", "stakeholder", "stakeholdern", "mvp", "priorisierung", "backlog"],
-    expand: ["product", "requirements", "prd", "feature", "roadmap", "user", "story", "spec", "scope", "backlog", "acceptance", "stakeholder"],
+    terms: ["product", "produkt", "anforderung", "anforderungen", "requirements", "prd", "feature", "features", "roadmap", "user-story", "user-stories", "spezifikation", "spec", "scope", "stakeholder", "stakeholdern", "mvp", "priorisierung", "backlog", "sprint", "sprint-plan", "sprint plan", "sprint-planning", "sprint planning", "milestone", "meilenstein", "okr", "okrs", "rice", "user story", "user stories", "acceptance-criteria", "acceptance criteria", "akzeptanzkriterien", "adr", "adrs", "capacity", "estimate", "estimation", "schatzen", "task-breakdown", "task breakdown", "implementation-plan", "implementation plan", "planning", "specification"],
+    expand: ["product", "requirements", "prd", "feature", "roadmap", "user", "story", "spec", "scope", "backlog", "acceptance", "stakeholder", "planning", "plan", "milestone", "sprint", "okr", "rice", "estimate", "breakdown", "capacity", "decision"],
   },
   {
     id: "research",
@@ -118,8 +118,8 @@ export const CONCEPTS: ConceptDef[] = [
   {
     id: "business",
     label: "Business & operations",
-    terms: ["rechnung", "rechnungen", "invoice", "invoices", "vertrag", "vertrage", "contract", "contracts", "legal", "recht", "kunde", "kunden", "customer", "customers", "support", "ticket", "tickets", "beschwerde", "complaint", "hiring", "recruiting", "bewerbung", "bewerber", "candidate", "lead", "leads", "sales", "vertrieb", "angebot", "quote", "projekt", "project", "status", "statusbericht", "abstimmung", "meeting", "protokoll", "rechnungswesen", "buchhaltung"],
-    expand: ["invoice", "contract", "customer", "support", "hiring", "recruiting", "lead", "sales", "project", "status", "meeting", "action", "stakeholder", "vendor", "scorecard"],
+    terms: ["rechnung", "rechnungen", "invoice", "invoices", "vertrag", "vertrage", "contract", "contracts", "legal", "recht", "kunde", "kunden", "customer", "customers", "support", "ticket", "tickets", "beschwerde", "complaint", "hiring", "recruiting", "bewerbung", "bewerber", "candidate", "lead", "leads", "sales", "vertrieb", "angebot", "quote", "projekt", "project", "status", "statusbericht", "abstimmung", "meeting", "protokoll", "rechnungswesen", "buchhaltung", "dcf", "valuation", "forecast", "arr", "nrr", "mrr", "discount", "discounts", "pricing", "pricing-strategy", "pricing strategy", "pricing model", "rfp", "rfq", "partner", "partners", "partnership", "procurement", "vendor", "vendors", "sla", "finance", "financial", "budget", "revenue", "finanzen", "bewertung", "umsatz", "marge", "margin", "runway", "cac", "ltv", "payback", "redline", "deal", "approval", "approvals"],
+    expand: ["invoice", "contract", "customer", "support", "hiring", "recruiting", "lead", "sales", "project", "status", "meeting", "action", "stakeholder", "vendor", "scorecard", "finance", "financial", "pricing", "valuation", "forecast", "partnership", "procurement", "budget", "revenue"],
   },
   {
     id: "game-ai",
@@ -142,20 +142,32 @@ export const CONCEPTS: ConceptDef[] = [
   {
     id: "character-rigging",
     label: "3D characters, rigging & avatar setup",
-    terms: ["avatar", "avatars", "rig", "rigs", "rigging", "rigged", "rigger", "skeleton", "skeletons", "armature", "skinning", "skin", "skinned", "weight", "weights", "weighting", "weight-painting", "bone", "bones", "joint", "joints", "bind", "bindpose", "retarget", "retargeting", "mixamo", "maya", "blender", "morph", "morphs", "ik", "fk", "deform", "deformation", "charakter", "charaktere", "knochen", "skelett", "riggen", "animation", "animationen", "animieren"],
+    terms: ["avatar", "avatars", "rig", "rigs", "rigging", "rigged", "rigger", "skeleton", "skeletons", "armature", "skinning", "skin", "skinned", "weight", "weights", "weighting", "weight-painting", "bone", "bones", "joint", "joints", "bind", "bindpose", "retarget", "retargeting", "mixamo", "maya", "blender", "morph", "morphs", "ik", "fk", "deform", "deformation", "charakter", "charaktere", "knochen", "skelett", "riggen", "animation", "animationen", "animieren", "spike", "spikes", "collapse", "collapses", "twist", "twists", "t-pose", "tpose", "bind-pose", "rest-pose", "foot-skate", "footskate"],
     expand: ["avatar", "rig", "rigging", "rigged", "rigger", "skeleton", "armature", "skinning", "weight-painting", "blend-shapes", "humanoid", "retarget", "retargeting", "deform", "deformation", "ik", "fk", "animator", "gltf", "fbx"],
   },
   {
     id: "game-prod",
     label: "Game production & publishing",
-    terms: ["game-jam", "gamejam", "vertical-slice", "steam", "itch", "publish", "veroffentlichen", "savegame", "spielstand", "multiplayer", "netzwerk", "networking", "game-economy", "wirtschaft", "economy", "balancing", "playtest", "spieltest", "spielkonzept", "gdd", "game-design-document"],
+    terms: ["game-jam", "gamejam", "vertical-slice", "steam", "itch", "publish", "veroffentlichen", "savegame", "spielstand", "multiplayer", "netzwerk", "networking", "game-economy", "wirtschaft", "economy", "balancing", "playtest", "spieltest", "spielkonzept", "gdd", "game-design-document", "save", "saves", "dupe", "cheat", "tampering"],
     expand: ["prototype", "vertical", "slice", "publish", "steam", "itch", "release", "save", "multiplayer", "network", "economy", "balance", "playtest", "build", "packaging", "scope", "milestone", "launch"],
+  },
+  {
+    id: "office",
+    label: "Documents, slides & spreadsheets",
+    terms: ["pdf", "pdfs", "docx", "word", "xlsx", "excel", "spreadsheet", "spreadsheets", "pptx", "powerpoint", "presentation", "presentations", "slide", "slides", "deck", "notion", "obsidian", "confluence", "jira", "template", "templates", "poster", "posters", "pivot", "pivot-table", "pivot-tables", "pivot table", "pivot tables", "formula", "formulas", "formel", "bookmarks", "bookmark", "table-of-contents", "table of contents", "json-canvas", "canvas", "knap", "doc-coauthoring", "fillable"],
+    expand: ["pdf", "docx", "xlsx", "pptx", "document", "spreadsheet", "presentation", "slide", "deck", "notion", "obsidian", "template", "office", "word", "excel", "powerpoint"],
+  },
+  {
+    id: "marketing",
+    label: "Marketing & growth",
+    terms: ["seo", "seo-audit", "seo audit", "copywriting", "copy", "landing-page", "landing page", "pricing-page", "pricing page", "ab-test", "a/b test", "ab test", "conversion", "conversion-rate", "conversion rate", "cro", "signup", "signup-flow", "signup flow", "marketing-plan", "marketing plan", "editorial-calendar", "editorial calendar", "content-calendar", "content calendar", "redaktionsplan", "marketingplan", "launch", "campaign", "campaigns", "ads", "social", "email-sequence", "email sequence", "cold-email", "cold email", "lead-magnet", "lead magnet", "churn", "retention", "referral", "affiliate", "influencer", "public-relations", "public relations", "press release", "schema", "json-ld", "site-architecture", "site architecture", "programmatic-seo", "programmatic seo", "aso", "traffic"],
+    expand: ["marketing", "seo", "copy", "copywriting", "conversion", "cro", "campaign", "launch", "audience", "growth", "content", "landing", "ads", "email", "social", "traffic", "keyword"],
   },
   {
     id: "design",
     label: "Visual design",
-    terms: ["branding", "logo", "farbe", "farben", "color", "colors", "typografie", "typography", "styleguide", "style", "visuell", "visual", "moodboard", "illustration", "icon", "icons", "palette"],
-    expand: ["design", "branding", "typography", "color", "visual", "ux", "ui", "style", "palette", "layout"],
+    terms: ["branding", "logo", "farbe", "farben", "color", "colors", "typografie", "typography", "styleguide", "style", "visuell", "visual", "moodboard", "illustration", "icon", "icons", "palette", "design-system", "design system", "design-tokens", "design tokens", "typography", "hud", "menu", "game-ui", "game ui", "banner", "brand", "landingpage", "landing page"],
+    expand: ["design", "branding", "typography", "color", "visual", "ux", "ui", "style", "palette", "layout", "system", "tokens", "hud", "menu"],
   },
 ];
 

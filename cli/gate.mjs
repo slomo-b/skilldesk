@@ -187,7 +187,7 @@ const DOMAIN_TERMS = [
   "astrophysics", "astropy", "umfrage", "datenanalyse", "hypothesentest", "hypothesentests", "verkaufsdaten",
   "produktlaunch", "conversion", "conversion-rate", "signup", "procurement", "process", "atlassian", "sso",
   "permissions", "partner", "partnerschaft", "partnerschaftsstufe", "partnervertrag", "daemon", "docker-daemon",
-  "sprachaufnahme", "audio", "cytometry", "flow cytometry", "survival", "scikit-survival", "model", "models",
+  "sprachaufnahme", "audio", "voice", "recording", "voiceover", "cytometry", "flow cytometry", "survival", "scikit-survival", "model", "models",
   "neural network", "pytorch", "geometric", "graph", "sympy", "differential equation", "meeting",
   "ursache", "ci", "a/b", "testergebnisse",
   "einnahmen", "fortschritt", "kamera", "steuerung", "datenverarbeitung", "bewertung",

@@ -5,6 +5,19 @@ export interface AliasSkill {
 
 const VENDOR_PREFIX_RE = /^(?:alterlab|accelint|anthropic|microsoft|openai|gamedev-skills|supabase|cloudflare|expo)-/;
 
+/**
+ * Curated equivalence families: skills from different upstream repositories that
+ * solve the same task with different wording. Grouping them prevents the trainer
+ * from treating near-duplicates as hard negatives and lets routing accept any
+ * member as a correct answer.
+ */
+const EQUIVALENT_SKILL_GROUPS: string[][] = [
+  ["systematic-debugging", "debugging-and-error-recovery", "diagnosing-bugs"],
+  ["code-review", "code-review-2", "code-review-and-quality"],
+  ["writing-plans", "planning-and-task-breakdown"],
+  ["tdd", "test-driven-development", "test-driven-development-2"],
+];
+
 export function normalizeAliasName(name: string): string {
   return name
     .toLowerCase()
@@ -68,6 +81,10 @@ export function buildAliasGroups(skills: AliasSkill[]): Map<string, string[]> {
       if (unique.length < 2) continue;
       for (let i = 1; i < unique.length; i += 1) union(unique[0], unique[i]);
     }
+  }
+  for (const group of EQUIVALENT_SKILL_GROUPS) {
+    const present = group.filter((slug) => parent.has(slug));
+    for (let i = 1; i < present.length; i += 1) union(present[0], present[i]);
   }
   const groups = new Map<string, string[]>();
   for (const slug of parent.keys()) {

@@ -1,0 +1,790 @@
+{
+  "version": 3,
+  "source": "german-originals",
+  "description": "Optional German-language regression set (original wording of the v3 benchmark German tasks). Not part of the main English benchmark; use for multilingual checks.",
+  "tasks": [
+    {
+      "id": "web-06",
+      "lang": "de",
+      "category": "web",
+      "task": "Entwirf eine stabile REST-API und saubere Modulgrenzen für unser Bestellsystem, damit wir das Interface später nicht brechen.",
+      "expectedSlugs": [
+        "api-and-interface-design"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "web-07",
+      "lang": "de",
+      "category": "web",
+      "task": "Unsere Next.js Seite hat schlechte Core Web Vitals und zu viel Client-JavaScript. Wie können wir sie beschleunigen?",
+      "expectedSlugs": [
+        "accelint-nextjs-best-practices"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "software-04",
+      "lang": "de",
+      "category": "software",
+      "task": "Prüfe unsere TypeScript/JavaScript Codebasis auf Sicherheitslücken und häufige Injection- oder Auth-Fehler.",
+      "expectedSlugs": [
+        "accelint-security-best-practices",
+        "security-best-practices"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "software-07",
+      "lang": "de",
+      "category": "software",
+      "task": "Wir müssen eine alte Bibliothek schrittweise durch eine neue ersetzen, ohne alle Aufrufer gleichzeitig umzubauen.",
+      "expectedSlugs": [
+        "deprecation-and-migration"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "ai-06",
+      "lang": "de",
+      "category": "ai",
+      "task": "Formuliere meine vage Prompt-Idee in einen klaren, ausführbaren Prompt mit Kontext, Ziel und Ausgabebedingungen um.",
+      "expectedSlugs": [
+        "accelint-prompt-manager"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "ai-10",
+      "lang": "de",
+      "category": "ai",
+      "task": "Ich will den Pi Coding Agent installieren und konfigurieren; welche Befehle und Konfigurationsdateien brauche ich?",
+      "expectedSlugs": [
+        "pi-agent"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "data-04",
+      "lang": "de",
+      "category": "data",
+      "task": "Baue ein hierarchisches Bayesian-Modell für unsere Konversionsraten und prüfe die Konvergenz mit MCMC-Diagnostik.",
+      "expectedSlugs": [
+        "alterlab-pymc",
+        "pymc"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "data-10",
+      "lang": "de",
+      "category": "data",
+      "task": "Unsere Supabase-Datenbank ist langsam; prüfe unsere Postgres-Indizes, RLS-Policies und Query-Pläne.",
+      "expectedSlugs": [
+        "supabase-postgres-best-practices",
+        "supabase"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "devops-01",
+      "lang": "de",
+      "category": "devops",
+      "task": "Unsere Docker-Container laufen in der Produktion als Root und mit zu vielen Capabilities. Härte sie nach CIS Docker Benchmark ab.",
+      "expectedSlugs": [
+        "hardening-docker-containers-for-production"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "devops-05",
+      "lang": "de",
+      "category": "devops",
+      "task": "Wir müssen vor dem Produktlaunch eine DSGVO-Compliance-Bewertung unserer Datenverarbeitung und Auftragsverarbeiter durchführen.",
+      "expectedSlugs": [
+        "conducting-gdpr-compliance-assessment"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "devops-11",
+      "lang": "de",
+      "category": "devops",
+      "task": "Schütze unsere öffentliche API vor Missbrauch mit Token-Bucket- und Sliding-Window-Rate-Limits.",
+      "expectedSlugs": [
+        "implementing-api-abuse-detection-with-rate-limiting"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "business-04",
+      "lang": "de",
+      "category": "business",
+      "task": "Wir wollen unser Preismodell von Pro-Seat auf Usage-based umstellen und die Preise neu verhandeln. Welche Preisstrategie passt?",
+      "expectedSlugs": [
+        "pricing-strategist",
+        "pricing"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "business-13",
+      "lang": "de",
+      "category": "business",
+      "task": "Ein Kunde hat einen RFP-Fragebogen zu Sicherheit und Produktfunktionen geschickt; hilf mir beim Antworten.",
+      "expectedSlugs": [
+        "rfp-responder"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-05",
+      "lang": "de",
+      "category": "design",
+      "task": "Passe unsere Website-Texte an, damit sie natürlicher klingen und nicht wie von einer KI geschrieben wirken.",
+      "expectedSlugs": [
+        "humanizer",
+        "taste-copywriting"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "design-14",
+      "lang": "de",
+      "category": "design",
+      "task": "Wir brauchen eine strukturierte Entscheidungsdokumentation mit ADRs und einem Glossar für unser Architekturteam.",
+      "expectedSlugs": [
+        "documentation-and-adrs",
+        "architecture-decision"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "mobile-03",
+      "lang": "de",
+      "category": "mobile",
+      "task": "Wir bauen eine Expo React Native App und wollen file-based Routing mit verschachtelten Tabs und Deep Links.",
+      "expectedSlugs": [
+        "expo-router"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "mobile-12",
+      "lang": "de",
+      "category": "mobile",
+      "task": "Finde Balance-Probleme in unserer Spielökonomie: Upgrade-Kosten, Einnahmen pro Sekunde und Progressionskurven.",
+      "expectedSlugs": [
+        "balance-check"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "qa-05",
+      "lang": "de",
+      "category": "qa",
+      "task": "Ein Test schlägt unerwartet nur in CI fehl. Hilf mir, systematisch die Ursache zu finden, bevor wir irgendetwas ändern.",
+      "expectedSlugs": [
+        "systematic-debugging",
+        "debugging-and-error-recovery",
+        "diagnosing-bugs"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "build-x21",
+      "lang": "de",
+      "category": "build",
+      "task": "Implementiere einen Godot-4-Dialog mit Bedingungen und Verzweigungen im JSON-Format.",
+      "expectedSlugs": [
+        "dialogue-systems"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "build-x22",
+      "lang": "de",
+      "category": "build",
+      "task": "Erstelle eine Flutter-Seite mit LayoutBuilder, die sich auf Tablets und schmalen Handys gut anfühlt.",
+      "expectedSlugs": [
+        "flutter-build-responsive-layout"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x23",
+      "lang": "de",
+      "category": "build",
+      "task": "Migration unserer Expo-App von SDK 52 auf 54 inklusive Abhängigkeiten und Build-Fixes.",
+      "expectedSlugs": [
+        "expo-upgrade"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "build-x24",
+      "lang": "de",
+      "category": "build",
+      "task": "Baue einen 8-Richtungen-Charaktercontroller in Godot 4 mit Beschleunigung und Slopes.",
+      "expectedSlugs": [
+        "godot-2d-movement"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "build-x25",
+      "lang": "de",
+      "category": "build",
+      "task": "Schreibe eine Spezifikation mit Akzeptanzkriterien, bevor wir das neue Feature implementieren.",
+      "expectedSlugs": [
+        "spec-driven-development"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "debug-x13",
+      "lang": "de",
+      "category": "debug",
+      "task": "Der Fehler tritt nur in CI auf, nicht lokal – hilf mir, die Ursache systematisch einzugrenzen.",
+      "expectedSlugs": [
+        "systematic-debugging",
+        "debugging-and-error-recovery",
+        "diagnosing-bugs"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "debug-x14",
+      "lang": "de",
+      "category": "debug",
+      "task": "Unsere Unity-Charaktere verzerren beim Animieren: die Arme spießen am Gelenk und die Haut kollabiert.",
+      "expectedSlugs": [
+        "avatar-rigging"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "debug-x15",
+      "lang": "de",
+      "category": "debug",
+      "task": "Unser Multiplayer-Spiel hat einen Dupe-Bug in der Save-Logik; finde die Lücke und beschreibe die Behebung.",
+      "expectedSlugs": [
+        "security-audit-2"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "review-x16",
+      "lang": "de",
+      "category": "review",
+      "task": "Prüfe diesen Pull Request auf Architektur, Lesbarkeit und Tests, bevor wir ihn mergen.",
+      "expectedSlugs": [
+        "code-review-and-quality",
+        "code-review-2"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "review-x17",
+      "lang": "de",
+      "category": "review",
+      "task": "Unsere Azure-Kosten sind stark gestiegen – analysiere die Ausgaben und schlage Einsparungen vor.",
+      "expectedSlugs": [
+        "cost-optimization"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "review-x18",
+      "lang": "de",
+      "category": "review",
+      "task": "Review our performance profiler output for Godot and Unity and tell us where the frames go.",
+      "expectedSlugs": [
+        "performance-optimization"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "test-x19",
+      "lang": "de",
+      "category": "test",
+      "task": "Unsere Flutter-Widgets brauchen Widget-Tests für Rendering und Interaktion.",
+      "expectedSlugs": [
+        "flutter-add-widget-test"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "test-x20",
+      "lang": "de",
+      "category": "test",
+      "task": "Analysiere unsere CI-Logs: Welche Tests sind flaky und wie oft schlagen sie fehl?",
+      "expectedSlugs": [
+        "test-flakiness"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "test-x21",
+      "lang": "de",
+      "category": "test",
+      "task": "Erstelle einen QA-Plan für den nächsten Sprint inklusive Testumfang und Risiken.",
+      "expectedSlugs": [
+        "qa-plan"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "design-x23",
+      "lang": "de",
+      "category": "design",
+      "task": "Entwerfe eine unverwechselbare Landingpage für ein Architekturbüro mit starker Typografie.",
+      "expectedSlugs": [
+        "frontend-design"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x24",
+      "lang": "de",
+      "category": "design",
+      "task": "Bewerte die visuelle Gestaltung unserer SaaS-Startseite und mache sie eigenständiger.",
+      "expectedSlugs": [
+        "design-taste-frontend"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "design-x25",
+      "lang": "de",
+      "category": "design",
+      "task": "Erstelle ein Designsystem mit Tokens, Komponenten-Doku und responsiven Skalen.",
+      "expectedSlugs": [
+        "ui-design-system"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "design-x26",
+      "lang": "de",
+      "category": "design",
+      "task": "Gestalte HUD und Menüführung für unser 2D-Spiel mit gut lesbaren Zuständen.",
+      "expectedSlugs": [
+        "game-ui-ux"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x21",
+      "lang": "de",
+      "category": "plan",
+      "task": "Zerlege das Feature in geordnete Aufgaben und Akzeptanzkriterien, bevor wir coden.",
+      "expectedSlugs": [
+        "planning-and-task-breakdown",
+        "writing-plans"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "plan-x22",
+      "lang": "de",
+      "category": "plan",
+      "task": "Schreibe ein ADR für unsere Entscheidung zwischen Monolith und Microservices.",
+      "expectedSlugs": [
+        "architecture-decision"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x23",
+      "lang": "de",
+      "category": "plan",
+      "task": "Erstelle den Sprintplan für den nächsten Meilenstein mit Risiken und Kapazität.",
+      "expectedSlugs": [
+        "sprint-plan"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "plan-x24",
+      "lang": "de",
+      "category": "plan",
+      "task": "Definiere messbare Quartals-OKRs für das Produktteam.",
+      "expectedSlugs": [
+        "product-strategist"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "research-x24",
+      "lang": "de",
+      "category": "research",
+      "task": "Werte unsere Umfrage mit explorativer Datenanalyse und geeigneten Hypothesentests aus.",
+      "expectedSlugs": [
+        "alterlab-statistical-analysis"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "research-x25",
+      "lang": "de",
+      "category": "research",
+      "task": "Erstelle ein wissenschaftliches Schema für das Paper ohne externe API.",
+      "expectedSlugs": [
+        "alterlab-scientific-schematics"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "research-x26",
+      "lang": "de",
+      "category": "research",
+      "task": "Recherchiere in arXiv nach aktuellen Preprints zu diesem Thema.",
+      "expectedSlugs": [
+        "alterlab-arxiv"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x18",
+      "lang": "de",
+      "category": "write",
+      "task": "Schreibe eine verständliche README für unser Projekt mit Installation und Nutzung.",
+      "expectedSlugs": [
+        "accelint-readme-writer"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "write-x19",
+      "lang": "de",
+      "category": "write",
+      "task": "Überarbeite diesen Text, damit er natürlicher klingt und nicht wie von einer KI.",
+      "expectedSlugs": [
+        "humanizer"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x20",
+      "lang": "de",
+      "category": "write",
+      "task": "Formuliere eine interne Ankündigung zum Tool-Rollout für alle Teams.",
+      "expectedSlugs": [
+        "internal-comms-2"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "write-x21",
+      "lang": "de",
+      "category": "write",
+      "task": "Schreibe die API-Dokumentation für unsere Dart-Klassen im ///-Stil.",
+      "expectedSlugs": [
+        "dart-write-documentation"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x41",
+      "lang": "de",
+      "category": "market",
+      "task": "Analysiere unsere Website mit einem SEO-Audit und erkläre den Traffic-Einbruch.",
+      "expectedSlugs": [
+        "seo-audit"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x42",
+      "lang": "de",
+      "category": "market",
+      "task": "Schreibe überzeugenden Copy für unsere neue Pricing-Seite.",
+      "expectedSlugs": [
+        "copywriting"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x43",
+      "lang": "de",
+      "category": "market",
+      "task": "Plane eine A/B-Test-Strategie für unsere Landingpage mit Erfolgsmetrik.",
+      "expectedSlugs": [
+        "ab-testing"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x44",
+      "lang": "de",
+      "category": "market",
+      "task": "Entwickle einen Marketingplan für den Produktlaunch.",
+      "expectedSlugs": [
+        "marketing-plan"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "market-x45",
+      "lang": "de",
+      "category": "market",
+      "task": "Verbessere die Conversion-Rate unseres Signup-Flows.",
+      "expectedSlugs": [
+        "signup"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "market-x46",
+      "lang": "de",
+      "category": "market",
+      "task": "Erstelle einen Redaktionsplan für die nächsten drei Monate.",
+      "expectedSlugs": [
+        "content-strategy"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "business-x14",
+      "lang": "de",
+      "category": "business",
+      "task": "Analysiere unsere Finanzzahlen und bewerte das Unternehmen mit einem DCF.",
+      "expectedSlugs": [
+        "financial-analyst"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "business-x15",
+      "lang": "de",
+      "category": "business",
+      "task": "Erstelle ein Discount-Regelwerk mit Genehmigungsgrenzen für den Vertrieb.",
+      "expectedSlugs": [
+        "commercial-policy"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "business-x16",
+      "lang": "de",
+      "category": "business",
+      "task": "Bewerte diesen Partnervertrag und empfehle eine Partnerschaftsstufe.",
+      "expectedSlugs": [
+        "partnerships-architect"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "business-x17",
+      "lang": "de",
+      "category": "business",
+      "task": "Erstelle einen Forecast für ARR und NRR mit Best- und Worst-Case.",
+      "expectedSlugs": [
+        "commercial-forecaster"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "deploy-x17",
+      "lang": "de",
+      "category": "deploy",
+      "task": "Richte eine Cloudflare-Workers-App mit lokalem Dev-Server und Router ein.",
+      "expectedSlugs": [
+        "cloudflare-app-bootstrap"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "deploy-x18",
+      "lang": "de",
+      "category": "deploy",
+      "task": "Konfiguriere das Deployment unserer Azure-Web-App mit App Service.",
+      "expectedSlugs": [
+        "azure-appservice-deploy"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "deploy-x19",
+      "lang": "de",
+      "category": "deploy",
+      "task": "Unsere Azure-App hat ein Produktionsproblem; debugge es mit Azure Monitor und AppLens.",
+      "expectedSlugs": [
+        "azure-diagnostics"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "deploy-x20",
+      "lang": "de",
+      "category": "deploy",
+      "task": "Richte eine CI/CD-Pipeline mit Tests und automatischem Deployment ein.",
+      "expectedSlugs": [
+        "ci-cd-and-automation"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x24",
+      "lang": "de",
+      "category": "secure",
+      "task": "Prüfe unsere AWS-IAM-Berechtigungen und setze Permission Boundaries.",
+      "expectedSlugs": [
+        "implementing-aws-iam-permission-boundaries"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "secure-x25",
+      "lang": "de",
+      "category": "secure",
+      "task": "Härte unseren Docker-Daemon auf den Produktionshosts.",
+      "expectedSlugs": [
+        "hardening-docker-daemon-configuration"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x26",
+      "lang": "de",
+      "category": "secure",
+      "task": "Implementiere technische und organisatorische DSGVO-Massnahmen für unsere App.",
+      "expectedSlugs": [
+        "implementing-gdpr-data-protection-controls"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "secure-x27",
+      "lang": "de",
+      "category": "secure",
+      "task": "Analysiere einen Phishing-Vorfall und leite Sofortmaßnahmen ein.",
+      "expectedSlugs": [
+        "conducting-phishing-incident-response"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "ai-x17",
+      "lang": "de",
+      "category": "ai",
+      "task": "Baue einen MCP-Server, der unsere Tickets als Tools bereitstellt.",
+      "expectedSlugs": [
+        "mcp-builder"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "ai-x18",
+      "lang": "de",
+      "category": "ai",
+      "task": "Erstelle einen Evaluationsplan für unseren Agenten mit Testfällen und Bewertung.",
+      "expectedSlugs": [
+        "accelint-eval-architect"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "ai-x19",
+      "lang": "de",
+      "category": "ai",
+      "task": "Formuliere diesen Prompt klarer und ausführbar mit Kontext und Ausgaberegeln.",
+      "expectedSlugs": [
+        "accelint-prompt-manager"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "ai-x20",
+      "lang": "de",
+      "category": "ai",
+      "task": "Erzeuge eine Sprachaufnahme aus diesem Skript.",
+      "expectedSlugs": [
+        "speech"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x18",
+      "lang": "de",
+      "category": "data",
+      "task": "Trainiere ein Klassifikationsmodell mit scikit-learn und evaluiere es sauber.",
+      "expectedSlugs": [
+        "alterlab-scikit-learn"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "data-x19",
+      "lang": "de",
+      "category": "data",
+      "task": "Verarbeite einen großen Datensatz mit Polars statt pandas.",
+      "expectedSlugs": [
+        "alterlab-polars"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x20",
+      "lang": "de",
+      "category": "data",
+      "task": "Führe eine explorative Datenanalyse für unsere Verkaufsdaten durch.",
+      "expectedSlugs": [
+        "alterlab-eda"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "data-x21",
+      "lang": "de",
+      "category": "data",
+      "task": "Berechne einen Hypothesentest für unsere A/B-Testergebnisse.",
+      "expectedSlugs": [
+        "alterlab-statistical-analysis"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "office-x17",
+      "lang": "de",
+      "category": "office",
+      "task": "Erstelle eine PowerPoint-Präsentation mit Diagrammen aus unseren Quartalszahlen.",
+      "expectedSlugs": [
+        "pptx"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "office-x18",
+      "lang": "de",
+      "category": "office",
+      "task": "Baue ein Excel-Modell mit Formeln und Pivot-Tabellen.",
+      "expectedSlugs": [
+        "xlsx"
+      ],
+      "split": "test"
+    },
+    {
+      "id": "office-x19",
+      "lang": "de",
+      "category": "office",
+      "task": "Lege eine strukturierte Notion-Seite mit Entscheidungen aus diesem Gespräch an.",
+      "expectedSlugs": [
+        "notion-knowledge-capture"
+      ],
+      "split": "dev"
+    },
+    {
+      "id": "office-x20",
+      "lang": "de",
+      "category": "office",
+      "task": "Erstelle ein PDF mit Lesezeichen und Inhaltsverzeichnis aus diesen Dokumenten.",
+      "expectedSlugs": [
+        "pdf",
+        "pdf-2"
+      ],
+      "split": "dev"
+    }
+  ]
+}

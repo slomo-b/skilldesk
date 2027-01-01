@@ -6,15 +6,19 @@ loop so models are compared on identical inputs.
 
 ## Contents
 
-- `routing-tasks.json` — **454** naturally phrased tasks across all **15 task
-  types** and **14 fields** (build, debug, review, test, design, plan, research,
-  write, market, business, deploy, secure, AI, data, office categories plus the
-  original web/software/devops/mobile/qa labels), 377 English / 77 German with
-  realistic typos and stack/constraint details. Version 3 keeps the version-2
-  tasks and adds 347 tasks covering the previously missing task types and
-  fields. Each task has a stratified `split` field: **307 dev / 147 test**. The
-  test split is reserved for final validation and must not be used for training
-  or tuning.
+- `routing-tasks.json` — **454** naturally phrased English tasks across all **15
+  task types** and **14 fields** (build, debug, review, test, design, plan,
+  research, write, market, business, deploy, secure, AI, data, office categories
+  plus the original web/software/devops/mobile/qa labels), with realistic typos
+  and stack/constraint details. Version 3 keeps the version-2 tasks and adds 347
+  tasks covering the previously missing task types and fields. The original
+  German wording of the 77 German tasks is kept in
+  `routing-tasks.de.json` for optional multilingual regression checks (not part
+  of the main English benchmark). Each task has a stratified `split` field:
+  **307 dev / 147 test**. The test split is reserved for final validation and
+  must not be used for training or tuning. Genuine duplicate-skill families
+  (debugging trio, code-review pair, planning pair, TDD trio, pdf pair) list
+  each equivalent skill as an accepted alternate.
 - `results/prod-v3-baseline.json` — current production model (`v20261225160817-8e05`)
   measured with `EMBEDDING_FALLBACK=false` (embedding reranker features/candidates
   stay active; only the review swap is disabled).

@@ -45,6 +45,13 @@ const CONFUSABLE_PAIRS: string[][] = [
   ["design-taste-frontend", "saas-scaffolder"],
   ["slides", "pptx"],
   ["alterlab-scientific-schematics", "paper-lookup"],
+  ["accelint-ts-best-practices", "supabase"],
+  ["accelint-react-best-practices", "supabase"],
+  ["systematic-debugging", "uncertainty-and-units"],
+  ["debugging-and-error-recovery", "uncertainty-and-units"],
+  ["diagnosing-bugs", "uncertainty-and-units"],
+  ["hypothesis-generation", "notion-research-documentation"],
+  ["azure-appservice-deploy", "azure-resource-lookup"],
 ];
 
 const CONFUSABLES_BY_SLUG = new Map<string, string[]>();

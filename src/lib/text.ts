@@ -16,7 +16,7 @@ export const CONCEPTS: ConceptDef[] = [
   {
     id: "debugging",
     label: "Debugging",
-    terms: ["bug", "bugs", "debug", "debuggen", "fehler", "error", "errors", "crash", "crashes", "exception", "stacktrace", "absturz", "kaputt", "broken", "defekt", "fail", "fails", "failing", "stuck", "hangt", "haengt", "flaky", "leak", "leaks", "memory", "memory-leak", "dupe", "dupe-bug", "root-cause", "root cause", "reproduce", "repro", "triage", "bug-report", "bug report", "bug-triage", "race-condition", "race condition", "intermittent", "diagnosis", "diagnose", "systematic"],
+    terms: ["bug", "bugs", "debug", "debuggen", "fehler", "error", "errors", "crash", "crashes", "exception", "stacktrace", "absturz", "kaputt", "broken", "defekt", "fail", "fails", "failing", "stuck", "hangt", "haengt", "flaky", "leak", "leaks", "memory", "memory-leak", "dupe", "dupe-bug", "root-cause", "root cause", "reproduce", "repro", "triage", "bug-report", "bug report", "bug-triage", "race-condition", "race condition", "intermittent", "diagnosis", "diagnose", "systematic", "fix", "fixes", "fixing", "calculation", "rounding", "decimal", "decimals", "off-by-one"],
     expand: ["debug", "debugging", "troubleshoot", "error", "crash", "exception", "root", "cause", "reproduce", "logs", "stack", "trace", "fix", "systematic", "isolate", "bisect", "hypothesis", "flaky", "intermittent", "triage", "leak", "race", "diagnose"],
   },
   {
@@ -58,7 +58,7 @@ export const CONCEPTS: ConceptDef[] = [
   {
     id: "code-quality",
     label: "Code quality & review",
-    terms: ["refactor", "refactoring", "refaktorieren", "legacy", "clean", "wartbar", "wartbarkeit", "maintainable", "maintainability", "technische", "schulden", "debt", "review", "codereview", "pull", "request", "pr", "diff", "aufraumen", "struktur", "architektur", "design-pattern", "pull-request", "pull request", "pr-description", "pr description", "pr body", "code-review", "code review", "review-comments", "type-safety", "type safety", "readability", "simplify", "simplification", "audit"],
+    terms: ["refactor", "refactoring", "refaktorieren", "legacy", "clean", "wartbar", "wartbarkeit", "maintainable", "maintainability", "technische", "schulden", "debt", "review", "codereview", "pull", "request", "pr", "diff", "aufraumen", "struktur", "architektur", "design-pattern", "pull-request", "pull request", "pr-description", "pr description", "pr body", "code-review", "code review", "review-comments", "type-safety", "type safety", "readability", "simplify", "simplification", "audit", "immutable", "immutability", "mutation", "mutate", "pagination", "sorting", "filtering"],
     expand: ["refactor", "refactoring", "legacy", "code", "review", "maintainability", "quality", "architecture", "pattern", "complexity", "clean", "smell", "pr", "pull", "request", "readability", "simplify", "audit", "standards"],
   },
   {
@@ -112,8 +112,8 @@ export const CONCEPTS: ConceptDef[] = [
   {
     id: "research",
     label: "Research",
-    terms: ["research", "recherche", "recherchieren", "markt", "market", "wettbewerb", "competitor", "wettbewerber", "interview", "interviews", "umfrage", "survey", "usability-test", "nutzertest", "befragung", "zielgruppe"],
-    expand: ["research", "interview", "usability", "market", "survey", "competitor", "user", "participant", "insight", "question"],
+    terms: ["research", "recherche", "recherchieren", "markt", "market", "wettbewerb", "competitor", "wettbewerber", "interview", "interviews", "umfrage", "survey", "usability-test", "nutzertest", "befragung", "zielgruppe", "hypothesis", "hypotheses", "hypothese", "hypothesen", "evidence", "evidenz", "limitation", "limitations", "limitationen", "brief", "briefing", "forschungsfrage", "literature", "literatur"],
+    expand: ["research", "interview", "usability", "market", "survey", "competitor", "user", "participant", "insight", "question", "hypothesis", "evidence", "limitation", "literature", "brief"],
   },
   {
     id: "business",

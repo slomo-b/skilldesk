@@ -1,0 +1,13 @@
+id: seo-landing
+title: SEO metadata and JSON-LD schema for a landing page
+domain: Marketing & Growth
+taskTypes: [market]
+runtime: node22
+setup: ""
+tasks:
+  - id: seo-schema-audit
+    task: "Audit our landing page SEO metadata and add JSON-LD schema markup for our SaaS product."
+    context: "Static landing.html with missing meta description, canonical URL and structured data."
+    expectedSlugs: [seo-audit, schema]
+    verifier: "node verifier/check.mjs"
+    solution: "node solution/apply.mjs"

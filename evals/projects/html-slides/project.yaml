@@ -1,0 +1,13 @@
+id: html-slides
+title: Strategic HTML slide deck from quarterly numbers
+domain: Design & UX
+taskTypes: [design, office]
+runtime: node22
+setup: ""
+tasks:
+  - id: deck-builder
+    task: "Create a strategic HTML slide deck with Chart.js and design tokens from our quarterly numbers."
+    context: "deck.mjs exposes buildDeck(data) returning slide objects."
+    expectedSlugs: [slides]
+    verifier: "node verifier/check.mjs"
+    solution: "node solution/apply.mjs"

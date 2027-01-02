@@ -42,7 +42,10 @@ Report contents:
   (`src/lib/eval-metrics.ts`).
 - **Risk–coverage & abstain curves:** selective accuracy by confidence threshold, and the
   no-match rejection vs lost-valid-coverage trade-off of raising the review threshold.
-- **Lists:** misses and no-match failures with top skill, expected skills and confidence.
+- **Lists:** misses, no-match failures and the top confusion pairs (`expected -> got`), which feed
+  the curated hard-negative pairs in `src/lib/model/confusables.ts`.
+- **Hard negatives:** during training the confusable partner(s) of every skill are forced into the
+  candidate pool, so the listwise reranker explicitly learns near-duplicate separations.
 - **Baseline diff:** fixed/broke task ids, metric deltas and McNemar p-value against a previous report.
 - **Gate checks:** suite thresholds (`top1`, `mrr`, `hit10`, `noMatchAccuracy`,
   `maxLatencyP95Ms`), slice thresholds and baseline tolerances; exit code 1 on failure (override
@@ -70,6 +73,10 @@ a verifier and a reference solution. Current fixtures:
 | `godot-enemy-ai` | Game Development | Node behavior checks for enemy state transitions |
 | `python-billing` | Backend & Data | Python `unittest` for decimal rounding and discount caps |
 | `mcp-tools` | AI & Agents | Node checks for MCP `tools/list` and `tools/call` validation |
+| `docker-hardening` | DevOps & Cloud | Dockerfile checks: pinned base image, non-root user, healthcheck, no baked secrets |
+| `security-headers` | Security & Compliance | Express middleware checks for CSP, HSTS, nosniff, frame and referrer headers |
+| `html-slides` | Design & UX / Office | Deck builder checks: title, chart config, metric cards, design tokens |
+| `seo-landing` | Marketing & Growth | Landing page checks: meta description, canonical, Open Graph, JSON-LD schema |
 
 `scripts/project-eval.ts`:
 

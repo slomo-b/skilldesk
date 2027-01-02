@@ -1,0 +1,13 @@
+id: security-headers
+title: HTTP security headers for an Express app
+domain: Security & Compliance
+taskTypes: [secure]
+runtime: node22
+setup: ""
+tasks:
+  - id: security-headers-audit
+    task: "Audit and fix our HTTP security headers: add a strict Content-Security-Policy, HSTS, X-Content-Type-Options and frame protection for the Express app."
+    context: "Express middleware module applySecurityHeaders(res)."
+    expectedSlugs: [performing-security-headers-audit]
+    verifier: "node verifier/check.mjs"
+    solution: "node solution/apply.mjs"

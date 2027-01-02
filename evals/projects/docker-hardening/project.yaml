@@ -1,0 +1,13 @@
+id: docker-hardening
+title: Harden the production Dockerfile
+domain: DevOps & Cloud
+taskTypes: [secure, deploy]
+runtime: node22
+setup: ""
+tasks:
+  - id: dockerfile-hardening
+    task: "Harden our production Dockerfile and container runtime: run as a non-root user, pin the base image, add a healthcheck and remove baked-in secrets."
+    context: "Node.js service Dockerfile reviewed against the CIS Docker Benchmark."
+    expectedSlugs: [hardening-docker-containers-for-production, performing-container-image-hardening]
+    verifier: "node verifier/check.mjs"
+    solution: "node solution/apply.mjs"

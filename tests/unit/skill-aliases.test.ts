@@ -35,6 +35,14 @@ test("curated equivalence families are grouped", () => {
   assert.ok(areAliases("tdd", "test-driven-development", groups));
 });
 
+test("phishing incident skills are grouped as an equivalence family", () => {
+  const groups = buildAliasGroups([
+    { slug: "conducting-phishing-incident-response", name: "Conducting Phishing Incident Response" },
+    { slug: "investigating-phishing-email-incident", name: "Investigating Phishing Email Incident" },
+  ]);
+  assert.ok(areAliases("conducting-phishing-incident-response", "investigating-phishing-email-incident", groups));
+});
+
 test("AlterLab mirror duplicates and numeric suffixes are grouped, unrelated vendor names are not", () => {
   const groups = buildAliasGroups([
     { slug: "alterlab-polars", name: "Polars Engine" },

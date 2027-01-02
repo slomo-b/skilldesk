@@ -30,6 +30,17 @@ test("German queries still map to the same bilingual concepts", () => {
   assert.ok(debug.includes("debugging"));
 });
 
+test("German domain terms map correctly and generic Modell does not trigger AI", () => {
+  const excel = analyzeQuery("Baue ein Excel-Modell mit Formeln und Pivot-Tabellen.");
+  assert.ok(excel.concepts.includes("office"));
+  assert.equal(excel.concepts.includes("ai"), false);
+  assert.ok(conceptsOf("Erzeuge eine Sprachaufnahme aus diesem Skript.").includes("ai"));
+  assert.ok(conceptsOf("Erstelle einen Redaktionsplan für die nächsten drei Monate.").includes("marketing"));
+  assert.ok(conceptsOf("Erstelle ein Discount-Regelwerk mit Genehmigungsgrenzen für den Vertrieb.").includes("business"));
+  const review = conceptsOf("Prüfe diesen Pull Request auf Architektur, Lesbarkeit und Tests.");
+  assert.ok(review.includes("code-quality"));
+});
+
 test("concept expansions are damped by expansion count so one concept cannot dominate", () => {
   const analysis = analyzeQuery("Fixing avatar rigging");
   assert.ok(analysis.concepts.includes("character-rigging"));

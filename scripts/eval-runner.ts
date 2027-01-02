@@ -318,6 +318,16 @@ function markdownReport(report: Awaited<ReturnType<typeof run>>): string {
     }
     lines.push("");
   }
+  if (report.confusionPairs.length > 0) {
+    lines.push("## Top confusion pairs");
+    lines.push("");
+    lines.push("| Count | Expected | Got |");
+    lines.push("| ---: | --- | --- |");
+    for (const pair of report.confusionPairs) {
+      lines.push(`| ${pair.count} | ${pair.expected} | ${pair.got} |`);
+    }
+    lines.push("");
+  }
   if (report.baselineDiff) {
     lines.push("## Baseline diff");
     lines.push("");
@@ -359,7 +369,7 @@ async function run(config: SuiteConfig, options: { baseline?: string; noRetrieva
   try {
     if (config.benchmarks.length > 0) {
       await searchLibrary({ q: "warm up retrieval cache", limit: 5, mode: "hybrid" });
-      await sleep(config.waitForWarmupMs ?? 8000);
+      await sleep(config.waitForWarmupMs ?? 250);
     }
     for (const spec of config.benchmarks) {
       const tasks = loadTasks(spec);
@@ -511,6 +521,17 @@ async function run(config: SuiteConfig, options: { baseline?: string; noRetrieva
   const noMatchFailures = noMatchRows
     .filter((row) => row.decision !== "no_match")
     .map((row) => ({ id: row.id, task: row.task, decision: row.decision, topSlug: row.topSlug, confidence: row.confidence }));
+  const confusionCounts = new Map<string, { expected: string; got: string; count: number }>();
+  for (const row of normal) {
+    if (row.metrics.top1 !== 0 || !row.topSlug || row.expectedSlugs.length === 0) continue;
+    const expected = row.expectedSlugs[0];
+    if (row.expectedSlugs.includes(row.topSlug)) continue;
+    const key = `${expected} -> ${row.topSlug}`;
+    const entry = confusionCounts.get(key) ?? { expected, got: row.topSlug, count: 0 };
+    entry.count += 1;
+    confusionCounts.set(key, entry);
+  }
+  const confusionPairs = [...confusionCounts.values()].sort((a, b) => b.count - a.count || a.expected.localeCompare(b.expected)).slice(0, 15);
 
   const checks: Check[] = [];
   if (summary.errors > 0) {
@@ -609,6 +630,7 @@ async function run(config: SuiteConfig, options: { baseline?: string; noRetrieva
     slices,
     misses,
     noMatchFailures,
+    confusionPairs,
     baselineDiff,
     checks,
     passed: checks.every((check) => check.passed),
@@ -660,6 +682,7 @@ async function main(): Promise<void> {
           summary: report.summary,
           passed: report.passed,
           checks: report.checks,
+          confusionPairs: report.confusionPairs,
           baselineDiff: report.baselineDiff,
         },
         null,

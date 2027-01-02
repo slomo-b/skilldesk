@@ -49,7 +49,7 @@ async function main(): Promise<void> {
     // Trigger the background prepared-cache warmup, then let it finish so latency
     // numbers reflect steady-state serving rather than cold tokenisation.
     await searchLibrary({ q: "warm up retrieval cache", limit: 5, mode: "hybrid" });
-    await sleep(8000);
+    await sleep(500);
 
     const rows: Array<{
       id: string;

@@ -18,6 +18,7 @@ const EQUIVALENT_SKILL_GROUPS: string[][] = [
   ["code-review", "code-review-2", "code-review-and-quality"],
   ["writing-plans", "planning-and-task-breakdown"],
   ["tdd", "test-driven-development", "test-driven-development-2"],
+  ["conducting-phishing-incident-response", "investigating-phishing-email-incident"],
 ];
 
 export function normalizeAliasName(name: string): string {

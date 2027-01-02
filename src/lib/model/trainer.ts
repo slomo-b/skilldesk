@@ -25,6 +25,7 @@ import {
 import { extractSparseFeatures, type SparseFeature } from "./features";
 import { positiveIndicesOf, rankerLogits, trainRanker, type RankerSample } from "./ranker";
 import { getAutoRetrainConfig } from "./config";
+import { confusableSlugsFor } from "./confusables";
 import {
   buildFeedbackHoldout,
   feedbackHoldoutKey,
@@ -539,8 +540,14 @@ function makeRankerSample(
   embedding?: { index: EmbeddingIndex; vector: Float32Array; rank: EmbeddingRankResult },
 ): RankerSample | null {
   const trueSlug = classes[trueLabel].slug;
-  const extraSlugs =
-    hardNegativeSlug && !areAliases(trueSlug, hardNegativeSlug, aliasGroups) ? [hardNegativeSlug] : [];
+  // Hard negatives: explicit correction targets plus curated confusion partners
+  // mined from evaluation reports.
+  const extraSlugSet = new Set<string>();
+  if (hardNegativeSlug && !areAliases(trueSlug, hardNegativeSlug, aliasGroups)) extraSlugSet.add(hardNegativeSlug);
+  for (const partner of confusableSlugsFor(trueSlug)) {
+    if (partner !== trueSlug && !areAliases(trueSlug, partner, aliasGroups)) extraSlugSet.add(partner);
+  }
+  const extraSlugs = [...extraSlugSet];
   const embeddingTopSlugs = embedding ? embedding.rank.top.map((candidate) => candidate.slug) : [];
   const { prediction, candidates } = buildCandidatePool(
     text,

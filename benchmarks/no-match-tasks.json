@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "description": "Abstain / no-match benchmark: tasks that should NOT route to a skill (personal errands, general knowledge, missing domains, noise). A task passes when the route decision is no_match; any routed/review answer is a false accept. Kept separate from the routing benchmark because no-match precision and routing Top-1 trade off against each other.",
+  "tasks": [
+    {
+      "id": "nomatch-01",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Book a round-trip flight from Zurich to Lisbon next Thursday and pick the cheapest fare.",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-02",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Renew my passport at the embassy before my trip to Japan.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-03",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Schedule a plumber to fix the leaking kitchen faucet.",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-04",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Order replacement windshield wipers for my 2014 VW Golf.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-05",
+      "lang": "en",
+      "category": "no-match",
+      "task": "File my personal tax return for 2026 in Switzerland.",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-06",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Find a good dentist near Winterthur and book a cleaning appointment.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-07",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Plan a 40-person wedding dinner menu with a vegetarian main course.",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-08",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Buy two tickets for the Taylor Swift concert in Zurich.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-09",
+      "lang": "en",
+      "category": "no-match",
+      "task": "What's the weather forecast for tomorrow in Basel?",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-10",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Tell me a joke about programmers.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-11",
+      "lang": "en",
+      "category": "no-match",
+      "task": "What is the capital of Australia?",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-12",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Calculate my BMI from 82 kg and 1.81 m.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-13",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Translate 'Where is the train station?' into Italian.",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-14",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Write a haiku about autumn leaves.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-15",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Remind me to call my mother on Sunday at 6 pm.",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-16",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Compare the fuel efficiency of a Toyota Corolla and a Honda Civic.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-17",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Find a yoga class in Bern that meets on Tuesday evenings.",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-18",
+      "lang": "en",
+      "category": "no-match",
+      "task": "How do I cook risotto with mushrooms?",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-19",
+      "lang": "en",
+      "category": "no-match",
+      "task": "What's the exchange rate from CHF to EUR today?",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-20",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Recommend a good mystery novel set in Scandinavia.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-21",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Register my new car insurance policy for next month.",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-22",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Book a hotel room in Rome for three nights in May.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-23",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Who won the 1998 football World Cup?",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-24",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Sort my Spotify playlist by tempo and mood.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-25",
+      "lang": "en",
+      "category": "no-match",
+      "task": "zxqv plmokn qwertyuiop asdfgh jkl",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-26",
+      "lang": "en",
+      "category": "no-match",
+      "task": "asdf qwer zxcv",
+      "expectNoMatch": true,
+      "split": "test"
+    }
+  ]
+}

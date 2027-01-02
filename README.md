@@ -130,6 +130,11 @@ Useful scripts:
 | `npm run test:smoke -- --url …` | End-to-end smoke test against a running instance |
 | `npm run test:gate` | Gate regression benchmark (107 must-route + 79 trivial cases) plus gate/cache/stats/feedback-idempotence tests |
 | `npm run benchmark:gate` | Gate benchmark with threshold sweep; exits non-zero on false skips/routes |
+| `npm test` | Unit tests + gate benchmark + CLI tests + agent setup tests |
+| `npm run test:unit` | Unit tests for concepts, aliases/families, feedback holdout and search scoring |
+| `npm run test:api` | HTTP API contract test against a running instance |
+| `npm run eval:fast` / `eval:full` / `eval:release` | Unified eval runner: routing, no-match/abstain, slices, calibration, baseline diff, thresholds |
+| `npm run eval:projects` | Project fixtures: baseline must fail, reference solution must pass, route top-1 check |
 | `npm run test:setup` | Agent setup tests: harness detection, targets, idempotence, remove, install.sh |
 | `npm run assets:sync` | Re-embed `integrations/*` into `cli/agent-assets.mjs` (checked by tests) |
 

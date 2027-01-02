@@ -2,7 +2,7 @@
   "name": "skilldesk",
   "version": "1.0.0",
   "private": true,
-  "description": "SkillDesk — searchable AI skill library with hybrid search, API routing, CLI and a small trained decision model.",
+  "description": "SkillDesk \u2014 searchable AI skill library with hybrid search, API routing, CLI and a small trained decision model.",
   "type": "module",
   "bin": {
     "skilldesk": "./cli/skilldesk.mjs"
@@ -33,7 +33,16 @@
     "benchmark:embeddings": "tsx scripts/benchmark-embeddings.ts",
     "feedback:holdout": "tsx scripts/export-feedback-holdout.ts",
     "embedding:fetch": "node scripts/fetch-embedding-model.mjs",
-    "embeddings:sync": "tsx scripts/embed-skills.ts"
+    "embeddings:sync": "tsx scripts/embed-skills.ts",
+    "test:unit": "tsx --test tests/unit/*.test.ts",
+    "test:api": "tsx scripts/test-api-contract.ts",
+    "eval": "tsx scripts/eval-runner.ts",
+    "eval:fast": "tsx scripts/eval-runner.ts --suite evals/suites/fast.json",
+    "eval:full": "tsx scripts/eval-runner.ts --suite evals/suites/full.json",
+    "eval:release": "tsx scripts/eval-runner.ts --suite evals/suites/release.json",
+    "eval:projects": "tsx scripts/project-eval.ts",
+    "test:ci": "npm run typecheck && npm run lint && npm run test:unit && npm run test:gate && npm run test:setup",
+    "test": "npm run test:unit && npm run test:gate && npm run test:setup"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",

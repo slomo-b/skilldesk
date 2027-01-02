@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { analyzeQuery } from "../../src/lib/text";
+
+function conceptsOf(text: string): string[] {
+  return analyzeQuery(text).concepts;
+}
+
+test("concept detection covers office, docs, planning, OKR, image and arXiv clusters", () => {
+  assert.ok(conceptsOf("Create a PowerPoint presentation with charts and speaker notes.").includes("office"));
+  assert.ok(conceptsOf("Write an SOP and on-call runbook for the operations team.").includes("docs"));
+  assert.ok(conceptsOf("Break the feature into an ordered task breakdown with acceptance criteria.").includes("product"));
+  assert.ok(conceptsOf("Define measurable quarterly OKRs for the product team.").includes("okr"));
+  assert.ok(conceptsOf("Generate a bitmap illustration for our landing page.").includes("image-generation"));
+  assert.ok(conceptsOf("Search arXiv for recent preprints about evaluation.").includes("arxiv"));
+});
+
+test("debugging and performance concepts pick up their expanded vocabulary", () => {
+  const debug = conceptsOf("A flaky memory leak only reproduces in CI; help me triage the root cause.");
+  assert.ok(debug.includes("debugging"));
+  const perf = conceptsOf("The game drops to 22 FPS; profile the frame time and find the hotspot.");
+  assert.ok(perf.includes("performance"));
+});
+
+test("German queries still map to the same bilingual concepts", () => {
+  const office = conceptsOf("Erstelle eine PowerPoint-Präsentation mit Diagrammen für die Quartalszahlen.");
+  assert.ok(office.includes("office"));
+  const debug = conceptsOf("Der Fehler tritt nur in CI auf – hilf mir, die Ursache systematisch einzugrenzen.");
+  assert.ok(debug.includes("debugging"));
+});
+
+test("concept expansions are damped by expansion count so one concept cannot dominate", () => {
+  const analysis = analyzeQuery("Fixing avatar rigging");
+  assert.ok(analysis.concepts.includes("character-rigging"));
+  assert.ok(analysis.expanded.length > 0);
+  for (const term of analysis.terms.filter((entry) => entry.kind === "concept")) {
+    assert.ok(term.weight <= 0.5 + 1e-9, `concept term ${term.term} weight ${term.weight}`);
+  }
+});

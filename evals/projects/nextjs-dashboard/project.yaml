@@ -1,0 +1,13 @@
+id: nextjs-dashboard
+title: Next.js dashboard filtering, sorting and pagination
+domain: Web Development
+taskTypes: [debug, build, test]
+runtime: node22
+setup: ""
+tasks:
+  - id: dashboard-filter
+    task: "Our Next.js dashboard table drops rows when the search query has uppercase letters and pagination skips the first page; fix filtering, sorting and pagination without mutating the input array."
+    context: "Plain JS view-model module used by a React table component (filterItems, sortItems, paginate)."
+    expectedSlugs: [accelint-ts-best-practices, accelint-react-best-practices]
+    verifier: "node verifier/check.mjs"
+    solution: "node solution/apply.mjs"

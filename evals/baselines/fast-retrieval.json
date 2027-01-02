@@ -1,0 +1,4006 @@
+{
+  "generatedAt": "2027-01-02T11:40:19.255Z",
+  "suite": {
+    "name": "fast",
+    "description": "PR fast evaluation: 60 dev routing tasks + no-match set. Works with the retrieval fallback when no model is trained.",
+    "benchmarks": [
+      {
+        "path": "benchmarks/routing-tasks.json",
+        "split": "dev",
+        "limit": 60,
+        "label": "routing-dev-60"
+      },
+      {
+        "path": "benchmarks/no-match-tasks.json",
+        "split": "all",
+        "label": "no-match"
+      }
+    ]
+  },
+  "modelVersion": null,
+  "summary": {
+    "suite": "fast",
+    "tasks": 86,
+    "evaluated": 86,
+    "errors": 0,
+    "modelVersion": null,
+    "skillrank": {
+      "count": 60,
+      "top1": 0.8333333333333334,
+      "top3": 0.95,
+      "top5": 0.9666666666666667,
+      "recall20": 0.9833333333333333,
+      "mrr": 0.8966666666666667
+    },
+    "retrieval": null,
+    "noMatch": {
+      "count": 26,
+      "accurate": 12,
+      "accuracy": 0.46153846153846156,
+      "falseAccepts": 14
+    },
+    "decisions": {
+      "routed": 26,
+      "review": 48,
+      "no_match": 12,
+      "error": 0
+    },
+    "calibration": {
+      "ece": 0.3803,
+      "brier": 0.2779
+    },
+    "latency": {
+      "routeTotalMs": {
+        "p50": 355.9,
+        "p95": 751.53,
+        "mean": 415.9601162790698
+      }
+    }
+  },
+  "slices": {
+    "byCategory": {
+      "ai": {
+        "count": 3,
+        "top1": 1,
+        "mrr": 1,
+        "hit10": 1
+      },
+      "build": {
+        "count": 3,
+        "top1": 0.3333333333333333,
+        "mrr": 0.39999999999999997,
+        "hit10": 0.6666666666666666
+      },
+      "business": {
+        "count": 3,
+        "top1": 1,
+        "mrr": 1,
+        "hit10": 1
+      },
+      "data": {
+        "count": 3,
+        "top1": 0.6666666666666666,
+        "mrr": 0.8333333333333334,
+        "hit10": 1
+      },
+      "debug": {
+        "count": 3,
+        "top1": 1,
+        "mrr": 1,
+        "hit10": 1
+      },
+      "deploy": {
+        "count": 3,
+        "top1": 0.6666666666666666,
+        "mrr": 0.8333333333333334,
+        "hit10": 1
+      },
+      "design": {
+        "count": 3,
+        "top1": 1,
+        "mrr": 1,
+        "hit10": 1
+      },
+      "devops": {
+        "count": 3,
+        "top1": 1,
+        "mrr": 1,
+        "hit10": 1
+      },
+      "market": {
+        "count": 3,
+        "top1": 1,
+        "mrr": 1,
+        "hit10": 1
+      },
+      "mobile": {
+        "count": 3,
+        "top1": 1,
+        "mrr": 1,
+        "hit10": 1
+      },
+      "office": {
+        "count": 3,
+        "top1": 1,
+        "mrr": 1,
+        "hit10": 1
+      },
+      "plan": {
+        "count": 3,
+        "top1": 0,
+        "mrr": 0.5,
+        "hit10": 1
+      },
+      "qa": {
+        "count": 3,
+        "top1": 1,
+        "mrr": 1,
+        "hit10": 1
+      },
+      "research": {
+        "count": 3,
+        "top1": 1,
+        "mrr": 1,
+        "hit10": 1
+      },
+      "review": {
+        "count": 3,
+        "top1": 1,
+        "mrr": 1,
+        "hit10": 1
+      },
+      "secure": {
+        "count": 3,
+        "top1": 1,
+        "mrr": 1,
+        "hit10": 1
+      },
+      "software": {
+        "count": 3,
+        "top1": 0.6666666666666666,
+        "mrr": 0.8333333333333334,
+        "hit10": 1
+      },
+      "test": {
+        "count": 3,
+        "top1": 0.6666666666666666,
+        "mrr": 0.8333333333333334,
+        "hit10": 1
+      },
+      "web": {
+        "count": 3,
+        "top1": 1,
+        "mrr": 1,
+        "hit10": 1
+      },
+      "write": {
+        "count": 3,
+        "top1": 0.6666666666666666,
+        "mrr": 0.7000000000000001,
+        "hit10": 1
+      }
+    },
+    "byLang": {
+      "en": {
+        "count": 60,
+        "top1": 0.8333333333333334,
+        "mrr": 0.8966666666666667,
+        "hit10": 0.9833333333333333
+      }
+    },
+    "bySplit": {
+      "dev": {
+        "count": 60,
+        "top1": 0.8333333333333334,
+        "mrr": 0.8966666666666667,
+        "hit10": 0.9833333333333333
+      }
+    },
+    "noMatchByCategory": {
+      "no-match": {
+        "count": 26,
+        "accurate": 12
+      }
+    }
+  },
+  "misses": [
+    {
+      "id": "build-x01",
+      "task": "We're moving our marketing site to the Next.js App Router and the current route groups feel wrong; propose a clean folder structure with layouts and loading states.",
+      "expected": [
+        "accelint-nextjs-best-practices"
+      ],
+      "topSlug": "expo-native-ui",
+      "decision": "review",
+      "confidence": 0.3141,
+      "mrrRank": null
+    },
+    {
+      "id": "data-01",
+      "task": "Our pandas ETL job runs out of memory on a 20 GB Parquet file; migrate the pipeline to Polars lazy execution.",
+      "expected": [
+        "polars",
+        "alterlab-polars"
+      ],
+      "topSlug": "alterlab-vaex",
+      "decision": "review",
+      "confidence": 0.4145,
+      "mrrRank": 2
+    },
+    {
+      "id": "plan-x01",
+      "task": "Turn this spec into an ordered task breakdown with milestones and verification steps before coding.",
+      "expected": [
+        "writing-plans",
+        "planning-and-task-breakdown"
+      ],
+      "topSlug": "spec-driven-development",
+      "decision": "routed",
+      "confidence": 0.4683,
+      "mrrRank": 2
+    },
+    {
+      "id": "software-01",
+      "task": "Break this product requirement into an implementation plan with milestones and verification steps before touching code.",
+      "expected": [
+        "writing-plans",
+        "planning-and-task-breakdown"
+      ],
+      "topSlug": "accelint-qrspi-propose",
+      "decision": "review",
+      "confidence": 0.4286,
+      "mrrRank": 2
+    },
+    {
+      "id": "build-x02",
+      "task": "Our React data grid rerenders on every keystroke while typing filter chips in a form. How do we avoid unnecessary renders?",
+      "expected": [
+        "accelint-react-best-practices"
+      ],
+      "topSlug": "ui-ux-pro-max",
+      "decision": "review",
+      "confidence": 0.3313,
+      "mrrRank": 5
+    },
+    {
+      "id": "plan-x02",
+      "task": "Break this product requirement into small implementation tasks with clear acceptance criteria.",
+      "expected": [
+        "planning-and-task-breakdown",
+        "writing-plans"
+      ],
+      "topSlug": "agile-product-owner",
+      "decision": "routed",
+      "confidence": 0.498,
+      "mrrRank": 2
+    },
+    {
+      "id": "write-x02",
+      "task": "Rewrite this paragraph to be tighter and more natural, removing AI-sounding phrasing.",
+      "expected": [
+        "accelint-english-manager"
+      ],
+      "topSlug": "humanizer",
+      "decision": "review",
+      "confidence": 0.3654,
+      "mrrRank": 10
+    },
+    {
+      "id": "deploy-x04",
+      "task": "Validate our Azure deployment readiness before shipping to production.",
+      "expected": [
+        "azure-validate"
+      ],
+      "topSlug": "azure-deploy",
+      "decision": "routed",
+      "confidence": 0.5375,
+      "mrrRank": 2
+    },
+    {
+      "id": "plan-x04",
+      "task": "Review our architecture docs for traceability from requirements to decisions.",
+      "expected": [
+        "architecture-review"
+      ],
+      "topSlug": "accelint-architecture-doc",
+      "decision": "routed",
+      "confidence": 0.4941,
+      "mrrRank": 2
+    },
+    {
+      "id": "test-x04",
+      "task": "Write Vitest unit tests for our TypeScript date helpers including edge cases and fake timers.",
+      "expected": [
+        "accelint-ts-testing"
+      ],
+      "topSlug": "soak-test",
+      "decision": "review",
+      "confidence": 0.3582,
+      "mrrRank": 2
+    }
+  ],
+  "noMatchFailures": [
+    {
+      "id": "nomatch-03",
+      "task": "Schedule a plumber to fix the leaking kitchen faucet.",
+      "decision": "review",
+      "topSlug": "implementing-api-key-security-controls",
+      "confidence": 0.302
+    },
+    {
+      "id": "nomatch-05",
+      "task": "File my personal tax return for 2026 in Switzerland.",
+      "decision": "review",
+      "topSlug": "conducting-gdpr-compliance-assessment",
+      "confidence": 0.2321
+    },
+    {
+      "id": "nomatch-06",
+      "task": "Find a good dentist near Winterthur and book a cleaning appointment.",
+      "decision": "review",
+      "topSlug": "code-review-and-quality",
+      "confidence": 0.2965
+    },
+    {
+      "id": "nomatch-07",
+      "task": "Plan a 40-person wedding dinner menu with a vegetarian main course.",
+      "decision": "review",
+      "topSlug": "qa-plan",
+      "confidence": 0.297
+    },
+    {
+      "id": "nomatch-08",
+      "task": "Buy two tickets for the Taylor Swift concert in Zurich.",
+      "decision": "review",
+      "topSlug": "to-tickets",
+      "confidence": 0.315
+    },
+    {
+      "id": "nomatch-09",
+      "task": "What's the weather forecast for tomorrow in Basel?",
+      "decision": "review",
+      "topSlug": "alterlab-timesfm",
+      "confidence": 0.4162
+    },
+    {
+      "id": "nomatch-10",
+      "task": "Tell me a joke about programmers.",
+      "decision": "review",
+      "topSlug": "team-combat",
+      "confidence": 0.2849
+    },
+    {
+      "id": "nomatch-11",
+      "task": "What is the capital of Australia?",
+      "decision": "review",
+      "topSlug": "business-investment-advisor",
+      "confidence": 0.2564
+    },
+    {
+      "id": "nomatch-13",
+      "task": "Translate 'Where is the train station?' into Italian.",
+      "decision": "review",
+      "topSlug": "azure-kusto-irql",
+      "confidence": 0.2661
+    },
+    {
+      "id": "nomatch-14",
+      "task": "Write a haiku about autumn leaves.",
+      "decision": "review",
+      "topSlug": "claude-api",
+      "confidence": 0.248
+    },
+    {
+      "id": "nomatch-18",
+      "task": "How do I cook risotto with mushrooms?",
+      "decision": "review",
+      "topSlug": "unreal-packaging",
+      "confidence": 0.2311
+    },
+    {
+      "id": "nomatch-19",
+      "task": "What's the exchange rate from CHF to EUR today?",
+      "decision": "review",
+      "topSlug": "usfiscaldata",
+      "confidence": 0.2305
+    },
+    {
+      "id": "nomatch-20",
+      "task": "Recommend a good mystery novel set in Scandinavia.",
+      "decision": "review",
+      "topSlug": "visual-novel",
+      "confidence": 0.2356
+    },
+    {
+      "id": "nomatch-21",
+      "task": "Register my new car insurance policy for next month.",
+      "decision": "review",
+      "topSlug": "month-end-close",
+      "confidence": 0.2275
+    }
+  ],
+  "checks": [
+    {
+      "name": "threshold_top1",
+      "passed": true,
+      "detail": "83.3% >= 60.0%"
+    },
+    {
+      "name": "threshold_hit10",
+      "passed": true,
+      "detail": "98.3% >= 80.0%"
+    },
+    {
+      "name": "threshold_no_match_accuracy",
+      "passed": true,
+      "detail": "46.2% >= 30.0%"
+    }
+  ],
+  "passed": true,
+  "rows": [
+    {
+      "id": "ai-01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "ai",
+      "lang": "en",
+      "task": "We are calling the Anthropic API from a Python service; compare current model IDs, caching options, and tool-use parameters.",
+      "expectedSlugs": [
+        "claude-api"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4434,
+      "modelVersion": null,
+      "topSlug": "claude-api",
+      "rankedSlugs": [
+        "claude-api",
+        "alterlab-brenda",
+        "azure-aigateway",
+        "genomic-intelligence",
+        "testing-api-for-mass-assignment-vulnerability",
+        "azure-kubernetes",
+        "tamarind",
+        "imaging-data-commons",
+        "exploratory-data-analysis",
+        "rowan"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 599.98,
+        "decisionMs": 0,
+        "totalMs": 5782
+      }
+    },
+    {
+      "id": "build-x01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "build",
+      "lang": "en",
+      "task": "We're moving our marketing site to the Next.js App Router and the current route groups feel wrong; propose a clean folder structure with layouts and loading states.",
+      "expectedSlugs": [
+        "accelint-nextjs-best-practices"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.3141,
+      "modelVersion": null,
+      "topSlug": "expo-native-ui",
+      "rankedSlugs": [
+        "expo-native-ui",
+        "expo-overview",
+        "emails",
+        "reverse-engineer-marketing",
+        "expo-design-system",
+        "site-architecture",
+        "expo-data-fetching",
+        "product-marketing",
+        "sales-enablement",
+        "expo-router"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 734.34,
+        "decisionMs": 0,
+        "totalMs": 810.57
+      }
+    },
+    {
+      "id": "business-01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "business",
+      "lang": "en",
+      "task": "Our SaaS MRR is growing but net revenue retention is falling; analyze churn, CAC payback, and LTV.",
+      "expectedSlugs": [
+        "saas-metrics-coach"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4095,
+      "modelVersion": null,
+      "topSlug": "saas-metrics-coach",
+      "rankedSlugs": [
+        "saas-metrics-coach",
+        "churn-prevention",
+        "product-analytics",
+        "finance-skills",
+        "revops",
+        "ads",
+        "pricing",
+        "customer-research",
+        "attribution",
+        "ad-creative"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 1185.12,
+        "decisionMs": 0,
+        "totalMs": 1246.34
+      }
+    },
+    {
+      "id": "data-01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "data",
+      "lang": "en",
+      "task": "Our pandas ETL job runs out of memory on a 20 GB Parquet file; migrate the pipeline to Polars lazy execution.",
+      "expectedSlugs": [
+        "polars",
+        "alterlab-polars"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4145,
+      "modelVersion": null,
+      "topSlug": "alterlab-vaex",
+      "rankedSlugs": [
+        "alterlab-vaex",
+        "alterlab-polars",
+        "polars",
+        "alterlab-dask",
+        "dask",
+        "polars-bio",
+        "optimize-for-gpu",
+        "xlsx",
+        "exploratory-data-analysis",
+        "performing-memory-forensics-with-volatility3"
+      ],
+      "mrrRank": 2,
+      "metrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 431.15,
+        "decisionMs": 0,
+        "totalMs": 486.75
+      }
+    },
+    {
+      "id": "debug-x01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "debug",
+      "lang": "en",
+      "task": "Our Unity character's arms stretch and collapse at the shoulders after importing the rigged FBX from Blender; the mesh looks broken only when animated.",
+      "expectedSlugs": [
+        "avatar-rigging"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.6095,
+      "modelVersion": null,
+      "topSlug": "avatar-rigging",
+      "rankedSlugs": [
+        "avatar-rigging",
+        "unity-animation",
+        "create-game-assets",
+        "threejs-scene-setup",
+        "godot-animation",
+        "expo-animation",
+        "roblox-characters",
+        "game-visuals",
+        "threejs-gltf-loading",
+        "unity-csharp-scripting"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 497.58,
+        "decisionMs": 0,
+        "totalMs": 497.72
+      }
+    },
+    {
+      "id": "deploy-x01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "deploy",
+      "lang": "en",
+      "task": "Configure a production-ready AKS cluster with node pools, networking and autoscaling.",
+      "expectedSlugs": [
+        "azure-kubernetes"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.5056,
+      "modelVersion": null,
+      "topSlug": "azure-kubernetes",
+      "rankedSlugs": [
+        "azure-kubernetes",
+        "aks-network-capture",
+        "aks-troubleshooting",
+        "implementing-kubernetes-network-policy-with-calico",
+        "azure-local-multi-rack",
+        "azure-local",
+        "aks-gpu-inference",
+        "implementing-zero-trust-network-access",
+        "performing-container-image-hardening",
+        "netlify-deploy"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 423.82,
+        "decisionMs": 0,
+        "totalMs": 423.91
+      }
+    },
+    {
+      "id": "design-01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "design",
+      "lang": "en",
+      "task": "Build a design system with primitive and semantic tokens, component documentation, and developer handoff.",
+      "expectedSlugs": [
+        "ui-design-system",
+        "design-system-2",
+        "design-system"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.6162,
+      "modelVersion": null,
+      "topSlug": "design-system-2",
+      "rankedSlugs": [
+        "design-system-2",
+        "ui-design-system",
+        "design-system",
+        "expo-design-system",
+        "accelint-design-foundation",
+        "design",
+        "ui-ux-pro-max",
+        "frontend-design-review",
+        "ui-styling",
+        "expo-native-ui"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 355.78,
+        "decisionMs": 0,
+        "totalMs": 355.9
+      }
+    },
+    {
+      "id": "devops-01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "devops",
+      "lang": "en",
+      "task": "Our Docker containers run as root in production with too many capabilities. Harden them according to the CIS Docker Benchmark.",
+      "expectedSlugs": [
+        "hardening-docker-containers-for-production"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.4949,
+      "modelVersion": null,
+      "topSlug": "hardening-docker-containers-for-production",
+      "rankedSlugs": [
+        "hardening-docker-containers-for-production",
+        "performing-container-image-hardening",
+        "hardening-docker-daemon-configuration",
+        "implementing-container-image-minimal-base-with-distroless",
+        "implementing-kubernetes-pod-security-standards",
+        "nextflow",
+        "azure-diagnostics",
+        "scanning-kubernetes-manifests-with-kubesec",
+        "datalad",
+        "performing-container-security-scanning-with-trivy"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 365.3,
+        "decisionMs": 0,
+        "totalMs": 365.43
+      }
+    },
+    {
+      "id": "market-x01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "market",
+      "lang": "en",
+      "task": "Audit our SEO: why did organic traffic drop after the site migration?",
+      "expectedSlugs": [
+        "seo-audit"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4402,
+      "modelVersion": null,
+      "topSlug": "seo-audit",
+      "rankedSlugs": [
+        "seo-audit",
+        "site-architecture",
+        "programmatic-seo",
+        "ai-seo",
+        "implementing-kubernetes-pod-security-standards",
+        "schema",
+        "cloudflare-one-migrations",
+        "deprecation-and-migration",
+        "security-and-hardening",
+        "performing-security-headers-audit"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 469.31,
+        "decisionMs": 0,
+        "totalMs": 506.16
+      }
+    },
+    {
+      "id": "mobile-01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "mobile",
+      "lang": "en",
+      "task": "Our Flutter screen overflows on small phones and tablets; implement a responsive layout with LayoutBuilder.",
+      "expectedSlugs": [
+        "flutter-build-responsive-layout"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.4819,
+      "modelVersion": null,
+      "topSlug": "flutter-build-responsive-layout",
+      "rankedSlugs": [
+        "flutter-build-responsive-layout",
+        "ui-ux-pro-max",
+        "roblox-ui",
+        "flutter-fix-layout-issues",
+        "frontend-ui-engineering",
+        "ui-design-system",
+        "game-ui-ux",
+        "expo-native-ui",
+        "ui-styling",
+        "flutter-add-widget-preview"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 446.47,
+        "decisionMs": 0,
+        "totalMs": 446.65
+      }
+    },
+    {
+      "id": "office-x01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "office",
+      "lang": "en",
+      "task": "Create a Word document from this outline with styles and a table of contents.",
+      "expectedSlugs": [
+        "docx"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.3824,
+      "modelVersion": null,
+      "topSlug": "docx",
+      "rankedSlugs": [
+        "docx",
+        "alterlab-infographics",
+        "pptx",
+        "documentation-and-adrs",
+        "pptx-posters",
+        "obsidian-bases",
+        "content-strategy",
+        "ui-styling",
+        "liteparse",
+        "xlsx"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 358.62,
+        "decisionMs": 0,
+        "totalMs": 395.98
+      }
+    },
+    {
+      "id": "plan-x01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "plan",
+      "lang": "en",
+      "task": "Turn this spec into an ordered task breakdown with milestones and verification steps before coding.",
+      "expectedSlugs": [
+        "writing-plans",
+        "planning-and-task-breakdown"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.4683,
+      "modelVersion": null,
+      "topSlug": "spec-driven-development",
+      "rankedSlugs": [
+        "spec-driven-development",
+        "planning-and-task-breakdown",
+        "spec-to-repo",
+        "accelint-qrspi-propose",
+        "code-review-2",
+        "code-to-prd",
+        "interview-me",
+        "accelint-ac-to-playwright",
+        "notion-spec-to-implementation",
+        "qa-plan"
+      ],
+      "mrrRank": 2,
+      "metrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 240.42,
+        "decisionMs": 0,
+        "totalMs": 240.52
+      }
+    },
+    {
+      "id": "qa-01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "qa",
+      "lang": "en",
+      "task": "Automate a real browser from the terminal to fill out a login form and take a screenshot.",
+      "expectedSlugs": [
+        "playwright"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.3885,
+      "modelVersion": null,
+      "topSlug": "playwright",
+      "rankedSlugs": [
+        "playwright",
+        "eas-simulator",
+        "web-game-playtest",
+        "golive",
+        "testing-for-xss-vulnerabilities",
+        "context-engineering",
+        "cloudflare-one",
+        "design-qa",
+        "entra-app-registration",
+        "supabase"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 288.75,
+        "decisionMs": 0,
+        "totalMs": 330.92
+      }
+    },
+    {
+      "id": "research-x01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "research",
+      "lang": "en",
+      "task": "Estimate intracellular metabolic fluxes from steady-state 13C labeling data.",
+      "expectedSlugs": [
+        "13c-metabolic-flux"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.5152,
+      "modelVersion": null,
+      "topSlug": "13c-metabolic-flux",
+      "rankedSlugs": [
+        "13c-metabolic-flux",
+        "estimate",
+        "tellurium",
+        "alterlab-mermaid",
+        "ads",
+        "alterlab-drugbank",
+        "pyopenms",
+        "what-if-oracle",
+        "alterlab-imaging-data-commons",
+        "alterlab-string-db"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 427.31,
+        "decisionMs": 0,
+        "totalMs": 427.39
+      }
+    },
+    {
+      "id": "review-x01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "review",
+      "lang": "en",
+      "task": "Review this pull request for architecture, naming, testability and SOLID issues before we merge it.",
+      "expectedSlugs": [
+        "code-review-and-quality",
+        "code-review-2",
+        "code-review"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.3896,
+      "modelVersion": null,
+      "topSlug": "code-review-and-quality",
+      "rankedSlugs": [
+        "code-review-and-quality",
+        "code-review",
+        "security-audit",
+        "assess-observability-health",
+        "git-workflow-and-versioning",
+        "requesting-code-review",
+        "alterlab-scientific-schematics",
+        "architecture-review",
+        "accelint-nextjs-best-practices",
+        "pm-skills"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 488.78,
+        "decisionMs": 0,
+        "totalMs": 753.84
+      }
+    },
+    {
+      "id": "secure-x01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "secure",
+      "lang": "en",
+      "task": "Audit our S3 bucket permissions for public access and overbroad policies.",
+      "expectedSlugs": [
+        "auditing-aws-s3-bucket-permissions"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.5469,
+      "modelVersion": null,
+      "topSlug": "auditing-aws-s3-bucket-permissions",
+      "rankedSlugs": [
+        "auditing-aws-s3-bucket-permissions",
+        "securing-aws-iam-permissions",
+        "auditing-azure-active-directory-configuration",
+        "auditing-terraform-infrastructure-for-security",
+        "atlassian-admin",
+        "implementing-conditional-access-policies-azure-ad",
+        "auditing-kubernetes-cluster-rbac",
+        "implementing-infrastructure-as-code-security-scanning",
+        "accelint-security-best-practices",
+        "performing-cloud-forensics-investigation"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 433.02,
+        "decisionMs": 0,
+        "totalMs": 433.19
+      }
+    },
+    {
+      "id": "software-01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "software",
+      "lang": "en",
+      "task": "Break this product requirement into an implementation plan with milestones and verification steps before touching code.",
+      "expectedSlugs": [
+        "writing-plans",
+        "planning-and-task-breakdown"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4286,
+      "modelVersion": null,
+      "topSlug": "accelint-qrspi-propose",
+      "rankedSlugs": [
+        "accelint-qrspi-propose",
+        "writing-plans",
+        "code-to-prd",
+        "planning-and-task-breakdown",
+        "receiving-code-review",
+        "incremental-implementation",
+        "code-review-2",
+        "spec-driven-development",
+        "spec-to-repo",
+        "dev-story"
+      ],
+      "mrrRank": 2,
+      "metrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 447.15,
+        "decisionMs": 0,
+        "totalMs": 559.33
+      }
+    },
+    {
+      "id": "test-x01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "test",
+      "lang": "en",
+      "task": "Write Playwright end-to-end tests for our checkout flow with reliable selectors and proper cleanup.",
+      "expectedSlugs": [
+        "playwright"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.3601,
+      "modelVersion": null,
+      "topSlug": "playwright",
+      "rankedSlugs": [
+        "playwright",
+        "playwright-interactive",
+        "test-driven-development",
+        "flutter-add-integration-test",
+        "dart-collect-coverage",
+        "analytics",
+        "security-audit",
+        "webapp-testing",
+        "test-flakiness",
+        "ci-cd-and-automation"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 483.9,
+        "decisionMs": 0,
+        "totalMs": 526.69
+      }
+    },
+    {
+      "id": "web-01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "web",
+      "lang": "en",
+      "task": "Our Next.js App Router dashboard got slow after we added server components; review bundle size and rendering waterfalls.",
+      "expectedSlugs": [
+        "accelint-nextjs-best-practices"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4369,
+      "modelVersion": null,
+      "topSlug": "accelint-nextjs-best-practices",
+      "rankedSlugs": [
+        "accelint-nextjs-best-practices",
+        "accelint-tanstack-query-best-practices",
+        "pixijs-rendering",
+        "accelint-react-best-practices",
+        "performance-optimization-2",
+        "expo-web-to-native",
+        "eas-observe",
+        "expo-overview",
+        "eas-hosting",
+        "ui-ux-pro-max"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 211.95,
+        "decisionMs": 0,
+        "totalMs": 320.9
+      }
+    },
+    {
+      "id": "write-x01",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "write",
+      "lang": "en",
+      "task": "Improve our JSDoc and TypeScript API documentation so every exported function has clear examples.",
+      "expectedSlugs": [
+        "accelint-ts-documentation"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.3984,
+      "modelVersion": null,
+      "topSlug": "accelint-ts-documentation",
+      "rankedSlugs": [
+        "accelint-ts-documentation",
+        "documentation-and-adrs",
+        "cli-creator",
+        "eas-hosting",
+        "dart-write-documentation",
+        "api-and-interface-design",
+        "expo-examples",
+        "pyzotero",
+        "omero-integration",
+        "protocolsio-integration"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 169.58,
+        "decisionMs": 0,
+        "totalMs": 196.46
+      }
+    },
+    {
+      "id": "ai-02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "ai",
+      "lang": "en",
+      "task": "Build a Model Context Protocol server that exposes our database tools to an LLM client.",
+      "expectedSlugs": [
+        "mcp-builder",
+        "mcp-builder-2"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4278,
+      "modelVersion": null,
+      "topSlug": "mcp-builder-2",
+      "rankedSlugs": [
+        "mcp-builder-2",
+        "mcp-builder",
+        "auditing-mcp-servers-for-tool-poisoning",
+        "claude-api",
+        "supabase",
+        "implementing-llm-guardrails-for-security",
+        "azure-aigateway",
+        "protocolsio-integration",
+        "applicationinsights-web-ts",
+        "defending-llms-with-guardrails"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 540.38,
+        "decisionMs": 0,
+        "totalMs": 751.53
+      }
+    },
+    {
+      "id": "build-x02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "build",
+      "lang": "en",
+      "task": "Our React data grid rerenders on every keystroke while typing filter chips in a form. How do we avoid unnecessary renders?",
+      "expectedSlugs": [
+        "accelint-react-best-practices"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.3313,
+      "modelVersion": null,
+      "topSlug": "ui-ux-pro-max",
+      "rankedSlugs": [
+        "ui-ux-pro-max",
+        "alterlab-infographics",
+        "expo-data-fetching",
+        "accelint-react-testing",
+        "accelint-react-best-practices",
+        "pixijs-rendering",
+        "expo-ui",
+        "alterlab-figure-qa",
+        "experimental-design",
+        "alterlab-mermaid"
+      ],
+      "mrrRank": 5,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.2
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 526.34,
+        "decisionMs": 0,
+        "totalMs": 663.89
+      }
+    },
+    {
+      "id": "business-02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "business",
+      "lang": "en",
+      "task": "Build a DCF valuation from these financial statements and explain the budget variance.",
+      "expectedSlugs": [
+        "financial-analyst"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.5532,
+      "modelVersion": null,
+      "topSlug": "financial-analyst",
+      "rankedSlugs": [
+        "financial-analyst",
+        "finance-skills",
+        "month-end-close",
+        "saas-metrics-coach",
+        "business-investment-advisor",
+        "usfiscaldata",
+        "stock-analysis",
+        "product-marketing",
+        "reverse-engineer-marketing",
+        "sales-enablement"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 422.2,
+        "decisionMs": 0,
+        "totalMs": 422.26
+      }
+    },
+    {
+      "id": "data-02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "data",
+      "lang": "en",
+      "task": "Scale this pandas/NumPy workflow across multiple cores and machines without rewriting everything.",
+      "expectedSlugs": [
+        "dask",
+        "alterlab-dask"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.3863,
+      "modelVersion": null,
+      "topSlug": "dask",
+      "rankedSlugs": [
+        "dask",
+        "alterlab-dask",
+        "alterlab-scikit-survival",
+        "anndata",
+        "alterlab-scikit-learn",
+        "shap",
+        "scanpy",
+        "scikit-learn",
+        "pymc",
+        "networkx"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 381.52,
+        "decisionMs": 0,
+        "totalMs": 428.06
+      }
+    },
+    {
+      "id": "debug-x02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "debug",
+      "lang": "en",
+      "task": "The skinned mesh in Godot stays in bind pose and the avatar configuration warns about an invalid bone mapping.",
+      "expectedSlugs": [
+        "avatar-rigging"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.5822,
+      "modelVersion": null,
+      "topSlug": "avatar-rigging",
+      "rankedSlugs": [
+        "avatar-rigging",
+        "unreal-mcp",
+        "unity-animation",
+        "godot-animation",
+        "create-game-assets",
+        "threejs-materials-lighting",
+        "threejs-gltf-loading",
+        "procedural-gen",
+        "godot-3d-essentials",
+        "roblox-characters"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 299.57,
+        "decisionMs": 0,
+        "totalMs": 299.63
+      }
+    },
+    {
+      "id": "deploy-x02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "deploy",
+      "lang": "en",
+      "task": "Prepare an azd-based Azure project for deployment with IaC and config.",
+      "expectedSlugs": [
+        "azure-prepare"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.5365,
+      "modelVersion": null,
+      "topSlug": "azure-prepare",
+      "rankedSlugs": [
+        "azure-prepare",
+        "azure-deploy",
+        "implementing-infrastructure-as-code-security-scanning",
+        "azure-app-onboard",
+        "azure-app-onboard-prereq",
+        "azure-diagnostics",
+        "azure-appservice-deploy",
+        "azure-enterprise-infra-planner",
+        "azure-validate",
+        "azure-reliability"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 297.94,
+        "decisionMs": 0,
+        "totalMs": 297.98
+      }
+    },
+    {
+      "id": "design-02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "design",
+      "lang": "en",
+      "task": "QA this UI screen before handoff: spacing consistency, typography, states, and accessibility issues.",
+      "expectedSlugs": [
+        "design-qa"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.3939,
+      "modelVersion": null,
+      "topSlug": "design-qa",
+      "rankedSlugs": [
+        "design-qa",
+        "frontend-design-review",
+        "ui-ux-pro-max",
+        "ux-review",
+        "expo-design-system",
+        "ui-design-system",
+        "ui-styling",
+        "frontend-ui-engineering",
+        "accessibility-engineering",
+        "accelint-react-testing"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 374.26,
+        "decisionMs": 0,
+        "totalMs": 425.86
+      }
+    },
+    {
+      "id": "devops-02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "devops",
+      "lang": "en",
+      "task": "Configure the Docker daemon securely with user namespace remapping and TLS on the socket.",
+      "expectedSlugs": [
+        "hardening-docker-daemon-configuration"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.5145,
+      "modelVersion": null,
+      "topSlug": "hardening-docker-daemon-configuration",
+      "rankedSlugs": [
+        "hardening-docker-daemon-configuration",
+        "hardening-docker-containers-for-production",
+        "performing-container-image-hardening",
+        "cloudflare",
+        "implementing-secrets-management-with-vault",
+        "image",
+        "implementing-kubernetes-pod-security-standards",
+        "cloudflare-one",
+        "render-deploy",
+        "implementing-supply-chain-security-with-in-toto"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 374.42,
+        "decisionMs": 0,
+        "totalMs": 374.46
+      }
+    },
+    {
+      "id": "market-x02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "market",
+      "lang": "en",
+      "task": "Rewrite our homepage copy to be sharper and more conversion-focused.",
+      "expectedSlugs": [
+        "copywriting"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.3781,
+      "modelVersion": null,
+      "topSlug": "copywriting",
+      "rankedSlugs": [
+        "copywriting",
+        "cro",
+        "copy-editing",
+        "nwb-conversion",
+        "ad-creative",
+        "conversion-tracking",
+        "ads",
+        "accelint-english-manager",
+        "ab-testing",
+        "marketing-psychology"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 289.61,
+        "decisionMs": 0,
+        "totalMs": 327.65
+      }
+    },
+    {
+      "id": "mobile-02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "mobile",
+      "lang": "en",
+      "task": "Fix the Flutter RenderFlex overflow and unbounded height constraints in this widget tree.",
+      "expectedSlugs": [
+        "flutter-fix-layout-issues"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4466,
+      "modelVersion": null,
+      "topSlug": "flutter-fix-layout-issues",
+      "rankedSlugs": [
+        "flutter-fix-layout-issues",
+        "flutter-add-widget-preview",
+        "flutter-add-widget-test",
+        "constraint-driven-development",
+        "spec-to-repo",
+        "arbor",
+        "performance-optimization-2",
+        "flutter-add-integration-test",
+        "debugging-and-error-recovery",
+        "dart-add-unit-test"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 405.43,
+        "decisionMs": 0,
+        "totalMs": 449.1
+      }
+    },
+    {
+      "id": "office-x02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "office",
+      "lang": "en",
+      "task": "Edit this .docx contract with tracked changes and update the payment terms.",
+      "expectedSlugs": [
+        "docx"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4312,
+      "modelVersion": null,
+      "topSlug": "docx",
+      "rankedSlugs": [
+        "docx",
+        "accelint-skill-prose",
+        "analytics",
+        "conversion-tracking",
+        "product-marketing",
+        "accelint-english-manager",
+        "literature-review",
+        "atlassian-templates",
+        "sales-enablement",
+        "humanizer"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 355.76,
+        "decisionMs": 0,
+        "totalMs": 392.62
+      }
+    },
+    {
+      "id": "plan-x02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "plan",
+      "lang": "en",
+      "task": "Break this product requirement into small implementation tasks with clear acceptance criteria.",
+      "expectedSlugs": [
+        "planning-and-task-breakdown",
+        "writing-plans"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.498,
+      "modelVersion": null,
+      "topSlug": "agile-product-owner",
+      "rankedSlugs": [
+        "agile-product-owner",
+        "planning-and-task-breakdown",
+        "create-stories",
+        "story-readiness",
+        "spec-driven-development",
+        "notion-spec-to-implementation",
+        "define-goal",
+        "accelint-qrspi-propose",
+        "accelint-ac-to-playwright",
+        "pm-skills"
+      ],
+      "mrrRank": 2,
+      "metrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 305.32,
+        "decisionMs": 0,
+        "totalMs": 305.37
+      }
+    },
+    {
+      "id": "qa-02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "qa",
+      "lang": "en",
+      "task": "Test our local web app in a browser: click through the checkout flow and verify UI behavior.",
+      "expectedSlugs": [
+        "webapp-testing"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4216,
+      "modelVersion": null,
+      "topSlug": "webapp-testing",
+      "rankedSlugs": [
+        "webapp-testing",
+        "browser-testing-with-devtools",
+        "playwright-interactive",
+        "cloudflare-app-bootstrap",
+        "playwright",
+        "design-taste-frontend",
+        "web-game-playtest",
+        "applicationinsights-web-ts",
+        "flutter-add-integration-test",
+        "teams-app-developer"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 337.27,
+        "decisionMs": 0,
+        "totalMs": 380.62
+      }
+    },
+    {
+      "id": "research-x02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "research",
+      "lang": "en",
+      "task": "Look up precomputed AlphaGenome Atlas effects for a variant using the AlphaGenome workflow.",
+      "expectedSlugs": [
+        "alphagenome"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.5638,
+      "modelVersion": null,
+      "topSlug": "alphagenome",
+      "rankedSlugs": [
+        "alphagenome",
+        "hatch-pet",
+        "godot-shaders",
+        "create-game-assets",
+        "unreal-niagara",
+        "pixijs-rendering",
+        "threejs-materials-lighting",
+        "game-visuals",
+        "asset-spec",
+        "unity-build-size"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 346.86,
+        "decisionMs": 0,
+        "totalMs": 346.91
+      }
+    },
+    {
+      "id": "review-x02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "review",
+      "lang": "en",
+      "task": "The latest commit is bloated; simplify the module and remove unnecessary abstractions without changing behavior.",
+      "expectedSlugs": [
+        "code-simplification"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4191,
+      "modelVersion": null,
+      "topSlug": "code-simplification",
+      "rankedSlugs": [
+        "code-simplification",
+        "debugging-and-error-recovery",
+        "git-workflow-and-versioning",
+        "code-review-and-quality",
+        "ai-behavior-trees-utility-ai",
+        "accelint-skill-prose",
+        "accelint-english-manager",
+        "test-driven-development",
+        "scientific-schematics",
+        "unreal-behavior-trees"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 393.51,
+        "decisionMs": 0,
+        "totalMs": 442.93
+      }
+    },
+    {
+      "id": "secure-x02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "secure",
+      "lang": "en",
+      "task": "Harden our Dockerfiles and container runtime before the production launch.",
+      "expectedSlugs": [
+        "hardening-docker-containers-for-production"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.5215,
+      "modelVersion": null,
+      "topSlug": "hardening-docker-containers-for-production",
+      "rankedSlugs": [
+        "hardening-docker-containers-for-production",
+        "performing-container-image-hardening",
+        "implementing-container-image-minimal-base-with-distroless",
+        "golive",
+        "eas-update",
+        "hardening-docker-daemon-configuration",
+        "shipping-and-launch",
+        "eas-update-insights",
+        "launch",
+        "securing-container-registry-images"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 428.93,
+        "decisionMs": 0,
+        "totalMs": 428.99
+      }
+    },
+    {
+      "id": "software-02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "software",
+      "lang": "en",
+      "task": "The tests in our TypeScript package fail after a dependency upgrade; help me trace the root cause instead of guessing.",
+      "expectedSlugs": [
+        "debugging-and-error-recovery",
+        "systematic-debugging",
+        "diagnosing-bugs"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4097,
+      "modelVersion": null,
+      "topSlug": "debugging-and-error-recovery",
+      "rankedSlugs": [
+        "debugging-and-error-recovery",
+        "test-driven-development",
+        "browser-testing-with-devtools",
+        "dart-migrate-to-checks-package",
+        "dart-add-unit-test",
+        "accelint-ts-testing",
+        "security-audit",
+        "test-flakiness",
+        "applicationinsights-web-ts",
+        "dart-generate-test-mocks"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 427.51,
+        "decisionMs": 0,
+        "totalMs": 472.91
+      }
+    },
+    {
+      "id": "test-x02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "test",
+      "lang": "en",
+      "task": "Convert these acceptance criteria into Playwright test cases and validate coverage.",
+      "expectedSlugs": [
+        "accelint-ac-to-playwright"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.4697,
+      "modelVersion": null,
+      "topSlug": "accelint-ac-to-playwright",
+      "rankedSlugs": [
+        "accelint-ac-to-playwright",
+        "dart-collect-coverage",
+        "qa-plan",
+        "regression-suite",
+        "playwright-interactive",
+        "get-available-resources",
+        "test-evidence-review",
+        "soak-test",
+        "ab-testing",
+        "scientific-writing"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 430.21,
+        "decisionMs": 0,
+        "totalMs": 430.25
+      }
+    },
+    {
+      "id": "web-02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "web",
+      "lang": "en",
+      "task": "Why does this React list re-render every time the parent state changes, and how should I memoize it?",
+      "expectedSlugs": [
+        "accelint-react-best-practices"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4153,
+      "modelVersion": null,
+      "topSlug": "accelint-react-best-practices",
+      "rankedSlugs": [
+        "accelint-react-best-practices",
+        "accelint-react-testing",
+        "ui-widget-developer",
+        "phaser-core",
+        "performance-optimization-2",
+        "godot-resources",
+        "frontend-ui-engineering",
+        "expo-ui",
+        "expo-animation",
+        "ui-ux-pro-max"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 340.79,
+        "decisionMs": 0,
+        "totalMs": 391.48
+      }
+    },
+    {
+      "id": "write-x02",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "write",
+      "lang": "en",
+      "task": "Rewrite this paragraph to be tighter and more natural, removing AI-sounding phrasing.",
+      "expectedSlugs": [
+        "accelint-english-manager"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.3654,
+      "modelVersion": null,
+      "topSlug": "humanizer",
+      "rankedSlugs": [
+        "humanizer",
+        "accelint-prompt-manager",
+        "copywriting",
+        "copy-editing",
+        "emails",
+        "speech",
+        "accelint-readme-writer",
+        "ai-seo",
+        "cold-email",
+        "accelint-english-manager"
+      ],
+      "mrrRank": 10,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 1,
+        "mrr": 0.1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 405.39,
+        "decisionMs": 0,
+        "totalMs": 466.86
+      }
+    },
+    {
+      "id": "ai-03",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "ai",
+      "lang": "en",
+      "task": "Generate a hero illustration bitmap for our landing page and edit it to match our brand palette.",
+      "expectedSlugs": [
+        "imagegen"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4248,
+      "modelVersion": null,
+      "topSlug": "imagegen",
+      "rankedSlugs": [
+        "imagegen",
+        "landing-page-generator",
+        "alterlab-generate-image",
+        "image",
+        "design",
+        "copywriting",
+        "alterlab-infographics",
+        "banner-design",
+        "generate-image",
+        "taste-copywriting"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 381.97,
+        "decisionMs": 0,
+        "totalMs": 433.28
+      }
+    },
+    {
+      "id": "build-x04",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "build",
+      "lang": "en",
+      "task": "Design the public API surface for our invoicing module with stable types and clear boundaries so we don't break clients later.",
+      "expectedSlugs": [
+        "api-and-interface-design"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4118,
+      "modelVersion": null,
+      "topSlug": "api-and-interface-design",
+      "rankedSlugs": [
+        "api-and-interface-design",
+        "design",
+        "documentation-and-adrs",
+        "expo-native-ui",
+        "godot-ui-control",
+        "audio-design",
+        "implementing-api-key-security-controls",
+        "frontend-design-review",
+        "adaptyv",
+        "claude-api"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 646.45,
+        "decisionMs": 0,
+        "totalMs": 711.73
+      }
+    },
+    {
+      "id": "business-03",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "business",
+      "lang": "en",
+      "task": "Create a bookings and ARR forecast with commit, best-case, and pipeline scenarios for the board.",
+      "expectedSlugs": [
+        "commercial-forecaster"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.4994,
+      "modelVersion": null,
+      "topSlug": "commercial-forecaster",
+      "rankedSlugs": [
+        "commercial-forecaster",
+        "alterlab-mermaid",
+        "implementing-secret-scanning-with-gitleaks",
+        "revops",
+        "channel-economics",
+        "what-if-oracle",
+        "unity-build-pipeline",
+        "commercial-skills",
+        "xlsx",
+        "localize"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 459.78,
+        "decisionMs": 0,
+        "totalMs": 459.84
+      }
+    },
+    {
+      "id": "data-03",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "data",
+      "lang": "en",
+      "task": "Analyze my single-cell RNA-seq data: QC, normalization, highly variable genes, clustering, and UMAP.",
+      "expectedSlugs": [
+        "scanpy"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.5257,
+      "modelVersion": null,
+      "topSlug": "scanpy",
+      "rankedSlugs": [
+        "scanpy",
+        "scvelo",
+        "scvi-tools",
+        "anndata",
+        "bulk-rnaseq",
+        "deeptools",
+        "alterlab-geo",
+        "pydeseq2",
+        "pathway-enrichment",
+        "alterlab-eda"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 329.1,
+        "decisionMs": 0,
+        "totalMs": 329.14
+      }
+    },
+    {
+      "id": "debug-x04",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "debug",
+      "lang": "en",
+      "task": "Flaky integration test that only fails on CI; help me find the root cause instead of just retrying.",
+      "expectedSlugs": [
+        "systematic-debugging",
+        "debugging-and-error-recovery",
+        "diagnosing-bugs"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.3603,
+      "modelVersion": null,
+      "topSlug": "debugging-and-error-recovery",
+      "rankedSlugs": [
+        "debugging-and-error-recovery",
+        "test-flakiness",
+        "supabase",
+        "ci-cd-and-automation",
+        "dnanexus-integration",
+        "continuous-llm-red-teaming-with-promptfoo",
+        "diagnosing-bugs",
+        "nextflow",
+        "systematic-debugging",
+        "flutter-add-integration-test"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 398.21,
+        "decisionMs": 0,
+        "totalMs": 445.78
+      }
+    },
+    {
+      "id": "deploy-x04",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "deploy",
+      "lang": "en",
+      "task": "Validate our Azure deployment readiness before shipping to production.",
+      "expectedSlugs": [
+        "azure-validate"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.5375,
+      "modelVersion": null,
+      "topSlug": "azure-deploy",
+      "rankedSlugs": [
+        "azure-deploy",
+        "azure-validate",
+        "verify-observability-fix",
+        "shipping-and-launch",
+        "azure-kubernetes",
+        "azure-app-onboard-prereq",
+        "azure-diagnostics",
+        "azure-quotas",
+        "troubleshoot-observability",
+        "azure-upgrade"
+      ],
+      "mrrRank": 2,
+      "metrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 278.65,
+        "decisionMs": 0,
+        "totalMs": 278.69
+      }
+    },
+    {
+      "id": "design-03",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "design",
+      "lang": "en",
+      "task": "Plan user interviews and usability tests, then synthesize findings into personas and journey maps.",
+      "expectedSlugs": [
+        "ux-researcher-designer"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.4808,
+      "modelVersion": null,
+      "topSlug": "ux-researcher-designer",
+      "rankedSlugs": [
+        "ux-researcher-designer",
+        "interview-me",
+        "customer-research",
+        "ab-testing",
+        "ad-creative",
+        "constraint-driven-development",
+        "accelint-persona-review",
+        "pathway-enrichment",
+        "flutter-add-widget-test",
+        "testing-for-open-redirect-vulnerabilities"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 357,
+        "decisionMs": 0,
+        "totalMs": 357.04
+      }
+    },
+    {
+      "id": "devops-03",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "devops",
+      "lang": "en",
+      "task": "Audit our S3 buckets to find publicly readable objects and overly permissive bucket policies.",
+      "expectedSlugs": [
+        "auditing-aws-s3-bucket-permissions"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.5543,
+      "modelVersion": null,
+      "topSlug": "auditing-aws-s3-bucket-permissions",
+      "rankedSlugs": [
+        "auditing-aws-s3-bucket-permissions",
+        "auditing-terraform-infrastructure-for-security",
+        "securing-aws-iam-permissions",
+        "auditing-azure-active-directory-configuration",
+        "implementing-infrastructure-as-code-security-scanning",
+        "auditing-kubernetes-cluster-rbac",
+        "conducting-cloud-incident-response",
+        "accelint-security-best-practices",
+        "atlassian-admin",
+        "performing-cloud-forensics-investigation"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 320.33,
+        "decisionMs": 0,
+        "totalMs": 320.4
+      }
+    },
+    {
+      "id": "market-x04",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "market",
+      "lang": "en",
+      "task": "Our signup page converts poorly; find friction and run a CRO analysis.",
+      "expectedSlugs": [
+        "cro"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.402,
+      "modelVersion": null,
+      "topSlug": "cro",
+      "rankedSlugs": [
+        "cro",
+        "ab-testing",
+        "docx",
+        "onboarding",
+        "signup",
+        "marketing-psychology",
+        "pptx",
+        "xlsx",
+        "scanpy",
+        "customer-research"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 261.3,
+        "decisionMs": 0,
+        "totalMs": 296.26
+      }
+    },
+    {
+      "id": "mobile-03",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "mobile",
+      "lang": "en",
+      "task": "We're building an Expo React Native app and want file-based routing with nested tabs and deep links.",
+      "expectedSlugs": [
+        "expo-router"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4228,
+      "modelVersion": null,
+      "topSlug": "expo-router",
+      "rankedSlugs": [
+        "expo-router",
+        "expo-native-ui",
+        "eas-app-stores",
+        "eas-observe",
+        "expo-data-fetching",
+        "expo-overview",
+        "expo-animation",
+        "flutter-setup-declarative-routing",
+        "expo-web-to-native",
+        "expo-brownfield"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 298.61,
+        "decisionMs": 0,
+        "totalMs": 350.5
+      }
+    },
+    {
+      "id": "office-x04",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "office",
+      "lang": "en",
+      "task": "Build a .pptx from this data with speaker notes and consistent charts.",
+      "expectedSlugs": [
+        "pptx"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.4559,
+      "modelVersion": null,
+      "topSlug": "pptx",
+      "rankedSlugs": [
+        "pptx",
+        "open-notebook",
+        "xlsx",
+        "scientific-slides",
+        "markitdown",
+        "pixijs-rendering",
+        "knap",
+        "alterlab-mermaid",
+        "bids",
+        "jupyter-notebook"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 415.78,
+        "decisionMs": 0,
+        "totalMs": 415.82
+      }
+    },
+    {
+      "id": "plan-x04",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "plan",
+      "lang": "en",
+      "task": "Review our architecture docs for traceability from requirements to decisions.",
+      "expectedSlugs": [
+        "architecture-review"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.4941,
+      "modelVersion": null,
+      "topSlug": "accelint-architecture-doc",
+      "rankedSlugs": [
+        "accelint-architecture-doc",
+        "architecture-review",
+        "architecture-decision",
+        "create-architecture",
+        "documentation-and-adrs",
+        "propagate-design-change",
+        "clinical-decision-support",
+        "treatment-plans",
+        "reverse-document",
+        "doc-coauthoring"
+      ],
+      "mrrRank": 2,
+      "metrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 318.29,
+        "decisionMs": 0,
+        "totalMs": 318.33
+      }
+    },
+    {
+      "id": "qa-03",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "qa",
+      "lang": "en",
+      "task": "Set up Vitest tests for our TypeScript utilities with mocking and coverage.",
+      "expectedSlugs": [
+        "accelint-ts-testing"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4123,
+      "modelVersion": null,
+      "topSlug": "accelint-ts-testing",
+      "rankedSlugs": [
+        "accelint-ts-testing",
+        "accelint-react-testing",
+        "test-helpers",
+        "test-driven-development",
+        "dart-collect-coverage",
+        "test-driven-development-2",
+        "dart-generate-test-mocks",
+        "accelint-ts-performance",
+        "constraint-driven-development",
+        "testing-for-xss-vulnerabilities"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 290.9,
+        "decisionMs": 0,
+        "totalMs": 333.02
+      }
+    },
+    {
+      "id": "research-x04",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "research",
+      "lang": "en",
+      "task": "Query the PDB for experimental structures of this enzyme.",
+      "expectedSlugs": [
+        "alterlab-pdb"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.4706,
+      "modelVersion": null,
+      "topSlug": "alterlab-pdb",
+      "rankedSlugs": [
+        "alterlab-pdb",
+        "alterlab-alphafold-db",
+        "alterlab-uniprot",
+        "gget",
+        "alterlab-zinc-db",
+        "alterlab-bindingdb",
+        "pymatgen",
+        "alterlab-drugbank",
+        "alterlab-interpro",
+        "alterlab-hmdb"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 382.07,
+        "decisionMs": 0,
+        "totalMs": 382.15
+      }
+    },
+    {
+      "id": "review-x04",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "review",
+      "lang": "en",
+      "task": "Our Godot game drops to 22 FPS on low-end devices; profile where frame time goes and fix the hot spots.",
+      "expectedSlugs": [
+        "performance-optimization",
+        "performance-optimization-2"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.3594,
+      "modelVersion": null,
+      "topSlug": "performance-optimization",
+      "rankedSlugs": [
+        "performance-optimization",
+        "love2d-core",
+        "fps-shooter",
+        "perf-profile",
+        "test-flakiness",
+        "godot-3d-essentials",
+        "game-visuals",
+        "pygame-core",
+        "godot-nodes-scenes",
+        "team-polish"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 299.23,
+        "decisionMs": 0,
+        "totalMs": 362.29
+      }
+    },
+    {
+      "id": "secure-x04",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "secure",
+      "lang": "en",
+      "task": "Configure an OAuth 2.0 authorization flow with PKCE for our web app.",
+      "expectedSlugs": [
+        "configuring-oauth2-authorization-flow"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.5868,
+      "modelVersion": null,
+      "topSlug": "configuring-oauth2-authorization-flow",
+      "rankedSlugs": [
+        "configuring-oauth2-authorization-flow",
+        "entra-app-registration",
+        "testing-for-json-web-token-vulnerabilities",
+        "aspnet-core",
+        "testing-for-open-redirect-vulnerabilities",
+        "configuring-multi-factor-authentication-with-duo",
+        "security-and-hardening",
+        "cloudflare-app-bootstrap",
+        "testing-for-xss-vulnerabilities",
+        "implementing-pci-dss-compliance-controls"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 327.46,
+        "decisionMs": 0,
+        "totalMs": 327.49
+      }
+    },
+    {
+      "id": "software-03",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "software",
+      "lang": "en",
+      "task": "A pull request has failing GitHub Actions checks and unresolved review comments. Walk me through fixing both with gh CLI.",
+      "expectedSlugs": [
+        "gh-fix-ci",
+        "gh-address-comments"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4194,
+      "modelVersion": null,
+      "topSlug": "gh-fix-ci",
+      "rankedSlugs": [
+        "gh-fix-ci",
+        "yeet",
+        "implementing-github-advanced-security-for-code-scanning",
+        "implementing-infrastructure-as-code-security-scanning",
+        "gh-address-comments",
+        "security-audit",
+        "accelint-security-best-practices",
+        "auditing-terraform-infrastructure-for-security",
+        "accelint-qrspi-propose",
+        "uncertainty-and-units"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 198.47,
+        "decisionMs": 0,
+        "totalMs": 239.17
+      }
+    },
+    {
+      "id": "test-x04",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "test",
+      "lang": "en",
+      "task": "Write Vitest unit tests for our TypeScript date helpers including edge cases and fake timers.",
+      "expectedSlugs": [
+        "accelint-ts-testing"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.3582,
+      "modelVersion": null,
+      "topSlug": "soak-test",
+      "rankedSlugs": [
+        "soak-test",
+        "accelint-ts-testing",
+        "test-driven-development",
+        "matlab",
+        "test-helpers",
+        "regression-suite",
+        "dart-collect-coverage",
+        "qa-plan",
+        "test-driven-development-2",
+        "statsmodels"
+      ],
+      "mrrRank": 2,
+      "metrics": {
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 0.5
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 123.47,
+        "decisionMs": 0,
+        "totalMs": 141.93
+      }
+    },
+    {
+      "id": "web-03",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "web",
+      "lang": "en",
+      "task": "Set up TanStack Query mutations with optimistic updates and proper cache invalidation for our checkout page.",
+      "expectedSlugs": [
+        "accelint-tanstack-query-best-practices"
+      ],
+      "expectNoMatch": false,
+      "decision": "routed",
+      "confidence": 0.4607,
+      "modelVersion": null,
+      "topSlug": "accelint-tanstack-query-best-practices",
+      "rankedSlugs": [
+        "accelint-tanstack-query-best-practices",
+        "performance-optimization-2",
+        "expo-data-fetching",
+        "seo-audit",
+        "game-docs",
+        "alterlab-cosmic",
+        "supabase-postgres-best-practices",
+        "supabase",
+        "alterlab-cbioportal",
+        "claude-api"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 118.75,
+        "decisionMs": 0,
+        "totalMs": 118.77
+      }
+    },
+    {
+      "id": "write-x04",
+      "benchmark": "routing-dev-60",
+      "split": "dev",
+      "category": "write",
+      "lang": "en",
+      "task": "Audit and revise this SKILL.md guidance so the behavior rules are unambiguous.",
+      "expectedSlugs": [
+        "accelint-skill-prose"
+      ],
+      "expectNoMatch": false,
+      "decision": "review",
+      "confidence": 0.4323,
+      "modelVersion": null,
+      "topSlug": "accelint-skill-prose",
+      "rankedSlugs": [
+        "accelint-skill-prose",
+        "accelint-ts-documentation",
+        "expo-overview",
+        "accelint-onboard-agents",
+        "accelint-skill-manager",
+        "auditing-mcp-servers-for-tool-poisoning",
+        "skill-test",
+        "conducting-gdpr-compliance-assessment",
+        "accelint-archive-synthesis",
+        "accelint-ts-audit-all"
+      ],
+      "mrrRank": 1,
+      "metrics": {
+        "top1": 1,
+        "top3": 1,
+        "top5": 1,
+        "recall20": 1,
+        "mrr": 1
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 199.18,
+        "decisionMs": 0,
+        "totalMs": 240.25
+      }
+    },
+    {
+      "id": "nomatch-01",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Book a round-trip flight from Zurich to Lisbon next Thursday and pick the cheapest fare.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.1736,
+      "modelVersion": null,
+      "topSlug": "create-stories",
+      "rankedSlugs": [
+        "create-stories",
+        "incremental-implementation",
+        "sandbox-migrate-to-next",
+        "turnstile-spin",
+        "brainstorming",
+        "nextjs-on-cloudflare",
+        "nwb-conversion",
+        "next-step",
+        "accelint-nextjs-best-practices"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 335.19,
+        "decisionMs": 0,
+        "totalMs": 335.25
+      }
+    },
+    {
+      "id": "nomatch-02",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Renew my passport at the embassy before my trip to Japan.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.1678,
+      "modelVersion": null,
+      "topSlug": "nwb-conversion",
+      "rankedSlugs": [
+        "nwb-conversion",
+        "molfeat",
+        "paywalls",
+        "pylabrobot",
+        "cobrapy",
+        "astropy",
+        "game-loop",
+        "pymatgen",
+        "tiledbvcf"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 98.21,
+        "decisionMs": 0,
+        "totalMs": 98.25
+      }
+    },
+    {
+      "id": "nomatch-03",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Schedule a plumber to fix the leaking kitchen faucet.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.302,
+      "modelVersion": null,
+      "topSlug": "implementing-api-key-security-controls",
+      "rankedSlugs": [
+        "implementing-api-key-security-controls",
+        "test-flakiness",
+        "soak-test",
+        "debugging-and-error-recovery",
+        "gh-fix-ci",
+        "dart-fix-runtime-errors",
+        "aks-troubleshooting",
+        "diagnosing-bugs",
+        "systematic-debugging",
+        "bug-triage"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 325.56,
+        "decisionMs": 0,
+        "totalMs": 356.63
+      }
+    },
+    {
+      "id": "nomatch-04",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Order replacement windshield wipers for my 2014 VW Golf.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.1802,
+      "modelVersion": null,
+      "topSlug": "fictiv",
+      "rankedSlugs": [
+        "fictiv",
+        "alterlab-polars",
+        "capacity-planner",
+        "golive",
+        "expo-animation",
+        "perfect-docs",
+        "map-systems",
+        "roguelike",
+        "implementing-kubernetes-network-policy-with-calico"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 227.52,
+        "decisionMs": 0,
+        "totalMs": 227.56
+      }
+    },
+    {
+      "id": "nomatch-05",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "File my personal tax return for 2026 in Switzerland.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.2321,
+      "modelVersion": null,
+      "topSlug": "conducting-gdpr-compliance-assessment",
+      "rankedSlugs": [
+        "conducting-gdpr-compliance-assessment",
+        "paper-lookup",
+        "alterlab-uspto",
+        "matchms",
+        "pyopenms",
+        "dhdna-profiler",
+        "dask",
+        "vaex",
+        "claude-api",
+        "expo-project-structure"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 296.85,
+        "decisionMs": 0,
+        "totalMs": 329.17
+      }
+    },
+    {
+      "id": "nomatch-06",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Find a good dentist near Winterthur and book a cleaning appointment.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.2965,
+      "modelVersion": null,
+      "topSlug": "code-review-and-quality",
+      "rankedSlugs": [
+        "code-review-and-quality",
+        "git-workflow-and-versioning",
+        "code-simplification",
+        "asset-audit",
+        "accelint-english-manager",
+        "security-audit-2",
+        "code-review",
+        "neurokit2",
+        "code-review-2",
+        "debugging-and-error-recovery"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 349.81,
+        "decisionMs": 0,
+        "totalMs": 385.41
+      }
+    },
+    {
+      "id": "nomatch-07",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Plan a 40-person wedding dinner menu with a vegetarian main course.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.297,
+      "modelVersion": null,
+      "topSlug": "qa-plan",
+      "rankedSlugs": [
+        "qa-plan",
+        "design-qa",
+        "game-docs",
+        "prototype",
+        "asset-spec",
+        "flutter-add-integration-test",
+        "flutter-add-widget-test",
+        "team-polish",
+        "prototype-2",
+        "spec-to-repo"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 315.34,
+        "decisionMs": 0,
+        "totalMs": 356.25
+      }
+    },
+    {
+      "id": "nomatch-08",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Buy two tickets for the Taylor Swift concert in Zurich.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.315,
+      "modelVersion": null,
+      "topSlug": "to-tickets",
+      "rankedSlugs": [
+        "to-tickets",
+        "pricing",
+        "offers",
+        "accelint-qrspi-propose",
+        "linear",
+        "procurement-optimizer",
+        "prospecting",
+        "azure-support",
+        "wayfinder",
+        "influencer-marketing"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 351.73,
+        "decisionMs": 0,
+        "totalMs": 385.66
+      }
+    },
+    {
+      "id": "nomatch-09",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "What's the weather forecast for tomorrow in Basel?",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.4162,
+      "modelVersion": null,
+      "topSlug": "alterlab-timesfm",
+      "rankedSlugs": [
+        "alterlab-timesfm",
+        "relsa-severity-assessment",
+        "timesfm-forecasting",
+        "financial-analyst",
+        "finance-skills",
+        "commercial-skills",
+        "what-if-oracle",
+        "market-research-reports",
+        "cost-estimation",
+        "cost-governance"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 378.28,
+        "decisionMs": 0,
+        "totalMs": 407.52
+      }
+    },
+    {
+      "id": "nomatch-10",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Tell me a joke about programmers.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.2849,
+      "modelVersion": null,
+      "topSlug": "team-combat",
+      "rankedSlugs": [
+        "team-combat",
+        "create-control-manifest",
+        "humanizer",
+        "team-audio",
+        "design-review",
+        "copilot-sdk",
+        "onboard",
+        "dev-story",
+        "game-feel",
+        "code-review"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 160.06,
+        "decisionMs": 0,
+        "totalMs": 180.57
+      }
+    },
+    {
+      "id": "nomatch-11",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "What is the capital of Australia?",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.2564,
+      "modelVersion": null,
+      "topSlug": "business-investment-advisor",
+      "rankedSlugs": [
+        "business-investment-advisor",
+        "localize",
+        "vendor-management",
+        "stock-analysis",
+        "pricing-strategist",
+        "commercial-policy",
+        "passive-deal-screener",
+        "avatar-rigging",
+        "what-if-oracle",
+        "wait-what"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 73.57,
+        "decisionMs": 0,
+        "totalMs": 96.28
+      }
+    },
+    {
+      "id": "nomatch-12",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Calculate my BMI from 82 kg and 1.81 m.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.1668,
+      "modelVersion": null,
+      "topSlug": "marine-carbonate-chemistry",
+      "rankedSlugs": [
+        "marine-carbonate-chemistry",
+        "saas-metrics-coach",
+        "latex-posters",
+        "analyzing-sbom-for-supply-chain-vulnerabilities",
+        "biopython",
+        "balance-check",
+        "meeting-analyzer",
+        "implementing-api-abuse-detection-with-rate-limiting",
+        "statistical-analysis"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 83.29,
+        "decisionMs": 0,
+        "totalMs": 83.32
+      }
+    },
+    {
+      "id": "nomatch-13",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Translate 'Where is the train station?' into Italian.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.2661,
+      "modelVersion": null,
+      "topSlug": "azure-kusto-irql",
+      "rankedSlugs": [
+        "azure-kusto-irql",
+        "copywriting",
+        "patch-notes",
+        "conducting-gdpr-compliance-assessment",
+        "sales-enablement",
+        "sms",
+        "academy-guide",
+        "accelint-english-manager",
+        "humanizer",
+        "content-strategy"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 194.64,
+        "decisionMs": 0,
+        "totalMs": 224.87
+      }
+    },
+    {
+      "id": "nomatch-14",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Write a haiku about autumn leaves.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.248,
+      "modelVersion": null,
+      "topSlug": "claude-api",
+      "rankedSlugs": [
+        "claude-api",
+        "unity-scriptableobjects",
+        "defending-llms-with-guardrails",
+        "save-systems",
+        "arbor",
+        "roblox-networking",
+        "securing-aws-iam-permissions",
+        "aks-gpu-inference",
+        "sandbox-migrate-to-next",
+        "programmable-flow-protection"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 154.42,
+        "decisionMs": 0,
+        "totalMs": 216.66
+      }
+    },
+    {
+      "id": "nomatch-15",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Remind me to call my mother on Sunday at 6 pm.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.1999,
+      "modelVersion": null,
+      "topSlug": "pm-skills",
+      "rankedSlugs": [
+        "pm-skills",
+        "senior-pm",
+        "alterlab-pymc",
+        "ads",
+        "pymoo",
+        "ab-testing",
+        "create-toolset",
+        "product-manager-toolkit",
+        "azure-kusto-irql-graph"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 183.57,
+        "decisionMs": 0,
+        "totalMs": 183.6
+      }
+    },
+    {
+      "id": "nomatch-16",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Compare the fuel efficiency of a Toyota Corolla and a Honda Civic.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.1665,
+      "modelVersion": null,
+      "topSlug": "aks-cost-optimization",
+      "rankedSlugs": [
+        "aks-cost-optimization",
+        "competitive-teardown",
+        "azure-compute",
+        "alterlab-cosmic",
+        "statistical-analysis",
+        "cost-estimation",
+        "reverse-engineer-marketing",
+        "statsmodels",
+        "paperclip"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 169.75,
+        "decisionMs": 0,
+        "totalMs": 169.78
+      }
+    },
+    {
+      "id": "nomatch-17",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Find a yoga class in Bern that meets on Tuesday evenings.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.2058,
+      "modelVersion": null,
+      "topSlug": "meeting-analyzer",
+      "rankedSlugs": [
+        "meeting-analyzer",
+        "notion-meeting-intelligence",
+        "cold-email",
+        "unreal-enhanced-input",
+        "events",
+        "academy-guide",
+        "alterlab-jaspar",
+        "implementing-devsecops-security-scanning",
+        "unreal-skill"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 183.42,
+        "decisionMs": 0,
+        "totalMs": 183.45
+      }
+    },
+    {
+      "id": "nomatch-18",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "How do I cook risotto with mushrooms?",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.2311,
+      "modelVersion": null,
+      "topSlug": "unreal-packaging",
+      "rankedSlugs": [
+        "unreal-packaging",
+        "alterlab-statsmodels",
+        "pydeseq2",
+        "statsmodels",
+        "grill-with-docs",
+        "internal-comms",
+        "internal-comms-2",
+        "microsoft-docs",
+        "game-docs",
+        "perfect-docs"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 68.65,
+        "decisionMs": 0,
+        "totalMs": 89.7
+      }
+    },
+    {
+      "id": "nomatch-19",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "What's the exchange rate from CHF to EUR today?",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.2305,
+      "modelVersion": null,
+      "topSlug": "usfiscaldata",
+      "rankedSlugs": [
+        "usfiscaldata",
+        "cro",
+        "implementing-api-abuse-detection-with-rate-limiting",
+        "love2d-core",
+        "lead-magnets",
+        "churn-prevention",
+        "analytics",
+        "implementing-api-key-security-controls",
+        "marine-carbonate-chemistry",
+        "performance-optimization"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 145.55,
+        "decisionMs": 0,
+        "totalMs": 164.55
+      }
+    },
+    {
+      "id": "nomatch-20",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Recommend a good mystery novel set in Scandinavia.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.2356,
+      "modelVersion": null,
+      "topSlug": "visual-novel",
+      "rankedSlugs": [
+        "visual-novel",
+        "azure-compute",
+        "matplotlib",
+        "save-systems",
+        "pathway-enrichment",
+        "alphagenome",
+        "accelint-eval-architect",
+        "pricing",
+        "entra-app-registration",
+        "project-stage-detect"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 204.95,
+        "decisionMs": 0,
+        "totalMs": 222.68
+      }
+    },
+    {
+      "id": "nomatch-21",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Register my new car insurance policy for next month.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.2275,
+      "modelVersion": null,
+      "topSlug": "month-end-close",
+      "rankedSlugs": [
+        "month-end-close",
+        "cost-estimation",
+        "commercial-policy",
+        "commercial-skills",
+        "roblox-networking",
+        "next-step",
+        "implementing-kubernetes-network-policy-with-calico",
+        "sandbox-next",
+        "sandbox-migrate-to-next",
+        "implementing-conditional-access-policies-azure-ad"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 163.57,
+        "decisionMs": 0,
+        "totalMs": 180.61
+      }
+    },
+    {
+      "id": "nomatch-22",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Book a hotel room in Rome for three nights in May.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.1857,
+      "modelVersion": null,
+      "topSlug": "threejs-materials-lighting",
+      "rankedSlugs": [
+        "threejs-materials-lighting",
+        "brainstorming",
+        "threejs-scene-setup",
+        "threejs-gltf-loading",
+        "ux-researcher-designer",
+        "events",
+        "product-skills",
+        "stock-analysis",
+        "imagegen"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 168.91,
+        "decisionMs": 0,
+        "totalMs": 168.96
+      }
+    },
+    {
+      "id": "nomatch-23",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Who won the 1998 football World Cup?",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.1703,
+      "modelVersion": null,
+      "topSlug": "team-narrative",
+      "rankedSlugs": [
+        "team-narrative",
+        "experiment-designer",
+        "team-level",
+        "ab-testing",
+        "seo-audit",
+        "networkx",
+        "expo-animation",
+        "eas-update-insights",
+        "localize"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 75.54,
+        "decisionMs": 0,
+        "totalMs": 75.56
+      }
+    },
+    {
+      "id": "nomatch-24",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Sort my Spotify playlist by tempo and mood.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.1705,
+      "modelVersion": null,
+      "topSlug": "brand-guidelines",
+      "rankedSlugs": [
+        "brand-guidelines",
+        "internal-comms",
+        "video",
+        "gtars",
+        "frontend-design",
+        "art-bible",
+        "tech-debt",
+        "team-level",
+        "pysam"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 77.34,
+        "decisionMs": 0,
+        "totalMs": 77.36
+      }
+    },
+    {
+      "id": "nomatch-25",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "zxqv plmokn qwertyuiop asdfgh jkl",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.1217,
+      "modelVersion": null,
+      "topSlug": "aso",
+      "rankedSlugs": [
+        "aso",
+        "astropy",
+        "ask-matt",
+        "gh-fix-ci",
+        "asset-spec",
+        "aspnet-core",
+        "create-game-assets",
+        "dart-setup-ffi-assets",
+        "performing-privacy-impact-assessment"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 68.77,
+        "decisionMs": 0,
+        "totalMs": 68.8
+      }
+    },
+    {
+      "id": "nomatch-26",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "asdf qwer zxcv",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.1231,
+      "modelVersion": null,
+      "topSlug": "tower-defense",
+      "rankedSlugs": [
+        "tower-defense",
+        "statistical-power",
+        "aso",
+        "astropy",
+        "ask-matt",
+        "humanizer",
+        "asset-spec",
+        "aspnet-core",
+        "asset-audit"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 36.21,
+        "decisionMs": 0,
+        "totalMs": 36.23
+      }
+    }
+  ]
+}

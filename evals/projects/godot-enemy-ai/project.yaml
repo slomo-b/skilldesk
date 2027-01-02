@@ -1,0 +1,13 @@
+id: godot-enemy-ai
+title: Godot enemy state machine loses sight of the player
+domain: Game Development
+taskTypes: [debug, build]
+runtime: node22
+setup: ""
+tasks:
+  - id: enemy-lost-sight
+    task: "Our Godot 4 enemy keeps standing at the last seen player position and never returns to patrol after losing line of sight; fix the state machine transitions."
+    context: "Engine-neutral enemy state machine module (patrol, chase, search, attack) used by a Godot 4 GDScript port."
+    expectedSlugs: [ai-behavior-trees-utility-ai, game-ai]
+    verifier: "node verifier/check.mjs"
+    solution: "node solution/apply.mjs"

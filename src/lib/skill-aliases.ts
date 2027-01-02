@@ -48,7 +48,7 @@ export function normalizeAliasSlug(slug: string): string {
 export function buildAliasGroups(skills: AliasSkill[]): Map<string, string[]> {
   const parent = new Map<string, string>();
   const find = (slug: string): string => {
-    let current = parent.get(slug) ?? slug;
+    const current = parent.get(slug) ?? slug;
     parent.set(slug, current);
     if (current !== slug) {
       const root = find(current);

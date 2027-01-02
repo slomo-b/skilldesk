@@ -1,0 +1,22 @@
+{
+  "name": "full",
+  "description": "Full evaluation: all 454 routing tasks (dev+test) plus the no-match/abstain set.",
+  "benchmarks": [
+    { "path": "benchmarks/routing-tasks.json", "split": "all", "label": "routing-454" },
+    { "path": "benchmarks/no-match-tasks.json", "split": "all", "label": "no-match" }
+  ],
+  "thresholds": {
+    "top1": 0.80,
+    "mrr": 0.85,
+    "hit10": 0.95,
+    "noMatchAccuracy": 0.30,
+    "maxLatencyP95Ms": 5000
+  },
+  "tolerances": {
+    "top1": 0.02,
+    "mrr": 0.02,
+    "hit10": 0.02,
+    "noMatchAccuracy": 0.10
+  },
+  "retrieval": true
+}

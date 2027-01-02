@@ -1,0 +1,13 @@
+id: python-billing
+title: Python invoice tax and discount rounding
+domain: Backend & Data
+taskTypes: [debug, test]
+runtime: python3
+setup: ""
+tasks:
+  - id: invoice-rounding
+    task: "Invoice totals are off by a cent on some line items, discounts are applied after tax and can push the total below zero; fix the calculation with proper decimal rounding and keep the function signatures."
+    context: "billing.py exposes line_total(qty, unit_price) and invoice_total(items, tax_rate=0.0, discount=0.0)."
+    expectedSlugs: [systematic-debugging, debugging-and-error-recovery, diagnosing-bugs]
+    verifier: "python3 verifier/test_billing.py"
+    solution: "python3 solution/apply.py"

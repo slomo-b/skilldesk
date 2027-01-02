@@ -1,0 +1,127 @@
+# Testing & evaluation
+
+SkillDesk uses a layered test suite: fast static/unit/CLI checks on every change, database
+and API integration tests, dataset-driven routing/abstain evaluation, project fixtures with
+executable verifiers, and production monitoring with a shadow/canary loop.
+
+## Layers
+
+| Layer | Command(s) | What it covers | When |
+| --- | --- | --- | --- |
+| **L0 Static** | `npm run typecheck`, `npm run lint` | TypeScript, ESLint | every PR |
+| **L1 Unit** | `npm run test:unit` | concepts, aliases/families, feedback holdout, search scoring (`tests/unit/*.test.ts`) | every PR |
+| **L2 CLI/Agent** | `npm run test:gate`, `npm run test:setup` | local gate benchmark (454 must-route + 79 trivial), CLI cache/stats/feedback, agent setup | every PR |
+| **L3 API integration** | `npm run test:api` (against a running server) | auth, skills, search, route + dedupe cache, feedback v2/duplicates, quota headers, models, ingest validation | every PR (CI `integration` job) |
+| **L4 Routing/abstain eval** | `npm run eval:fast`, `npm run eval:full`, `npm run eval:release` | routing Top-1/MRR/Hit@10, no-match accuracy, slices, ECE/Brier, baseline diff, thresholds | PR subset + nightly full |
+| **L5 Project eval** | `npm run eval:projects` | broken fixture → verifier fails; reference solution → verifier passes; router selects an accepted skill | PR (verifiers + routing) + nightly (trained model) |
+| **L6 Production** | `npm run test:smoke`, `/api/health`, holdout export | deploy verification, drift, feedback quality | deploy + nightly/manual |
+
+CI workflows live in `.github/workflows/ci.yml` (static + integration jobs) and
+`.github/workflows/nightly.yml` (embeddings, training, full evaluation and project eval).
+
+## Evaluation runner
+
+`scripts/eval-runner.ts` runs one or more benchmark files through the full route pipeline and
+writes a JSON + Markdown report:
+
+```bash
+npm run eval:fast -- --out evals/reports/fast.json --markdown evals/reports/fast.md \
+  --baseline evals/baselines/fast-retrieval.json
+```
+
+Report contents:
+
+- **Routing:** Top-1/Top-3/MRR/Hit@10, retrieval Top-1, decision distribution, latency p50/p95,
+  calibration (ECE/Brier).
+- **Abstain:** no-match accuracy and false accepts for `benchmarks/no-match-tasks.json`.
+- **Slices:** by category (task type), language, split and no-match slices.
+- **Lists:** misses and no-match failures with top skill, expected skills and confidence.
+- **Baseline diff:** fixed/broke task ids and metric deltas against a previous report.
+- **Gate checks:** suite thresholds (`top1`, `mrr`, `hit10`, `noMatchAccuracy`,
+  `maxLatencyP95Ms`) and baseline tolerances; exit code 1 on failure (override with `--no-fail`).
+
+Suites live in `evals/suites/*.json`:
+
+| Suite | Tasks | Notes |
+| --- | --- | --- |
+| `fast.json` | 60 dev routing + 26 no-match | works on the retrieval fallback; used in PR CI against `evals/baselines/fast-retrieval.json` |
+| `full.json` | 454 routing + 26 no-match | includes retrieval metrics; nightly/pre-release |
+| `release.json` | 454 routing + 26 no-match + 77 German | full release gate |
+
+The main benchmark is English-only; the original German wording is kept in
+`benchmarks/routing-tasks.de.json` for optional multilingual regression checks.
+
+## Project fixtures
+
+`evals/projects/<slug>/` holds a small repository fixture, tasks with expected skill slugs,
+a verifier and a reference solution. Current fixtures:
+
+| Project | Domain | Verifier |
+| --- | --- | --- |
+| `nextjs-dashboard` | Web Development | Node behavior checks for filter/sort/pagination |
+| `godot-enemy-ai` | Game Development | Node behavior checks for enemy state transitions |
+| `python-billing` | Backend & Data | Python `unittest` for decimal rounding and discount caps |
+| `mcp-tools` | AI & Agents | Node checks for MCP `tools/list` and `tools/call` validation |
+
+`scripts/project-eval.ts`:
+
+1. copies `repo/` to a temp dir and runs the verifier — it must fail on the broken baseline;
+2. copies `solution/`, applies it and re-runs the verifier — it must pass;
+3. routes each task (unless `--no-route`) and checks the top skill against `expectedSlugs`.
+
+Route checks are informational by default (routing quality is covered by the eval suites); pass
+`--require-route --route-threshold 0.75` to enforce a minimum top-1 rate for the project tasks.
+
+## Datasets and data collection
+
+| Dataset | Owner | Notes |
+| --- | --- | --- |
+| `benchmarks/routing-tasks.json` | repo | 454 English tasks, dev 307 / test 147; test split is locked |
+| `benchmarks/routing-tasks.de.json` | repo | optional 77-task German set |
+| `benchmarks/no-match-tasks.json` | repo | 26 abstain tasks (dev/test split) |
+| `benchmarks/feedback-holdout.local.json` | gitignored | rolling holdout exported from production feedback |
+| `evals/projects/*` | repo | 4 executable project fixtures (grow to 10–15) |
+
+Production data collection rules:
+
+- Route events store task, context, candidates, scores, model version, decision mode and timings;
+  evaluation scripts run with `persist: false` so benchmarks never pollute production data.
+- Feedback is captured through `POST /api/v1/feedback`, the CLI (`skilldesk feedback --quick
+  solved|partial|failed|abandoned` + `--correct <slug>`) and the console Playground correction
+  picker.
+- Smoke/contract/benchmark feedback (`agent_name` like `smoke-test`, `cli-test`, `benchmark`;
+  notes like `Smoke test correction`, `API contract test`, `Legacy v1`) is excluded from
+  training and the real-feedback holdout. Contradictory labels (`solved` + `missing_skill`/
+  `wrong_skill`) are ignored.
+- Real feedback is deduped by task text, weighted by outcome/helpfulness, 90-day decay;
+  corrections produce hard negatives; a rolling newest-window holdout is withheld from training
+  and reported as `realFeedbackHoldout` (see `benchmarks/README.md`).
+- The export script `npm run feedback:holdout` produces the holdout benchmark; evaluate it with
+  `npm run benchmark:feedback`.
+
+## Optimization loop
+
+1. Change code/model → run `test:unit`, `test:gate`, `eval:fast` (dev subset) and project eval.
+2. Train a candidate (`npm run train` locally or `/api/cron/model?force=1` in production); the
+   quality gate compares only like-for-like validation slices (stratified validation + ECE).
+3. Run `eval:full`/`eval:release` on dev, then the locked test split; record the report in
+   `evals/baselines/` or `benchmarks/results/` with the model version.
+4. Track regressions via baseline diff (fixed/broke ids + slice deltas); never tune on the
+   locked test split.
+5. In production: use the feedback holdout and `/console/models` metrics for drift; promote
+   candidates through shadow/canary once available, with rollback on solve-rate/latency drops.
+
+## Local setup for integration/eval runs
+
+```bash
+docker run -d --name skilldesk-bench-pg -p 55432:5432 \
+  -e POSTGRES_USER=skilldesk -e POSTGRES_PASSWORD=skilldesk -e POSTGRES_DB=skilldesk postgres:17-alpine
+DATABASE_URL=postgres://skilldesk:skilldesk@localhost:55432/skilldesk node scripts/migrate.mjs
+DATABASE_URL=postgres://skilldesk:skilldesk@localhost:55432/skilldesk \
+  SEED_TRAIN=false SEED_DEMO=true SEED_DEMO_KEY=false npx tsx scripts/seed.ts
+npm run eval:fast
+npm run eval:projects -- --no-route
+```
+
+For a model-backed run, also embed skills (`EMBEDDING_CACHE_DIR=... npx tsx scripts/embed-skills.ts`)
+and train (`npx tsx scripts/train.ts`).

@@ -39,3 +39,6 @@ playwright-report/
 # real-feedback holdout exports contain production task text
 benchmarks/*.local.json
 benchmarks/**/*.local.json
+
+# generated evaluation reports (keep baselines in evals/baselines)
+/evals/reports/

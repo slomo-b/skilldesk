@@ -1,0 +1,13 @@
+id: mcp-tools
+title: MCP server tools/list and tools/call handlers
+domain: AI & Agents
+taskTypes: [build, debug]
+runtime: node22
+setup: ""
+tasks:
+  - id: mcp-handlers
+    task: "Build and fix our MCP server handlers: tools/list must return full tool schemas and tools/call must validate required arguments before creating a ticket."
+    context: "Minimal JSON-RPC MCP-style server module with tools/list and tools/call methods."
+    expectedSlugs: [mcp-builder, mcp-builder-2]
+    verifier: "node verifier/check.mjs"
+    solution: "node solution/apply.mjs"

@@ -1,0 +1,63 @@
+name: Nightly evaluation
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  nightly:
+    name: Full benchmark, embeddings, training and project eval
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: skilldesk
+          POSTGRES_PASSWORD: skilldesk
+          POSTGRES_DB: skilldesk
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U skilldesk"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      DATABASE_URL: postgres://skilldesk:skilldesk@localhost:5432/skilldesk
+      EMBEDDING_CACHE_DIR: .cache/huggingface
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Cache embedding model
+        uses: actions/cache@v4
+        with:
+          path: .cache/huggingface
+          key: hf-multilingual-e5-small-v1
+      - run: npm ci
+      - run: node scripts/migrate.mjs
+      - run: SEED_TRAIN=false SEED_DEMO=true SEED_DEMO_KEY=false npx tsx scripts/seed.ts
+      - name: Fetch embedding model
+        run: node scripts/fetch-embedding-model.mjs
+      - name: Embed skills
+        run: npx tsx scripts/embed-skills.ts
+      - name: Train decision model
+        run: npx tsx scripts/train.ts
+      - name: Full evaluation suite (dev + test + no-match)
+        run: npm run eval:full -- --out evals/reports/full.json --markdown evals/reports/full.md
+      - name: Project evaluation with trained model
+        run: npx tsx scripts/project-eval.ts --out evals/reports/projects.json --markdown evals/reports/projects.md
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-reports
+          path: |
+            evals/reports/*.json
+            evals/reports/*.md
+          if-no-files-found: ignore

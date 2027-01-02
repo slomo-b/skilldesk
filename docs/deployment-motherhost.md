@@ -18,11 +18,15 @@ domain switch procedures. Never commit secrets or print them in logs or chat.
 - **Database:** `skilldesk-db` (`s6qycr4uqwyf1pvpi3b9uduh`), PostgreSQL 17, internal only.
 - **Health check:** `GET http://127.0.0.1:3000/api/health` — must use `127.0.0.1`, not `localhost` (Alpine wget/IPv6 issue).
 - **Backups:** daily at `0 3 * * *` to Contabo S3.
-- **Scheduled task:** `skilldesk-maintenance`, cron `30 3 * * *`, calls `/api/cron/maintenance` with `CRON_SECRET` for retention
-  cleanup and one scheduler check.
-- **Model scheduler task:** `skilldesk-model`, cron `*/10 * * * *`, calls `/api/cron/model` with `CRON_SECRET`; checks
-  library revision, feedback/correction thresholds and model age, runs a single-flight training attempt when eligible, and only
-  activates candidates that pass the quality gate.
+- **Scheduled tasks:** all three run inside the app container with `curl` (the image has curl, not wget):
+  - `skilldesk-maintenance`, cron `30 3 * * *`, calls `/api/cron/maintenance` with `CRON_SECRET` for retention cleanup and one
+    scheduler check.
+  - `skilldesk-model`, cron `*/10 * * * *`, calls `/api/cron/model` with `CRON_SECRET`; checks library revision,
+    feedback/correction thresholds and model age, runs a single-flight training attempt when eligible, and only activates
+    candidates that pass the quality gate. (Was auto-disabled on 2026-12-25 after repeated `wget: not found` failures; fixed
+    to `curl` and re-enabled on 2027-01-02.)
+  - `skilldesk-prod-check`, cron `25 * * * *`, calls `/api/cron/check` with `CRON_SECRET`: read-only self-check of active
+    skills, active model coverage/validation, hybrid search and a sample route (never persists route events).
 - **Production URL:** <https://skilldesk.dev> (Let's Encrypt certificate valid, auto-renewed by Traefik).
 - **Domains in Coolify:** `https://skilldesk.dev`, `https://www.skilldesk.dev` (307 redirect to apex) and legacy
   `https://skilldesk.169.58.168.180.sslip.io` as fallback.
@@ -76,24 +80,29 @@ and backfills existing production data safely:
 After deploying v2 and importing the new catalog (918 clean-slug GitHub skills), old v1 GitHub rows with source-prefixed slugs are
 archived automatically because their source is `github` and they are no longer in the catalog. Manual/API-imported skills remain.
 
-## Deploying a new version
+## CI/CD and deploying a new version
 
-1. Run local checks: `npm run typecheck`, `npm run build`, and smoke tests against a local production server with a migrated and
-   seeded database.
-2. Commit and push to `https://github.com/slomo-b/skilldesk` (branch `master`).
-3. Create a temporary Coolify API token on the VPS (user id 0) with `read`, `write`, `deploy` abilities, capture it to a file
-   without printing it, and open an SSH tunnel to Coolify on `127.0.0.1:8000`.
-4. Trigger deployment:
-   `POST /api/v1/deploy {"uuid":"mzr5cdzdocvyrkbjcot2y6hn","force":true}` with the token.
-5. Wait for the deployment to finish; verify `GET https://<current-host>/api/health` and run `npm run test:smoke` against
-   production with the admin API key.
-6. On a v2 rollout: sign in to the console (or use Playwright), trigger "Refresh catalog" in `/console/skills` (or `npm run db:seed`
-   inside the app container with `SEED_ADMIN_PASSWORD`/`SEED_DEMO_KEY=false` carefully), then train the model from `/console/models`
-   or `POST /api/v1/models/train`. Confirm the active model reports 918 classes and non-empty feedback examples.
-7. Revoke the temporary Coolify token and close the SSH tunnel afterwards.
+GitHub Actions (`.github/workflows/ci.yml`) is the CI/CD pipeline for the repository:
 
-Coolify's GitHub webhook auto-deploy was unreliable ("No matching application or invalid signature") and was removed; use the manual
-API deploy above. Keep the health check host as `127.0.0.1`.
+1. **static**: `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run test:gate`, `npm run test:setup`.
+2. **integration**: Postgres service, migrations, catalog seed, `eval:fast` against `evals/baselines/fast-retrieval.json`,
+   project fixtures, standalone build + API contract test (`scripts/test-api-contract.ts`). Reports are uploaded as artifacts.
+3. **deploy** (push to `master` only, after integration passes): signs a GitHub `push` payload with the app's
+   `manual_webhook_secret_github` (stored as GitHub secret `COOLIFY_WEBHOOK_SECRET`) and POSTs it to
+   `https://hosting.mo-freelancer.ch/webhooks/source/github/events/manual`. The manual webhook endpoint is public while the
+   Coolify API (`/api/v1/*`) stays IP-restricted to `127.0.0.1`, `10.0.0.0/8` and `169.58.168.180`. The job then waits until
+   `https://skilldesk.dev/api/health` reports a fresh container (`uptimeSeconds` reset) before succeeding.
+
+`.github/workflows/nightly.yml` runs the full evaluation (embeddings, training, `eval:full`, project eval) daily and uploads
+reports.
+
+Manual deployment remains possible with a temporary Coolify API token over an SSH tunnel to `127.0.0.1:8000`:
+`POST /api/v1/deploy {"uuid":"mzr5cdzdocvyrkbjcot2y6hn","force":true}`. Afterwards verify `GET https://skilldesk.dev/api/health`
+and `GET https://skilldesk.dev/api/cron/check` with `CRON_SECRET`, then run `npm run test:smoke` against production with the admin
+API key. Revoke temporary Coolify tokens and close tunnels afterwards. Keep the health check host as `127.0.0.1`.
+
+For catalog changes: refresh the catalog (`importCuratedCatalog` from `/console/skills` or seed), then train from
+`/console/models` or `POST /api/cron/model?force=1` and confirm the active model class count equals the active skills.
 
 ## skilldesk.dev switch (completed)
 

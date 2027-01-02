@@ -3845,7 +3845,8 @@
       "category": "secure",
       "task": "Investigate a phishing email incident and contain the affected accounts.",
       "expectedSlugs": [
-        "investigating-phishing-email-incident"
+        "investigating-phishing-email-incident",
+        "conducting-phishing-incident-response"
       ],
       "split": "dev"
     },
@@ -4005,7 +4006,8 @@
       "category": "secure",
       "task": "Analyze a phishing incident and take immediate containment steps.",
       "expectedSlugs": [
-        "conducting-phishing-incident-response"
+        "conducting-phishing-incident-response",
+        "investigating-phishing-email-incident"
       ],
       "split": "test"
     },

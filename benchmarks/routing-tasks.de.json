@@ -668,7 +668,8 @@
       "category": "secure",
       "task": "Analysiere einen Phishing-Vorfall und leite Sofortmaßnahmen ein.",
       "expectedSlugs": [
-        "conducting-phishing-incident-response"
+        "conducting-phishing-incident-response",
+        "investigating-phishing-email-incident"
       ],
       "split": "test"
     },

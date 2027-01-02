@@ -1,0 +1,8 @@
+{
+  "name": "slugkit",
+  "version": "1.2.0",
+  "description": "Small slug helper for URLs.",
+  "main": "src/index.mjs",
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

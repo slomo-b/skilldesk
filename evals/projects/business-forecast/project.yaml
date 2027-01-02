@@ -1,0 +1,13 @@
+id: business-forecast
+title: Bookings and NRR forecast with scenarios
+domain: Product & Business
+taskTypes: [business]
+runtime: node22
+setup: ""
+tasks:
+  - id: forecast-builder
+    task: "Build a bookings and NRR forecast with commit, best-case and worst-case scenarios from this pipeline data."
+    context: "forecast.mjs exposes buildForecast({ arr, churn, expansion, newBookings })."
+    expectedSlugs: [commercial-forecaster]
+    verifier: "node verifier/check.mjs"
+    solution: "node solution/apply.mjs"

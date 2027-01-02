@@ -1,0 +1,13 @@
+id: api-contract-tests
+title: Regression tests and fix for order total edge case
+domain: Software Engineering
+taskTypes: [test, debug]
+runtime: node22
+setup: ""
+tasks:
+  - id: order-discount-tests
+    task: "Fix the failing order total edge case and add regression tests for the discount calculation."
+    context: "orders.mjs exposes orderTotal(items, discountPercent) with a percentage-discount bug."
+    expectedSlugs: [accelint-ts-testing, test-driven-development, tdd, test-driven-development-2]
+    verifier: "node verifier/check.mjs"
+    solution: "node solution/apply.mjs"

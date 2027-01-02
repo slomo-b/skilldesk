@@ -65,7 +65,8 @@ The main benchmark is English-only; the original German wording is kept in
 ## Project fixtures
 
 `evals/projects/<slug>/` holds a small repository fixture, tasks with expected skill slugs,
-a verifier and a reference solution. Current fixtures:
+a verifier and a reference solution. 13 fixtures currently cover web, game, backend, AI tools,
+security, deploy, design/office, marketing, testing, writing, planning, business and research:
 
 | Project | Domain | Verifier |
 | --- | --- | --- |
@@ -77,6 +78,11 @@ a verifier and a reference solution. Current fixtures:
 | `security-headers` | Security & Compliance | Express middleware checks for CSP, HSTS, nosniff, frame and referrer headers |
 | `html-slides` | Design & UX / Office | Deck builder checks: title, chart config, metric cards, design tokens |
 | `seo-landing` | Marketing & Growth | Landing page checks: meta description, canonical, Open Graph, JSON-LD schema |
+| `api-contract-tests` | Software Engineering / Test | Percentage-discount bug fix plus regression test file checks |
+| `docs-readme` | Content & Communication | README checks: installation, usage example, API section |
+| `incident-playbook` | Security & Compliance / Plan | Playbook checks: roles, communication, containment, post-incident checklist |
+| `business-forecast` | Product & Business | NRR/commit/best/worst forecast checks |
+| `research-brief` | Science & Research | Brief checks: research question, evidence, hypotheses, limitations, citation, bounded claims |
 
 `scripts/project-eval.ts`:
 

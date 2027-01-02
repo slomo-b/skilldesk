@@ -1,0 +1,13 @@
+id: incident-playbook
+title: Incident response playbook
+domain: Security & Compliance
+taskTypes: [plan, secure]
+runtime: node22
+setup: ""
+tasks:
+  - id: incident-playbook-writer
+    task: "Write an incident response playbook with roles, communication steps and containment procedures."
+    context: "Markdown playbook for the on-call team (security/cloud incidents)."
+    expectedSlugs: [building-incident-response-playbook, conducting-cloud-incident-response]
+    verifier: "node verifier/check.mjs"
+    solution: "node solution/apply.mjs"

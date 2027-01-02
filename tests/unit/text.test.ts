@@ -39,6 +39,11 @@ test("German domain terms map correctly and generic Modell does not trigger AI",
   assert.ok(conceptsOf("Erstelle ein Discount-Regelwerk mit Genehmigungsgrenzen für den Vertrieb.").includes("business"));
   const review = conceptsOf("Prüfe diesen Pull Request auf Architektur, Lesbarkeit und Tests.");
   assert.ok(review.includes("code-quality"));
+  assert.ok(conceptsOf("Implementiere einen Godot-4-Dialog mit Bedingungen und Verzweigungen im JSON-Format.").includes("dialogue"));
+  assert.ok(conceptsOf("Erzeuge eine Sprachaufnahme aus diesem Skript.").includes("speech"));
+  assert.ok(conceptsOf("Unsere Azure-Kosten sind stark gestiegen – analysiere die Ausgaben und schlage Einsparungen vor.").includes("cost"));
+  assert.ok(conceptsOf("Erstelle ein wissenschaftliches Schema für das Paper ohne externe API.").includes("schematic"));
+  assert.ok(conceptsOf("Unsere Unity-Charaktere verzerren beim Animieren: die Arme spießen am Gelenk.").includes("character-rigging"));
 });
 
 test("concept expansions are damped by expansion count so one concept cannot dominate", () => {

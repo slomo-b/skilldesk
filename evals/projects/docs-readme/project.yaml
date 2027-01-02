@@ -1,0 +1,13 @@
+id: docs-readme
+title: README and API documentation for a small package
+domain: Content & Communication
+taskTypes: [write]
+runtime: node22
+setup: ""
+tasks:
+  - id: readme-writer
+    task: "Write a comprehensive README.md for this repository based on its source code, installation steps and usage examples."
+    context: "Tiny Node package with src/index.mjs and package.json; README.md is only a placeholder."
+    expectedSlugs: [accelint-readme-writer]
+    verifier: "node verifier/check.mjs"
+    solution: "node solution/apply.mjs"

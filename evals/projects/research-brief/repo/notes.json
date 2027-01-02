@@ -1,0 +1,9 @@
+{
+  "topic": "Async standup meetings and team velocity",
+  "observations": [
+    "Team A moved standups to async text updates and reported 20 minutes less meeting time per day.",
+    "Team B kept live standups and reported the same number of completed stories.",
+    "No controlled sample size or blinding was documented in either report."
+  ],
+  "sources": ["team-survey-2026", "retro-notes-q3"]
+}

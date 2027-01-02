@@ -142,7 +142,7 @@ export const CONCEPTS: ConceptDef[] = [
   {
     id: "character-rigging",
     label: "3D characters, rigging & avatar setup",
-    terms: ["avatar", "avatars", "rig", "rigs", "rigging", "rigged", "rigger", "skeleton", "skeletons", "armature", "skinning", "skin", "skinned", "weight", "weights", "weighting", "weight-painting", "bone", "bones", "joint", "joints", "bind", "bindpose", "retarget", "retargeting", "mixamo", "maya", "blender", "morph", "morphs", "ik", "fk", "deform", "deformation", "charakter", "charaktere", "knochen", "skelett", "riggen", "animation", "animationen", "animieren", "spike", "spikes", "collapse", "collapses", "twist", "twists", "t-pose", "tpose", "bind-pose", "rest-pose", "foot-skate", "footskate"],
+    terms: ["avatar", "avatars", "rig", "rigs", "rigging", "rigged", "rigger", "skeleton", "skeletons", "armature", "skinning", "skin", "skinned", "weight", "weights", "weighting", "weight-painting", "bone", "bones", "joint", "joints", "bind", "bindpose", "retarget", "retargeting", "mixamo", "maya", "blender", "morph", "morphs", "ik", "fk", "deform", "deformation", "charakter", "charaktere", "knochen", "skelett", "riggen", "animation", "animationen", "animieren", "spike", "spikes", "collapse", "collapses", "twist", "twists", "t-pose", "tpose", "bind-pose", "rest-pose", "foot-skate", "footskate", "gelenk", "gelenke", "arme", "haut", "verzerren", "verzerrt", "spiesst", "spiessen", "einknicken", "kollabiert", "kollabieren"],
     expand: ["avatar", "rig", "rigging", "rigged", "rigger", "skeleton", "armature", "skinning", "weight-painting", "blend-shapes", "humanoid", "retarget", "retargeting", "deform", "deformation", "ik", "fk", "animator", "gltf", "fbx"],
   },
   {
@@ -150,6 +150,30 @@ export const CONCEPTS: ConceptDef[] = [
     label: "Game production & publishing",
     terms: ["game-jam", "gamejam", "vertical-slice", "steam", "itch", "publish", "veroffentlichen", "savegame", "spielstand", "multiplayer", "netzwerk", "networking", "game-economy", "wirtschaft", "economy", "balancing", "playtest", "spieltest", "spielkonzept", "gdd", "game-design-document", "save", "saves", "dupe", "cheat", "tampering"],
     expand: ["prototype", "vertical", "slice", "publish", "steam", "itch", "release", "save", "multiplayer", "network", "economy", "balance", "playtest", "build", "packaging", "scope", "milestone", "launch"],
+  },
+  {
+    id: "dialogue",
+    label: "Game dialogue & narrative branching",
+    terms: ["dialogue", "dialog", "dialoge", "dialogbaum", "gesprach", "gesprache", "verzweigung", "verzweigungen", "branching", "ink", "yarn", "narrative", "quest-text", "questtext"],
+    expand: ["dialogue", "dialog", "branching", "choice", "choices", "narrative", "conditions", "ink", "yarn"],
+  },
+  {
+    id: "speech",
+    label: "Speech & audio generation",
+    terms: ["speech", "voiceover", "tts", "text-to-speech", "voice", "recording", "narration", "sprachaufnahme", "sprachaufnahmen", "sprachausgabe", "tondatei", "audioaufnahme", "vertont", "vertone", "sprecher", "transcribe", "transcription"],
+    expand: ["speech", "voiceover", "audio", "tts", "narration", "transcription", "voice", "recording"],
+  },
+  {
+    id: "cost",
+    label: "Cloud cost & spend optimization",
+    terms: ["cost", "costs", "kosten", "ausgaben", "spend", "spending", "bill", "budget", "einsparungen", "savings", "reservations", "reservation", "rightsize", "rightsizing", "cost-optimization", "kostenoptimierung"],
+    expand: ["cost", "costs", "optimization", "savings", "spend", "budget", "bill", "azure", "reservation", "rightsize"],
+  },
+  {
+    id: "schematic",
+    label: "Scientific schematics & diagrams",
+    terms: ["schematic", "schematics", "schema", "schemas", "diagram", "diagramm", "diagramme", "figure", "figures", "abbildung", "abbildungen", "flowchart", "workflow-diagram"],
+    expand: ["schematic", "diagram", "figure", "illustration", "drawing", "workflow", "publication"],
   },
   {
     id: "image-generation",

@@ -37,6 +37,14 @@ const CONFUSABLE_PAIRS: string[][] = [
   ["implementing-gdpr-data-protection-controls", "entra-app-registration"],
   ["conducting-gdpr-compliance-assessment", "azure-compliance"],
   ["conducting-phishing-incident-response", "investigating-phishing-email-incident"],
+  ["content-strategy", "ads"],
+  ["content-strategy", "product-marketing"],
+  ["marketing-plan", "product-marketing"],
+  ["commercial-policy", "commercial-skills"],
+  ["spec-driven-development", "notion-spec-to-implementation"],
+  ["design-taste-frontend", "saas-scaffolder"],
+  ["slides", "pptx"],
+  ["alterlab-scientific-schematics", "paper-lookup"],
 ];
 
 const CONFUSABLES_BY_SLUG = new Map<string, string[]>();

@@ -1,0 +1,13 @@
+id: research-brief
+title: Evidence-bounded research brief
+domain: Science & Research
+taskTypes: [research]
+runtime: node22
+setup: ""
+tasks:
+  - id: research-brief-writer
+    task: "Create an evidence-bounded research brief from these notes with hypotheses and limitations."
+    context: "notes.json contains observations and sources; brief.md is a placeholder."
+    expectedSlugs: [hypothesis-generation]
+    verifier: "node verifier/check.mjs"
+    solution: "node solution/apply.mjs"

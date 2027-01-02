@@ -1,22 +1,90 @@
 {
   "name": "release",
-  "description": "Release gate: full English benchmark, no-match set and the optional German regression set.",
+  "description": "Release gate: full English benchmark, no-match set and the optional German regression set, with per-slice minimums.",
   "benchmarks": [
-    { "path": "benchmarks/routing-tasks.json", "split": "all", "label": "routing-454" },
-    { "path": "benchmarks/no-match-tasks.json", "split": "all", "label": "no-match" },
-    { "path": "benchmarks/routing-tasks.de.json", "split": "all", "label": "routing-de-77" }
+    {
+      "path": "benchmarks/routing-tasks.json",
+      "split": "all",
+      "label": "routing-454"
+    },
+    {
+      "path": "benchmarks/no-match-tasks.json",
+      "split": "all",
+      "label": "no-match"
+    },
+    {
+      "path": "benchmarks/routing-tasks.de.json",
+      "split": "all",
+      "label": "routing-de-77"
+    }
   ],
   "thresholds": {
-    "top1": 0.80,
+    "top1": 0.8,
     "mrr": 0.85,
     "hit10": 0.95,
-    "noMatchAccuracy": 0.30
+    "noMatchAccuracy": 0.6
   },
+  "sliceThresholds": [
+    {
+      "slice": "byLang",
+      "key": "de",
+      "metric": "top1",
+      "min": 0.5
+    },
+    {
+      "slice": "byLang",
+      "key": "en",
+      "metric": "top1",
+      "min": 0.8
+    },
+    {
+      "slice": "byCategory",
+      "key": "software",
+      "metric": "top1",
+      "min": 0.5
+    },
+    {
+      "slice": "byCategory",
+      "key": "plan",
+      "metric": "top1",
+      "min": 0.6
+    },
+    {
+      "slice": "byCategory",
+      "key": "review",
+      "metric": "top1",
+      "min": 0.6
+    },
+    {
+      "slice": "byCategory",
+      "key": "debug",
+      "metric": "top1",
+      "min": 0.6
+    },
+    {
+      "slice": "byCategory",
+      "key": "build",
+      "metric": "top1",
+      "min": 0.65
+    },
+    {
+      "slice": "byCategory",
+      "key": "ai",
+      "metric": "top1",
+      "min": 0.65
+    },
+    {
+      "slice": "byCategory",
+      "key": "office",
+      "metric": "top1",
+      "min": 0.7
+    }
+  ],
   "tolerances": {
     "top1": 0.015,
     "mrr": 0.015,
     "hit10": 0.015,
-    "noMatchAccuracy": 0.10
+    "noMatchAccuracy": 0.1
   },
   "retrieval": true
 }

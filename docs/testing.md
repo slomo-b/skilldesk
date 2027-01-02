@@ -34,19 +34,27 @@ Report contents:
 - **Routing:** Top-1/Top-3/MRR/Hit@10, retrieval Top-1, decision distribution, latency p50/p95,
   calibration (ECE/Brier).
 - **Abstain:** no-match accuracy and false accepts for `benchmarks/no-match-tasks.json`.
-- **Slices:** by category (task type), language, split and no-match slices.
+- **Slices & slice gates:** by category (task type), language, split and no-match slices;
+  `sliceThresholds` in a suite enforce per-language/per-category minimums (e.g. German Top-1 ≥ 50%,
+  software ≥ 50%).
+- **Statistics:** deterministic bootstrap 95% confidence intervals for Top-1/MRR/Hit@10/No-Match
+  accuracy and an exact McNemar p-value for fixed/broke task counts against a baseline
+  (`src/lib/eval-metrics.ts`).
+- **Risk–coverage & abstain curves:** selective accuracy by confidence threshold, and the
+  no-match rejection vs lost-valid-coverage trade-off of raising the review threshold.
 - **Lists:** misses and no-match failures with top skill, expected skills and confidence.
-- **Baseline diff:** fixed/broke task ids and metric deltas against a previous report.
+- **Baseline diff:** fixed/broke task ids, metric deltas and McNemar p-value against a previous report.
 - **Gate checks:** suite thresholds (`top1`, `mrr`, `hit10`, `noMatchAccuracy`,
-  `maxLatencyP95Ms`) and baseline tolerances; exit code 1 on failure (override with `--no-fail`).
+  `maxLatencyP95Ms`), slice thresholds and baseline tolerances; exit code 1 on failure (override
+  with `--no-fail`).
 
 Suites live in `evals/suites/*.json`:
 
 | Suite | Tasks | Notes |
 | --- | --- | --- |
-| `fast.json` | 60 dev routing + 26 no-match | works on the retrieval fallback; used in PR CI against `evals/baselines/fast-retrieval.json` |
-| `full.json` | 454 routing + 26 no-match | includes retrieval metrics; nightly/pre-release |
-| `release.json` | 454 routing + 26 no-match + 77 German | full release gate |
+| `fast.json` | 60 dev routing + 50 no-match | works on the retrieval fallback; used in PR CI against `evals/baselines/fast-retrieval.json` |
+| `full.json` | 454 routing + 50 no-match | includes retrieval metrics and category slice gates; nightly/pre-release |
+| `release.json` | 454 routing + 50 no-match + 77 German | full release gate with language/category slice minimums |
 
 The main benchmark is English-only; the original German wording is kept in
 `benchmarks/routing-tasks.de.json` for optional multilingual regression checks.
@@ -78,7 +86,7 @@ Route checks are informational by default (routing quality is covered by the eva
 | --- | --- | --- |
 | `benchmarks/routing-tasks.json` | repo | 454 English tasks, dev 307 / test 147; test split is locked |
 | `benchmarks/routing-tasks.de.json` | repo | optional 77-task German set |
-| `benchmarks/no-match-tasks.json` | repo | 26 abstain tasks (dev/test split) |
+| `benchmarks/no-match-tasks.json` | repo | 50 abstain tasks (25 dev / 25 test) |
 | `benchmarks/feedback-holdout.local.json` | gitignored | rolling holdout exported from production feedback |
 | `evals/projects/*` | repo | 4 executable project fixtures (grow to 10–15) |
 
@@ -98,6 +106,18 @@ Production data collection rules:
   and reported as `realFeedbackHoldout` (see `benchmarks/README.md`).
 - The export script `npm run feedback:holdout` produces the holdout benchmark; evaluate it with
   `npm run benchmark:feedback`.
+
+## Evidence-gated abstention
+
+`src/lib/abstain.ts` implements a low-evidence guard on `review` decisions: when the top
+candidate has weak lexical and concept support (confidence < 0.30, retrieval score < 0.20,
+≤ 3 matched terms, ≤ 1 matched concept) the route returns `no_match` instead of `review`.
+This targets the dominant abstain failure mode (all 15 no-match false accepts in the release
+evaluation were `review` decisions with weak evidence) while only converting low-accuracy
+review cases. Thresholds are unit-tested and reported via the abstain curve in every eval run.
+The model quality gate additionally compares the rolling real-feedback holdout Top-1 once both
+active and candidate models have at least `MODEL_GATE_REAL_HOLDOUT_MIN` (default 8) cases
+(tolerance `MODEL_GATE_REAL_HOLDOUT_TOLERANCE`, default 0.10).
 
 ## Optimization loop
 

@@ -11,6 +11,7 @@ import {
   matchEmbeddingQuery,
   type EmbeddingMatchResult,
 } from "./embeddings";
+import { shouldAbstainLowEvidence } from "./abstain";
 import { getAppUrl } from "./http";
 import { softmaxFromLogits } from "./model/classifier";
 import { predictClasses, rankCandidates, type ClassifierPrediction, type CompiledModel } from "./model/compiled";
@@ -47,6 +48,8 @@ export interface RouteInput {
   workspaceId?: string | null;
   /** When false, nothing is written to route_events or skill stats (public demo). */
   persist?: boolean;
+  /** When false, route events are persisted without incrementing skill popularity (smoke/contract tests). */
+  trackPopularity?: boolean;
 }
 
 export interface RoutedSkill {
@@ -517,11 +520,25 @@ export async function routeTask(input: RouteInput): Promise<RouteResult> {
       : second.probability
     : 0;
   let margin = top ? round4(confidence - secondConfidence) : 0;
-  const decision: RouteDecision = !top ? "no_match" : confidence >= thresholds.route ? "routed" : confidence >= thresholds.review ? "review" : "no_match";
+  let decision: RouteDecision = !top ? "no_match" : confidence >= thresholds.route ? "routed" : confidence >= thresholds.review ? "review" : "no_match";
   let selected = decision === "no_match" || !top ? null : top;
   let reason = top
     ? buildReason(top, second, decision, thresholds, Boolean(activeModel), confidence, margin)
     : "The library has no active skills (or no matches for the selected filters).";
+  if (
+    decision === "review" &&
+    top &&
+    shouldAbstainLowEvidence({
+      confidence,
+      retrievalScore: top.score.retrievalScore,
+      matchedTerms: top.score.matchedTerms.length,
+      matchedConcepts: top.score.matchedConcepts.length,
+    })
+  ) {
+    decision = "no_match";
+    selected = null;
+    reason = `Low-evidence match: "${top.doc.name}" has weak lexical and concept support (confidence ${Math.round(confidence * 100)}%, retrieval ${(top.score.retrievalScore * 100).toFixed(0)}%). No skill is a confident fit; refine the task with stack, goal and constraints.`;
+  }
   let embeddingFallback = false;
   let embeddingSimilarity: number | null = null;
 
@@ -630,7 +647,7 @@ export async function routeTask(input: RouteInput): Promise<RouteResult> {
         decisionMs: measuredDecisionMs,
         totalMs,
       }),
-      selected
+      selected && input.trackPopularity !== false
         ? db
             .update(skills)
             .set({ routeCount: sql`${skills.routeCount} + 1`, lastRoutedAt: new Date() })

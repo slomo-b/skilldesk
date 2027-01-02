@@ -40,6 +40,7 @@ async function call(pathname: string, init: RequestInit = {}, key = apiKey): Pro
     headers: {
       ...(key ? { Authorization: `Bearer ${key}` } : {}),
       ...(init.body ? { "Content-Type": "application/json" } : {}),
+      "x-skilldesk-smoke": "1",
       ...(init.headers ?? {}),
     },
   });

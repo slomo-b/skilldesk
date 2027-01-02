@@ -2,13 +2,22 @@
   "name": "fast",
   "description": "PR fast evaluation: 60 dev routing tasks + no-match set. Works with the retrieval fallback when no model is trained.",
   "benchmarks": [
-    { "path": "benchmarks/routing-tasks.json", "split": "dev", "limit": 60, "label": "routing-dev-60" },
-    { "path": "benchmarks/no-match-tasks.json", "split": "all", "label": "no-match" }
+    {
+      "path": "benchmarks/routing-tasks.json",
+      "split": "dev",
+      "limit": 60,
+      "label": "routing-dev-60"
+    },
+    {
+      "path": "benchmarks/no-match-tasks.json",
+      "split": "all",
+      "label": "no-match"
+    }
   ],
   "thresholds": {
-    "top1": 0.60,
-    "hit10": 0.80,
-    "noMatchAccuracy": 0.30
+    "top1": 0.6,
+    "hit10": 0.8,
+    "noMatchAccuracy": 0.5
   },
   "tolerances": {
     "top1": 0.04,

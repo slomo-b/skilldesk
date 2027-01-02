@@ -6,6 +6,9 @@ loop so models are compared on identical inputs.
 
 ## Contents
 
+- `no-match-tasks.json` — **50** abstain tasks (25 dev / 25 test): personal errands, general
+  knowledge, noise; they pass only when the route decision is `no_match`. Evaluated separately from
+  routing Top-1 because abstain precision and routing accuracy trade off.
 - `routing-tasks.json` — **454** naturally phrased English tasks across all **15
   task types** and **14 fields** (build, debug, review, test, design, plan,
   research, write, market, business, deploy, secure, AI, data, office categories

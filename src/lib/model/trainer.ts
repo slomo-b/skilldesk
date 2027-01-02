@@ -720,6 +720,34 @@ function evaluateModelGate(input: {
     });
   }
 
+  const activeHoldout = activeMetrics.realFeedbackHoldout;
+  const candidateHoldout = input.candidateMetrics.realFeedbackHoldout;
+  if (
+    activeHoldout &&
+    candidateHoldout &&
+    activeHoldout.examples >= config.gateRealHoldoutMin &&
+    candidateHoldout.examples >= config.gateRealHoldoutMin
+  ) {
+    const holdoutPassed = candidateHoldout.top1 >= activeHoldout.top1 - config.gateRealHoldoutTolerance;
+    checks.push({
+      name: "real_feedback_holdout_top1",
+      passed: holdoutPassed,
+      candidate: round(candidateHoldout.top1, 4),
+      active: round(activeHoldout.top1, 4),
+      tolerance: `>= active - ${config.gateRealHoldoutTolerance}`,
+      message: `Real-feedback holdout Top-1 ${holdoutPassed ? "passed" : "failed"}: candidate ${(candidateHoldout.top1 * 100).toFixed(1)}% vs active ${(activeHoldout.top1 * 100).toFixed(1)}% (${candidateHoldout.examples} cases).`,
+    });
+  } else {
+    checks.push({
+      name: "real_feedback_holdout_top1",
+      passed: true,
+      candidate: candidateHoldout ? round(candidateHoldout.top1, 4) : null,
+      active: activeHoldout ? round(activeHoldout.top1, 4) : null,
+      tolerance: null,
+      message: `Real-feedback holdout comparison skipped (need >= ${config.gateRealHoldoutMin} cases on both sides; active=${activeHoldout?.examples ?? 0}, candidate=${candidateHoldout?.examples ?? 0}).`,
+    });
+  }
+
   const reasons = checks.filter((check) => !check.passed).map((check) => check.message);
   return {
     passed: reasons.length === 0,

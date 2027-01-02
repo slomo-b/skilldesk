@@ -87,7 +87,9 @@ GitHub Actions (`.github/workflows/ci.yml`) is the CI/CD pipeline for the reposi
 1. **static**: `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run test:gate`, `npm run test:setup`.
 2. **integration**: Postgres service, migrations, catalog seed, `eval:fast` against `evals/baselines/fast-retrieval.json`,
    project fixtures, standalone build + API contract test (`scripts/test-api-contract.ts`). Reports are uploaded as artifacts.
-3. **deploy** (push to `master` only, after integration passes): signs a GitHub `push` payload with the app's
+3. **model-eval** (push to `master` only, after integration): fetches the embedding model (cached),
+   embeds skills, trains a model, and runs `eval:fast` with the active model before deployment.
+4. **deploy** (push to `master` only, after integration and model-eval pass): signs a GitHub `push` payload with the app's
    `manual_webhook_secret_github` (stored as GitHub secret `COOLIFY_WEBHOOK_SECRET`) and POSTs it to
    `https://hosting.mo-freelancer.ch/webhooks/source/github/events/manual`. The manual webhook endpoint is public while the
    Coolify API (`/api/v1/*`) stays IP-restricted to `127.0.0.1`, `10.0.0.0/8` and `169.58.168.180`. The job then waits until

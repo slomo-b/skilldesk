@@ -23,6 +23,7 @@ import {
   sleep,
   type RankingMetrics,
 } from "./benchmark-utils";
+import { abstainCurve, bootstrapCI, calibrationMetrics, mcnemarExact, riskCoverage } from "../src/lib/eval-metrics";
 
 loadScriptEnv();
 
@@ -46,11 +47,19 @@ interface BenchmarkSpec {
   label?: string;
 }
 
+interface SliceThreshold {
+  slice: "byCategory" | "byLang" | "bySplit";
+  key: string;
+  metric: "top1" | "mrr" | "hit10";
+  min: number;
+}
+
 interface SuiteConfig {
   name: string;
   description?: string;
   benchmarks: BenchmarkSpec[];
   thresholds?: Record<string, number>;
+  sliceThresholds?: SliceThreshold[];
   tolerances?: Record<string, number>;
   retrieval?: boolean;
   waitForWarmupMs?: number;
@@ -170,27 +179,6 @@ function loadTasks(spec: BenchmarkSpec): EvalTask[] {
   return sampleTasks(tasks, spec.limit);
 }
 
-function calibrationMetrics(confidences: number[], correct: boolean[]): { ece: number; brier: number } {
-  if (confidences.length === 0) return { ece: 0, brier: 0 };
-  const bins = Array.from({ length: 10 }, () => ({ count: 0, confidence: 0, correct: 0 }));
-  let brier = 0;
-  for (let i = 0; i < confidences.length; i += 1) {
-    const c = Math.min(1, Math.max(0, confidences[i]));
-    const hit = correct[i] ? 1 : 0;
-    const bin = bins[Math.min(9, Math.floor(c * 10))];
-    bin.count += 1;
-    bin.confidence += c;
-    bin.correct += hit;
-    brier += (c - hit) ** 2;
-  }
-  let ece = 0;
-  for (const bin of bins) {
-    if (bin.count === 0) continue;
-    ece += (bin.count / confidences.length) * Math.abs(bin.confidence / bin.count - bin.correct / bin.count);
-  }
-  return { ece: Math.round(ece * 10000) / 10000, brier: Math.round((brier / confidences.length) * 10000) / 10000 };
-}
-
 interface SliceMetrics {
   count: number;
   top1: number;
@@ -258,13 +246,22 @@ function markdownReport(report: Awaited<ReturnType<typeof run>>): string {
   lines.push("");
   lines.push("| Metric | Value |");
   lines.push("| --- | ---: |");
-  lines.push(`| Top-1 | ${formatPercent(report.summary.skillrank.top1)} |`);
+  const ci = report.summary.confidenceIntervals;
+  const ciText = (interval: { lower: number; upper: number } | null | undefined, percent = true) =>
+    interval
+      ? percent
+        ? ` (${formatPercent(interval.lower)}–${formatPercent(interval.upper)})`
+        : ` (${interval.lower.toFixed(3)}–${interval.upper.toFixed(3)})`
+      : "";
+  lines.push(`| Top-1 | ${formatPercent(report.summary.skillrank.top1)}${ciText(ci?.top1)} |`);
   lines.push(`| Top-3 | ${formatPercent(report.summary.skillrank.top3)} |`);
-  lines.push(`| MRR | ${report.summary.skillrank.mrr.toFixed(3)} |`);
-  lines.push(`| Hit@10 | ${formatPercent(report.summary.skillrank.recall20)} |`);
+  lines.push(`| MRR | ${report.summary.skillrank.mrr.toFixed(3)}${ciText(ci?.mrr, false)} |`);
+  lines.push(`| Hit@10 | ${formatPercent(report.summary.skillrank.recall20)}${ciText(ci?.hit10)} |`);
   if (report.summary.retrieval) lines.push(`| Retrieval Top-1 | ${formatPercent(report.summary.retrieval.top1)} |`);
   if (report.summary.noMatch) {
-    lines.push(`| No-match accuracy | ${formatPercent(report.summary.noMatch.accuracy)} (${report.summary.noMatch.accurate}/${report.summary.noMatch.count}) |`);
+    lines.push(
+      `| No-match accuracy | ${formatPercent(report.summary.noMatch.accuracy)}${ciText(ci?.noMatchAccuracy)} (${report.summary.noMatch.accurate}/${report.summary.noMatch.count}) |`,
+    );
   }
   lines.push(`| Routed / review / no_match | ${report.summary.decisions.routed} / ${report.summary.decisions.review} / ${report.summary.decisions.no_match} |`);
   lines.push(`| Latency p50 / p95 | ${report.summary.latency.routeTotalMs.p50.toFixed(0)} ms / ${report.summary.latency.routeTotalMs.p95.toFixed(0)} ms |`);
@@ -281,6 +278,24 @@ function markdownReport(report: Awaited<ReturnType<typeof run>>): string {
     for (const [name, value] of Object.entries(slice)) {
       lines.push(`| ${key}:${name} | ${formatPercent(value.top1)} | ${value.mrr.toFixed(3)} | ${value.count} |`);
     }
+  }
+  lines.push("");
+  lines.push("## Risk–coverage (normal tasks)");
+  lines.push("");
+  lines.push("| Confidence ≥ | Coverage | Selective accuracy |");
+  lines.push("| ---: | ---: | ---: |");
+  for (const point of report.summary.riskCoverage) {
+    lines.push(`| ${point.threshold.toFixed(2)} | ${formatPercent(point.coverage)} | ${formatPercent(point.selectiveAccuracy)} |`);
+  }
+  lines.push("");
+  lines.push("## Review-threshold trade-off (abstain)");
+  lines.push("");
+  lines.push("| Review threshold | No-match rejected | Normal tasks lost | Lost-task top-1 accuracy |");
+  lines.push("| ---: | ---: | ---: | ---: |");
+  for (const point of report.summary.abstainCurve) {
+    lines.push(
+      `| ${point.threshold.toFixed(2)} | ${formatPercent(point.noMatchRejected)} | ${point.normalLost} | ${formatPercent(point.normalLostAccuracy)} |`,
+    );
   }
   lines.push("");
   if (report.misses.length > 0) {
@@ -309,6 +324,8 @@ function markdownReport(report: Awaited<ReturnType<typeof run>>): string {
     lines.push(`Fixed: ${report.baselineDiff.fixed.length} (${report.baselineDiff.fixed.join(", ") || "—"})`);
     lines.push("");
     lines.push(`Broke: ${report.baselineDiff.broke.length} (${report.baselineDiff.broke.join(", ") || "—"})`);
+    lines.push("");
+    lines.push(`McNemar exact p-value: ${report.baselineDiff.mcnemarP.toFixed(4)}`);
     lines.push("");
     lines.push("| Metric | Δ |");
     lines.push("| --- | ---: |");
@@ -447,6 +464,23 @@ async function run(config: SuiteConfig, options: { baseline?: string; noRetrieva
     noMatch,
     decisions,
     calibration: normal.length ? calibration : null,
+    confidenceIntervals: {
+      top1: bootstrapCI(normal.map((row) => row.metrics.top1)),
+      mrr: bootstrapCI(normal.map((row) => row.metrics.mrr)),
+      hit10: bootstrapCI(normal.map((row) => row.metrics.recall20)),
+      noMatchAccuracy: noMatchRows.length
+        ? bootstrapCI(noMatchRows.map((row) => (row.decision === "no_match" ? 1 : 0)))
+        : null,
+    },
+    riskCoverage: riskCoverage(
+      normal.map((row) => ({ confidence: row.confidence, correct: row.metrics.top1 === 1 })),
+      [0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+    ),
+    abstainCurve: abstainCurve(
+      normal.map((row) => ({ confidence: row.confidence, correct: row.metrics.top1 === 1 })),
+      noMatchRows.map((row) => ({ confidence: row.confidence })),
+      [0.2, 0.25, 0.3, 0.35, 0.4, 0.45],
+    ),
     latency: {
       routeTotalMs: {
         p50: percentile(ok.map((row) => row.routeTimings.totalMs), 50),
@@ -516,7 +550,22 @@ async function run(config: SuiteConfig, options: { baseline?: string; noRetrieva
     });
   }
 
-  let baselineDiff: { common: number; fixed: string[]; broke: string[]; deltas: Record<string, number> } | undefined;
+  for (const rule of config.sliceThresholds ?? []) {
+    const slice = (slices as Record<string, Record<string, { top1: number; mrr: number; hit10: number; count: number }> | undefined>)[rule.slice];
+    const entry = slice?.[rule.key];
+    if (!entry) {
+      checks.push({ name: `slice_${rule.slice}_${rule.key}_${rule.metric}`, passed: false, detail: `slice ${rule.slice}.${rule.key} missing` });
+      continue;
+    }
+    const value = rule.metric === "top1" ? entry.top1 : rule.metric === "mrr" ? entry.mrr : entry.hit10;
+    checks.push({
+      name: `slice_${rule.slice}_${rule.key}_${rule.metric}`,
+      passed: value >= rule.min,
+      detail: `${rule.metric} ${rule.metric === "mrr" ? value.toFixed(3) : formatPercent(value)} >= ${rule.metric === "mrr" ? rule.min.toFixed(3) : formatPercent(rule.min)} (${entry.count} tasks)`,
+    });
+  }
+
+  let baselineDiff: { common: number; fixed: string[]; broke: string[]; deltas: Record<string, number>; mcnemarP: number } | undefined;
   if (options.baseline) {
     const baseline = JSON.parse(readFileSync(resolve(options.baseline), "utf8")) as { rows?: EvalRow[]; summary?: Record<string, unknown> };
     if (Array.isArray(baseline.rows)) {
@@ -532,7 +581,7 @@ async function run(config: SuiteConfig, options: { baseline?: string; noRetrieva
       if (baseSummary?.noMatch?.accuracy !== undefined && noMatchAccuracy !== undefined) {
         deltas.noMatchAccuracy = noMatchAccuracy - baseSummary.noMatch.accuracy;
       }
-      baselineDiff = { ...diff, deltas };
+      baselineDiff = { ...diff, deltas, mcnemarP: mcnemarExact(diff.fixed.length, diff.broke.length) };
       const top1Tol = options.tolerances.top1;
       if (top1Tol !== undefined && deltas.top1 !== undefined) {
         checks.push({
@@ -621,10 +670,17 @@ async function main(): Promise<void> {
     const s = report.summary;
     console.log(`Suite ${report.suite.name} · model ${report.modelVersion ?? "retrieval fallback"} · ${s.evaluated} tasks`);
     console.log(`SkillRank  Top-1 ${formatPercent(s.skillrank.top1)}  MRR ${s.skillrank.mrr.toFixed(3)}  Hit@10 ${formatPercent(s.skillrank.recall20)}`);
-    if (s.noMatch) console.log(`No-match   ${formatPercent(s.noMatch.accuracy)} accurate (${s.noMatch.accurate}/${s.noMatch.count}), ${s.noMatch.falseAccepts} false accepts`);
+    if (s.noMatch) {
+      const nmci = s.confidenceIntervals.noMatchAccuracy;
+      console.log(
+        `No-match   ${formatPercent(s.noMatch.accuracy)}${nmci ? ` (${formatPercent(nmci.lower)}–${formatPercent(nmci.upper)})` : ""} accurate (${s.noMatch.accurate}/${s.noMatch.count}), ${s.noMatch.falseAccepts} false accepts`,
+      );
+    }
     if (report.baselineDiff) {
       const d = report.baselineDiff;
-      console.log(`Baseline   fixed ${d.fixed.length}, broke ${d.broke.length}, ΔTop-1 ${(d.deltas.top1 * 100).toFixed(1)} pp`);
+      console.log(
+        `Baseline   fixed ${d.fixed.length}, broke ${d.broke.length}, ΔTop-1 ${(d.deltas.top1 * 100).toFixed(1)} pp, McNemar p=${d.mcnemarP.toFixed(3)}`,
+      );
     }
     for (const check of report.checks) console.log(`  ${check.passed ? "✓" : "✗"} ${check.name}: ${check.detail}`);
     console.log(report.passed ? "Evaluation gate passed." : "Evaluation gate FAILED.");

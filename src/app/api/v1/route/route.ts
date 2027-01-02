@@ -99,6 +99,7 @@ export async function POST(request: Request) {
       source,
       apiKeyId: auth.key.id,
       workspaceId: auth.key.workspaceId,
+      trackPopularity: request.headers.get("x-skilldesk-smoke") !== "1",
     });
     if (ttlMs > 0 && fingerprint && workspaceId) {
       try {

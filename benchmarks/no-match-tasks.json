@@ -209,6 +209,198 @@
       "task": "asdf qwer zxcv",
       "expectNoMatch": true,
       "split": "test"
+    },
+    {
+      "id": "nomatch-27",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Book a table for four at an Italian restaurant tonight.",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-28",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Find the nearest pharmacy open on Sunday.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-29",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Order a birthday gift for my sister and ship it to Vienna.",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-30",
+      "lang": "en",
+      "category": "no-match",
+      "task": "How do I get a refund for my train ticket?",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-31",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Schedule a haircut appointment for Friday afternoon.",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-32",
+      "lang": "en",
+      "category": "no-match",
+      "task": "What time does the museum open on Mondays?",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-33",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Plant a vegetable garden on a small balcony.",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-34",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Recommend a beginner guitar for a 12-year-old.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-35",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Compare prices for a new washing machine.",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-36",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Write a birthday card message for my grandmother.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-37",
+      "lang": "en",
+      "category": "no-match",
+      "task": "How do I remove red wine stains from a carpet?",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-38",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Find a babysitter in my neighborhood.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-39",
+      "lang": "en",
+      "category": "no-match",
+      "task": "What is the best time of year to visit Iceland?",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-40",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Renew my gym membership online.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-41",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Book a moving truck for next weekend.",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-42",
+      "lang": "en",
+      "category": "no-match",
+      "task": "How many calories are in a banana?",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-43",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Plan a weekend trip to the mountains with two kids.",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-44",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Change my flight booking to a later date.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-45",
+      "lang": "en",
+      "category": "no-match",
+      "task": "What are the side effects of ibuprofen?",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-46",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Register to vote in the next election.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-47",
+      "lang": "en",
+      "category": "no-match",
+      "task": "How do I fix a squeaky door hinge?",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-48",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Order groceries for delivery tomorrow morning.",
+      "expectNoMatch": true,
+      "split": "test"
+    },
+    {
+      "id": "nomatch-49",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Convert 15 kilometers into miles.",
+      "expectNoMatch": true,
+      "split": "dev"
+    },
+    {
+      "id": "nomatch-50",
+      "lang": "en",
+      "category": "no-match",
+      "task": "Find a language exchange partner in Zurich.",
+      "expectNoMatch": true,
+      "split": "test"
     }
   ]
 }

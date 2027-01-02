@@ -34,6 +34,7 @@ async function call(pathname: string, init: RequestInit = {}, key: string | null
     headers: {
       ...(key ? { Authorization: `Bearer ${key}` } : {}),
       ...(init.body ? { "Content-Type": "application/json" } : {}),
+      "x-skilldesk-smoke": "1",
       ...(init.headers ?? {}),
     },
   });
@@ -112,6 +113,9 @@ async function main(): Promise<void> {
     cached.status === 200 && cached.data.cached === true && cached.data.feedbackToken === route.data.feedbackToken,
     `cached=${String(cached.data.cached)}`,
   );
+
+  const cronUnauthorized = await call("/api/cron/check", {}, null);
+  check("Cron: self-check requires the cron secret", cronUnauthorized.status === 401, `HTTP ${cronUnauthorized.status}`);
 
   const models = await call("/api/v1/models");
   check(

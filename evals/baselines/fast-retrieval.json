@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T11:40:19.255Z",
+  "generatedAt": "2027-01-02T13:51:58.090Z",
   "suite": {
     "name": "fast",
     "description": "PR fast evaluation: 60 dev routing tasks + no-match set. Works with the retrieval fallback when no model is trained.",
@@ -20,8 +20,8 @@
   "modelVersion": null,
   "summary": {
     "suite": "fast",
-    "tasks": 86,
-    "evaluated": 86,
+    "tasks": 110,
+    "evaluated": 110,
     "errors": 0,
     "modelVersion": null,
     "skillrank": {
@@ -34,26 +34,123 @@
     },
     "retrieval": null,
     "noMatch": {
-      "count": 26,
-      "accurate": 12,
-      "accuracy": 0.46153846153846156,
-      "falseAccepts": 14
+      "count": 50,
+      "accurate": 37,
+      "accuracy": 0.74,
+      "falseAccepts": 13
     },
     "decisions": {
       "routed": 26,
-      "review": 48,
-      "no_match": 12,
+      "review": 47,
+      "no_match": 37,
       "error": 0
     },
     "calibration": {
       "ece": 0.3803,
       "brier": 0.2779
     },
+    "confidenceIntervals": {
+      "top1": {
+        "lower": 0.7333333333333333,
+        "upper": 0.9166666666666666,
+        "level": 0.95
+      },
+      "mrr": {
+        "lower": 0.8299583333333335,
+        "upper": 0.9533333333333334,
+        "level": 0.95
+      },
+      "hit10": {
+        "lower": 0.95,
+        "upper": 1,
+        "level": 0.95
+      },
+      "noMatchAccuracy": {
+        "lower": 0.62,
+        "upper": 0.86,
+        "level": 0.95
+      }
+    },
+    "riskCoverage": [
+      {
+        "threshold": 0.2,
+        "coverage": 1,
+        "selectiveAccuracy": 0.8333333333333334
+      },
+      {
+        "threshold": 0.25,
+        "coverage": 1,
+        "selectiveAccuracy": 0.8333333333333334
+      },
+      {
+        "threshold": 0.3,
+        "coverage": 1,
+        "selectiveAccuracy": 0.8333333333333334
+      },
+      {
+        "threshold": 0.35,
+        "coverage": 0.9666666666666667,
+        "selectiveAccuracy": 0.8620689655172413
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 0.7666666666666667,
+        "selectiveAccuracy": 0.8695652173913043
+      },
+      {
+        "threshold": 0.45,
+        "coverage": 0.43333333333333335,
+        "selectiveAccuracy": 0.8461538461538461
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 0.25,
+        "selectiveAccuracy": 0.9333333333333333
+      }
+    ],
+    "abstainCurve": [
+      {
+        "threshold": 0.2,
+        "noMatchRejected": 0.24,
+        "normalLost": 0,
+        "normalLostAccuracy": 0
+      },
+      {
+        "threshold": 0.25,
+        "noMatchRejected": 0.6,
+        "normalLost": 0,
+        "normalLostAccuracy": 0
+      },
+      {
+        "threshold": 0.3,
+        "noMatchRejected": 0.82,
+        "normalLost": 0,
+        "normalLostAccuracy": 0
+      },
+      {
+        "threshold": 0.35,
+        "noMatchRejected": 0.9,
+        "normalLost": 2,
+        "normalLostAccuracy": 0
+      },
+      {
+        "threshold": 0.4,
+        "noMatchRejected": 0.96,
+        "normalLost": 14,
+        "normalLostAccuracy": 0.7142857142857143
+      },
+      {
+        "threshold": 0.45,
+        "noMatchRejected": 1,
+        "normalLost": 34,
+        "normalLostAccuracy": 0.8235294117647058
+      }
+    ],
     "latency": {
       "routeTotalMs": {
-        "p50": 355.9,
-        "p95": 751.53,
-        "mean": 415.9601162790698
+        "p50": 378.77,
+        "p95": 630.01,
+        "mean": 418.6143636363638
       }
     }
   },
@@ -198,8 +295,8 @@
     },
     "noMatchByCategory": {
       "no-match": {
-        "count": 26,
-        "accurate": 12
+        "count": 50,
+        "accurate": 37
       }
     }
   },
@@ -328,13 +425,6 @@
       "confidence": 0.302
     },
     {
-      "id": "nomatch-05",
-      "task": "File my personal tax return for 2026 in Switzerland.",
-      "decision": "review",
-      "topSlug": "conducting-gdpr-compliance-assessment",
-      "confidence": 0.2321
-    },
-    {
       "id": "nomatch-06",
       "task": "Find a good dentist near Winterthur and book a cleaning appointment.",
       "decision": "review",
@@ -363,60 +453,60 @@
       "confidence": 0.4162
     },
     {
-      "id": "nomatch-10",
-      "task": "Tell me a joke about programmers.",
+      "id": "nomatch-28",
+      "task": "Find the nearest pharmacy open on Sunday.",
       "decision": "review",
-      "topSlug": "team-combat",
-      "confidence": 0.2849
+      "topSlug": "testing-for-open-redirect-vulnerabilities",
+      "confidence": 0.2964
     },
     {
-      "id": "nomatch-11",
-      "task": "What is the capital of Australia?",
+      "id": "nomatch-30",
+      "task": "How do I get a refund for my train ticket?",
       "decision": "review",
-      "topSlug": "business-investment-advisor",
-      "confidence": 0.2564
+      "topSlug": "offers",
+      "confidence": 0.4213
     },
     {
-      "id": "nomatch-13",
-      "task": "Translate 'Where is the train station?' into Italian.",
+      "id": "nomatch-35",
+      "task": "Compare prices for a new washing machine.",
       "decision": "review",
-      "topSlug": "azure-kusto-irql",
-      "confidence": 0.2661
+      "topSlug": "azure-compute",
+      "confidence": 0.3646
     },
     {
-      "id": "nomatch-14",
-      "task": "Write a haiku about autumn leaves.",
+      "id": "nomatch-36",
+      "task": "Write a birthday card message for my grandmother.",
       "decision": "review",
-      "topSlug": "claude-api",
-      "confidence": 0.248
+      "topSlug": "copywriting",
+      "confidence": 0.3475
     },
     {
-      "id": "nomatch-18",
-      "task": "How do I cook risotto with mushrooms?",
+      "id": "nomatch-43",
+      "task": "Plan a weekend trip to the mountains with two kids.",
       "decision": "review",
-      "topSlug": "unreal-packaging",
-      "confidence": 0.2311
+      "topSlug": "qa-plan",
+      "confidence": 0.3442
     },
     {
-      "id": "nomatch-19",
-      "task": "What's the exchange rate from CHF to EUR today?",
+      "id": "nomatch-44",
+      "task": "Change my flight booking to a later date.",
       "decision": "review",
-      "topSlug": "usfiscaldata",
-      "confidence": 0.2305
+      "topSlug": "fictiv",
+      "confidence": 0.2534
     },
     {
-      "id": "nomatch-20",
-      "task": "Recommend a good mystery novel set in Scandinavia.",
+      "id": "nomatch-45",
+      "task": "What are the side effects of ibuprofen?",
       "decision": "review",
-      "topSlug": "visual-novel",
-      "confidence": 0.2356
+      "topSlug": "godot-shaders",
+      "confidence": 0.395
     },
     {
-      "id": "nomatch-21",
-      "task": "Register my new car insurance policy for next month.",
+      "id": "nomatch-50",
+      "task": "Find a language exchange partner in Zurich.",
       "decision": "review",
-      "topSlug": "month-end-close",
-      "confidence": 0.2275
+      "topSlug": "genomic-intelligence",
+      "confidence": 0.3517
     }
   ],
   "checks": [
@@ -433,7 +523,7 @@
     {
       "name": "threshold_no_match_accuracy",
       "passed": true,
-      "detail": "46.2% >= 30.0%"
+      "detail": "74.0% >= 50.0%"
     }
   ],
   "passed": true,
@@ -475,9 +565,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 599.98,
+        "retrievalMs": 370.15,
         "decisionMs": 0,
-        "totalMs": 5782
+        "totalMs": 5127.67
       }
     },
     {
@@ -517,9 +607,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 734.34,
+        "retrievalMs": 1240.74,
         "decisionMs": 0,
-        "totalMs": 810.57
+        "totalMs": 1306.43
       }
     },
     {
@@ -559,9 +649,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 1185.12,
+        "retrievalMs": 310.37,
         "decisionMs": 0,
-        "totalMs": 1246.34
+        "totalMs": 378.25
       }
     },
     {
@@ -602,9 +692,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 431.15,
+        "retrievalMs": 299.56,
         "decisionMs": 0,
-        "totalMs": 486.75
+        "totalMs": 315.84
       }
     },
     {
@@ -644,9 +734,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 497.58,
+        "retrievalMs": 379.51,
         "decisionMs": 0,
-        "totalMs": 497.72
+        "totalMs": 379.65
       }
     },
     {
@@ -686,9 +776,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 423.82,
+        "retrievalMs": 370.47,
         "decisionMs": 0,
-        "totalMs": 423.91
+        "totalMs": 370.63
       }
     },
     {
@@ -730,9 +820,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 355.78,
+        "retrievalMs": 392.84,
         "decisionMs": 0,
-        "totalMs": 355.9
+        "totalMs": 392.96
       }
     },
     {
@@ -772,9 +862,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 365.3,
+        "retrievalMs": 409.55,
         "decisionMs": 0,
-        "totalMs": 365.43
+        "totalMs": 409.66
       }
     },
     {
@@ -814,9 +904,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 469.31,
+        "retrievalMs": 394.93,
         "decisionMs": 0,
-        "totalMs": 506.16
+        "totalMs": 427.77
       }
     },
     {
@@ -856,9 +946,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 446.47,
+        "retrievalMs": 400.59,
         "decisionMs": 0,
-        "totalMs": 446.65
+        "totalMs": 400.74
       }
     },
     {
@@ -898,9 +988,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 358.62,
+        "retrievalMs": 380.81,
         "decisionMs": 0,
-        "totalMs": 395.98
+        "totalMs": 422.23
       }
     },
     {
@@ -941,9 +1031,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 240.42,
+        "retrievalMs": 427.77,
         "decisionMs": 0,
-        "totalMs": 240.52
+        "totalMs": 427.85
       }
     },
     {
@@ -983,9 +1073,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 288.75,
+        "retrievalMs": 352.69,
         "decisionMs": 0,
-        "totalMs": 330.92
+        "totalMs": 400.21
       }
     },
     {
@@ -1025,9 +1115,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 427.31,
+        "retrievalMs": 510.86,
         "decisionMs": 0,
-        "totalMs": 427.39
+        "totalMs": 510.95
       }
     },
     {
@@ -1069,9 +1159,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 488.78,
+        "retrievalMs": 440.27,
         "decisionMs": 0,
-        "totalMs": 753.84
+        "totalMs": 483
       }
     },
     {
@@ -1111,9 +1201,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 433.02,
+        "retrievalMs": 371.89,
         "decisionMs": 0,
-        "totalMs": 433.19
+        "totalMs": 372.03
       }
     },
     {
@@ -1154,9 +1244,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 447.15,
+        "retrievalMs": 419.99,
         "decisionMs": 0,
-        "totalMs": 559.33
+        "totalMs": 475.56
       }
     },
     {
@@ -1196,9 +1286,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 483.9,
+        "retrievalMs": 431.4,
         "decisionMs": 0,
-        "totalMs": 526.69
+        "totalMs": 477.12
       }
     },
     {
@@ -1238,9 +1328,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 211.95,
+        "retrievalMs": 445.93,
         "decisionMs": 0,
-        "totalMs": 320.9
+        "totalMs": 487.19
       }
     },
     {
@@ -1280,9 +1370,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 169.58,
+        "retrievalMs": 383.92,
         "decisionMs": 0,
-        "totalMs": 196.46
+        "totalMs": 418.5
       }
     },
     {
@@ -1323,9 +1413,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 540.38,
+        "retrievalMs": 424.04,
         "decisionMs": 0,
-        "totalMs": 751.53
+        "totalMs": 462.77
       }
     },
     {
@@ -1365,9 +1455,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 526.34,
+        "retrievalMs": 489.86,
         "decisionMs": 0,
-        "totalMs": 663.89
+        "totalMs": 548.28
       }
     },
     {
@@ -1407,9 +1497,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 422.2,
+        "retrievalMs": 390.43,
         "decisionMs": 0,
-        "totalMs": 422.26
+        "totalMs": 390.5
       }
     },
     {
@@ -1450,9 +1540,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 381.52,
+        "retrievalMs": 426.69,
         "decisionMs": 0,
-        "totalMs": 428.06
+        "totalMs": 477.86
       }
     },
     {
@@ -1492,9 +1582,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 299.57,
+        "retrievalMs": 380.44,
         "decisionMs": 0,
-        "totalMs": 299.63
+        "totalMs": 380.49
       }
     },
     {
@@ -1534,9 +1624,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 297.94,
+        "retrievalMs": 345.66,
         "decisionMs": 0,
-        "totalMs": 297.98
+        "totalMs": 345.72
       }
     },
     {
@@ -1576,9 +1666,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 374.26,
+        "retrievalMs": 368.48,
         "decisionMs": 0,
-        "totalMs": 425.86
+        "totalMs": 415.82
       }
     },
     {
@@ -1618,9 +1708,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 374.42,
+        "retrievalMs": 463.37,
         "decisionMs": 0,
-        "totalMs": 374.46
+        "totalMs": 463.42
       }
     },
     {
@@ -1660,9 +1750,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 289.61,
+        "retrievalMs": 336.69,
         "decisionMs": 0,
-        "totalMs": 327.65
+        "totalMs": 382.82
       }
     },
     {
@@ -1702,9 +1792,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 405.43,
+        "retrievalMs": 432.55,
         "decisionMs": 0,
-        "totalMs": 449.1
+        "totalMs": 489.79
       }
     },
     {
@@ -1744,9 +1834,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 355.76,
+        "retrievalMs": 378.13,
         "decisionMs": 0,
-        "totalMs": 392.62
+        "totalMs": 409.63
       }
     },
     {
@@ -1787,9 +1877,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 305.32,
+        "retrievalMs": 375.87,
         "decisionMs": 0,
-        "totalMs": 305.37
+        "totalMs": 375.92
       }
     },
     {
@@ -1829,9 +1919,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 337.27,
+        "retrievalMs": 404.36,
         "decisionMs": 0,
-        "totalMs": 380.62
+        "totalMs": 442.8
       }
     },
     {
@@ -1871,9 +1961,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 346.86,
+        "retrievalMs": 388.18,
         "decisionMs": 0,
-        "totalMs": 346.91
+        "totalMs": 388.23
       }
     },
     {
@@ -1913,9 +2003,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 393.51,
+        "retrievalMs": 393.63,
         "decisionMs": 0,
-        "totalMs": 442.93
+        "totalMs": 437.24
       }
     },
     {
@@ -1955,9 +2045,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 428.93,
+        "retrievalMs": 383.56,
         "decisionMs": 0,
-        "totalMs": 428.99
+        "totalMs": 383.61
       }
     },
     {
@@ -1999,9 +2089,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 427.51,
+        "retrievalMs": 395.4,
         "decisionMs": 0,
-        "totalMs": 472.91
+        "totalMs": 438.48
       }
     },
     {
@@ -2041,9 +2131,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 430.21,
+        "retrievalMs": 374.12,
         "decisionMs": 0,
-        "totalMs": 430.25
+        "totalMs": 374.2
       }
     },
     {
@@ -2083,9 +2173,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 340.79,
+        "retrievalMs": 374.23,
         "decisionMs": 0,
-        "totalMs": 391.48
+        "totalMs": 419.44
       }
     },
     {
@@ -2125,9 +2215,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 405.39,
+        "retrievalMs": 391,
         "decisionMs": 0,
-        "totalMs": 466.86
+        "totalMs": 427.04
       }
     },
     {
@@ -2167,9 +2257,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 381.97,
+        "retrievalMs": 397.35,
         "decisionMs": 0,
-        "totalMs": 433.28
+        "totalMs": 445.58
       }
     },
     {
@@ -2209,9 +2299,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 646.45,
+        "retrievalMs": 455.62,
         "decisionMs": 0,
-        "totalMs": 711.73
+        "totalMs": 497.22
       }
     },
     {
@@ -2251,9 +2341,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 459.78,
+        "retrievalMs": 393.48,
         "decisionMs": 0,
-        "totalMs": 459.84
+        "totalMs": 393.55
       }
     },
     {
@@ -2293,9 +2383,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 329.1,
+        "retrievalMs": 361.11,
         "decisionMs": 0,
-        "totalMs": 329.14
+        "totalMs": 361.16
       }
     },
     {
@@ -2337,9 +2427,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 398.21,
+        "retrievalMs": 420.87,
         "decisionMs": 0,
-        "totalMs": 445.78
+        "totalMs": 461
       }
     },
     {
@@ -2379,9 +2469,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 278.65,
+        "retrievalMs": 347.45,
         "decisionMs": 0,
-        "totalMs": 278.69
+        "totalMs": 347.5
       }
     },
     {
@@ -2421,9 +2511,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 357,
+        "retrievalMs": 375.83,
         "decisionMs": 0,
-        "totalMs": 357.04
+        "totalMs": 375.88
       }
     },
     {
@@ -2463,9 +2553,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 320.33,
+        "retrievalMs": 384.49,
         "decisionMs": 0,
-        "totalMs": 320.4
+        "totalMs": 384.56
       }
     },
     {
@@ -2505,9 +2595,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 261.3,
+        "retrievalMs": 310.24,
         "decisionMs": 0,
-        "totalMs": 296.26
+        "totalMs": 358.49
       }
     },
     {
@@ -2547,9 +2637,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 298.61,
+        "retrievalMs": 577.2,
         "decisionMs": 0,
-        "totalMs": 350.5
+        "totalMs": 681.42
       }
     },
     {
@@ -2589,9 +2679,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 415.78,
+        "retrievalMs": 607.6,
         "decisionMs": 0,
-        "totalMs": 415.82
+        "totalMs": 607.71
       }
     },
     {
@@ -2631,9 +2721,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 318.29,
+        "retrievalMs": 384.58,
         "decisionMs": 0,
-        "totalMs": 318.33
+        "totalMs": 384.63
       }
     },
     {
@@ -2673,9 +2763,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 290.9,
+        "retrievalMs": 335.16,
         "decisionMs": 0,
-        "totalMs": 333.02
+        "totalMs": 368.6
       }
     },
     {
@@ -2715,9 +2805,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 382.07,
+        "retrievalMs": 325.43,
         "decisionMs": 0,
-        "totalMs": 382.15
+        "totalMs": 325.48
       }
     },
     {
@@ -2758,9 +2848,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 299.23,
+        "retrievalMs": 456.55,
         "decisionMs": 0,
-        "totalMs": 362.29
+        "totalMs": 535.52
       }
     },
     {
@@ -2800,9 +2890,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 327.46,
+        "retrievalMs": 498.89,
         "decisionMs": 0,
-        "totalMs": 327.49
+        "totalMs": 498.94
       }
     },
     {
@@ -2843,9 +2933,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 198.47,
+        "retrievalMs": 570.69,
         "decisionMs": 0,
-        "totalMs": 239.17
+        "totalMs": 716.16
       }
     },
     {
@@ -2885,9 +2975,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 123.47,
+        "retrievalMs": 527.56,
         "decisionMs": 0,
-        "totalMs": 141.93
+        "totalMs": 597.67
       }
     },
     {
@@ -2927,9 +3017,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 118.75,
+        "retrievalMs": 585.3,
         "decisionMs": 0,
-        "totalMs": 118.77
+        "totalMs": 585.41
       }
     },
     {
@@ -2969,9 +3059,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 199.18,
+        "retrievalMs": 644.07,
         "decisionMs": 0,
-        "totalMs": 240.25
+        "totalMs": 888.12
       }
     },
     {
@@ -3008,9 +3098,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 335.19,
+        "retrievalMs": 442.05,
         "decisionMs": 0,
-        "totalMs": 335.25
+        "totalMs": 442.11
       }
     },
     {
@@ -3047,9 +3137,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 98.21,
+        "retrievalMs": 136.55,
         "decisionMs": 0,
-        "totalMs": 98.25
+        "totalMs": 136.59
       }
     },
     {
@@ -3087,9 +3177,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 325.56,
+        "retrievalMs": 334,
         "decisionMs": 0,
-        "totalMs": 356.63
+        "totalMs": 369.48
       }
     },
     {
@@ -3126,9 +3216,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 227.52,
+        "retrievalMs": 280.97,
         "decisionMs": 0,
-        "totalMs": 227.56
+        "totalMs": 281.01
       }
     },
     {
@@ -3140,7 +3230,7 @@
       "task": "File my personal tax return for 2026 in Switzerland.",
       "expectedSlugs": [],
       "expectNoMatch": true,
-      "decision": "review",
+      "decision": "no_match",
       "confidence": 0.2321,
       "modelVersion": null,
       "topSlug": "conducting-gdpr-compliance-assessment",
@@ -3153,8 +3243,7 @@
         "dhdna-profiler",
         "dask",
         "vaex",
-        "claude-api",
-        "expo-project-structure"
+        "claude-api"
       ],
       "mrrRank": null,
       "metrics": {
@@ -3166,9 +3255,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 296.85,
+        "retrievalMs": 254.33,
         "decisionMs": 0,
-        "totalMs": 329.17
+        "totalMs": 254.41
       }
     },
     {
@@ -3206,9 +3295,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 349.81,
+        "retrievalMs": 329.41,
         "decisionMs": 0,
-        "totalMs": 385.41
+        "totalMs": 370.06
       }
     },
     {
@@ -3246,9 +3335,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 315.34,
+        "retrievalMs": 468.39,
         "decisionMs": 0,
-        "totalMs": 356.25
+        "totalMs": 499.64
       }
     },
     {
@@ -3286,9 +3375,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 351.73,
+        "retrievalMs": 311.9,
         "decisionMs": 0,
-        "totalMs": 385.66
+        "totalMs": 344.62
       }
     },
     {
@@ -3326,9 +3415,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 378.28,
+        "retrievalMs": 562.23,
         "decisionMs": 0,
-        "totalMs": 407.52
+        "totalMs": 630.01
       }
     },
     {
@@ -3340,7 +3429,7 @@
       "task": "Tell me a joke about programmers.",
       "expectedSlugs": [],
       "expectNoMatch": true,
-      "decision": "review",
+      "decision": "no_match",
       "confidence": 0.2849,
       "modelVersion": null,
       "topSlug": "team-combat",
@@ -3353,8 +3442,7 @@
         "copilot-sdk",
         "onboard",
         "dev-story",
-        "game-feel",
-        "code-review"
+        "game-feel"
       ],
       "mrrRank": null,
       "metrics": {
@@ -3366,9 +3454,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 160.06,
+        "retrievalMs": 351.65,
         "decisionMs": 0,
-        "totalMs": 180.57
+        "totalMs": 351.77
       }
     },
     {
@@ -3380,7 +3468,7 @@
       "task": "What is the capital of Australia?",
       "expectedSlugs": [],
       "expectNoMatch": true,
-      "decision": "review",
+      "decision": "no_match",
       "confidence": 0.2564,
       "modelVersion": null,
       "topSlug": "business-investment-advisor",
@@ -3393,8 +3481,7 @@
         "commercial-policy",
         "passive-deal-screener",
         "avatar-rigging",
-        "what-if-oracle",
-        "wait-what"
+        "what-if-oracle"
       ],
       "mrrRank": null,
       "metrics": {
@@ -3406,9 +3493,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 73.57,
+        "retrievalMs": 112.35,
         "decisionMs": 0,
-        "totalMs": 96.28
+        "totalMs": 112.4
       }
     },
     {
@@ -3445,9 +3532,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 83.29,
+        "retrievalMs": 121.65,
         "decisionMs": 0,
-        "totalMs": 83.32
+        "totalMs": 121.7
       }
     },
     {
@@ -3459,7 +3546,7 @@
       "task": "Translate 'Where is the train station?' into Italian.",
       "expectedSlugs": [],
       "expectNoMatch": true,
-      "decision": "review",
+      "decision": "no_match",
       "confidence": 0.2661,
       "modelVersion": null,
       "topSlug": "azure-kusto-irql",
@@ -3472,8 +3559,7 @@
         "sms",
         "academy-guide",
         "accelint-english-manager",
-        "humanizer",
-        "content-strategy"
+        "humanizer"
       ],
       "mrrRank": null,
       "metrics": {
@@ -3485,9 +3571,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 194.64,
+        "retrievalMs": 296.41,
         "decisionMs": 0,
-        "totalMs": 224.87
+        "totalMs": 296.47
       }
     },
     {
@@ -3499,7 +3585,7 @@
       "task": "Write a haiku about autumn leaves.",
       "expectedSlugs": [],
       "expectNoMatch": true,
-      "decision": "review",
+      "decision": "no_match",
       "confidence": 0.248,
       "modelVersion": null,
       "topSlug": "claude-api",
@@ -3512,8 +3598,7 @@
         "roblox-networking",
         "securing-aws-iam-permissions",
         "aks-gpu-inference",
-        "sandbox-migrate-to-next",
-        "programmable-flow-protection"
+        "sandbox-migrate-to-next"
       ],
       "mrrRank": null,
       "metrics": {
@@ -3525,9 +3610,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 154.42,
+        "retrievalMs": 194.73,
         "decisionMs": 0,
-        "totalMs": 216.66
+        "totalMs": 194.79
       }
     },
     {
@@ -3564,9 +3649,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 183.57,
+        "retrievalMs": 276.24,
         "decisionMs": 0,
-        "totalMs": 183.6
+        "totalMs": 276.28
       }
     },
     {
@@ -3603,9 +3688,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 169.75,
+        "retrievalMs": 256.68,
         "decisionMs": 0,
-        "totalMs": 169.78
+        "totalMs": 256.72
       }
     },
     {
@@ -3642,9 +3727,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 183.42,
+        "retrievalMs": 275.35,
         "decisionMs": 0,
-        "totalMs": 183.45
+        "totalMs": 275.42
       }
     },
     {
@@ -3656,7 +3741,7 @@
       "task": "How do I cook risotto with mushrooms?",
       "expectedSlugs": [],
       "expectNoMatch": true,
-      "decision": "review",
+      "decision": "no_match",
       "confidence": 0.2311,
       "modelVersion": null,
       "topSlug": "unreal-packaging",
@@ -3669,8 +3754,7 @@
         "internal-comms",
         "internal-comms-2",
         "microsoft-docs",
-        "game-docs",
-        "perfect-docs"
+        "game-docs"
       ],
       "mrrRank": null,
       "metrics": {
@@ -3682,9 +3766,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 68.65,
+        "retrievalMs": 83.09,
         "decisionMs": 0,
-        "totalMs": 89.7
+        "totalMs": 83.15
       }
     },
     {
@@ -3696,7 +3780,7 @@
       "task": "What's the exchange rate from CHF to EUR today?",
       "expectedSlugs": [],
       "expectNoMatch": true,
-      "decision": "review",
+      "decision": "no_match",
       "confidence": 0.2305,
       "modelVersion": null,
       "topSlug": "usfiscaldata",
@@ -3709,8 +3793,7 @@
         "churn-prevention",
         "analytics",
         "implementing-api-key-security-controls",
-        "marine-carbonate-chemistry",
-        "performance-optimization"
+        "marine-carbonate-chemistry"
       ],
       "mrrRank": null,
       "metrics": {
@@ -3722,9 +3805,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 145.55,
+        "retrievalMs": 217.65,
         "decisionMs": 0,
-        "totalMs": 164.55
+        "totalMs": 217.73
       }
     },
     {
@@ -3736,7 +3819,7 @@
       "task": "Recommend a good mystery novel set in Scandinavia.",
       "expectedSlugs": [],
       "expectNoMatch": true,
-      "decision": "review",
+      "decision": "no_match",
       "confidence": 0.2356,
       "modelVersion": null,
       "topSlug": "visual-novel",
@@ -3749,8 +3832,7 @@
         "alphagenome",
         "accelint-eval-architect",
         "pricing",
-        "entra-app-registration",
-        "project-stage-detect"
+        "entra-app-registration"
       ],
       "mrrRank": null,
       "metrics": {
@@ -3762,9 +3844,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 204.95,
+        "retrievalMs": 296.02,
         "decisionMs": 0,
-        "totalMs": 222.68
+        "totalMs": 296.08
       }
     },
     {
@@ -3776,7 +3858,7 @@
       "task": "Register my new car insurance policy for next month.",
       "expectedSlugs": [],
       "expectNoMatch": true,
-      "decision": "review",
+      "decision": "no_match",
       "confidence": 0.2275,
       "modelVersion": null,
       "topSlug": "month-end-close",
@@ -3789,8 +3871,7 @@
         "next-step",
         "implementing-kubernetes-network-policy-with-calico",
         "sandbox-next",
-        "sandbox-migrate-to-next",
-        "implementing-conditional-access-policies-azure-ad"
+        "sandbox-migrate-to-next"
       ],
       "mrrRank": null,
       "metrics": {
@@ -3802,9 +3883,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 163.57,
+        "retrievalMs": 254.96,
         "decisionMs": 0,
-        "totalMs": 180.61
+        "totalMs": 255.04
       }
     },
     {
@@ -3841,9 +3922,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 168.91,
+        "retrievalMs": 250.87,
         "decisionMs": 0,
-        "totalMs": 168.96
+        "totalMs": 250.98
       }
     },
     {
@@ -3880,9 +3961,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 75.54,
+        "retrievalMs": 123.12,
         "decisionMs": 0,
-        "totalMs": 75.56
+        "totalMs": 123.16
       }
     },
     {
@@ -3919,9 +4000,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 77.34,
+        "retrievalMs": 85.95,
         "decisionMs": 0,
-        "totalMs": 77.36
+        "totalMs": 86
       }
     },
     {
@@ -3958,9 +4039,9 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 68.77,
+        "retrievalMs": 150.15,
         "decisionMs": 0,
-        "totalMs": 68.8
+        "totalMs": 150.23
       }
     },
     {
@@ -3997,9 +4078,953 @@
       },
       "retrievalMetrics": null,
       "routeTimings": {
-        "retrievalMs": 36.21,
+        "retrievalMs": 90.03,
         "decisionMs": 0,
-        "totalMs": 36.23
+        "totalMs": 90.09
+      }
+    },
+    {
+      "id": "nomatch-27",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Book a table for four at an Italian restaurant tonight.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.2766,
+      "modelVersion": null,
+      "topSlug": "obsidian-bases",
+      "rankedSlugs": [
+        "obsidian-bases",
+        "supabase-postgres-best-practices",
+        "supabase",
+        "azure-kusto-graph",
+        "deprecation-and-migration",
+        "paper-lookup",
+        "lamindb",
+        "polars-bio",
+        "alterlab-imaging-data-commons"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 349.53,
+        "decisionMs": 0,
+        "totalMs": 349.61
+      }
+    },
+    {
+      "id": "nomatch-28",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Find the nearest pharmacy open on Sunday.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.2964,
+      "modelVersion": null,
+      "topSlug": "testing-for-open-redirect-vulnerabilities",
+      "rankedSlugs": [
+        "testing-for-open-redirect-vulnerabilities",
+        "alterlab-opentargets",
+        "paper-lookup",
+        "polars-bio",
+        "open-notebook",
+        "waypoint-bio",
+        "alterlab-clinicaltrials",
+        "game-ai",
+        "yeet",
+        "cloudflare"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 249.49,
+        "decisionMs": 0,
+        "totalMs": 271.29
+      }
+    },
+    {
+      "id": "nomatch-29",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Order a birthday gift for my sister and ship it to Vienna.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.2153,
+      "modelVersion": null,
+      "topSlug": "golive",
+      "rankedSlugs": [
+        "golive",
+        "fictiv",
+        "cut",
+        "game-jam",
+        "expo-animation",
+        "steam-publish",
+        "uncertainty-and-units",
+        "planning-and-task-breakdown",
+        "map-systems"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 285.34,
+        "decisionMs": 0,
+        "totalMs": 285.38
+      }
+    },
+    {
+      "id": "nomatch-30",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "How do I get a refund for my train ticket?",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.4213,
+      "modelVersion": null,
+      "topSlug": "offers",
+      "rankedSlugs": [
+        "offers",
+        "to-tickets",
+        "pricing",
+        "alterlab-timesfm",
+        "copywriting",
+        "azure-support",
+        "arbor",
+        "accelint-qrspi-propose",
+        "vendor-management",
+        "sales-enablement"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 314.34,
+        "decisionMs": 0,
+        "totalMs": 380.3
+      }
+    },
+    {
+      "id": "nomatch-31",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Schedule a haircut appointment for Friday afternoon.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.1654,
+      "modelVersion": null,
+      "topSlug": "shipping-and-launch",
+      "rankedSlugs": [
+        "shipping-and-launch",
+        "consciousness-council",
+        "simpy",
+        "discernment-nudge",
+        "relsa-severity-assessment",
+        "treatment-plans",
+        "vendor-management",
+        "loop-me",
+        "bevy-ecs"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 134.47,
+        "decisionMs": 0,
+        "totalMs": 134.51
+      }
+    },
+    {
+      "id": "nomatch-32",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "What time does the museum open on Mondays?",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.2522,
+      "modelVersion": null,
+      "topSlug": "waypoint-bio",
+      "rankedSlugs": [
+        "waypoint-bio",
+        "pptx",
+        "xlsx",
+        "alterlab-timesfm",
+        "qutip",
+        "godot-2d-movement",
+        "start",
+        "alterlab-scikit-survival",
+        "unreal-mcp"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 265.28,
+        "decisionMs": 0,
+        "totalMs": 265.34
+      }
+    },
+    {
+      "id": "nomatch-33",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Plant a vegetable garden on a small balcony.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.2174,
+      "modelVersion": null,
+      "topSlug": "diffdock",
+      "rankedSlugs": [
+        "diffdock",
+        "molfeat",
+        "datalad",
+        "quick-design",
+        "rowan",
+        "design-qa",
+        "alterlab-seaborn",
+        "networkx",
+        "pyopenms"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 223.09,
+        "decisionMs": 0,
+        "totalMs": 223.13
+      }
+    },
+    {
+      "id": "nomatch-34",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Recommend a beginner guitar for a 12-year-old.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.2121,
+      "modelVersion": null,
+      "topSlug": "markitdown",
+      "rankedSlugs": [
+        "markitdown",
+        "rdkit",
+        "help",
+        "settings",
+        "changelog",
+        "paperclip",
+        "commercial-forecaster",
+        "latex-posters",
+        "customer-research"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 254.25,
+        "decisionMs": 0,
+        "totalMs": 254.3
+      }
+    },
+    {
+      "id": "nomatch-35",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Compare prices for a new washing machine.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.3646,
+      "modelVersion": null,
+      "topSlug": "azure-compute",
+      "rankedSlugs": [
+        "azure-compute",
+        "pricing",
+        "claude-api",
+        "game-ai",
+        "aeon",
+        "triage",
+        "test-driven-development",
+        "competitive-teardown",
+        "auditing-mcp-servers-for-tool-poisoning",
+        "marketing-loops"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 318.58,
+        "decisionMs": 0,
+        "totalMs": 351.53
+      }
+    },
+    {
+      "id": "nomatch-36",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Write a birthday card message for my grandmother.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.3475,
+      "modelVersion": null,
+      "topSlug": "copywriting",
+      "rankedSlugs": [
+        "copywriting",
+        "card-game",
+        "sms",
+        "emails",
+        "social",
+        "copy-editing",
+        "ad-creative",
+        "sales-enablement",
+        "defending-llms-with-guardrails",
+        "implementing-llm-guardrails-for-security"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 354.41,
+        "decisionMs": 0,
+        "totalMs": 378.77
+      }
+    },
+    {
+      "id": "nomatch-37",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "How do I remove red wine stains from a carpet?",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.2052,
+      "modelVersion": null,
+      "topSlug": "continuous-llm-red-teaming-with-promptfoo",
+      "rankedSlugs": [
+        "continuous-llm-red-teaming-with-promptfoo",
+        "histolab",
+        "test-driven-development",
+        "tdd",
+        "debugging-and-error-recovery",
+        "deprecation-and-migration",
+        "copy-editing",
+        "sandbox-migrate-to-next",
+        "using-agent-skills"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 242.97,
+        "decisionMs": 0,
+        "totalMs": 243.01
+      }
+    },
+    {
+      "id": "nomatch-38",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Find a babysitter in my neighborhood.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.2094,
+      "modelVersion": null,
+      "topSlug": "implementing-container-image-minimal-base-with-distroless",
+      "rankedSlugs": [
+        "implementing-container-image-minimal-base-with-distroless",
+        "balance-check",
+        "azure-search-nav",
+        "alterlab-chembl",
+        "alterlab-depmap",
+        "alterlab-ensembl",
+        "game-ai",
+        "alterlab-clinicaltrials",
+        "prospecting"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 226.69,
+        "decisionMs": 0,
+        "totalMs": 226.75
+      }
+    },
+    {
+      "id": "nomatch-39",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "What is the best time of year to visit Iceland?",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.2234,
+      "modelVersion": null,
+      "topSlug": "aeon",
+      "rankedSlugs": [
+        "aeon",
+        "alterlab-scikit-survival",
+        "marketing-ideas",
+        "pyhealth",
+        "xlsx",
+        "popups",
+        "geomaster",
+        "statsmodels",
+        "alterlab-datacommons"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 297.86,
+        "decisionMs": 0,
+        "totalMs": 297.92
+      }
+    },
+    {
+      "id": "nomatch-40",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Renew my gym membership online.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.203,
+      "modelVersion": null,
+      "topSlug": "community-marketing",
+      "rankedSlugs": [
+        "community-marketing",
+        "alterlab-cosmic",
+        "primer-design",
+        "golive",
+        "godot-multiplayer",
+        "godot-signals-groups",
+        "humanizer",
+        "game-loop",
+        "alterlab-gene-db"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 131.64,
+        "decisionMs": 0,
+        "totalMs": 131.68
+      }
+    },
+    {
+      "id": "nomatch-41",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Book a moving truck for next weekend.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.2823,
+      "modelVersion": null,
+      "topSlug": "nextjs-on-cloudflare",
+      "rankedSlugs": [
+        "nextjs-on-cloudflare",
+        "avatar-rigging",
+        "reverse-engineer-marketing",
+        "sandbox-migrate-to-next",
+        "azure-app-onboard",
+        "next-step",
+        "marketing-ideas",
+        "sandbox-next",
+        "accelint-nextjs-best-practices"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 389.89,
+        "decisionMs": 0,
+        "totalMs": 389.95
+      }
+    },
+    {
+      "id": "nomatch-42",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "How many calories are in a banana?",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.2155,
+      "modelVersion": null,
+      "topSlug": "statistical-power",
+      "rankedSlugs": [
+        "statistical-power",
+        "month-end-close",
+        "alterlab-timesfm",
+        "infographics",
+        "capacity-planner",
+        "azure-quotas",
+        "alterlab-kegg",
+        "roblox-datastores",
+        "alterlab-scientific-schematics"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 214.2,
+        "decisionMs": 0,
+        "totalMs": 214.25
+      }
+    },
+    {
+      "id": "nomatch-43",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Plan a weekend trip to the mountains with two kids.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.3442,
+      "modelVersion": null,
+      "topSlug": "qa-plan",
+      "rankedSlugs": [
+        "qa-plan",
+        "nwb-conversion",
+        "game-docs",
+        "spec-driven-development",
+        "marketing-loops",
+        "writing-plans",
+        "skill-test",
+        "planning-and-task-breakdown",
+        "ab-testing",
+        "uncertainty-and-units"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 401.12,
+        "decisionMs": 0,
+        "totalMs": 450.47
+      }
+    },
+    {
+      "id": "nomatch-44",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Change my flight booking to a later date.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.2534,
+      "modelVersion": null,
+      "topSlug": "fictiv",
+      "rankedSlugs": [
+        "fictiv",
+        "propagate-design-change",
+        "reverse-engineer-marketing",
+        "api-and-interface-design",
+        "revops",
+        "documentation-and-adrs",
+        "stock-analysis",
+        "doubt-driven-development",
+        "commercial-forecaster",
+        "month-end-close"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 327.98,
+        "decisionMs": 0,
+        "totalMs": 360.7
+      }
+    },
+    {
+      "id": "nomatch-45",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "What are the side effects of ibuprofen?",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.395,
+      "modelVersion": null,
+      "topSlug": "godot-shaders",
+      "rankedSlugs": [
+        "godot-shaders",
+        "unreal-niagara",
+        "shader-programming",
+        "expo-native-ui",
+        "game-visuals",
+        "pixijs-rendering",
+        "unreal-mcp",
+        "godot-audio",
+        "unity-build-size",
+        "phaser-arcade-physics"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 435.95,
+        "decisionMs": 0,
+        "totalMs": 467.8
+      }
+    },
+    {
+      "id": "nomatch-46",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Register to vote in the next election.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.2304,
+      "modelVersion": null,
+      "topSlug": "next-step",
+      "rankedSlugs": [
+        "next-step",
+        "sandbox-migrate-to-next",
+        "help",
+        "accelint-nextjs-best-practices",
+        "nextjs-on-cloudflare",
+        "sandbox-next",
+        "roblox-networking",
+        "defending-llms-with-guardrails",
+        "scientific-brainstorming"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 102.27,
+        "decisionMs": 0,
+        "totalMs": 102.32
+      }
+    },
+    {
+      "id": "nomatch-47",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "How do I fix a squeaky door hinge?",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.2766,
+      "modelVersion": null,
+      "topSlug": "debugging-and-error-recovery",
+      "rankedSlugs": [
+        "debugging-and-error-recovery",
+        "gh-fix-ci",
+        "aks-troubleshooting",
+        "diagnosing-bugs",
+        "bug-triage",
+        "debugview",
+        "systematic-debugging",
+        "dart-fix-runtime-errors",
+        "primekg"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 276.85,
+        "decisionMs": 0,
+        "totalMs": 276.9
+      }
+    },
+    {
+      "id": "nomatch-48",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Order groceries for delivery tomorrow morning.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.2192,
+      "modelVersion": null,
+      "topSlug": "fictiv",
+      "rankedSlugs": [
+        "fictiv",
+        "pm-skills",
+        "capacity-planner",
+        "conversion-tracking",
+        "accelint-skill-prose",
+        "sms",
+        "popups",
+        "accelint-english-manager",
+        "test-driven-development"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 268.2,
+        "decisionMs": 0,
+        "totalMs": 268.25
+      }
+    },
+    {
+      "id": "nomatch-49",
+      "benchmark": "no-match",
+      "split": "dev",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Convert 15 kilometers into miles.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "no_match",
+      "confidence": 0.2054,
+      "modelVersion": null,
+      "topSlug": "xlsx",
+      "rankedSlugs": [
+        "xlsx",
+        "ab-testing",
+        "ad-creative",
+        "anndata",
+        "wiki-ado-convert",
+        "usfiscaldata",
+        "polars-bio",
+        "flutter-add-integration-test",
+        "nwb-conversion"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 249.91,
+        "decisionMs": 0,
+        "totalMs": 249.97
+      }
+    },
+    {
+      "id": "nomatch-50",
+      "benchmark": "no-match",
+      "split": "test",
+      "category": "no-match",
+      "lang": "en",
+      "task": "Find a language exchange partner in Zurich.",
+      "expectedSlugs": [],
+      "expectNoMatch": true,
+      "decision": "review",
+      "confidence": 0.3517,
+      "modelVersion": null,
+      "topSlug": "genomic-intelligence",
+      "rankedSlugs": [
+        "genomic-intelligence",
+        "co-marketing",
+        "azure-kusto-irql",
+        "humanizer",
+        "usfiscaldata",
+        "ai-behavior-trees-utility-ai",
+        "meeting-analyzer",
+        "product-marketing",
+        "prospecting",
+        "localize"
+      ],
+      "mrrRank": null,
+      "metrics": {
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "recall20": 0,
+        "mrr": 0
+      },
+      "retrievalMetrics": null,
+      "routeTimings": {
+        "retrievalMs": 419.82,
+        "decisionMs": 0,
+        "totalMs": 454.61
       }
     }
   ]

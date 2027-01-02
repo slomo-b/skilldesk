@@ -61,8 +61,11 @@ calibrated confidence to one of three decisions: `routed`, `review` or `no_match
 6. **Gated ensemble** (`src/lib/routing.ts`)
    - When classifier confidence is low (for example a task phrased differently from the skill's terminology), the decision gates
      to the retrieval score distribution so strong lexical/concept evidence is not suppressed by a flat class probability.
-   - Thresholds: route ≥ `0.45` (model path may use trained thresholds stored on the model), review ≥ `0.22`, otherwise
-     `no_match`.
+   - Thresholds: route ≥ `0.45` (model path may use trained thresholds stored on the model), review ≥ `0.20`, otherwise
+     `no_match`. A review decision is further passed through an **evidence-gated abstention guard**
+     (`src/lib/abstain.ts`): confidence < 0.30, retrieval score < 0.20, ≤ 3 matched terms and ≤ 1 matched
+     concept → `no_match` with a "refine the task" reason. This prevents weak-evidence out-of-domain
+     requests from being surfaced as skills.
 
 7. **Usage contract** — every response includes the decision, skill payload, alternatives, signals, timings, model version and
    the agent-facing `usage` object with instructions and a ready feedback example.
@@ -93,9 +96,11 @@ calibrated confidence to one of three decisions: `routed`, `review` or `no_match
 - Uses 3,200 training examples for 300+ skills, 12 classifier epochs, 20 classifier candidate slots and 16 embedding
   candidate slots (same parity in training and serving).
 - Evaluates a **quality gate** against the currently active model before activation: all active skills must be covered;
-  validation Top-1/MRR/LogLoss/ECE may not regress beyond configured tolerances (`MODEL_GATE_*`). When the active model predates
-  the stratified validation slice, the trainer re-evaluates it on the current slice for a like-for-like comparison. Rejected
-  candidates are stored with status `rejected`; the active model stays in service.
+  validation Top-1/MRR/LogLoss/ECE may not regress beyond configured tolerances (`MODEL_GATE_*`); and once both models have
+  at least `MODEL_GATE_REAL_HOLDOUT_MIN` (default 8) rolling real-feedback holdout cases, holdout Top-1 may not regress by
+  more than `MODEL_GATE_REAL_HOLDOUT_TOLERANCE` (default 0.10). When the active model predates the stratified validation slice,
+  the trainer re-evaluates it on the current slice for a like-for-like comparison. Rejected candidates are stored with status
+  `rejected`; the active model stays in service.
 - Activates a passing model atomically and archives the previous version in `models`; every run is logged in `training_runs` with
   trigger, reason, stage, counts, metrics, duration and error.
 - Training runs are single-flight across processes via Postgres advisory lock `skilldesk_model_training` plus the in-memory fast

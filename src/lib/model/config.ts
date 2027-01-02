@@ -12,6 +12,8 @@ export interface AutoRetrainConfig {
   gateMrrTolerance: number;
   gateLogLossTolerance: number;
   gateEceTolerance: number;
+  gateRealHoldoutMin: number;
+  gateRealHoldoutTolerance: number;
 }
 
 function envInt(name: string, fallback: number, min = 0, max = 1_000_000): number {
@@ -42,5 +44,7 @@ export function getAutoRetrainConfig(): AutoRetrainConfig {
     gateMrrTolerance: envFloat("MODEL_GATE_MRR_TOLERANCE", 0.02, 0, 1),
     gateLogLossTolerance: envFloat("MODEL_GATE_LOGLOSS_TOLERANCE", 0.1, 0, 5),
     gateEceTolerance: envFloat("MODEL_GATE_ECE_TOLERANCE", 0.05, 0, 1),
+    gateRealHoldoutMin: envInt("MODEL_GATE_REAL_HOLDOUT_MIN", 8, 0, 100_000),
+    gateRealHoldoutTolerance: envFloat("MODEL_GATE_REAL_HOLDOUT_TOLERANCE", 0.1, 0, 1),
   };
 }
